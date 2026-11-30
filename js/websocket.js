@@ -3,6 +3,8 @@
  * Connection to mempool.space for live blockchain data
  */
 
+import { buildTxData, whaleTier, demoValueSats, randomTxid } from './logic.js';
+
 export class WebSocketManager {
     constructor(transactionManager, lightCycle, hud, audioManager, effects) {
         this.transactionManager = transactionManager;
@@ -230,31 +232,8 @@ export class WebSocketManager {
     }
 
     processTransaction(tx) {
-        // Calculate transaction value
-        const value = (typeof tx.value === 'number' && Number.isFinite(tx.value))
-            ? tx.value
-            : (tx.vout ? tx.vout.reduce((sum, out) => sum + (out?.value || 0), 0) : 0);
-
-        // Calculate fee rate safely (avoid NaN)
-        const vsize = Number(tx.vsize);
-        const fee = Number(tx.fee);
-        let feeRate = Number(tx.rate);
-        if (!Number.isFinite(feeRate)) feeRate = Number(tx.feePerVsize);
-        if (!Number.isFinite(feeRate) && Number.isFinite(fee) && Number.isFinite(vsize) && vsize > 0) {
-            feeRate = Math.round(fee / vsize);
-        }
-        if (!Number.isFinite(feeRate) || feeRate <= 0) {
-            feeRate = 10;
-        }
-
-        const txData = {
-            txid: tx.txid,
-            value: value,
-            feeRate,
-            fee: Number.isFinite(fee) ? fee : tx.fee,
-            vsize: Number.isFinite(vsize) ? vsize : tx.vsize,
-            timestamp: Date.now()
-        };
+        // Normalise value and fee rate (never NaN)
+        const txData = buildTxData(tx);
 
         // Add to visualization
         const transaction = this.transactionManager.addTransaction(txData);
@@ -263,15 +242,9 @@ export class WebSocketManager {
         this.lightCycle.addTransaction(txData);
 
         // Whale alerts (3-tier system): 10 BTC = whale, 50 BTC = mega, 500 BTC = leviathan
-        const btcValue = value / 100000000;
-        if (btcValue >= 10) {
-            // Determine whale tier: 0 = whale, 1 = mega whale, 2 = leviathan
-            let tier = 0;
-            if (btcValue >= 500) {
-                tier = 2;
-            } else if (btcValue >= 50) {
-                tier = 1;
-            }
+        const tier = whaleTier(txData.value);
+        if (tier !== null) {
+            // 0 = whale, 1 = mega whale, 2 = leviathan
             this.audioManager.playWhaleSound(tier);
         }
     }
@@ -586,26 +559,11 @@ export class WebSocketManager {
 
     generateDemoTransaction() {
         // Random transaction size distribution
-        const rand = Math.random();
-        let value;
-
-        if (rand < 0.7) {
-            // Small transaction (< 0.1 BTC)
-            value = Math.random() * 0.1 * 100000000;
-        } else if (rand < 0.95) {
-            // Medium transaction (0.1 - 10 BTC)
-            value = (0.1 + Math.random() * 9.9) * 100000000;
-        } else if (rand < 0.99) {
-            // Large transaction (10 - 100 BTC)
-            value = (10 + Math.random() * 90) * 100000000;
-        } else {
-            // Whale transaction (> 100 BTC)
-            value = (100 + Math.random() * 900) * 100000000;
-        }
+        const value = demoValueSats(Math.random());
 
         const txData = {
             txid: this.generateRandomTxid(),
-            value: Math.round(value),
+            value,
             feeRate: 5 + Math.floor(Math.random() * 50),
             fee: Math.floor(Math.random() * 50000),
             vsize: 200 + Math.floor(Math.random() * 500),
@@ -616,12 +574,7 @@ export class WebSocketManager {
     }
 
     generateRandomTxid() {
-        const chars = '0123456789abcdef';
-        let txid = '';
-        for (let i = 0; i < 64; i++) {
-            txid += chars[Math.floor(Math.random() * chars.length)];
-        }
-        return txid;
+        return randomTxid();
     }
 
     disconnect() {
