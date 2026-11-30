@@ -4,15 +4,7 @@
  */
 
 import * as THREE from 'three';
-
-// Transaction size thresholds (in BTC)
-const THRESHOLDS = {
-    SMALL: 0.1,      // < 0.1 BTC = Light Cycle
-    MEDIUM: 10,      // 0.1 - 10 BTC = Armored Transport
-    WHALE: 10,       // 10 - 50 BTC = Small Recognizer (Whale)
-    MEGA_WHALE: 50,  // 50 - 500 BTC = Large Recognizer (Mega Whale)
-    LEVIATHAN: 500   // > 500 BTC = Large Recognizer + Maximum Effects
-};
+import { THRESHOLDS, txType, txSpeed, yPositionForType } from './logic.js';
 
 // Colors
 const COLORS = {
@@ -72,20 +64,12 @@ class Transaction {
     }
 
     determineType() {
-        const btcValue = this.data.value / 100000000; // Satoshis to BTC
-
-        if (btcValue < THRESHOLDS.SMALL) return 'lightCycle';
-        if (btcValue < THRESHOLDS.MEDIUM) return 'armoredTransport';
-        if (btcValue < THRESHOLDS.MEGA_WHALE) return 'recognizerSmall';
-        return 'recognizerLarge';
+        return txType(this.data.value);
     }
 
     calculateSpeed() {
         // Higher fee rate = faster speed
-        const baseFee = this.data.feeRate || 10;
-        const baseSpeed = 20;
-        const feeMultiplier = Math.min(baseFee / 10, 5); // Cap at 5x speed
-        return baseSpeed + (feeMultiplier * 10);
+        return txSpeed(this.data.feeRate);
     }
 
     createMesh() {
@@ -113,13 +97,7 @@ class Transaction {
     }
 
     getYPosition() {
-        switch (this.type) {
-            case 'lightCycle': return 0.5;
-            case 'armoredTransport': return 1;
-            case 'recognizerSmall': return 8;
-            case 'recognizerLarge': return 15;
-            default: return 1;
-        }
+        return yPositionForType(this.type);
     }
 
     createLightCycle() {

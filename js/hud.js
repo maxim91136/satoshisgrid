@@ -22,8 +22,10 @@ const QUOTES = [
     { text: "Verify, don't trust.", author: "Bitcoin Proverb" },
 ];
 
-// Halving schedule constant
-const NEXT_HALVING_BLOCK = 1050000; // Block 1,050,000 (5th halving)
+import {
+    formatNumber, halvingStatus, difficultyDisplay, hashRateEhps, chainSizeGB,
+    feeRateColor, congestionLevel, lightningBtc
+} from './logic.js';
 
 export class HUD {
     constructor() {
@@ -223,48 +225,26 @@ export class HUD {
     // Update halving countdown display
     updateHalvingCountdown(currentBlock) {
         if (this.elements.halvingCountdown && currentBlock) {
-            const blocksRemaining = NEXT_HALVING_BLOCK - currentBlock;
+            const status = halvingStatus(currentBlock);
 
-            if (blocksRemaining <= 0) {
+            if (status.halved) {
                 this.elements.halvingCountdown.textContent = 'HALVED!';
-                this.elements.halvingCountdown.style.color = '#f7931a';
             } else {
-                const formatted = blocksRemaining.toLocaleString();
+                const formatted = status.blocksRemaining.toLocaleString();
                 this.elements.halvingCountdown.textContent = `${formatted} blocks`;
-
-                // Color code based on proximity
-                if (blocksRemaining < 1000) {
-                    this.elements.halvingCountdown.style.color = '#f7931a';
-                } else if (blocksRemaining < 10000) {
-                    this.elements.halvingCountdown.style.color = '#ffff00';
-                } else {
-                    this.elements.halvingCountdown.style.color = '';
-                }
             }
+            // Color code based on proximity
+            this.elements.halvingCountdown.style.color = status.color;
         }
     }
 
     // Update difficulty adjustment display
     updateDifficultyAdjustment(data) {
         if (this.elements.difficultyAdj && data) {
-            const progress = data.progressPercent || 0;
-            const change = data.difficultyChange || 0;
-
-            // Show progress and expected change
-            const changeSign = change >= 0 ? '+' : '';
-            const progressStr = progress.toFixed(1);
-            const changeStr = change.toFixed(1);
-
-            this.elements.difficultyAdj.textContent = `${progressStr}% (${changeSign}${changeStr}%)`;
-
-            // Color code based on difficulty change
-            if (change > 5) {
-                this.elements.difficultyAdj.style.color = '#00ff00'; // Green = hashrate up
-            } else if (change < -5) {
-                this.elements.difficultyAdj.style.color = '#ff0000'; // Red = hashrate down
-            } else {
-                this.elements.difficultyAdj.style.color = ''; // Neutral
-            }
+            // Show progress and expected change, colour by difficulty change
+            const { text, color } = difficultyDisplay(data);
+            this.elements.difficultyAdj.textContent = text;
+            this.elements.difficultyAdj.style.color = color;
         }
     }
 
@@ -272,18 +252,14 @@ export class HUD {
     updateHashRate(hashrate) {
         if (this.elements.hashRate && hashrate) {
             // Convert to EH/s
-            const ehps = (hashrate / 1e18).toFixed(0);
-            this.elements.hashRate.textContent = `${ehps} EH/s`;
+            this.elements.hashRate.textContent = `${hashRateEhps(hashrate)} EH/s`;
         }
     }
 
     // Update blockchain size display (calculated from block height)
     updateChainSize(blockHeight) {
         if (this.elements.chainSize && blockHeight) {
-            // Calibrated formula: 786.7 GB @ Block 930,777
-            // Factor: 0.000845 GB/block
-            const sizeGB = (blockHeight * 0.000845).toFixed(1);
-            this.elements.chainSize.textContent = `≈${sizeGB} GB`;
+            this.elements.chainSize.textContent = `≈${chainSizeGB(blockHeight)} GB`;
         }
     }
 
@@ -334,29 +310,14 @@ export class HUD {
             this.elements.feeRate.textContent = `≈${feeRate.toFixed(2)} sat/vB`;
 
             // Color code based on fee level
-            let color;
-            if (feeRate < 10) {
-                color = '#00ff88'; // Green - cheap
-            } else if (feeRate < 50) {
-                color = '#ffff00'; // Yellow - normal
-            } else if (feeRate < 100) {
-                color = '#ff8800'; // Orange - elevated
-            } else {
-                color = '#ff4444'; // Red - expensive
-            }
-            this.elements.feeRate.style.color = color;
+            this.elements.feeRate.style.color = feeRateColor(feeRate);
         }
     }
 
     // Update Lightning Network capacity display
     updateLightningCapacity(capacitySats) {
         if (this.elements.lightningCapacity && this.elements.lightningItem && capacitySats != null && capacitySats > 0) {
-            const btcValue = capacitySats / 100000000;
-            const formatted = btcValue.toLocaleString('en-US', {
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 0
-            });
-            this.elements.lightningCapacity.textContent = `⚡ ${formatted} BTC`;
+            this.elements.lightningCapacity.textContent = `⚡ ${lightningBtc(capacitySats)} BTC`;
             this.elements.lightningItem.style.display = 'block';
         }
     }
@@ -499,29 +460,7 @@ export class HUD {
     updateCongestion(txCount) {
         if (!this.congestionContainer || txCount == null) return;
 
-        let label, color, level;
-
-        if (txCount < 10000) {
-            label = 'Mempool Load: Clear';
-            color = '#00ff88';
-            level = 0;
-        } else if (txCount < 50000) {
-            label = 'Mempool Load: Normal';
-            color = '#00ffff';
-            level = 1;
-        } else if (txCount < 100000) {
-            label = 'Mempool Load: Busy';
-            color = '#ffff00';
-            level = 2;
-        } else if (txCount < 150000) {
-            label = 'Mempool Load: Congested';
-            color = '#ff8800';
-            level = 3;
-        } else {
-            label = 'Mempool Load: Full';
-            color = '#ff4444';
-            level = 4;
-        }
+        const { label, color, level } = congestionLevel(txCount);
 
         // Only update if level changed
         if (level === this.lastCongestionLevel) return;
@@ -584,11 +523,7 @@ export class HUD {
 
     // Format large numbers
     formatNumber(num) {
-        if (num >= 1e12) return (num / 1e12).toFixed(2) + 'T';
-        if (num >= 1e9) return (num / 1e9).toFixed(2) + 'B';
-        if (num >= 1e6) return (num / 1e6).toFixed(2) + 'M';
-        if (num >= 1e3) return (num / 1e3).toFixed(2) + 'K';
-        return num.toString();
+        return formatNumber(num);
     }
 
     // Show notification
