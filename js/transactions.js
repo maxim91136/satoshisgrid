@@ -133,7 +133,8 @@ class Transaction {
             this.mesh.position.y = this.baseY + Math.sin(t * 0.9 + this.wave) * 0.8;
             this.mesh.position.x += Math.cos(t * 0.6 + this.wave) * delta * 1.2;
             this.mesh.rotation.y = Math.cos(t * 0.6 + this.wave) * 0.12;
-            this.fish.update(t);
+            const dist = Math.hypot(this.mesh.position.x, this.mesh.position.y - 15, this.mesh.position.z - 30);
+            this.fish.update(t, Math.min(1, Math.max(0.25, (dist - 6) / 30)));
         }
 
         // Whales: swim diagonally, rise and fall gently, animate tail and fins

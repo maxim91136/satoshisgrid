@@ -75,7 +75,8 @@ export function createFish(kind = 'small') {
     const g = geometry();
     const medium = kind === 'medium';
     const color = medium ? (Math.random() < 0.5 ? 0x9d7bff : 0x3dffc5) : (Math.random() < 0.8 ? 0x2ef2ff : 0x7fd8ff);
-    const material = fishMaterial(color, medium ? 1.1 : 0.95);
+    const baseStrength = medium ? 1.1 : 0.95;
+    const material = fishMaterial(color, baseStrength);
     const group = new THREE.Group();
     const mesh = new THREE.Mesh(g.fish, material);
     group.add(mesh);
@@ -88,6 +89,10 @@ export function createFish(kind = 'small') {
         group,
         hitbox,
         material,
-        update(time) { material.uniforms.uTime.value = time * speed + phase; }
+        // near: 1 far away, smaller close to the camera (no glare when a fish swims right past)
+        update(time, near = 1) {
+            material.uniforms.uTime.value = time * speed + phase;
+            material.uniforms.uStrength.value = baseStrength * near;
+        }
     };
 }
