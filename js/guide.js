@@ -11,8 +11,8 @@ const CARDS = [
     },
     {
         img: 'img/guide/block.webp',
-        en: ['What happens at a new block?', 'About every 10 minutes a miner seals a new block: a batch of payments is written into the blockchain for good. In the grid an orange circuit cube appears and glowing bubbles rise from it.'],
-        de: ['Was passiert bei einem neuen Block?', 'Etwa alle 10 Minuten versiegelt ein Miner einen neuen Block: Ein Stapel Zahlungen wird dauerhaft in die Blockchain geschrieben. Im Grid erscheint ein oranger Schaltkreis-Würfel, und leuchtende Blasen steigen auf.']
+        en: ['What happens at a new block?', 'About every 10 minutes a miner seals a new block: a batch of payments is written into the blockchain for good. In the grid an orange circuit cube sinks onto the sea floor, rings of light spread out and bubbles rise.'],
+        de: ['Was passiert bei einem neuen Block?', 'Etwa alle 10 Minuten versiegelt ein Miner einen neuen Block: Ein Stapel Zahlungen wird dauerhaft in die Blockchain geschrieben. Im Grid sinkt ein oranger Schaltkreis-Würfel auf den Meeresboden, Lichtringe breiten sich aus und Blasen steigen auf.']
     },
     {
         img: 'img/guide/whale.webp',
@@ -26,8 +26,8 @@ const CARDS = [
     },
     {
         img: 'img/guide/halving.webp',
-        en: ['What is the halving?', 'Every 210,000 blocks, roughly every four years, the new bitcoins per block are cut in half. That is why there will never be more than 21 million. The start page counts down to the next one.'],
-        de: ['Was ist das Halving?', 'Alle 210.000 Blöcke, etwa alle vier Jahre, halbiert sich die Menge neuer Bitcoin pro Block. Deshalb wird es nie mehr als 21 Millionen geben. Die Startseite zählt bis zum nächsten herunter.']
+        en: ['What is the halving?', 'Every 210,000 blocks, roughly every four years, the new bitcoins per block are cut in half. That is why there will never be more than 21 million. In the grid the block splits in two with a golden seam. The start page counts down to the next one.'],
+        de: ['Was ist das Halving?', 'Alle 210.000 Blöcke, etwa alle vier Jahre, halbiert sich die Menge neuer Bitcoin pro Block. Deshalb wird es nie mehr als 21 Millionen geben. Im Grid teilt sich dann der Block mit einer goldenen Naht. Die Startseite zählt bis zum nächsten herunter.']
     }
 ];
 

@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { progress, breathe } from './blockclock.js';
 import { rideLife } from './ride.js';
+import { specialBlock } from './logic.js';
 
 const BITCOIN_ORANGE = 0xf7931a;
 const ROAD_CYAN = 0x00ffff;
@@ -15,10 +16,13 @@ const ROAD_CYAN = 0x00ffff;
 // SHARED GEOMETRIES for monuments and particles (prevents memory leak!)
 const SHARED_MONUMENT_GEOMETRIES = {
     block: new THREE.BoxGeometry(4, 4, 4),
+    half: new THREE.BoxGeometry(2, 4, 4),
+    seam: new THREE.PlaneGeometry(4.2, 4.2),
     particle: new THREE.SphereGeometry(0.2, 6, 6)
 };
 // EdgesGeometry for monument outline (computed once)
 const SHARED_MONUMENT_EDGES = new THREE.EdgesGeometry(SHARED_MONUMENT_GEOMETRIES.block);
+const SHARED_HALF_EDGES = new THREE.EdgesGeometry(SHARED_MONUMENT_GEOMETRIES.half);
 
 // Circuit texture for the block cube (drawn once on a canvas, like the key art's glowing circuit block)
 let CIRCUIT_TEXTURE = null;
@@ -129,6 +133,7 @@ export class LightCycle {
 
         // Console command for testing
         window.doLoop = () => this.startRoadLoop();
+        window.doBlock = (height = 0) => this.onBlockFound({ height }); // test: doBlock(1050000) shows the halving
     }
 
     ensureRoadLoopMesh(radius) {
@@ -582,8 +587,6 @@ export class LightCycle {
         this.createPushingBlock(blockData);
         this.reset();
 
-        // Explosion where the block appears: sparks, light pillar, shockwave across the grid
-        if (this.pushingBlock) this.effects.blockBurst?.(this.pushingBlock.position);
 
         // The bike celebrates with a barrel roll
         this.trickState = 'barrelRoll';
@@ -605,30 +608,45 @@ export class LightCycle {
 
         const group = new THREE.Group();
 
-        // Glowing circuit cube (key art): textured core, additive glow shell, bright edges
+        // Glowing circuit cube (key art), built from two halves so it can split at the halving
         const coreMat = new THREE.MeshBasicMaterial({ map: circuitTexture(), color: new THREE.Color(0xffffff).multiplyScalar(1.6), fog: false });
-        const block = new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.block, coreMat);
-        group.add(block);
+        const edgeMat = new THREE.LineBasicMaterial({ color: new THREE.Color(0xffd9a0).multiplyScalar(1.8), fog: false });
+        const halves = [-1, 1].map((side) => {
+            const h = new THREE.Group();
+            h.add(new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.half, coreMat));
+            h.add(new THREE.LineSegments(SHARED_HALF_EDGES, edgeMat));
+            h.position.x = side;
+            group.add(h);
+            return h;
+        });
         const shellMat = new THREE.MeshBasicMaterial({
             color: BITCOIN_ORANGE, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false
         });
         const shell = new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.block, shellMat);
         shell.scale.setScalar(1.25);
         group.add(shell);
-        const outline = new THREE.LineSegments(
-            SHARED_MONUMENT_EDGES,
-            new THREE.LineBasicMaterial({ color: new THREE.Color(0xffd9a0).multiplyScalar(1.8) })
-        );
-        group.add(outline);
+        // Golden seam of light, only visible when the block splits
+        const seamMat = new THREE.MeshBasicMaterial({
+            color: new THREE.Color(0xffd27a).multiplyScalar(2), transparent: true, opacity: 0,
+            blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false
+        });
+        const seam = new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.seam, seamMat);
+        seam.rotation.y = Math.PI / 2;
+        group.add(seam);
         group.userData.core = coreMat;
         group.userData.shell = shell;
         group.userData.born = performance.now();
+        // Landing: the block sinks slowly onto the sea floor, then rings and bubbles (see updatePushingBlock)
+        group.userData.anim = {
+            t: 0, landed: false, halves, seamMat, shell,
+            halving: specialBlock(Number(blockData?.height)) === 'halving'
+        };
 
         // Position in front of bike (negative Z is forward direction)
         group.position.set(
             this.vehiclePosition.x,
-            2,
-            this.vehiclePosition.z - 12  // 12 units in front
+            16,                               // starts high, sinks to y = 2
+            this.vehiclePosition.z - 30       // well ahead of the bike, so the bike never covers it
         );
 
         group.userData.blockData = blockData;
@@ -889,6 +907,7 @@ export class LightCycle {
         }
 
         this.updateFormingBlock(delta);
+        this.updatePushingBlock(delta);
 
         // Trail bends along the path the bike actually took
         this.bendTrail(time);
@@ -905,6 +924,41 @@ export class LightCycle {
                 p.material.dispose();
                 this.particles.splice(i, 1);
             }
+        }
+    }
+
+    // New block: sink onto the floor (3 s), on touchdown two rings and bubbles; at the halving it then
+    // splits into two halves with a golden seam of light
+    updatePushingBlock(delta) {
+        const g = this.pushingBlock;
+        const a = g?.userData.anim;
+        if (!a) return;
+        a.t += delta;
+        const LAND = 3;
+        if (!a.landed) {
+            const k = Math.min(1, a.t / LAND);
+            const ease = 1 - Math.pow(1 - k, 3);
+            g.position.y = 16 - 14 * ease;
+            g.rotation.y = (1 - ease) * 1.2;
+            if (k >= 1) {
+                a.landed = true;
+                a.landedAt = a.t;
+                this.effects.blockBurst?.(g.position);
+                setTimeout(() => { if (!this.isDisposed && this.pushingBlock === g) this.effects.shockwave?.(g.position.z, 0xffb347, g.position.x); }, 600);
+            }
+            return;
+        }
+        // Gentle afterglow pulse of the shell
+        a.shell.material.opacity = 0.18 + Math.sin((a.t - a.landedAt) * 1.4) * 0.07;
+        if (a.halving) {
+            const k = Math.min(1, (a.t - a.landedAt) / 3);
+            const ease = k * k * (3 - 2 * k);
+            a.halves[0].position.x = -1 - ease * 1.4;
+            a.halves[1].position.x = 1 + ease * 1.4;
+            a.halves[0].rotation.y = -ease * 0.12;
+            a.halves[1].rotation.y = ease * 0.12;
+            a.seamMat.opacity = Math.sin(Math.min(1, k * 1.5) * Math.PI * 0.5) * 0.9;
+            a.shell.visible = k < 0.2;
         }
     }
 

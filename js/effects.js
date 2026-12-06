@@ -225,7 +225,7 @@ export class Effects {
                     arr[j + 2] += b.vel[j + 2] * delta;
                 }
                 b.pts.geometry.attributes.position.needsUpdate = true;
-                b.pts.material.opacity = 0.9 * (1 - b.t / b.life);
+                b.pts.material.uniforms.opacity.value = 0.9 * (1 - b.t / b.life);
                 if (b.t >= b.life) {
                     this.sceneManager?.remove(b.pts);
                     b.pts.geometry.dispose();
@@ -255,7 +255,7 @@ export class Effects {
     // Orange ring that races across the grid from the block (key art: block shockwave)
     shockwave(z = -60, color = 0xf7931a, x = 0) {
         if (!this.sceneManager || this.isDisposed) return;
-        if (!Effects.RING_GEOMETRY) Effects.RING_GEOMETRY = new THREE.RingGeometry(0.85, 1, 96);
+        if (!Effects.RING_GEOMETRY) Effects.RING_GEOMETRY = new THREE.RingGeometry(0.965, 1, 128); // a thin line of light
         const material = new THREE.MeshBasicMaterial({
             color, transparent: true, opacity: 1, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide
         });
@@ -284,9 +284,28 @@ export class Effects {
         }
         const geo = new THREE.BufferGeometry();
         geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-        const mat = new THREE.PointsMaterial({
-            color: new THREE.Color(0xffc070), size: 0.9, transparent: true, opacity: 0.9,
-            blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
+        // Round, softly glowing bubbles (a ring with a bright rim, not squares)
+        const mat = new THREE.ShaderMaterial({
+            uniforms: { opacity: { value: 0.9 }, uScale: { value: window.devicePixelRatio || 1 } },
+            vertexShader: `
+                uniform float uScale;
+                void main() {
+                    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+                    gl_PointSize = uScale * 60.0 / -mv.z;
+                    gl_Position = projectionMatrix * mv;
+                }
+            `,
+            fragmentShader: `
+                uniform float opacity;
+                void main() {
+                    float d = length(gl_PointCoord - 0.5) * 2.0;
+                    if (d > 1.0) discard;
+                    float rim = smoothstep(0.55, 0.9, d) * (1.0 - smoothstep(0.9, 1.0, d));
+                    float core = (1.0 - d) * 0.25;
+                    gl_FragColor = vec4(vec3(1.0, 0.82, 0.55) * (rim + core), (rim + core) * opacity);
+                }
+            `,
+            transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
         });
         const pts = new THREE.Points(geo, mat);
         this.sceneManager.add(pts);

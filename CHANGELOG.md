@@ -2,6 +2,12 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.0.1] - 2026-12-06
+
+### Added
+- **Block Landing** - Every new block sinks slowly onto the sea floor; on touchdown two thin rings of light spread out and round bubbles rise
+- **Halving Split** - At the halving (block 1,050,000) the block splits into two halves with a golden seam of light
+
 ## [2.0.0] - 2026-12-06 - Deep Sea
 
 ### Added
