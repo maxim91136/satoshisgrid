@@ -104,9 +104,9 @@ export class Aurora {
         this.material = new THREE.ShaderMaterial({
             uniforms: {
                 uTime: { value: 0 },
-                uColorA: { value: new THREE.Color(0x00ffff) },  // Cyan
-                uColorB: { value: new THREE.Color(0xff00ff) },  // Magenta
-                uColorC: { value: new THREE.Color(0x00ff88) },  // Teal
+                uColorA: { value: new THREE.Color(0x00c8a8) },  // Teal-cyan (key art)
+                uColorB: { value: new THREE.Color(0x18c068) },  // Aurora green
+                uColorC: { value: new THREE.Color(0x007a7a) },  // Deep teal
             },
             vertexShader,
             fragmentShader,

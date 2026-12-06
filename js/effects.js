@@ -1,3 +1,5 @@
+import * as THREE from 'three';
+
 /**
  * SATOSHIS GRID - Visual Effects
  * Camera shake, screen flash, bloom adjustments
@@ -23,7 +25,7 @@ export class Effects {
 
         // Bloom pulse state
         this.bloomPulse = 0;
-        this.baseBloomStrength = 0.5;  // Reduced for stability
+        this.baseBloomStrength = 0.8; // matches the bloom pass in scene.js
         this.isBloomAnimating = false;
 
         // Whale indicator (reusable)
@@ -71,6 +73,11 @@ export class Effects {
         }
         this.shakeTimeout = setTimeout(() => {
             document.body.classList.remove('shake');
+
+        if (this.rings) {
+            this.rings.forEach((r) => { this.sceneManager?.remove(r.mesh); r.mesh.material.dispose(); });
+            this.rings = null;
+        }
         }, duration * 1000);
     }
 
@@ -245,8 +252,38 @@ export class Effects {
 
     // Update method called each frame
     update(delta) {
-        // Could add continuous effects here
-        // e.g., subtle bloom pulsing with mempool activity
+        // Shockwave rings from new blocks: grow and fade on the floor
+        if (!this.rings) return;
+        for (let i = this.rings.length - 1; i >= 0; i--) {
+            const r = this.rings[i];
+            r.t += delta;
+            const k = r.t / r.life;
+            if (k >= 1) {
+                this.sceneManager?.remove(r.mesh);
+                r.mesh.material.dispose();
+                this.rings.splice(i, 1);
+                continue;
+            }
+            const scale = 1 + k * 60;
+            r.mesh.scale.set(scale, scale, 1);
+            r.mesh.material.opacity = (1 - k) * (1 - k);
+        }
+    }
+
+    // Orange ring that races across the grid from the block (key art: block shockwave)
+    shockwave(z = -60, color = 0xf7931a) {
+        if (!this.sceneManager || this.isDisposed) return;
+        if (!Effects.RING_GEOMETRY) Effects.RING_GEOMETRY = new THREE.RingGeometry(0.85, 1, 96);
+        const material = new THREE.MeshBasicMaterial({
+            color, transparent: true, opacity: 1, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide
+        });
+        material.color.multiplyScalar(1.6);
+        const mesh = new THREE.Mesh(Effects.RING_GEOMETRY, material);
+        mesh.rotation.x = -Math.PI / 2;
+        mesh.position.set(0, 0.1, z);
+        this.sceneManager.add(mesh);
+        this.rings = this.rings || [];
+        this.rings.push({ mesh, t: 0, life: 1.4 });
     }
 
     // Trigger effect for new block
@@ -259,6 +296,9 @@ export class Effects {
 
         // Bloom surge
         this.pulseBloom(2, 0.8);
+
+        // Shockwave across the grid
+        this.shockwave();
     }
 
     dispose() {

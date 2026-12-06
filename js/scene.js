@@ -72,7 +72,7 @@ export class SceneManager {
         const pixelRatioCap = isSmallScreen ? 1.25 : 2;
         this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, pixelRatioCap));
         this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        this.renderer.toneMappingExposure = 0.7; // Dunkler, augenfreundlicher
+        this.renderer.toneMappingExposure = 0.75; // Dunkler, augenfreundlicher
 
         container.appendChild(this.renderer.domElement);
     }
@@ -114,9 +114,9 @@ export class SceneManager {
         // Bloom pass - gedimmt für Augenfreundlichkeit
         const bloomPass = new UnrealBloomPass(
             new THREE.Vector2(window.innerWidth, window.innerHeight),
-            0.5,   // strength - reduziert
-            0.3,   // radius
-            0.3    // threshold - höher = weniger glow
+            0.8,   // strength: neon glow like the key art
+            0.45,  // radius
+            0.25   // threshold: lines glow, dark floor stays dark
         );
         this.composer.addPass(bloomPass);
         this.bloomPass = bloomPass;
