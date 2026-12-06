@@ -148,3 +148,35 @@ test('randomTxid: 64 Hex-Zeichen, deterministisch mit festem Zufall', () => {
     assert.equal(randomTxid(() => 0), '0'.repeat(64));
     assert.equal(randomTxid(() => 0.999), 'f'.repeat(64));
 });
+
+import { isStandalone, pullDistance, pullState, shouldRecheck, isNewVersion, PULL_THRESHOLD } from '../js/logic.js';
+
+test('isStandalone: nur in der Home-Bildschirm-App', () => {
+    assert.equal(isStandalone({ standalone: true }, () => ({ matches: false })), true);
+    assert.equal(isStandalone({}, (q) => ({ matches: q === '(display-mode: standalone)' })), true);
+    assert.equal(isStandalone({ standalone: false }, () => ({ matches: false })), false);
+    assert.equal(isStandalone({}, undefined), false);
+    assert.equal(isStandalone({}, () => { throw new Error('x'); }), false);
+});
+
+test('Herunterziehen: Dämpfung und Schwelle', () => {
+    assert.equal(pullDistance(-50), 0);
+    assert.ok(Math.abs(pullDistance(100) - 55) < 1e-9);
+    assert.equal(pullState(0), 'idle');
+    assert.equal(pullState(4), 'idle');
+    assert.equal(pullState(5), 'pull');
+    assert.equal(pullState(PULL_THRESHOLD - 1), 'pull');
+    assert.equal(pullState(PULL_THRESHOLD), 'ready');
+    assert.equal(pullState(pullDistance(146)), 'ready');
+    assert.equal(pullState(pullDistance(140)), 'pull');
+});
+
+test('Zurückkehren: 30 s und neue Fassung', () => {
+    assert.equal(shouldRecheck(0, 99999), false);
+    assert.equal(shouldRecheck(1000, 30999), false);
+    assert.equal(shouldRecheck(1000, 31000), true);
+    assert.equal(isNewVersion('a', 'b'), true);
+    assert.equal(isNewVersion('a', 'a'), false);
+    assert.equal(isNewVersion(null, 'b'), false);
+    assert.equal(isNewVersion('a', null), false);
+});
