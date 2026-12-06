@@ -124,10 +124,32 @@ export class ShareManager {
         };
         this.elements.copy?.addEventListener('click', this._copyClickHandler);
 
-        this._postXClickHandler = () => {
+        // Share: the device's own share sheet (the visitor picks the app). Image + text where supported,
+        // otherwise text and link; without a share sheet the text is copied instead.
+        this._postXClickHandler = async () => {
             const text = this._currentShareText || this.buildShareText();
-            const url = `https://x.com/intent/post?text=${encodeURIComponent(text)}`;
-            window.open(url, '_blank', 'noopener,noreferrer');
+            const btn = this.elements.postX;
+            const flash = (label) => {
+                if (!btn) return;
+                const old = btn.textContent;
+                btn.textContent = label;
+                setTimeout(() => { if (this.elements.postX) this.elements.postX.textContent = old; }, 1200);
+            };
+            try {
+                if (navigator.share) {
+                    const data = { title: 'SatoshisGrid', text };
+                    if (this._currentBlob && navigator.canShare) {
+                        const file = new File([this._currentBlob], 'satoshisgrid.png', { type: 'image/png' });
+                        if (navigator.canShare({ files: [file] })) data.files = [file];
+                    }
+                    await navigator.share(data);
+                    return;
+                }
+            } catch (err) {
+                if (err && err.name === 'AbortError') return; // the visitor closed the share sheet
+            }
+            const ok = await this.copyToClipboard(text);
+            flash(ok ? 'LINK COPIED' : 'COPY FAILED');
         };
         this.elements.postX?.addEventListener('click', this._postXClickHandler);
     }
@@ -299,6 +321,7 @@ export class ShareManager {
             URL.revokeObjectURL(this._currentBlobUrl);
             this._currentBlobUrl = null;
         }
+        this._currentBlob = blob;
         this._currentBlobUrl = URL.createObjectURL(blob);
     }
 

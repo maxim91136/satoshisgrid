@@ -19,7 +19,7 @@ Bitcoin live as a calm, bioluminescent deep-sea world on a neon grid. Every paym
 - **Live start page** - Block height, price, fee and mempool at a glance, upcoming events (difficulty adjustment, next round block, halving) and a short beginner guide ("New here?", German or English).
 - **HUD** - Block height, last block, halving countdown, difficulty adjustment, price, hash rate, chain size, mempool load, fee rate (coloured by level), Lightning capacity.
 - **Details on click** - Click a fish or whale for TXID, value, fee and size; click the block for miner, height, hash, transaction count, size and time.
-- **Share moment** - Branded 1200x630 screenshot with HUD (press S).
+- **Share moment** - Branded 1200x630 screenshot with HUD (press S): download it, copy the text, or share it through your device's share menu to any app you like.
 - **Sound** - Two licensed soundtracks with a procedural fallback, separate music and effects toggles, or your own radio stream (MP3/OGG).
 - **Keyboard** - T (track), L (logbook), M (music), X (effects), S (share), F (fullscreen), Esc (close).
 - **Home screen app** - Installed on the home screen, the page quietly checks for a new version when you come back after 30 s or more.
