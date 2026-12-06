@@ -2,7 +2,7 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
-## [Unreleased] - 2026-12-06
+## [2.0.0] - 2026-12-06 - Deep Sea
 
 ### Added
 - **Follow Your Transaction** - TXID field on the start page and in the grid (T), deep link `#tx=<txid>`, your transaction rides in orange, status until confirmed
