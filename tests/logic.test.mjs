@@ -149,7 +149,7 @@ test('randomTxid: 64 Hex-Zeichen, deterministisch mit festem Zufall', () => {
     assert.equal(randomTxid(() => 0.999), 'f'.repeat(64));
 });
 
-import { isStandalone, pullDistance, pullState, shouldRecheck, isNewVersion, isOwnScroll, PULL_THRESHOLD } from '../js/logic.js';
+import { isStandalone, shouldRecheck, isNewVersion } from '../js/logic.js';
 
 test('isStandalone: nur in der Home-Bildschirm-App', () => {
     assert.equal(isStandalone({ standalone: true }, () => ({ matches: false })), true);
@@ -157,18 +157,6 @@ test('isStandalone: nur in der Home-Bildschirm-App', () => {
     assert.equal(isStandalone({ standalone: false }, () => ({ matches: false })), false);
     assert.equal(isStandalone({}, undefined), false);
     assert.equal(isStandalone({}, () => { throw new Error('x'); }), false);
-});
-
-test('Herunterziehen: Dämpfung und Schwelle', () => {
-    assert.equal(pullDistance(-50), 0);
-    assert.ok(Math.abs(pullDistance(100) - 55) < 1e-9);
-    assert.equal(pullState(0), 'idle');
-    assert.equal(pullState(4), 'idle');
-    assert.equal(pullState(5), 'pull');
-    assert.equal(pullState(PULL_THRESHOLD - 1), 'pull');
-    assert.equal(pullState(PULL_THRESHOLD), 'ready');
-    assert.equal(pullState(pullDistance(146)), 'ready');
-    assert.equal(pullState(pullDistance(140)), 'pull');
 });
 
 test('Zurückkehren: 30 s und neue Fassung', () => {
@@ -179,12 +167,4 @@ test('Zurückkehren: 30 s und neue Fassung', () => {
     assert.equal(isNewVersion('a', 'a'), false);
     assert.equal(isNewVersion(null, 'b'), false);
     assert.equal(isNewVersion('a', null), false);
-});
-
-test('Scrollbarer Bereich: eigene Geste nur, wenn nicht ganz oben', () => {
-    assert.equal(isOwnScroll('auto', 500, 300, 0), false);
-    assert.equal(isOwnScroll('auto', 500, 300, 20), true);
-    assert.equal(isOwnScroll('scroll', 500, 300, 1), true);
-    assert.equal(isOwnScroll('auto', 300, 300, 50), false);
-    assert.equal(isOwnScroll('visible', 500, 300, 50), false);
 });

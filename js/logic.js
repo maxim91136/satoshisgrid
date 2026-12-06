@@ -188,9 +188,7 @@ export function randomTxid(random = Math.random) {
     return txid;
 }
 
-// ---------- Home-Bildschirm-App: Herunterziehen zum Aktualisieren ----------
-export const PULL_THRESHOLD = 80;
-export const PULL_RESISTANCE = 0.55;
+// ---------- Home-Bildschirm-App: neue Fassung beim Zurückkehren ----------
 export const REVISIT_MIN_MS = 30000;
 
 /** True nur in der installierten Home-Bildschirm-App (iOS navigator.standalone oder display-mode: standalone). */
@@ -203,17 +201,6 @@ export function isStandalone(nav, matchMedia) {
     }
 }
 
-/** Gedämpfter Zugweg aus dem Fingerweg in Pixeln. */
-export function pullDistance(deltaY) {
-    return deltaY > 0 ? deltaY * PULL_RESISTANCE : 0;
-}
-
-/** 'idle' (kaum gezogen), 'pull' (zieht), 'ready' (Schwelle erreicht, Loslassen lädt neu). */
-export function pullState(distance) {
-    if (distance >= PULL_THRESHOLD) return 'ready';
-    return distance > 4 ? 'pull' : 'idle';
-}
-
 /** Soll beim Zurückkehren nach der Abwesenheit geprüft werden? */
 export function shouldRecheck(hiddenAt, now, minMs = REVISIT_MIN_MS) {
     return !!hiddenAt && now - hiddenAt >= minMs;
@@ -222,9 +209,4 @@ export function shouldRecheck(hiddenAt, now, minMs = REVISIT_MIN_MS) {
 /** Neue Fassung, wenn beide Kennungen da sind und sich unterscheiden. */
 export function isNewVersion(oldTag, newTag) {
     return !!oldTag && !!newTag && oldTag !== newTag;
-}
-
-/** Eigene Geste durch einen scrollbaren Bereich? Nur wenn er scrollt und nicht ganz oben steht; oben darf das Herunterziehen neu laden. */
-export function isOwnScroll(overflowY, scrollHeight, clientHeight, scrollTop) {
-    return (overflowY === 'auto' || overflowY === 'scroll') && scrollHeight > clientHeight && scrollTop > 0;
 }
