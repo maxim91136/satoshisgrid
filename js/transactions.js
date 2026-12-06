@@ -117,7 +117,8 @@ class Transaction {
         this.swimDir = Math.random() < 0.5 ? -1 : 1;
         this.whaleBaseY = 5.5 + tier * 1.5 + Math.random() * 2; // low enough to pass right by the camera
         this.mesh = group;
-        this.speed = this.speed * 0.6; // majestic: whales glide slower than the fish
+        // Whales glide at their own calm pace (not by fee), the bigger the slower: ~30 to 45 s to pass by
+        this.speed = (7 - tier * 1.2) * rideSpeed();
     }
 
     update(delta) {
@@ -377,8 +378,11 @@ export class TransactionManager {
         return tx;
     }
 
+    // Make room: remove the oldest ordinary fish. Whales and your own tracked payment are never cut short.
     cleanupOldest() {
-        const oldest = this.transactions.shift();
+        let i = this.transactions.findIndex((tx) => !tx.whale && !tx.data?.tracked);
+        if (i < 0) i = 0;
+        const [oldest] = this.transactions.splice(i, 1);
         if (oldest) {
             oldest.dispose();
         }
