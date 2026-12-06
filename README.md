@@ -30,6 +30,7 @@ A cinematic 3D visualization of the Bitcoin blockchain, inspired by TRON: Legacy
 - **Clickable TXIDs** - Transaction IDs link to mempool.space
 - **Clickable Block Height** - Block height in HUD links to mempool.space
 - **Mobile Responsive** - Optimized splash screen for all screen sizes (320px+)
+- **Home Screen App Refresh** - Only in the installed home screen app: pull down at the top to reload, and a quiet check for a new version when returning after 30 s or more
 - **iOS Audio Resume** - Tap overlay to resume audio after background/foreground switch
 
 ## Tech Stack
@@ -51,7 +52,7 @@ npx serve .
 # Open http://localhost:3000
 ```
 
-**Smoke test** (offline, no dependencies): `node tests/smoke.mjs` – checks that the CSP hashes in `_headers` match the inline scripts, that all local files (fonts, Three.js, model, audio) exist, and that no external scripts or stylesheets are loaded.
+**Tests** (offline, no dependencies): `npm test` runs the unit tests (`tests/logic.test.mjs`) and the smoke test (`node tests/smoke.mjs`). The smoke test checks that the CSP hashes in `_headers` match the inline scripts, that all local files (fonts, Three.js, model, audio) exist, and that no external scripts or stylesheets are loaded.
 
 ## Project Structure
 
@@ -69,12 +70,23 @@ satoshisgrid/
 │   ├── audio.js        # Web Audio system
 │   ├── hud.js          # UI overlay
 │   ├── effects.js      # Camera shake, flash
+│   ├── aurora.js       # Aurora effect at the horizon
+│   ├── stars.js        # Background stars
+│   ├── logic.js        # Pure calculations and formatting (unit-tested)
+│   ├── frisch.js       # Pull-to-refresh and update check (home screen app only)
 │   └── share.js        # Screenshot capture & sharing
+├── tests/
+│   ├── logic.test.mjs  # Unit tests
+│   └── smoke.mjs       # Offline smoke test (CSP hashes, local files)
 ├── audio/
 │   ├── chilled.mp3     # Chilled Ride soundtrack
 │   └── wild.mp3        # Wild Ride soundtrack
 ├── models/
 │   └── light-cycle.glb # 3D bike model
+├── vendor/three/       # Three.js (served locally)
+├── fonts/              # Local fonts
+├── _headers            # Security headers (CSP)
+├── CHANGELOG.md
 └── VERSION
 ```
 
