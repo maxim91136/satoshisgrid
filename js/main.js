@@ -426,6 +426,12 @@ class SatoshisGrid {
             // Start tracking if the visitor came with a TXID (splash field or #tx=<txid>)
             this.tracker.startFromEntry();
 
+            // Showcase links: #halving and #block play the animation once a few seconds after entering
+            const demo = (location.hash || '').toLowerCase();
+            if (demo === '#halving' || demo === '#block') {
+                setTimeout(() => window.doBlock?.(demo === '#halving' ? 1050000 : 0), 4000);
+            }
+
             console.log('✅ SATOSHIS GRID ready');
 
         } catch (error) {
