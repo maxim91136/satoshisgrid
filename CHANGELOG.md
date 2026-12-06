@@ -10,6 +10,8 @@ All notable changes to SatoshisGrid will be documented in this file.
 - **Upcoming Events** - Start page lists difficulty adjustment, next round block and the halving with estimated dates
 - **Live Strip** - Block, price, fee and mempool on the start page
 - **Special Blocks** - Effects and notice for round blocks (x0,000) and the halving
+- **Beginner Guide** - "New here?" on the start page and in the menu: five picture cards (mempool, new block, whale, own transaction, halving), German or English by browser language
+- **New Social Card** - Preview image for shared links
 
 ### Changed
 - **Start Page** - Ride, audio, radio and whale hours moved into a collapsible options section; the main actions come first

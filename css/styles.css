@@ -2104,3 +2104,25 @@ html, body {
     .log-achievements { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .feature-panel { transition: none; } }
+
+/* Beginner guide (js/guide.js) */
+.home-guide-link {
+    display: inline-block; margin: 0 auto 14px; font-size: 12px; letter-spacing: 2px; color: #ffd700;
+    text-decoration: none; border-bottom: 1px dashed #ffd70088; padding-bottom: 2px;
+}
+.home-guide-link:hover { color: var(--core-orange); border-color: var(--core-orange); }
+.guide-panel {
+    position: fixed; inset: 0; z-index: 2000; background: rgba(0, 0, 0, 0.85); display: flex; align-items: center; justify-content: center;
+    padding: 16px; transition: opacity var(--transition-medium), visibility var(--transition-medium);
+}
+.guide-inner {
+    width: min(920px, 100%); max-height: 92vh; overflow-y: auto; background: rgba(10, 10, 10, 0.98);
+    border: 1px solid var(--core-orange); box-shadow: 0 0 30px var(--core-orange-glow); padding: 20px; text-align: left;
+}
+.guide-body { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.guide-card { border: 1px solid rgba(0, 255, 255, 0.2); background: #050505; }
+.guide-card img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.guide-text { padding: 12px 14px 14px; }
+.guide-text h3 { font-size: 13px; color: var(--core-orange); letter-spacing: 1px; margin-bottom: 6px; font-weight: 700; }
+.guide-text p { font-size: 12px; color: #cfcfcf; line-height: 1.6; }
+@media (max-width: 500px) { .guide-body { grid-template-columns: 1fr; } .guide-card { display: grid; grid-template-columns: 110px 1fr; } .guide-card img { height: 100%; } }

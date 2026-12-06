@@ -71,6 +71,7 @@
                 <p class="splash-noscript" lang="en">SatoshisGrid is a live 3D visualization of the Bitcoin network. It needs JavaScript and WebGL; the live data (block height, price, mempool, fees) is loaded by script. Please enable JavaScript to enter the grid.</p>
                 <p class="splash-noscript" lang="de">SatoshisGrid ist eine 3D-Live-Darstellung des Bitcoin-Netzwerks. Sie braucht JavaScript und WebGL; die Live-Daten (Blockhöhe, Preis, Mempool, Gebühren) werden per Skript nachgeladen. Bitte JavaScript aktivieren, um das Grid zu betreten.</p>
             </noscript>
+            <a href="#guide" class="home-guide-link" data-open-guide>👋 NEW HERE? 5 THINGS IN 1 MINUTE</a>
             <button id="enter-btn" class="enter-button">
                 <span class="btn-text">ENTER THE GRID</span>
                 <span class="btn-icon">▶</span>
@@ -336,6 +337,17 @@
         </div>
     </div>
 
+    <!-- Beginner Guide -->
+    <div id="guide-panel" class="guide-panel hidden" role="dialog" aria-modal="true" aria-label="Beginner guide">
+        <div class="guide-inner">
+            <div class="feature-panel-header">
+                <span class="feature-panel-title">👋 NEW HERE? / NEU HIER?</span>
+                <button id="guide-close" class="feature-panel-close" aria-label="Close">×</button>
+            </div>
+            <div id="guide-body" class="guide-body"></div>
+        </div>
+    </div>
+
     <!-- Track Panel -->
     <div id="track-panel" class="feature-panel track-panel hidden" role="dialog" aria-label="Follow your transaction">
         <div class="feature-panel-header">
@@ -372,6 +384,7 @@
         </div>
         <div class="menu-content">
             <a href="#" id="change-ride" class="menu-item">CHANGE RIDE</a>
+            <a href="#guide" class="menu-item" data-open-guide>NEW HERE? GUIDE</a>
             <a href="https://github.com/maxim91136/satoshisgrid" target="_blank" class="menu-item">GITHUB</a>
             <a href="https://mempool.space" target="_blank" class="menu-item">MEMPOOL.SPACE</a>
         </div>

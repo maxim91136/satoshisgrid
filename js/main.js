@@ -17,9 +17,11 @@ import { Stars } from './stars.js';
 import { Logbook } from './logbook.js';
 import { TxTracker } from './tracker.js';
 import { initHome } from './home.js';
+import { initGuide } from './guide.js';
 
 class SatoshisGrid {
     constructor() {
+        initGuide();
         this.isInitialized = false;
         this.isDestroyed = false;
         this.sceneManager = null;
