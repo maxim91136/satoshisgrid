@@ -141,7 +141,10 @@ class Transaction {
             const t = performance.now() * 0.001;
             this.mesh.position.x += this.whaleDrift * this.speed * delta;
             this.mesh.position.y = this.whaleBaseY + Math.sin(t * 0.8) * 1.2;
-            this.whale.update(t);
+            // Dim the glow as the whale comes close, so it never dazzles
+            const dist = Math.hypot(this.mesh.position.x, this.mesh.position.y - 15, this.mesh.position.z - 30);
+            const near = Math.min(1, Math.max(0.3, (dist - 12) / 55));
+            this.whale.update(t, near);
         }
 
         // Deactivate when past camera

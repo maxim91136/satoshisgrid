@@ -127,7 +127,7 @@ function hologramMaterial(color, strength) {
                 // Panel lines running along the body (the "machine whale" look), slowly flowing
                 float bands = smoothstep(0.95, 1.0, abs(sin(vP.z * 1.1 + uTime * 1.5)));
                 float rings = smoothstep(0.96, 1.0, abs(sin(atan(vP.y, vP.x) * 6.0)));
-                float body = 0.22 + rim * 1.5 + bands * 0.22 + rings * 0.18;
+                float body = 0.12 + rim * 1.05 + bands * 0.18 + rings * 0.14;
                 vec3 col = mix(uColor, uHot, rim * 0.6) * body * uStrength;
                 gl_FragColor = vec4(col, clamp(body, 0.0, 1.0));
             }
@@ -164,7 +164,7 @@ function wakeMaterial(color) {
                 float along = vUv.y;                       // 1 = at the tail, 0 = far behind
                 float across = 1.0 - pow(abs(vUv.x - 0.5) * 2.0, 1.6);
                 float flicker = 0.8 + 0.2 * sin(uTime * 9.0 + along * 30.0);
-                float a = pow(along, 1.8) * across * flicker * 0.75;
+                float a = pow(along, 1.8) * across * flicker * 0.45;
                 gl_FragColor = vec4(uColor * 1.3, a);
             }
         `,
@@ -179,7 +179,7 @@ function wakeMaterial(color) {
 export function createWhale(tier = 0) {
     const g = shared();
     const scale = [0.8, 1.2, 1.75][tier] ?? 0.8;
-    const strength = [1.0, 1.25, 1.6][tier] ?? 1.0;
+    const strength = [0.75, 0.85, 1.0][tier] ?? 0.75; // soft: whales pass close to the viewer
     const color = tier === 2 ? new THREE.Color(0xff6a1a) : ORANGE;
 
     const group = new THREE.Group();
@@ -231,7 +231,7 @@ export function createWhale(tier = 0) {
     dorsal.position.set(0, 1.35, front.position.z - 0.66 * LENGTH);
     body.add(dorsal);
 
-    const eyeMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xfff2cc).multiplyScalar(2.2) });
+    const eyeMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xfff2cc).multiplyScalar(1.4) });
     const eyeL = new THREE.Mesh(g.eye, eyeMat);
     eyeL.position.set(-1.75, -0.15, front.position.z - 0.12 * LENGTH);
     const eyeR = eyeL.clone();
@@ -250,8 +250,14 @@ export function createWhale(tier = 0) {
     return {
         group,
         hitbox,
-        update(time) {
+        // near: 1 far away, smaller when the whale is close to the camera (no glare up close)
+        update(time, near = 1) {
             const t = time + phase;
+            holo.uniforms.uStrength.value = strength * near;
+            finMat.opacity = 0.85 * near;
+            lineMat.opacity = 0.6 * near;
+            edgeMat.opacity = 0.95 * near;
+            wakeMat.uniforms.uColor.value.copy(color).multiplyScalar(near);
             const beat = 2.2 - tier * 0.4;
             holo.uniforms.uTime.value = t;
             wakeMat.uniforms.uTime.value = t;

@@ -63,7 +63,7 @@ export class Effects {
 
         // Bloom pulse (only if not already animating)
         if (!this.isBloomAnimating) {
-            const bloomStrengths = [0.85, 0.95, 1.1];
+            const bloomStrengths = [0.78, 0.8, 0.85]; // barely: the whales themselves glow enough
             const bloomDurations = [2.0, 2.5, 3.0]; // slow swell, no flicker
             this.pulseBloom(bloomStrengths[tier] || 0.9, bloomDurations[tier] || 0.4);
         }
