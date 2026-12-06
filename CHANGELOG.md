@@ -11,7 +11,7 @@ All notable changes to SatoshisGrid will be documented in this file.
 - **Live Strip** - Block, price, fee and mempool on the start page
 - **Special Blocks** - Effects and notice for round blocks (x0,000) and the halving
 - **Beginner Guide** - "New here?" on the start page and in the menu: five picture cards (mempool, new block, whale, own transaction, halving), German or English by browser language
-- **New Social Card** - Preview image for shared links
+- **New Social Card** - Preview image for shared links (deep-sea key art)
 
 ### Added
 - **Bitcoin Rhythm** - The next block takes shape on the horizon over about ten minutes and glows brighter the closer it gets; the ocean breathes once a minute (ten breaths per block); new HUD line "Last block"

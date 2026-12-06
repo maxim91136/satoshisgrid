@@ -1,6 +1,6 @@
 # SatoshisGrid
 
-> Real-time 3D visualization of the Bitcoin blockchain, inspired by TRON: Legacy. Live transactions, blocks, whale alerts, mempool load, fee rates, halving countdown and difficulty adjustment, all drawn from public mempool.space data. A project of Dreier Labs (Steve Dreier). Not investment advice.
+> Real-time 3D visualization of the Bitcoin blockchain as a calm, bioluminescent deep-sea world on a neon grid. Payments swim as glowing fish, whales (10 BTC and more) as whales of light; the next block takes shape over about ten minutes. Follow your own transaction (#tx=<txid>), logbook with achievements, beginner guide. Live mempool load, fee rates, halving countdown and difficulty adjustment, all drawn from public mempool.space data. A project of Dreier Labs (Steve Dreier). Not investment advice.
 
 ## Core pages
 
