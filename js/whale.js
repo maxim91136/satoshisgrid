@@ -90,7 +90,7 @@ function shared() {
     }
     const mouthGeo = new THREE.BufferGeometry();
     mouthGeo.setAttribute('position', new THREE.Float32BufferAttribute(mouth, 3));
-    const eye = new THREE.SphereGeometry(0.22, 8, 8);
+    const eye = new THREE.SphereGeometry(0.14, 8, 8);
     const hitbox = new THREE.BoxGeometry(10, 6, 20);
     SHARED = { front, tail, grooveGeo, mouthGeo, pectoral, dorsal, fluke, pectoralEdge, dorsalEdge, flukeEdge, wake, eye, hitbox };
     return SHARED;
@@ -231,7 +231,8 @@ export function createWhale(tier = 0) {
     dorsal.position.set(0, 1.35, front.position.z - 0.66 * LENGTH);
     body.add(dorsal);
 
-    const eyeMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xfff2cc).multiplyScalar(1.4) });
+    const eyeBase = new THREE.Color(0xffd28a);
+    const eyeMat = new THREE.MeshBasicMaterial({ color: eyeBase.clone(), transparent: true, opacity: 0.8 });
     const eyeL = new THREE.Mesh(g.eye, eyeMat);
     eyeL.position.set(-1.75, -0.15, front.position.z - 0.12 * LENGTH);
     const eyeR = eyeL.clone();
@@ -258,6 +259,7 @@ export function createWhale(tier = 0) {
             lineMat.opacity = 0.6 * near;
             edgeMat.opacity = 0.95 * near;
             wakeMat.uniforms.uColor.value.copy(color).multiplyScalar(near);
+            eyeMat.color.copy(eyeBase).multiplyScalar(0.5 + 0.5 * near);
             const beat = 2.2 - tier * 0.4;
             holo.uniforms.uTime.value = t;
             wakeMat.uniforms.uTime.value = t;
