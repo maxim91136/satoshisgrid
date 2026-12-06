@@ -149,7 +149,7 @@ test('randomTxid: 64 Hex-Zeichen, deterministisch mit festem Zufall', () => {
     assert.equal(randomTxid(() => 0.999), 'f'.repeat(64));
 });
 
-import { isStandalone, pullDistance, pullState, shouldRecheck, isNewVersion, PULL_THRESHOLD } from '../js/logic.js';
+import { isStandalone, pullDistance, pullState, shouldRecheck, isNewVersion, isOwnScroll, PULL_THRESHOLD } from '../js/logic.js';
 
 test('isStandalone: nur in der Home-Bildschirm-App', () => {
     assert.equal(isStandalone({ standalone: true }, () => ({ matches: false })), true);
@@ -179,4 +179,12 @@ test('Zurückkehren: 30 s und neue Fassung', () => {
     assert.equal(isNewVersion('a', 'a'), false);
     assert.equal(isNewVersion(null, 'b'), false);
     assert.equal(isNewVersion('a', null), false);
+});
+
+test('Scrollbarer Bereich: eigene Geste nur, wenn nicht ganz oben', () => {
+    assert.equal(isOwnScroll('auto', 500, 300, 0), false);
+    assert.equal(isOwnScroll('auto', 500, 300, 20), true);
+    assert.equal(isOwnScroll('scroll', 500, 300, 1), true);
+    assert.equal(isOwnScroll('auto', 300, 300, 50), false);
+    assert.equal(isOwnScroll('visible', 500, 300, 50), false);
 });

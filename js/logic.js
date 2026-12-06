@@ -223,3 +223,8 @@ export function shouldRecheck(hiddenAt, now, minMs = REVISIT_MIN_MS) {
 export function isNewVersion(oldTag, newTag) {
     return !!oldTag && !!newTag && oldTag !== newTag;
 }
+
+/** Eigene Geste durch einen scrollbaren Bereich? Nur wenn er scrollt und nicht ganz oben steht; oben darf das Herunterziehen neu laden. */
+export function isOwnScroll(overflowY, scrollHeight, clientHeight, scrollTop) {
+    return (overflowY === 'auto' || overflowY === 'scroll') && scrollHeight > clientHeight && scrollTop > 0;
+}

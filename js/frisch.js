@@ -3,7 +3,7 @@
 //    auf eine neue Fassung und lädt dann neu.
 // 2. Ganz oben nach unten ziehen lädt neu. Eigene Gesten (Felder, Knöpfe, scrollbare Panels) haben Vorrang.
 // Kein Tracking, nur Anfragen an die eigene Seite.
-import { isStandalone, pullDistance, pullState, shouldRecheck, isNewVersion, PULL_THRESHOLD } from './logic.js';
+import { isStandalone, pullDistance, pullState, shouldRecheck, isNewVersion, isOwnScroll, PULL_THRESHOLD } from './logic.js';
 
 if (isStandalone(window.navigator, window.matchMedia && window.matchMedia.bind(window))) {
     const de = (navigator.language || 'en').toLowerCase().startsWith('de');
@@ -38,13 +38,12 @@ if (isStandalone(window.navigator, window.matchMedia && window.matchMedia.bind(w
     const text = kreis.querySelector('.frisch-text');
     document.body.appendChild(kreis);
 
-    // Alles, was eine eigene Geste hat: Eingaben, Knöpfe, Links, scrollbare Bereiche, Opt-out.
+    // Alles, was eine eigene Geste hat: Eingaben, Knöpfe, Links, scrollbare Bereiche (nur wenn nicht ganz oben), Opt-out.
     const eigeneGeste = (el) => {
         if (!el || !el.closest) return false;
         if (el.closest('input, textarea, select, button, a, [data-keinzug]')) return true;
         for (let n = el; n && n !== document.body && n.nodeType === 1; n = n.parentElement) {
-            const oy = getComputedStyle(n).overflowY;
-            if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight) return true;
+            if (isOwnScroll(getComputedStyle(n).overflowY, n.scrollHeight, n.clientHeight, n.scrollTop)) return true;
         }
         return false;
     };
