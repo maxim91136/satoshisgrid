@@ -62,7 +62,7 @@ class Transaction {
 
         // Position at horizon
         const xOffset = (Math.random() - 0.5) * 80;
-        this.mesh.position.set(xOffset, this.getYPosition(), -150);
+        this.mesh.position.set(xOffset, this.getYPosition(), -175 + Math.random() * 40);
         if (this.whale) {
             // Whales come to you: start off to one side far away and cross the middle close to the viewer
             const x0 = -this.swimDir * (22 + Math.random() * 14);
@@ -175,7 +175,8 @@ export class TransactionManager {
         this.lightCycle = lightCycle;
         this.effects = effects;
         this.transactions = [];
-        this.maxTransactions = 50; // Reduced for memory stability
+        // Enough room for slow fish to actually reach the viewer (the oldest fish are the closest ones)
+        this.maxTransactions = (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) ? 80 : 130;
 
         // For click detection
         this.raycaster = new THREE.Raycaster();

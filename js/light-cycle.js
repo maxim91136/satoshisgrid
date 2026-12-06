@@ -606,7 +606,7 @@ export class LightCycle {
         const group = new THREE.Group();
 
         // Glowing circuit cube (key art): textured core, additive glow shell, bright edges
-        const coreMat = new THREE.MeshBasicMaterial({ map: circuitTexture(), color: new THREE.Color(0xffffff).multiplyScalar(1.6) });
+        const coreMat = new THREE.MeshBasicMaterial({ map: circuitTexture(), color: new THREE.Color(0xffffff).multiplyScalar(1.6), fog: false });
         const block = new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.block, coreMat);
         group.add(block);
         const shellMat = new THREE.MeshBasicMaterial({
@@ -912,10 +912,10 @@ export class LightCycle {
     // full size and bright after about ten minutes, then it waits and pulses until the block is found.
     createFormingBlock() {
         const group = new THREE.Group();
-        this.formingCore = new THREE.MeshBasicMaterial({ map: circuitTexture(), color: new THREE.Color(0.4, 0.4, 0.4), transparent: true, opacity: 0.9 });
+        this.formingCore = new THREE.MeshBasicMaterial({ map: circuitTexture(), color: new THREE.Color(0.4, 0.4, 0.4), transparent: true, opacity: 0.9, fog: false });
         group.add(new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.block, this.formingCore));
         this.formingShell = new THREE.MeshBasicMaterial({
-            color: BITCOIN_ORANGE, transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending, depthWrite: false
+            color: BITCOIN_ORANGE, transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
         });
         const shell = new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.block, this.formingShell);
         shell.scale.setScalar(1.3);

@@ -2128,3 +2128,15 @@ html, body {
 @media (max-width: 500px) { .guide-body { grid-template-columns: 1fr; } .guide-card { display: grid; grid-template-columns: 110px 1fr; } .guide-card img { height: 100%; } }
 .ride-hint { font-size: 10px; color: var(--text-dim); letter-spacing: 1px; margin: 8px auto 0; max-width: 460px; line-height: 1.5; }
 .splash-content > .ride-selector { margin-top: 14px; margin-bottom: 0; }
+
+/* Start page in the deep-sea world: the key art behind a dark veil so the text stays readable */
+.splash {
+    background:
+        linear-gradient(180deg, rgba(2, 14, 20, 0.80) 0%, rgba(2, 14, 20, 0.88) 45%, rgba(1, 8, 12, 0.96) 100%),
+        url('../img/splash-bg.webp') center 30% / cover no-repeat,
+        #021018;
+}
+.splash-grid { display: none; }
+.home-guide-link { display: table; margin: 0 auto 14px; }
+.home-live { background: rgba(0, 10, 16, 0.55); }
+.splash-intro { color: #a9bcc2; }
