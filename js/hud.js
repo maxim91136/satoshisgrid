@@ -24,8 +24,9 @@ const QUOTES = [
 
 import {
     formatNumber, halvingStatus, difficultyDisplay, hashRateEhps, chainSizeGB,
-    feeRateColor, congestionLevel, lightningBtc
+    feeRateColor, congestionLevel, lightningBtc, sinceText
 } from './logic.js';
+import { lastBlockTime } from './blockclock.js';
 
 export class HUD {
     constructor() {
@@ -70,6 +71,12 @@ export class HUD {
         this.startClock();
         this.initQuoteSystem();
         this.initCongestionDisplay();
+
+        // Time since the last block (Bitcoin's rhythm), refreshed every 5 s
+        this._lastBlockEl = document.getElementById('last-block');
+        const tick = () => { if (this._lastBlockEl) this._lastBlockEl.textContent = sinceText(lastBlockTime(), Date.now()); };
+        tick();
+        this._lastBlockTimer = setInterval(tick, 5000);
     }
 
     // Set audio manager reference for keyboard shortcuts
@@ -474,6 +481,7 @@ export class HUD {
     }
 
     dispose() {
+        clearInterval(this._lastBlockTimer);
         if (this.elements.logoBtn && this._logoClickHandler) {
             this.elements.logoBtn.removeEventListener('click', this._logoClickHandler);
         }

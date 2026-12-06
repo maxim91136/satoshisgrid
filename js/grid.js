@@ -4,6 +4,7 @@
  */
 
 import * as THREE from 'three';
+import { rideSpeed } from './ride.js';
 
 export class Grid {
     constructor(sceneManager) {
@@ -77,7 +78,7 @@ export class Grid {
         // The floor flows slowly toward the viewer (a sense of riding); paused for reduced motion
         // The seabed drifts very slowly toward the viewer: calm, no shimmer
         if (!this.floorMaterial || this.reducedMotion) return;
-        this.floorMaterial.uniforms.uScroll.value = (this.floorMaterial.uniforms.uScroll.value - delta * 2.5) % 1000;
+        this.floorMaterial.uniforms.uScroll.value = (this.floorMaterial.uniforms.uScroll.value - delta * 2.5 * rideSpeed()) % 1000;
     }
 
     setScrollSpeed(speed) {

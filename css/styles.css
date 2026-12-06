@@ -2126,3 +2126,5 @@ html, body {
 .guide-text h3 { font-size: 13px; color: var(--core-orange); letter-spacing: 1px; margin-bottom: 6px; font-weight: 700; }
 .guide-text p { font-size: 12px; color: #cfcfcf; line-height: 1.6; }
 @media (max-width: 500px) { .guide-body { grid-template-columns: 1fr; } .guide-card { display: grid; grid-template-columns: 110px 1fr; } .guide-card img { height: 100%; } }
+.ride-hint { font-size: 10px; color: var(--text-dim); letter-spacing: 1px; margin: 8px auto 0; max-width: 460px; line-height: 1.5; }
+.splash-content > .ride-selector { margin-top: 14px; margin-bottom: 0; }

@@ -64,8 +64,8 @@
                 <div class="home-live-item"><span class="home-live-label">MEMPOOL</span><span id="home-mempool" class="home-live-value">---</span></div>
             </div>
             <div class="splash-intro">
-                <p lang="en">Watch Bitcoin at work: every new transaction becomes a glowing light trail, live. Made for anyone curious how the network behaves, no expertise needed. <span class="tip" title="Mempool: the waiting room of transactions not yet written into a block">Mempool</span> = the queue of transactions waiting for the next block.</p>
-                <p lang="de">Bitcoin live beobachten: Jede neue Überweisung wird zu einer leuchtenden Lichtspur. Für alle, die neugierig sind, wie das Netzwerk arbeitet, ohne Vorwissen. <span class="tip" title="Mempool: der Warteraum für Überweisungen, die noch in keinem Block stehen">Mempool</span> = die Warteschlange der Überweisungen, die auf den nächsten Block warten.</p>
+                <p lang="en">Watch Bitcoin at work: every new payment swims through a glowing deep-sea grid as a fish of light, big ones as whales, live. Made for anyone curious how the network behaves, no expertise needed. <span class="tip" title="Mempool: the waiting room of transactions not yet written into a block">Mempool</span> = the queue of transactions waiting for the next block.</p>
+                <p lang="de">Bitcoin live beobachten: Jede neue Zahlung schwimmt als leuchtender Fisch durch ein Tiefsee-Grid, große als Wale. Für alle, die neugierig sind, wie das Netzwerk arbeitet, ohne Vorwissen. <span class="tip" title="Mempool: der Warteraum für Überweisungen, die noch in keinem Block stehen">Mempool</span> = die Warteschlange der Überweisungen, die auf den nächsten Block warten.</p>
             </div>
             <noscript>
                 <p class="splash-noscript" lang="en">SatoshisGrid is a live 3D visualization of the Bitcoin network. It needs JavaScript and WebGL; the live data (block height, price, mempool, fees) is loaded by script. Please enable JavaScript to enter the grid.</p>
@@ -76,6 +76,17 @@
                 <span class="btn-text">ENTER THE GRID</span>
                 <span class="btn-icon">▶</span>
             </button>
+            <div class="ride-selector">
+                <button class="ride-option active" data-ride="chilled">
+                    <span class="ride-icon">▶</span>
+                    <span class="ride-label">CHILLED</span>
+                </button>
+                <button class="ride-option" data-ride="wild">
+                    <span class="ride-icon">⚡</span>
+                    <span class="ride-label">WILD</span>
+                </button>
+            </div>
+            <p class="ride-hint">CHILLED: slow and calm, in Bitcoin's 10-minute rhythm · WILD: faster</p>
             <form id="home-track-form" class="home-track" autocomplete="off">
                 <label for="home-track-input" class="home-track-label">🔎 FOLLOW YOUR TRANSACTION</label>
                 <div class="home-track-row">
@@ -91,18 +102,8 @@
                 <ul id="home-events-list" class="home-events-list"></ul>
             </div>
             <details class="splash-options">
-                <summary class="splash-options-summary">⚙ OPTIONS · RIDE · AUDIO · RADIO</summary>
+                <summary class="splash-options-summary">⚙ OPTIONS · AUDIO · RADIO · WHALE HOURS</summary>
                 <div class="splash-options-body">
-                <div class="ride-selector">
-                    <button class="ride-option active" data-ride="chilled">
-                        <span class="ride-icon">▶</span>
-                        <span class="ride-label">CHILLED</span>
-                    </button>
-                    <button class="ride-option" data-ride="wild">
-                        <span class="ride-icon">⚡</span>
-                        <span class="ride-label">WILD</span>
-                    </button>
-                </div>
                 <div class="audio-options">
                     <label class="audio-option">
                         <input type="checkbox" id="music-enabled" checked>
@@ -183,6 +184,10 @@
             <div class="hud-item">
                 <span class="hud-label">HALVING</span>
                 <span id="halving-countdown" class="hud-value hud-value-small">--- blocks</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">LAST BLOCK</span>
+                <span id="last-block" class="hud-value hud-value-small">---</span>
             </div>
             <div class="hud-item">
                 <span class="hud-label">DIFFICULTY ADJ</span>

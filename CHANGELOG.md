@@ -13,6 +13,10 @@ All notable changes to SatoshisGrid will be documented in this file.
 - **Beginner Guide** - "New here?" on the start page and in the menu: five picture cards (mempool, new block, whale, own transaction, halving), German or English by browser language
 - **New Social Card** - Preview image for shared links
 
+### Added
+- **Bitcoin Rhythm** - The next block takes shape on the horizon over about ten minutes and glows brighter the closer it gets; the ocean breathes once a minute (ten breaths per block); new HUD line "Last block"
+- **Ride Speed** - CHILLED is the calm ocean, WILD makes fish, seabed and bike clearly faster; the ride choice now sits right under "Enter the Grid" and is kept for the tab
+
 ### Changed
 - **Deep Ocean** - The grid now lies on the floor of a calm, bioluminescent ocean: water that brightens toward the surface with slow caustics, light shafts, drifting plankton and glowing kelp. Payments swim as glowing fish, whales (10 BTC+) as orange whales made of light with swimming tail and fins. New blocks are glowing circuit cubes with a slow ring and rising bubbles. No screen flashes and no camera shake anymore; the camera drifts gently
 - **New Look** - Grid redrawn after the key art: thin glowing cyan lines on a near-black floor that flows toward you, brighter neon bloom, green-teal aurora, warm block reflection and an orange shockwave ring across the grid at every new block

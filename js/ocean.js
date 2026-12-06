@@ -6,6 +6,8 @@
  */
 
 import * as THREE from 'three';
+import { breathe, progress } from './blockclock.js';
+import { rideLife } from './ride.js';
 
 export const OCEAN_FOG = 0x04222c;
 
@@ -78,15 +80,15 @@ export class Ocean {
     // A few soft light shafts from the surface, swaying slowly
     createShafts() {
         this.shaftMat = new THREE.ShaderMaterial({
-            uniforms: { uTime: { value: 0 } },
+            uniforms: { uTime: { value: 0 }, uBreath: { value: 0.5 } },
             vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
             fragmentShader: `
-                uniform float uTime; varying vec2 vUv;
+                uniform float uTime; uniform float uBreath; varying vec2 vUv;
                 void main() {
                     float across = pow(1.0 - abs(vUv.x - 0.5) * 2.0, 2.0);
                     float down = smoothstep(0.0, 0.9, vUv.y);
                     float shimmer = 0.75 + 0.25 * sin(uTime * 0.4 + vUv.x * 6.0);
-                    gl_FragColor = vec4(vec3(0.35, 0.85, 0.85), across * down * shimmer * 0.06);
+                    gl_FragColor = vec4(vec3(0.35, 0.85, 0.85), across * down * shimmer * (0.035 + uBreath * 0.05));
                 }
             `,
             transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false
@@ -124,9 +126,9 @@ export class Ocean {
         geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
         geo.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
         this.planktonMat = new THREE.ShaderMaterial({
-            uniforms: { uTime: { value: 0 }, uScale: { value: window.devicePixelRatio || 1 } },
+            uniforms: { uTime: { value: 0 }, uScale: { value: window.devicePixelRatio || 1 }, uBreath: { value: 0.5 } },
             vertexShader: `
-                uniform float uTime; uniform float uScale;
+                uniform float uTime; uniform float uScale; uniform float uBreath;
                 attribute float aSeed; attribute vec3 aColor;
                 varying vec3 vColor; varying float vTw;
                 void main() {
@@ -135,7 +137,7 @@ export class Ocean {
                     p.x += sin(uTime * 0.2 + aSeed) * 2.0;
                     p.z += cos(uTime * 0.15 + aSeed * 1.3) * 2.0;
                     vec4 mv = modelViewMatrix * vec4(p, 1.0);
-                    vTw = 0.55 + 0.45 * sin(uTime * (0.6 + fract(aSeed * 7.0)) + aSeed);
+                    vTw = (0.55 + 0.45 * sin(uTime * (0.6 + fract(aSeed * 7.0)) + aSeed)) * (0.7 + uBreath * 0.5);
                     vColor = aColor;
                     gl_PointSize = (1.2 + fract(aSeed * 3.0) * 2.2) * uScale * (160.0 / -mv.z);
                     gl_Position = projectionMatrix * mv;
@@ -215,8 +217,14 @@ export class Ocean {
     }
 
     update(delta) {
-        if (!this.reducedMotion) this.time += delta;
+        // Bitcoin rhythm: the ocean breathes once a minute (ten breaths per block) and grows a little
+        // brighter while the next block is being found
+        if (!this.reducedMotion) this.time += delta * rideLife();
         const t = this.time;
+        const b = this.reducedMotion ? 0.5 : breathe();
+        const lift = Math.min(1, progress()) * 0.3;
+        this.shaftMat.uniforms.uBreath.value = b + lift;
+        this.planktonMat.uniforms.uBreath.value = b + lift;
         this.waterMat.uniforms.uTime.value = t;
         this.shaftMat.uniforms.uTime.value = t;
         this.planktonMat.uniforms.uTime.value = t;

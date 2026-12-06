@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { THRESHOLDS, txType, txSpeed, yPositionForType, whaleTier } from './logic.js';
 import { createWhale } from './whale.js';
 import { createFish } from './fish.js';
+import { rideSpeed } from './ride.js';
 
 // Colors
 const COLORS = {
@@ -27,7 +28,7 @@ class Transaction {
         this.sceneManager = sceneManager;
         this.mesh = null;
         this.trail = null;
-        this.speed = this.calculateSpeed() * 0.35; // calm ocean: everything swims slowly
+        this.speed = this.calculateSpeed() * 0.35 * rideSpeed(); // calm ocean (CHILLED); WILD swims faster
         this.active = true;
         this.type = this.determineType();
 

@@ -399,3 +399,27 @@ export function newAchievements(before, after) {
 export function unlockedAchievements(log) {
     return ACHIEVEMENTS.filter((a) => a.test(log)).map((a) => a.id);
 }
+
+// ---------- Bitcoin clock ----------
+
+export const BLOCK_TARGET_MS = 600000;
+
+/** Progress toward the next block: 0 right after a block, 1 after 10 minutes, capped at 1.5. 0 if unknown. */
+export function blockProgress(lastBlockAt, now) {
+    if (!Number.isFinite(lastBlockAt) || lastBlockAt === null) return 0;
+    return Math.min(1.5, Math.max(0, (now - lastBlockAt) / BLOCK_TARGET_MS));
+}
+
+/** Slow breath between 0 and 1, one full breath per minute (ten per block). */
+export function breath(now) {
+    return 0.5 - 0.5 * Math.cos((now / 60000) * Math.PI * 2);
+}
+
+/** "just now", "4 min ago", "1 h 12 min ago" for the time since the last block. */
+export function sinceText(lastBlockAt, now) {
+    if (!Number.isFinite(lastBlockAt)) return '---';
+    const min = Math.floor(Math.max(0, now - lastBlockAt) / 60000);
+    if (min < 1) return 'just now';
+    if (min < 60) return `${min} min ago`;
+    return `${Math.floor(min / 60)} h ${min % 60} min ago`;
+}

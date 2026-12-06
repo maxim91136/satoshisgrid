@@ -312,3 +312,19 @@ test('Logbuch: Blöcke, Wale, Verfolgung und Erfolge', () => {
     assert.equal(before.blocks, 0, 'Ausgangswert bleibt unverändert');
     assert.ok(ACHIEVEMENTS.every((a) => a.id && a.label && a.desc));
 });
+
+import { blockProgress, breath, sinceText, BLOCK_TARGET_MS } from '../js/logic.js';
+
+test('Bitcoin-Takt: Fortschritt, Atem, Zeit seit dem Block', () => {
+    assert.equal(blockProgress(null, 1000), 0);
+    assert.equal(blockProgress(NaN, 1000), 0);
+    assert.equal(blockProgress(0, BLOCK_TARGET_MS / 2), 0.5);
+    assert.equal(blockProgress(0, BLOCK_TARGET_MS * 3), 1.5);
+    assert.equal(blockProgress(5000, 1000), 0);
+    assert.equal(breath(0), 0);
+    assert.ok(Math.abs(breath(30000) - 1) < 1e-9);
+    assert.equal(sinceText(null, 0), '---');
+    assert.equal(sinceText(0, 30000), 'just now');
+    assert.equal(sinceText(0, 4 * 60000 + 5000), '4 min ago');
+    assert.equal(sinceText(0, 72 * 60000), '1 h 12 min ago');
+});

@@ -6,6 +6,8 @@
 
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { progress, breathe } from './blockclock.js';
+import { rideLife } from './ride.js';
 
 const BITCOIN_ORANGE = 0xf7931a;
 const ROAD_CYAN = 0x00ffff;
@@ -120,6 +122,7 @@ export class LightCycle {
         this.pushingBlock = null;
         this.pushingBlockTimeout = null;
 
+        this.createFormingBlock();
         this.loadLightCycle();
         // Trail created after bike loads (see loadLightCycle callback)
         this.sceneManager.add(this.cubeGroup);
@@ -761,7 +764,7 @@ export class LightCycle {
         }
 
         // Next trick in 20-40s (calm ocean)
-        this.nextTrickIn = 20 + Math.random() * 20;
+        this.nextTrickIn = (20 + Math.random() * 20) / rideLife();
     }
 
     updateTrick(delta, time) {
@@ -848,7 +851,9 @@ export class LightCycle {
         }
 
         // Carving path (base for cruise and tricks): two slow waves, never jerky
-        const cx = Math.sin(time * 0.23) * 3.2 + Math.sin(time * 0.57 + 1.3) * 0.9;
+        this.carveT = (this.carveT || 0) + delta * rideLife();
+        const ct = this.carveT;
+        const cx = Math.sin(ct * 0.23) * 3.2 + Math.sin(ct * 0.57 + 1.3) * 0.9;
         this.baseVX = (cx - (this.baseX ?? cx)) / Math.max(delta, 1e-3);
         this.baseX = cx;
         this.recordTrailX(this.bike ? this.bike.position.x : cx, time);
@@ -883,6 +888,8 @@ export class LightCycle {
             });
         }
 
+        this.updateFormingBlock(delta);
+
         // Trail bends along the path the bike actually took
         this.bendTrail(time);
 
@@ -899,6 +906,39 @@ export class LightCycle {
                 this.particles.splice(i, 1);
             }
         }
+    }
+
+    // The next block takes shape on the horizon in Bitcoin's rhythm: small and dim right after a block,
+    // full size and bright after about ten minutes, then it waits and pulses until the block is found.
+    createFormingBlock() {
+        const group = new THREE.Group();
+        this.formingCore = new THREE.MeshBasicMaterial({ map: circuitTexture(), color: new THREE.Color(0.4, 0.4, 0.4), transparent: true, opacity: 0.9 });
+        group.add(new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.block, this.formingCore));
+        this.formingShell = new THREE.MeshBasicMaterial({
+            color: BITCOIN_ORANGE, transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending, depthWrite: false
+        });
+        const shell = new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.block, this.formingShell);
+        shell.scale.setScalar(1.3);
+        group.add(shell);
+        group.position.set(0, 16, -230);
+        this.formingBlock = group;
+        this.sceneManager.add(group);
+    }
+
+    updateFormingBlock(delta) {
+        if (!this.formingBlock) return;
+        const p = progress();
+        const b = breathe();
+        const filled = Math.min(1, p);
+        const late = Math.max(0, p - 1);
+        const scale = 0.8 + filled * 1.8;
+        this.formingBlock.scale.setScalar(scale);
+        this.formingBlock.rotation.y += delta * (0.05 + filled * 0.1);
+        this.formingBlock.rotation.x = Math.sin(this.formingBlock.rotation.y * 0.7) * 0.15;
+        this.formingBlock.position.y = 16 + Math.sin(performance.now() * 0.0004) * 1.2;
+        const glow = 0.35 + filled * 1.1 + b * 0.25 + late * Math.sin(performance.now() * 0.003) * 0.3;
+        this.formingCore.color.setScalar(glow);
+        this.formingShell.opacity = 0.08 + filled * 0.22 + b * 0.06;
     }
 
     // History of the bike's x position, so the trail can follow the curve it rode
@@ -947,6 +987,12 @@ export class LightCycle {
 
     dispose() {
         this.isDisposed = true;
+        if (this.formingBlock) {
+            this.sceneManager.remove(this.formingBlock);
+            this.formingCore?.dispose();
+            this.formingShell?.dispose();
+            this.formingBlock = null;
+        }
 
         // Stop road loop
         if (this.roadLoop) {

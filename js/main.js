@@ -17,6 +17,7 @@ import { Logbook } from './logbook.js';
 import { TxTracker } from './tracker.js';
 import { initHome } from './home.js';
 import { initGuide } from './guide.js';
+import { getRide, setRide } from './ride.js';
 
 class SatoshisGrid {
     constructor() {
@@ -58,13 +59,15 @@ class SatoshisGrid {
         const enterBtn = document.getElementById('enter-btn');
 
         // Ride Mode Selector (prepared for Wild Ride)
-        this.selectedRide = 'chilled'; // Default mode
+        // Ride: CHILLED (calm, default) or WILD (faster); remembered for this tab
+        this.selectedRide = getRide();
         const rideOptions = document.querySelectorAll('.ride-option:not(.disabled)');
         rideOptions.forEach(option => {
+            option.classList.toggle('active', option.dataset.ride === this.selectedRide);
             option.addEventListener('click', () => {
                 document.querySelectorAll('.ride-option').forEach(o => o.classList.remove('active'));
                 option.classList.add('active');
-                this.selectedRide = option.dataset.ride;
+                this.selectedRide = setRide(option.dataset.ride);
             });
         });
 
@@ -157,7 +160,7 @@ class SatoshisGrid {
         const startAudioOnce = async () => {
             if (this.audioManager && !this.audioManager.isInitialized) {
                 console.log('🎵 Starting audio on first interaction...');
-                await this.audioManager.init();
+                await this.audioManager.init(getRide());
 
                 // Handle radio mode
                 if (radioEnabled) {

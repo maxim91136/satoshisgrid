@@ -4,6 +4,7 @@
  */
 
 import { buildTxData, whaleTier, demoValueSats, randomTxid, specialBlock } from './logic.js';
+import { setLastBlock, blockNow } from './blockclock.js';
 
 export class WebSocketManager {
     constructor(transactionManager, lightCycle, hud, audioManager, effects) {
@@ -145,6 +146,7 @@ export class WebSocketManager {
             if (data.blocks) {
                 // Initial blocks data - only use if higher than what we have
                 if (data.blocks.length > 0) {
+                    setLastBlock(data.blocks[0].timestamp);
                     const wsHeight = data.blocks[0].height;
                     if (!this.lastBlockHeight || wsHeight > this.lastBlockHeight) {
                         this.lastBlockHeight = wsHeight;
@@ -184,6 +186,7 @@ export class WebSocketManager {
 
         this.lastBlockHeight = block.height;
         this.hud.updateBlockHeight(block.height);
+        if (!this.demoMode) blockNow();
 
         // Logbook, tracker and special blocks (round numbers, halving)
         if (!this.demoMode) this.logbook?.recordBlock(block.height);
