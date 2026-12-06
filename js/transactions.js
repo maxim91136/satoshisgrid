@@ -63,7 +63,16 @@ class Transaction {
         // Position at horizon
         const xOffset = (Math.random() - 0.5) * 80;
         this.mesh.position.set(xOffset, this.getYPosition(), -150);
-        if (this.whale) this.mesh.position.x = -this.swimDir * (12 + Math.random() * 18);
+        if (this.whale) {
+            // Whales come to you: start off to one side far away and cross the middle close to the viewer
+            const x0 = -this.swimDir * (22 + Math.random() * 14);
+            const crossZ = -5 + Math.random() * 20;          // where they pass the centre line
+            this.whaleDrift = -x0 / (crossZ + 150);          // sideways units per unit forward
+            this.mesh.position.x = x0;
+            this.mesh.position.y = this.whaleBaseY;
+            // Head along the path, turned a little more so the side profile shows
+            this.mesh.rotation.y = Math.atan(this.whaleDrift) + 0.3 * this.swimDir;
+        }
         if (this.fish) {
             this.mesh.position.y = 1.5 + Math.random() * 14;
             this.baseY = this.mesh.position.y;
@@ -106,7 +115,7 @@ class Transaction {
         const group = this.whale.group;
         // Swim diagonally across the grid so the side profile shows
         this.swimDir = Math.random() < 0.5 ? -1 : 1;
-        group.rotation.y = 0.55 * this.swimDir;
+        this.whaleBaseY = 5.5 + tier * 1.5 + Math.random() * 2; // low enough to pass right by the camera
         this.mesh = group;
         this.speed = this.speed * 0.6; // majestic: whales glide slower than the fish
     }
@@ -129,13 +138,13 @@ class Transaction {
         // Whales: swim diagonally, rise and fall gently, animate tail and fins
         if (this.whale) {
             const t = performance.now() * 0.001;
-            this.mesh.position.x += this.swimDir * this.speed * delta * 0.6;
-            this.mesh.position.y = this.getYPosition() + Math.sin(t * 0.8) * 1.2;
+            this.mesh.position.x += this.whaleDrift * this.speed * delta;
+            this.mesh.position.y = this.whaleBaseY + Math.sin(t * 0.8) * 1.2;
             this.whale.update(t);
         }
 
         // Deactivate when past camera
-        if (this.mesh.position.z > 50) {
+        if (this.mesh.position.z > (this.whale ? 70 : 50)) {
             this.active = false;
         }
     }
