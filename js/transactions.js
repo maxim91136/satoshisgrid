@@ -93,6 +93,17 @@ class Transaction {
         this.mesh.position.set(xOffset, this.getYPosition(), -150);
         this.mesh.userData.txData = this.data;
 
+        // Your own tracked transaction: Bitcoin orange and larger, so it stands out in the stream
+        if (this.data.tracked) {
+            this.mesh.traverse((obj) => {
+                if (obj.material && obj.material !== HITBOX_MATERIAL && obj.material.color) {
+                    obj.material.color.setHex(COLORS.ORANGE);
+                }
+            });
+            this.mesh.scale.setScalar(1.8);
+            this.mesh.position.x = 0;
+        }
+
         this.sceneManager.add(this.mesh);
     }
 

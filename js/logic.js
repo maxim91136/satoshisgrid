@@ -210,3 +210,192 @@ export function shouldRecheck(hiddenAt, now, minMs = REVISIT_MIN_MS) {
 export function isNewVersion(oldTag, newTag) {
     return !!oldTag && !!newTag && oldTag !== newTag;
 }
+
+// ---------- Meine Transaktion verfolgen ----------
+
+/** Gültige TXID (64 Hex-Zeichen) in Kleinschreibung, sonst null. */
+export function normalizeTxid(text) {
+    const t = String(text ?? '').trim();
+    return /^[0-9a-fA-F]{64}$/.test(t) ? t.toLowerCase() : null;
+}
+
+/** TXID aus Eingabe: reine TXID, mempool.space-Adresse (…/tx/<txid>) oder `#tx=<txid>`. */
+export function parseTxInput(text) {
+    const t = String(text ?? '').trim();
+    const direct = normalizeTxid(t);
+    if (direct) return direct;
+    const m = t.match(/(?:\/tx\/|[#?&]tx=)([0-9a-fA-F]{64})(?![0-9a-fA-F])/);
+    return m ? m[1].toLowerCase() : null;
+}
+
+/** Zustand einer verfolgten Transaktion aus der API-Antwort. http = Statuscode oder 0 (Netzfehler). */
+export function trackState({ http, status, tipHeight } = {}) {
+    if (http === 404) return { state: 'unknown', confirmations: 0 };
+    if (!http || http >= 400 || !status) return { state: 'error', confirmations: 0 };
+    if (!status.confirmed) return { state: 'pending', confirmations: 0 };
+    const h = Number(status.block_height);
+    const tip = Number(tipHeight);
+    const confirmations = Number.isFinite(h) && Number.isFinite(tip) && tip >= h ? tip - h + 1 : 1;
+    return { state: 'confirmed', confirmations };
+}
+
+/** Kurztext für den Zustand (englisch, wie die Oberfläche). */
+export function trackText({ state, confirmations }) {
+    switch (state) {
+        case 'pending': return 'IN MEMPOOL: waiting for the next block';
+        case 'confirmed': return confirmations === 1 ? 'CONFIRMED: 1 confirmation' : `CONFIRMED: ${confirmations} confirmations`;
+        case 'unknown': return 'NOT FOUND: unknown or not broadcast yet';
+        default: return 'NO CONNECTION: retrying';
+    }
+}
+
+// ---------- Ereigniskalender ----------
+
+export const HALVING_INTERVAL = 210000;
+export const ROUND_BLOCK_STEP = 10000;
+export const MINUTES_PER_BLOCK = 10;
+
+/** Nächster Rundenblock über der aktuellen Höhe (Vielfaches von step). */
+export function nextRoundBlock(height, step = ROUND_BLOCK_STEP) {
+    return (Math.floor(height / step) + 1) * step;
+}
+
+/** Geschätztes Datum (ms) für noch ausstehende Blöcke, 10 Minuten je Block. */
+export function estimateDate(blocksRemaining, now = Date.now(), minutesPerBlock = MINUTES_PER_BLOCK) {
+    return now + Math.max(0, blocksRemaining) * minutesPerBlock * 60000;
+}
+
+/** Besonderer Block: Halving (Vielfaches von 210.000), Rundenblock (Vielfaches von 10.000) oder keiner. */
+export function specialBlock(height) {
+    if (!Number.isInteger(height) || height <= 0) return null;
+    if (height % HALVING_INTERVAL === 0) return 'halving';
+    if (height % ROUND_BLOCK_STEP === 0) return 'round';
+    return null;
+}
+
+/**
+ * Nächste Ereignisse, nach Datum sortiert. difficulty = Antwort von /api/v1/difficulty-adjustment (optional).
+ * Gibt je Ereignis { id, label, blocks, date } zurück; date in ms.
+ */
+export function buildEvents({ height, now = Date.now(), difficulty = null } = {}) {
+    if (!Number.isInteger(height) || height <= 0) return [];
+    const events = [];
+    if (difficulty && Number.isFinite(difficulty.remainingBlocks) && difficulty.remainingBlocks >= 0) {
+        const date = Number.isFinite(difficulty.estimatedRetargetDate)
+            ? difficulty.estimatedRetargetDate
+            : estimateDate(difficulty.remainingBlocks, now);
+        events.push({ id: 'difficulty', label: 'Difficulty adjustment', blocks: difficulty.remainingBlocks, date });
+    }
+    const round = nextRoundBlock(height);
+    if (round % HALVING_INTERVAL !== 0) {
+        events.push({ id: 'round', label: `Block ${round.toLocaleString('en-US')}`, blocks: round - height, date: estimateDate(round - height, now) });
+    }
+    const halvingBlock = (Math.floor(height / HALVING_INTERVAL) + 1) * HALVING_INTERVAL;
+    events.push({ id: 'halving', label: 'Halving', blocks: halvingBlock - height, date: estimateDate(halvingBlock - height, now) });
+    return events.sort((a, b) => a.date - b.date);
+}
+
+/** "in 3 h 20 min", "in 5 days", "in 2.1 years" aus einer Zeitspanne in ms. */
+export function formatCountdown(ms) {
+    if (!Number.isFinite(ms) || ms <= 0) return 'now';
+    const min = Math.round(ms / 60000);
+    if (min < 60) return `in ${Math.max(1, min)} min`;
+    const h = Math.floor(min / 60);
+    if (h < 48) return `in ${h} h ${min % 60} min`;
+    const d = Math.round(ms / 86400000);
+    if (d < 365) return `in ${d} days`;
+    return `in ${(ms / (365.25 * 86400000)).toFixed(1)} years`;
+}
+
+// ---------- Walfänger-Logbuch ----------
+
+export const LOG_VERSION = 1;
+export const MAX_LOG_DAYS = 400;
+
+export function emptyLog() {
+    return { v: LOG_VERSION, firstSeen: null, days: [], blocks: 0, whales: [0, 0, 0], biggest: null, tracked: 0, trackedConfirmed: 0, roundBlocks: 0 };
+}
+
+const isCount = (n) => Number.isInteger(n) && n >= 0 && n < 1e9;
+const isDay = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+
+/** Prüft ein aus dem Speicher gelesenes Objekt und gibt ein gültiges Logbuch zurück (sonst ein leeres). */
+export function sanitizeLog(raw) {
+    const log = emptyLog();
+    if (!raw || typeof raw !== 'object' || raw.v !== LOG_VERSION) return log;
+    if (isDay(raw.firstSeen)) log.firstSeen = raw.firstSeen;
+    if (Array.isArray(raw.days)) log.days = [...new Set(raw.days.filter(isDay))].sort().slice(-MAX_LOG_DAYS);
+    for (const k of ['blocks', 'tracked', 'trackedConfirmed', 'roundBlocks']) if (isCount(raw[k])) log[k] = raw[k];
+    if (Array.isArray(raw.whales) && raw.whales.length === 3 && raw.whales.every(isCount)) log.whales = [...raw.whales];
+    if (raw.biggest && Number.isFinite(raw.biggest.sats) && raw.biggest.sats > 0 && typeof raw.biggest.txid === 'string' && /^[0-9a-f]{64}$/.test(raw.biggest.txid)) {
+        log.biggest = { sats: raw.biggest.sats, txid: raw.biggest.txid };
+    }
+    return log;
+}
+
+/** Tag als YYYY-MM-DD (UTC). */
+export function dayKey(ms) {
+    return new Date(ms).toISOString().slice(0, 10);
+}
+
+/** Zusammenhängende Tage bis zum letzten Eintrag. */
+export function streakDays(days) {
+    if (!days.length) return 0;
+    let streak = 1;
+    for (let i = days.length - 1; i > 0; i--) {
+        const gap = (Date.parse(days[i]) - Date.parse(days[i - 1])) / 86400000;
+        if (gap !== 1) break;
+        streak++;
+    }
+    return streak;
+}
+
+export function logVisit(log, now = Date.now()) {
+    const day = dayKey(now);
+    const next = { ...log, days: log.days.slice(), whales: log.whales.slice() };
+    if (!next.firstSeen) next.firstSeen = day;
+    if (!next.days.includes(day)) next.days = [...next.days, day].sort().slice(-MAX_LOG_DAYS);
+    return next;
+}
+
+export function logBlock(log, height) {
+    const next = { ...log, whales: log.whales.slice(), blocks: log.blocks + 1 };
+    if (specialBlock(height)) next.roundBlocks += 1;
+    return next;
+}
+
+/** tier 0..2, valueSats in Satoshi. */
+export function logWhale(log, tier, valueSats, txid) {
+    const next = { ...log, whales: log.whales.slice() };
+    if (tier === 0 || tier === 1 || tier === 2) next.whales[tier] += 1;
+    if (Number.isFinite(valueSats) && valueSats > 0 && normalizeTxid(txid) && (!log.biggest || valueSats > log.biggest.sats)) {
+        next.biggest = { sats: valueSats, txid: normalizeTxid(txid) };
+    }
+    return next;
+}
+
+export function logTracked(log, confirmed) {
+    return { ...log, whales: log.whales.slice(), tracked: log.tracked + (confirmed ? 0 : 1), trackedConfirmed: log.trackedConfirmed + (confirmed ? 1 : 0) };
+}
+
+export const ACHIEVEMENTS = [
+    { id: 'block-witness', label: 'Block Witness', desc: 'See a new block arrive live', test: (l) => l.blocks >= 1 },
+    { id: 'block-ten', label: 'Block Regular', desc: 'See 10 new blocks live', test: (l) => l.blocks >= 10 },
+    { id: 'whale-first', label: 'First Whale', desc: 'Spot a whale (10 BTC or more)', test: (l) => l.whales[0] + l.whales[1] + l.whales[2] >= 1 },
+    { id: 'whale-mega', label: 'Mega Whale', desc: 'Spot a mega whale (50 BTC or more)', test: (l) => l.whales[1] + l.whales[2] >= 1 },
+    { id: 'whale-leviathan', label: 'Leviathan', desc: 'Spot a leviathan (500 BTC or more)', test: (l) => l.whales[2] >= 1 },
+    { id: 'whale-25', label: 'Whale Hunter', desc: 'Spot 25 whales', test: (l) => l.whales[0] + l.whales[1] + l.whales[2] >= 25 },
+    { id: 'tracker', label: 'My Transaction', desc: 'Follow your own transaction until it is confirmed', test: (l) => l.trackedConfirmed >= 1 },
+    { id: 'round-block', label: 'Round Number', desc: 'Be there when a block ends in 10,000', test: (l) => l.roundBlocks >= 1 },
+    { id: 'streak-3', label: 'Three Days', desc: 'Visit on 3 days in a row', test: (l) => streakDays(l.days) >= 3 },
+    { id: 'streak-7', label: 'Seven Days', desc: 'Visit on 7 days in a row', test: (l) => streakDays(l.days) >= 7 }
+];
+
+/** Ids der Erfolge, die zwischen before und after neu hinzugekommen sind. */
+export function newAchievements(before, after) {
+    return ACHIEVEMENTS.filter((a) => !a.test(before) && a.test(after)).map((a) => a.id);
+}
+
+export function unlockedAchievements(log) {
+    return ACHIEVEMENTS.filter((a) => a.test(log)).map((a) => a.id);
+}

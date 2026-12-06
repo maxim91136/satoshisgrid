@@ -3,7 +3,7 @@
  * Connection to mempool.space for live blockchain data
  */
 
-import { buildTxData, whaleTier, demoValueSats, randomTxid } from './logic.js';
+import { buildTxData, whaleTier, demoValueSats, randomTxid, specialBlock } from './logic.js';
 
 export class WebSocketManager {
     constructor(transactionManager, lightCycle, hud, audioManager, effects) {
@@ -185,6 +185,18 @@ export class WebSocketManager {
         this.lastBlockHeight = block.height;
         this.hud.updateBlockHeight(block.height);
 
+        // Logbook, tracker and special blocks (round numbers, halving)
+        if (!this.demoMode) this.logbook?.recordBlock(block.height);
+        this.tracker?.onNewBlock(block.height);
+        const special = this.demoMode ? null : specialBlock(block.height);
+        if (special) {
+            this.hud.showNotification(
+                special === 'halving' ? `⚡ HALVING! BLOCK ${block.height.toLocaleString('en-US')}` : `🎉 BLOCK ${block.height.toLocaleString('en-US')}`,
+                'event'
+            );
+            this.effects?.onNewBlock();
+        }
+
         // Notify mining cube
         this.lightCycle.onBlockFound(block);
 
@@ -246,6 +258,7 @@ export class WebSocketManager {
         if (tier !== null) {
             // 0 = whale, 1 = mega whale, 2 = leviathan
             this.audioManager.playWhaleSound(tier);
+            if (!this.demoMode) this.logbook?.recordWhale(tier, txData.value, txData.txid);
         }
     }
 

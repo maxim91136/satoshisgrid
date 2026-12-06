@@ -2,6 +2,22 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [Unreleased] - 2026-12-06
+
+### Added
+- **Follow Your Transaction** - TXID field on the start page and in the grid (T), deep link `#tx=<txid>`, your transaction rides in orange, status until confirmed
+- **Logbook & Achievements** - Local logbook (L) with blocks, whales, biggest whale, visit streak and 10 achievements; welcome back line on the start page
+- **Upcoming Events** - Start page lists difficulty adjustment, next round block and the halving with estimated dates
+- **Live Strip** - Block, price, fee and mempool on the start page
+- **Special Blocks** - Effects and notice for round blocks (x0,000) and the halving
+
+### Changed
+- **Start Page** - Ride, audio, radio and whale hours moved into a collapsible options section; the main actions come first
+- **Home Screen App** - Pull to refresh removed (live view updates itself); quiet new-version check remains
+
+### Fixed
+- Typing Enter or Space in a text field on the start page no longer enters the grid
+
 ## [1.0.42] - 2026-08-26
 
 ### Added

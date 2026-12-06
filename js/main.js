@@ -14,6 +14,9 @@ import { Effects } from './effects.js';
 import { ShareManager } from './share.js';
 import { Aurora } from './aurora.js';
 import { Stars } from './stars.js';
+import { Logbook } from './logbook.js';
+import { TxTracker } from './tracker.js';
+import { initHome } from './home.js';
 
 class SatoshisGrid {
     constructor() {
@@ -68,6 +71,9 @@ class SatoshisGrid {
         // Custom Radio Stream Setup
         this.setupRadioStream();
 
+        // Live strip, track field, upcoming events, options (js/home.js)
+        initHome({ onEnter: () => enterBtn.click() });
+
         // Enter Button führt ins Grid (Audio startet erst hier durch User-Klick)
         enterBtn.addEventListener('click', async () => {
             // Read audio preferences from checkboxes
@@ -98,6 +104,9 @@ class SatoshisGrid {
 
         // Allow keyboard entry
         document.addEventListener('keydown', async (e) => {
+            // Typing in a field (TXID, radio URL) must not enter the grid
+            const tag = e.target && e.target.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON' || tag === 'SUMMARY') return;
             if (e.code === 'Enter' || e.code === 'Space') {
                 if (!this.isInitialized) {
                     const musicEnabled = document.getElementById('music-enabled')?.checked ?? true;
@@ -396,6 +405,17 @@ class SatoshisGrid {
                 this.effects
             );
 
+            // Logbook (local only) and "track my transaction"
+            this.logbook = new Logbook(this.hud);
+            this.tracker = new TxTracker({
+                hud: this.hud,
+                transactionManager: this.transactionManager,
+                effects: this.effects,
+                logbook: this.logbook
+            });
+            this.wsManager.logbook = this.logbook;
+            this.wsManager.tracker = this.tracker;
+
             // Connect to mempool.space
             this.wsManager.connect();
 
@@ -404,6 +424,9 @@ class SatoshisGrid {
 
             // Start animation loop
             this.animate();
+
+            // Start tracking if the visitor came with a TXID (splash field or #tx=<txid>)
+            this.tracker.startFromEntry();
 
             console.log('✅ SATOSHIS GRID ready');
 
@@ -451,6 +474,9 @@ class SatoshisGrid {
             this.wsManager.disconnect();
             this.wsManager = null;
         }
+
+        if (this.tracker) { this.tracker.dispose(); this.tracker = null; }
+        if (this.logbook) { this.logbook.dispose(); this.logbook = null; }
 
         // Effects (DOM overlays + timeouts)
         if (this.effects && typeof this.effects.dispose === 'function') {

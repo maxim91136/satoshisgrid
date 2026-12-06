@@ -7,6 +7,10 @@ A cinematic 3D visualization of the Bitcoin blockchain, inspired by TRON: Legacy
 ## Features
 
 - **Real-time Bitcoin Data** - Live transactions from mempool.space
+- **Follow Your Transaction** - Paste a TXID or mempool.space link (on the start page or with T in the grid) and watch your own transaction ride in orange until it is confirmed; shareable as `#tx=<txid>`
+- **Logbook & Achievements** - Blocks and whales you witnessed live, biggest whale, visit streak and 10 achievements (L); stored only in your browser
+- **Live Start Page** - Block height, price, fee and mempool at a glance, plus upcoming network events (difficulty adjustment, next round block, halving)
+- **Round Blocks & Halving** - Special effects when a block ends in 10,000 or a halving happens
 - **Tron Light Cycle** - Animated 3D model with Bitcoin orange glow
 - **Dual Ride Modes** - Chilled Ride and Wild Ride with different soundtracks
 - **Cyberpunk Soundtrack** - Epic ambient music with procedural fallback
@@ -30,7 +34,7 @@ A cinematic 3D visualization of the Bitcoin blockchain, inspired by TRON: Legacy
 - **Clickable TXIDs** - Transaction IDs link to mempool.space
 - **Clickable Block Height** - Block height in HUD links to mempool.space
 - **Mobile Responsive** - Optimized splash screen for all screen sizes (320px+)
-- **Home Screen App Refresh** - Only in the installed home screen app: pull down at the top to reload, and a quiet check for a new version when returning after 30 s or more
+- **Home Screen App Refresh** - Only in the installed home screen app: a quiet check for a new version when returning after 30 s or more
 - **iOS Audio Resume** - Tap overlay to resume audio after background/foreground switch
 
 ## Tech Stack

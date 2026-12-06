@@ -135,6 +135,8 @@ export class HUD {
                         this.elements.txPanel.classList.add('hidden');
                     }
                     document.getElementById('block-panel')?.classList.add('hidden');
+                    document.getElementById('track-panel')?.classList.add('hidden');
+                    document.getElementById('log-panel')?.classList.add('hidden');
                     break;
                 case 'm':
                     // Toggle music
@@ -537,6 +539,8 @@ export class HUD {
             whale: '#f7931a',
             megawhale: '#ff8800',
             leviathan: '#ff0000',
+            achievement: '#ffd700',
+            event: '#f7931a',
             info: '#00ffff'
         };
         const color = colors[type] || colors.info;

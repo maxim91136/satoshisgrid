@@ -57,6 +57,12 @@
                 <span class="beta-badge">BETA</span>
             </div>
             <p class="splash-tagline">VISUALIZING TRUTH</p>
+            <div id="home-live" class="home-live offline" aria-label="Live network data">
+                <div class="home-live-item"><span class="home-live-label">BLOCK</span><span id="home-block" class="home-live-value">---</span></div>
+                <div class="home-live-item"><span class="home-live-label">BTC/USD</span><span id="home-price" class="home-live-value">---</span></div>
+                <div class="home-live-item"><span class="home-live-label">FEE</span><span id="home-fee" class="home-live-value">---</span></div>
+                <div class="home-live-item"><span class="home-live-label">MEMPOOL</span><span id="home-mempool" class="home-live-value">---</span></div>
+            </div>
             <div class="splash-intro">
                 <p lang="en">Watch Bitcoin at work: every new transaction becomes a glowing light trail, live. Made for anyone curious how the network behaves, no expertise needed. <span class="tip" title="Mempool: the waiting room of transactions not yet written into a block">Mempool</span> = the queue of transactions waiting for the next block.</p>
                 <p lang="de">Bitcoin live beobachten: Jede neue Überweisung wird zu einer leuchtenden Lichtspur. Für alle, die neugierig sind, wie das Netzwerk arbeitet, ohne Vorwissen. <span class="tip" title="Mempool: der Warteraum für Überweisungen, die noch in keinem Block stehen">Mempool</span> = die Warteschlange der Überweisungen, die auf den nächsten Block warten.</p>
@@ -65,60 +71,79 @@
                 <p class="splash-noscript" lang="en">SatoshisGrid is a live 3D visualization of the Bitcoin network. It needs JavaScript and WebGL; the live data (block height, price, mempool, fees) is loaded by script. Please enable JavaScript to enter the grid.</p>
                 <p class="splash-noscript" lang="de">SatoshisGrid ist eine 3D-Live-Darstellung des Bitcoin-Netzwerks. Sie braucht JavaScript und WebGL; die Live-Daten (Blockhöhe, Preis, Mempool, Gebühren) werden per Skript nachgeladen. Bitte JavaScript aktivieren, um das Grid zu betreten.</p>
             </noscript>
-            <div class="ride-selector">
-                <button class="ride-option active" data-ride="chilled">
-                    <span class="ride-icon">▶</span>
-                    <span class="ride-label">CHILLED</span>
-                </button>
-                <button class="ride-option" data-ride="wild">
-                    <span class="ride-icon">⚡</span>
-                    <span class="ride-label">WILD</span>
-                </button>
-            </div>
-            <div class="audio-options">
-                <label class="audio-option">
-                    <input type="checkbox" id="music-enabled" checked>
-                    <span class="audio-option-icon">🎶</span>
-                    <span class="audio-option-label">MUSIC</span>
-                </label>
-                <label class="audio-option">
-                    <input type="checkbox" id="sfx-enabled" checked>
-                    <span class="audio-option-icon">🔔</span>
-                    <span class="audio-option-label">SFX</span>
-                </label>
-            </div>
-            <div class="radio-stream">
-                <div class="radio-stream-header">
-                    <label class="radio-option">
-                        <input type="checkbox" id="radio-enabled">
-                        <span class="radio-option-icon">📻</span>
-                        <span class="radio-option-label">CUSTOM RADIO</span>
-                    </label>
-                </div>
-                <div class="radio-stream-input hidden" id="radio-input-container">
-                    <input type="text" id="radio-url" placeholder="Paste stream URL..." autocomplete="off">
-                    <button id="radio-test" class="radio-test-btn" title="Test Stream">▶</button>
-                </div>
-                <div class="radio-stream-hint hidden" id="radio-hint">
-                    Paste direct stream URL (MP3/OGG)<br>
-                    Try: <span class="radio-example-url" data-url="https://ice1.somafm.com/dronezone-128-mp3" title="Click to paste">Drone Zone</span> ·
-                    <span class="radio-example-url" data-url="https://ice1.somafm.com/defcon-128-mp3" title="Click to paste">DEF CON</span> ·
-                    <span class="radio-example-url" data-url="https://ice1.somafm.com/spacestation-128-mp3" title="Click to paste">Space Station</span>
-                </div>
-                <div class="radio-stream-status hidden" id="radio-status"></div>
-            </div>
-            <div class="whale-hours">
-                <div class="whale-hours-title">🐋 WHALE WATCHING HOURS (UTC)</div>
-                <div class="whale-hours-content">
-                    <span class="whale-peak">Peak: 16:00-17:00</span>
-                    <span class="whale-extended">Extended: 13:00-17:00</span>
-                </div>
-                <div class="whale-hours-low">🌙 Low-Fee Window: 00:00-06:00</div>
-            </div>
             <button id="enter-btn" class="enter-button">
                 <span class="btn-text">ENTER THE GRID</span>
                 <span class="btn-icon">▶</span>
             </button>
+            <form id="home-track-form" class="home-track" autocomplete="off">
+                <label for="home-track-input" class="home-track-label">🔎 FOLLOW YOUR TRANSACTION</label>
+                <div class="home-track-row">
+                    <input type="text" id="home-track-input" class="home-track-input" placeholder="Paste TXID or mempool.space link" spellcheck="false" inputmode="text">
+                    <button type="submit" class="home-track-btn">TRACK ▶</button>
+                </div>
+                <p id="home-track-error" class="home-track-error hidden" role="alert"></p>
+                <p class="home-track-hint">Sent Bitcoin? Watch your own transaction ride through the grid until it lands in a block.</p>
+            </form>
+            <div id="home-welcome" class="home-welcome hidden"><span id="home-welcome-text"></span></div>
+            <div id="home-events" class="home-events hidden">
+                <div class="home-events-title">⏳ UPCOMING ON THE NETWORK</div>
+                <ul id="home-events-list" class="home-events-list"></ul>
+            </div>
+            <details class="splash-options">
+                <summary class="splash-options-summary">⚙ OPTIONS · RIDE · AUDIO · RADIO</summary>
+                <div class="splash-options-body">
+                <div class="ride-selector">
+                    <button class="ride-option active" data-ride="chilled">
+                        <span class="ride-icon">▶</span>
+                        <span class="ride-label">CHILLED</span>
+                    </button>
+                    <button class="ride-option" data-ride="wild">
+                        <span class="ride-icon">⚡</span>
+                        <span class="ride-label">WILD</span>
+                    </button>
+                </div>
+                <div class="audio-options">
+                    <label class="audio-option">
+                        <input type="checkbox" id="music-enabled" checked>
+                        <span class="audio-option-icon">🎶</span>
+                        <span class="audio-option-label">MUSIC</span>
+                    </label>
+                    <label class="audio-option">
+                        <input type="checkbox" id="sfx-enabled" checked>
+                        <span class="audio-option-icon">🔔</span>
+                        <span class="audio-option-label">SFX</span>
+                    </label>
+                </div>
+                <div class="radio-stream">
+                    <div class="radio-stream-header">
+                        <label class="radio-option">
+                            <input type="checkbox" id="radio-enabled">
+                            <span class="radio-option-icon">📻</span>
+                            <span class="radio-option-label">CUSTOM RADIO</span>
+                        </label>
+                    </div>
+                    <div class="radio-stream-input hidden" id="radio-input-container">
+                        <input type="text" id="radio-url" placeholder="Paste stream URL..." autocomplete="off">
+                        <button id="radio-test" class="radio-test-btn" title="Test Stream">▶</button>
+                    </div>
+                    <div class="radio-stream-hint hidden" id="radio-hint">
+                        Paste direct stream URL (MP3/OGG)<br>
+                        Try: <span class="radio-example-url" data-url="https://ice1.somafm.com/dronezone-128-mp3" title="Click to paste">Drone Zone</span> ·
+                        <span class="radio-example-url" data-url="https://ice1.somafm.com/defcon-128-mp3" title="Click to paste">DEF CON</span> ·
+                        <span class="radio-example-url" data-url="https://ice1.somafm.com/spacestation-128-mp3" title="Click to paste">Space Station</span>
+                    </div>
+                    <div class="radio-stream-status hidden" id="radio-status"></div>
+                </div>
+                <div class="whale-hours">
+                    <div class="whale-hours-title">🐋 WHALE WATCHING HOURS (UTC)</div>
+                    <div class="whale-hours-content">
+                        <span class="whale-peak">Peak: 16:00-17:00</span>
+                        <span class="whale-extended">Extended: 13:00-17:00</span>
+                    </div>
+                    <div class="whale-hours-low">🌙 Low-Fee Window: 00:00-06:00</div>
+                </div>
+                </div>
+            </details>
             <p class="splash-hint">Click to enable audio experience</p>
             <p class="splash-warning">⚠️ Photosensitivity warning: Contains flashing lights</p>
             <p class="splash-dedication">for Flynn</p>
@@ -216,6 +241,16 @@
             <span class="share-icon">📷</span>
         </button>
 
+        <!-- Track my transaction / Logbook -->
+        <div class="hud-actions">
+            <button id="track-toggle" class="hud-action" title="Follow your transaction (T)" aria-label="Follow your transaction">
+                <span class="hud-action-icon">🔎</span><span class="hud-action-label">TRACK</span>
+            </button>
+            <button id="log-toggle" class="hud-action" title="Logbook (L)" aria-label="Logbook">
+                <span class="hud-action-icon">🏆</span><span class="hud-action-label">LOG</span>
+            </button>
+        </div>
+
         <!-- Fullscreen Toggle -->
         <button id="fullscreen-toggle" class="fullscreen-toggle" title="Toggle Fullscreen (F)">
             <span class="fullscreen-icon">⛶</span>
@@ -301,6 +336,34 @@
         </div>
     </div>
 
+    <!-- Track Panel -->
+    <div id="track-panel" class="feature-panel track-panel hidden" role="dialog" aria-label="Follow your transaction">
+        <div class="feature-panel-header">
+            <span class="feature-panel-title">🔎 FOLLOW YOUR TRANSACTION</span>
+            <button id="track-panel-close" class="feature-panel-close" aria-label="Close">×</button>
+        </div>
+        <form id="track-form" class="track-form" autocomplete="off">
+            <input type="text" id="track-input" class="track-input" placeholder="Paste TXID or mempool.space link" spellcheck="false">
+            <button type="submit" class="track-submit">TRACK ▶</button>
+        </form>
+        <p id="track-status" class="track-status" data-kind="info">Paste a TXID to follow it through the grid.</p>
+        <p id="track-info" class="track-info"></p>
+        <div class="track-actions">
+            <a id="track-link" class="track-link hidden" href="#" target="_blank" rel="noopener">VIEW ON MEMPOOL.SPACE ↗</a>
+            <button id="track-stop" class="track-stop hidden" type="button">STOP</button>
+        </div>
+        <p class="feature-panel-note">Your transaction rides in orange. Only the TXID is sent, to mempool.space. Tip: share the link with #tx=&lt;txid&gt;.</p>
+    </div>
+
+    <!-- Logbook Panel -->
+    <div id="log-panel" class="feature-panel log-panel hidden" role="dialog" aria-label="Logbook">
+        <div class="feature-panel-header">
+            <span class="feature-panel-title">🏆 YOUR LOGBOOK</span>
+            <button id="log-panel-close" class="feature-panel-close" aria-label="Close">×</button>
+        </div>
+        <div id="log-panel-body" class="log-panel-body"></div>
+    </div>
+
     <!-- Side Menu -->
     <div id="side-menu" class="side-menu hidden">
         <div class="menu-header">
@@ -325,6 +388,8 @@
                 <span class="key">X</span> Toggle sound effects<br>
                 <span class="key">S</span> Share screenshot<br>
                 <span class="key">F</span> Fullscreen<br>
+                <span class="key">T</span> Follow your transaction<br>
+                <span class="key">L</span> Logbook &amp; achievements<br>
                 <span class="key">Click TX</span> View transaction details
             </p>
         </div>

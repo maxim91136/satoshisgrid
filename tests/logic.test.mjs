@@ -168,3 +168,147 @@ test('Zurückkehren: 30 s und neue Fassung', () => {
     assert.equal(isNewVersion(null, 'b'), false);
     assert.equal(isNewVersion('a', null), false);
 });
+
+import {
+    normalizeTxid, parseTxInput, trackState, trackText, nextRoundBlock, estimateDate, specialBlock, buildEvents,
+    formatCountdown, emptyLog, sanitizeLog, dayKey, streakDays, logVisit, logBlock, logWhale, logTracked,
+    newAchievements, unlockedAchievements, ACHIEVEMENTS, MAX_LOG_DAYS
+} from '../js/logic.js';
+
+const TXID = 'a'.repeat(63) + 'b';
+
+test('TXID: prüfen und aus Eingaben lesen', () => {
+    assert.equal(normalizeTxid(TXID.toUpperCase()), TXID);
+    assert.equal(normalizeTxid(` ${TXID} `), TXID);
+    assert.equal(normalizeTxid('abc'), null);
+    assert.equal(normalizeTxid(null), null);
+    assert.equal(parseTxInput(TXID), TXID);
+    assert.equal(parseTxInput(`https://mempool.space/tx/${TXID}`), TXID);
+    assert.equal(parseTxInput(`https://mempool.space/tx/${TXID}#vout=0`), TXID);
+    assert.equal(parseTxInput(`#tx=${TXID}`), TXID);
+    assert.equal(parseTxInput(`https://satoshisgrid.com/?tx=${TXID}`), TXID);
+    assert.equal(parseTxInput(`#tx=${TXID}f`), null);
+    assert.equal(parseTxInput('https://mempool.space/tx/zzz'), null);
+    assert.equal(parseTxInput(undefined), null);
+});
+
+test('trackState und trackText', () => {
+    assert.deepEqual(trackState({ http: 404 }), { state: 'unknown', confirmations: 0 });
+    assert.deepEqual(trackState({ http: 0 }), { state: 'error', confirmations: 0 });
+    assert.deepEqual(trackState({ http: 500, status: {} }), { state: 'error', confirmations: 0 });
+    assert.deepEqual(trackState({ http: 200, status: null }), { state: 'error', confirmations: 0 });
+    assert.deepEqual(trackState({}), { state: 'error', confirmations: 0 });
+    assert.deepEqual(trackState(), { state: 'error', confirmations: 0 });
+    assert.deepEqual(trackState({ http: 200, status: { confirmed: false } }), { state: 'pending', confirmations: 0 });
+    assert.deepEqual(trackState({ http: 200, status: { confirmed: true, block_height: 100 }, tipHeight: 102 }), { state: 'confirmed', confirmations: 3 });
+    assert.deepEqual(trackState({ http: 200, status: { confirmed: true, block_height: 100 }, tipHeight: null }), { state: 'confirmed', confirmations: 1 });
+    assert.deepEqual(trackState({ http: 200, status: { confirmed: true, block_height: 100 }, tipHeight: 99 }), { state: 'confirmed', confirmations: 1 });
+    assert.match(trackText({ state: 'pending' }), /MEMPOOL/);
+    assert.equal(trackText({ state: 'confirmed', confirmations: 1 }), 'CONFIRMED: 1 confirmation');
+    assert.equal(trackText({ state: 'confirmed', confirmations: 4 }), 'CONFIRMED: 4 confirmations');
+    assert.match(trackText({ state: 'unknown' }), /NOT FOUND/);
+    assert.match(trackText({ state: 'error' }), /NO CONNECTION/);
+});
+
+test('Ereignisse: Rundenblock, Halving, Difficulty, Sortierung', () => {
+    assert.equal(nextRoundBlock(925123), 930000);
+    assert.equal(nextRoundBlock(930000), 940000);
+    assert.equal(estimateDate(6, 0), 3600000);
+    assert.equal(estimateDate(-5, 1000), 1000);
+    assert.equal(specialBlock(1050000), 'halving');
+    assert.equal(specialBlock(940000), 'round');
+    assert.equal(specialBlock(940001), null);
+    assert.equal(specialBlock(0), null);
+    assert.equal(specialBlock(12.5), null);
+    assert.deepEqual(buildEvents({ height: 0 }), []);
+    assert.deepEqual(buildEvents({}), []);
+
+    const now = 1_000_000;
+    const ev = buildEvents({ height: 925000, now, difficulty: { remainingBlocks: 500, estimatedRetargetDate: now + 123 } });
+    assert.deepEqual(ev.map((e) => e.id), ['difficulty', 'round', 'halving']);
+    assert.equal(ev[0].date, now + 123);
+    assert.equal(ev[1].label, 'Block 930,000');
+    assert.equal(ev[1].blocks, 5000);
+    assert.equal(ev[2].blocks, 125000);
+
+    const noDate = buildEvents({ height: 925000, now, difficulty: { remainingBlocks: 6 } });
+    assert.equal(noDate.find((e) => e.id === 'difficulty').date, now + 3600000);
+    // Nächster Rundenblock ist das Halving: kein doppelter Eintrag
+    const nearHalving = buildEvents({ height: 1049990, now });
+    assert.deepEqual(nearHalving.map((e) => e.id), ['halving']);
+    // Ungültige Difficulty-Daten werden ignoriert
+    assert.equal(buildEvents({ height: 925000, now, difficulty: { remainingBlocks: -1 } }).length, 2);
+});
+
+test('formatCountdown', () => {
+    assert.equal(formatCountdown(0), 'now');
+    assert.equal(formatCountdown(NaN), 'now');
+    assert.equal(formatCountdown(20000), 'in 1 min');
+    assert.equal(formatCountdown(45 * 60000), 'in 45 min');
+    assert.equal(formatCountdown(200 * 60000), 'in 3 h 20 min');
+    assert.equal(formatCountdown(5 * 86400000), 'in 5 days');
+    assert.equal(formatCountdown(800 * 86400000), 'in 2.2 years');
+});
+
+test('Logbuch: Speicherinhalt prüfen', () => {
+    assert.deepEqual(sanitizeLog(null), emptyLog());
+    assert.deepEqual(sanitizeLog({ v: 99, blocks: 5 }), emptyLog());
+    const clean = sanitizeLog({
+        v: 1, firstSeen: '2026-12-01', days: ['2026-12-02', '2026-12-01', 'x', '2026-12-02'], blocks: 4, tracked: -1,
+        trackedConfirmed: 2, roundBlocks: 1.5, whales: [1, 2, 3], biggest: { sats: 5e9, txid: TXID }
+    });
+    assert.deepEqual(clean.days, ['2026-12-01', '2026-12-02']);
+    assert.equal(clean.blocks, 4);
+    assert.equal(clean.tracked, 0);
+    assert.equal(clean.trackedConfirmed, 2);
+    assert.equal(clean.roundBlocks, 0);
+    assert.deepEqual(clean.whales, [1, 2, 3]);
+    assert.deepEqual(clean.biggest, { sats: 5e9, txid: TXID });
+    assert.equal(sanitizeLog({ v: 1, firstSeen: 'gestern', whales: [1, 2], biggest: { sats: 1, txid: '<b>' } }).biggest, null);
+    const many = Array.from({ length: MAX_LOG_DAYS + 10 }, (_, i) => dayKey(Date.UTC(2025, 0, 1) + i * 86400000));
+    assert.equal(sanitizeLog({ v: 1, days: many }).days.length, MAX_LOG_DAYS);
+});
+
+test('Logbuch: Besuche und Serie', () => {
+    const d1 = Date.UTC(2026, 11, 1, 12);
+    let log = logVisit(emptyLog(), d1);
+    assert.equal(log.firstSeen, '2026-12-01');
+    log = logVisit(log, d1 + 3600000);
+    assert.equal(log.days.length, 1);
+    log = logVisit(log, d1 + 86400000);
+    log = logVisit(log, d1 + 2 * 86400000);
+    assert.equal(streakDays(log.days), 3);
+    log = logVisit(log, d1 + 5 * 86400000);
+    assert.equal(streakDays(log.days), 1);
+    assert.equal(log.firstSeen, '2026-12-01');
+    assert.equal(streakDays([]), 0);
+});
+
+test('Logbuch: Blöcke, Wale, Verfolgung und Erfolge', () => {
+    let log = emptyLog();
+    const before = log;
+    log = logBlock(log, 925001);
+    assert.equal(log.blocks, 1);
+    assert.equal(log.roundBlocks, 0);
+    log = logBlock(log, 930000);
+    assert.equal(log.roundBlocks, 1);
+    assert.deepEqual(newAchievements(before, log).sort(), ['block-witness', 'round-block']);
+
+    log = logWhale(log, 0, 12e8, TXID);
+    log = logWhale(log, 2, 600e8, 'b'.repeat(64));
+    log = logWhale(log, 1, 60e8, 'c'.repeat(64));
+    log = logWhale(log, 7, 0, 'nicht');
+    assert.deepEqual(log.whales, [1, 1, 1]);
+    assert.deepEqual(log.biggest, { sats: 600e8, txid: 'b'.repeat(64) });
+    assert.ok(unlockedAchievements(log).includes('whale-leviathan'));
+
+    const t0 = log;
+    log = logTracked(log, false);
+    assert.equal(log.tracked, 1);
+    assert.deepEqual(newAchievements(t0, log), []);
+    log = logTracked(log, true);
+    assert.equal(log.trackedConfirmed, 1);
+    assert.ok(unlockedAchievements(log).includes('tracker'));
+    assert.equal(before.blocks, 0, 'Ausgangswert bleibt unverändert');
+    assert.ok(ACHIEVEMENTS.every((a) => a.id && a.label && a.desc));
+});
