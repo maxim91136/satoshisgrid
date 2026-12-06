@@ -1987,21 +1987,3 @@ html, body {
 .splash-intro p, .splash-noscript { margin-bottom: 6px; }
 .splash-intro .tip { border-bottom: 1px dotted var(--bitcoin-orange); cursor: help; }
 .splash-noscript { color: var(--bitcoin-orange); }
-
-/* Herunterziehen zum Aktualisieren (nur Home-Bildschirm-App, siehe js/frisch.js) */
-.frisch {
-    position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 6px); z-index: 9999;
-    display: flex; align-items: center; gap: 8px; padding: 7px 14px 7px 9px; border-radius: 999px;
-    background: var(--grid-dark); color: var(--pure-white); border: 1px solid var(--electric-cyan-dim);
-    white-space: nowrap; font: 600 13px/1.2 var(--font-mono); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
-    pointer-events: none; opacity: 0; transform: translate(-50%, calc(var(--zug, 0px) - 60px)); transition: opacity 0.15s;
-}
-.frisch.sichtbar { opacity: 1; }
-.frisch-ring {
-    width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--electric-cyan-dim);
-    border-top-color: var(--core-orange); transform: rotate(calc(var(--zug, 0px) * 4));
-}
-.frisch.bereit .frisch-ring { border-color: var(--core-orange); }
-.frisch.laedt .frisch-ring { animation: frisch-dreh 0.7s linear infinite; border-color: var(--electric-cyan-dim); border-top-color: var(--core-orange); }
-@keyframes frisch-dreh { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .frisch { transition: none; } .frisch.laedt .frisch-ring { animation: none; } }
