@@ -25,7 +25,7 @@ export class Effects {
 
         // Bloom pulse state
         this.bloomPulse = 0;
-        this.baseBloomStrength = 0.8; // matches the bloom pass in scene.js
+        this.baseBloomStrength = 0.75; // matches the bloom pass in scene.js
         this.isBloomAnimating = false;
 
         // Whale indicator (reusable)
@@ -43,43 +43,10 @@ export class Effects {
         this.bloomRafId = null;
     }
 
-    // Screen flash effect (for block found)
-    flash(duration = 500, intensity = 1) {
-        if (!this.flashOverlay) return;
+    // Calm ocean: no screen flashes and no camera shake (photosensitivity). Kept as no-ops for callers.
+    flash() {}
 
-        // Clear any pending flash timeout
-        if (this.flashTimeout) {
-            clearTimeout(this.flashTimeout);
-        }
-
-        this.flashOverlay.style.opacity = intensity;
-        this.flashOverlay.classList.add('active');
-
-        this.flashTimeout = setTimeout(() => {
-            this.flashOverlay.classList.remove('active');
-            this.flashOverlay.style.opacity = ''; // Reset inline style!
-        }, duration);
-    }
-
-    // Camera shake effect (for whale alerts)
-    shake(intensity = 0.5, duration = 0.5) {
-        this.sceneManager.shake(intensity);
-
-        // Also shake the HTML body for extra effect
-        document.body.classList.add('shake');
-
-        if (this.shakeTimeout) {
-            clearTimeout(this.shakeTimeout);
-        }
-        this.shakeTimeout = setTimeout(() => {
-            document.body.classList.remove('shake');
-
-        if (this.rings) {
-            this.rings.forEach((r) => { this.sceneManager?.remove(r.mesh); r.mesh.material.dispose(); });
-            this.rings = null;
-        }
-        }, duration * 1000);
-    }
+    shake() {}
 
     // Combined effect for whale transactions (throttled)
     // tier: 0 = whale (10 BTC), 1 = mega whale (50 BTC), 2 = leviathan (500 BTC)
@@ -93,20 +60,14 @@ export class Effects {
         const intensities = [0.4, 0.7, 1.0];
         const intensity = intensities[tier] || intensities[0];
 
-        // Camera shake - duration scales with tier
-        const shakeDurations = [0.3, 0.4, 0.6];
-        this.shake(intensity, shakeDurations[tier] || 0.3);
 
         // Bloom pulse (only if not already animating)
         if (!this.isBloomAnimating) {
-            const bloomStrengths = [0.9, 1.2, 1.5];
-            const bloomDurations = [0.4, 0.5, 0.8];
+            const bloomStrengths = [0.85, 0.95, 1.1];
+            const bloomDurations = [2.0, 2.5, 3.0]; // slow swell, no flicker
             this.pulseBloom(bloomStrengths[tier] || 0.9, bloomDurations[tier] || 0.4);
         }
 
-        // Screen darken - more intense for higher tiers
-        const darkenIntensities = [0.2, 0.3, 0.4];
-        this.darkenScreen(darkenIntensities[tier] || 0.2, 0.2);
 
         // Show whale indicator
         this.showWhaleIndicator(tier);
@@ -252,6 +213,27 @@ export class Effects {
 
     // Update method called each frame
     update(delta) {
+        // Rising bubbles from new blocks
+        if (this.bubbles) {
+            for (let i = this.bubbles.length - 1; i >= 0; i--) {
+                const b = this.bubbles[i];
+                b.t += delta;
+                const arr = b.pts.geometry.attributes.position.array;
+                for (let j = 0; j < arr.length; j += 3) {
+                    arr[j] += b.vel[j] * delta + Math.sin(b.t * 2 + j) * delta * 0.3;
+                    arr[j + 1] += b.vel[j + 1] * delta;
+                    arr[j + 2] += b.vel[j + 2] * delta;
+                }
+                b.pts.geometry.attributes.position.needsUpdate = true;
+                b.pts.material.opacity = 0.9 * (1 - b.t / b.life);
+                if (b.t >= b.life) {
+                    this.sceneManager?.remove(b.pts);
+                    b.pts.geometry.dispose();
+                    b.pts.material.dispose();
+                    this.bubbles.splice(i, 1);
+                }
+            }
+        }
         // Shockwave rings from new blocks: grow and fade on the floor
         if (!this.rings) return;
         for (let i = this.rings.length - 1; i >= 0; i--) {
@@ -264,38 +246,58 @@ export class Effects {
                 this.rings.splice(i, 1);
                 continue;
             }
-            const scale = 1 + k * 60;
+            const scale = 1 + k * 45;
             r.mesh.scale.set(scale, scale, 1);
-            r.mesh.material.opacity = (1 - k) * (1 - k);
+            r.mesh.material.opacity = (1 - k) * (1 - k) * 0.7;
         }
     }
 
     // Orange ring that races across the grid from the block (key art: block shockwave)
-    shockwave(z = -60, color = 0xf7931a) {
+    shockwave(z = -60, color = 0xf7931a, x = 0) {
         if (!this.sceneManager || this.isDisposed) return;
         if (!Effects.RING_GEOMETRY) Effects.RING_GEOMETRY = new THREE.RingGeometry(0.85, 1, 96);
         const material = new THREE.MeshBasicMaterial({
             color, transparent: true, opacity: 1, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide
         });
-        material.color.multiplyScalar(1.6);
+        material.color.multiplyScalar(1.1);
         const mesh = new THREE.Mesh(Effects.RING_GEOMETRY, material);
         mesh.rotation.x = -Math.PI / 2;
-        mesh.position.set(0, 0.1, z);
+        mesh.position.set(x, 0.1, z);
         this.sceneManager.add(mesh);
         this.rings = this.rings || [];
-        this.rings.push({ mesh, t: 0, life: 1.4 });
+        this.rings.push({ mesh, t: 0, life: 4.5 });
+    }
+
+    // New block: a slow ring across the seabed and a column of glowing bubbles rising from the block
+    blockBurst(position) {
+        if (!this.sceneManager || this.isDisposed || !position) return;
+        this.shockwave(position.z, 0xf7931a, position.x);
+        this.pulseBloom(1.05, 3.0);
+        const n = 90;
+        const pos = new Float32Array(n * 3);
+        const vel = [];
+        for (let i = 0; i < n; i++) {
+            pos[i * 3] = position.x + (Math.random() - 0.5) * 4;
+            pos[i * 3 + 1] = position.y + (Math.random() - 0.5) * 3;
+            pos[i * 3 + 2] = position.z + (Math.random() - 0.5) * 4;
+            vel.push((Math.random() - 0.5) * 1.5, 3 + Math.random() * 6, (Math.random() - 0.5) * 1.5);
+        }
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        const mat = new THREE.PointsMaterial({
+            color: new THREE.Color(0xffc070), size: 0.9, transparent: true, opacity: 0.9,
+            blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
+        });
+        const pts = new THREE.Points(geo, mat);
+        this.sceneManager.add(pts);
+        this.bubbles = this.bubbles || [];
+        this.bubbles.push({ pts, vel, t: 0, life: 6 });
     }
 
     // Trigger effect for new block
     onNewBlock() {
-        // Big flash
-        this.flash(500, 1);
-
-        // Strong shake
-        this.shake(0.8, 0.3);
-
-        // Bloom surge
-        this.pulseBloom(2, 0.8);
+        // Soft swell of light (no flash, no shake)
+        this.pulseBloom(1.1, 3.0);
 
         // Shockwave across the grid
         this.shockwave();

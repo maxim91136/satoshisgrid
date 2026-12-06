@@ -18,6 +18,45 @@ const SHARED_MONUMENT_GEOMETRIES = {
 // EdgesGeometry for monument outline (computed once)
 const SHARED_MONUMENT_EDGES = new THREE.EdgesGeometry(SHARED_MONUMENT_GEOMETRIES.block);
 
+// Circuit texture for the block cube (drawn once on a canvas, like the key art's glowing circuit block)
+let CIRCUIT_TEXTURE = null;
+function circuitTexture() {
+    if (CIRCUIT_TEXTURE) return CIRCUIT_TEXTURE;
+    const size = 256;
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    const x = c.getContext('2d');
+    x.fillStyle = '#2a0f00';
+    x.fillRect(0, 0, size, size);
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    x.lineCap = 'square';
+    const trace = (w, color) => {
+        x.strokeStyle = color; x.lineWidth = w;
+        for (let i = 0; i < 26; i++) {
+            let px = Math.round(rnd() * 16) * 16, py = Math.round(rnd() * 16) * 16;
+            x.beginPath(); x.moveTo(px, py);
+            for (let k = 0; k < 4; k++) {
+                if (rnd() < 0.5) px += (rnd() < 0.5 ? -1 : 1) * 16 * (1 + Math.floor(rnd() * 4));
+                else py += (rnd() < 0.5 ? -1 : 1) * 16 * (1 + Math.floor(rnd() * 4));
+                x.lineTo(px, py);
+            }
+            x.stroke();
+            x.fillStyle = color; x.fillRect(px - 4, py - 4, 8, 8);
+        }
+    };
+    seed = 7; trace(7, 'rgba(255,140,20,0.35)');
+    seed = 7; trace(3, '#ffb347');
+    // Frame and a bright core square, like a chip
+    x.strokeStyle = '#ffcf80'; x.lineWidth = 6; x.strokeRect(6, 6, size - 12, size - 12);
+    x.strokeStyle = '#fff0c8'; x.lineWidth = 4; x.strokeRect(size / 2 - 34, size / 2 - 34, 68, 68);
+    x.fillStyle = 'rgba(255,220,150,0.9)'; x.fillRect(size / 2 - 14, size / 2 - 14, 28, 28);
+    CIRCUIT_TEXTURE = new THREE.CanvasTexture(c);
+    CIRCUIT_TEXTURE.colorSpace = THREE.SRGBColorSpace;
+    CIRCUIT_TEXTURE.anisotropy = 4;
+    return CIRCUIT_TEXTURE;
+}
+
 export class LightCycle {
     constructor(sceneManager, effects) {
         this.sceneManager = sceneManager;
@@ -40,7 +79,7 @@ export class LightCycle {
         this.trickState = 'cruise';  // cruise, curve, barrelRoll, loop
         this.trickTime = 0;
         this.trickDuration = 0;
-        this.nextTrickIn = 5 + Math.random() * 10; // 5-15s before first trick
+        this.nextTrickIn = 15 + Math.random() * 15; // calm: 15-30s before the first trick
         this.baseRotation = { x: 0, y: Math.PI, z: 0 };
         this.curveDirection = 1;
 
@@ -288,7 +327,7 @@ export class LightCycle {
         if (this.trail) this.trail.position.x = this.bike.position.x;
         if (this.verticalGlows) {
             this.verticalGlows.forEach((glow) => {
-                glow.position.x = this.bike.position.x;
+                glow.position.x = this.trailXAt(time, glow.position.z - this.vehiclePosition.z);
             });
         }
 
@@ -400,7 +439,7 @@ export class LightCycle {
 
         // Plane für horizontalen Trail am Boden (wie klassischer Tron Light Cycle Trail)
         // PlaneGeometry(width, depth) - width entlang X, depth entlang Y
-        const geometry = new THREE.PlaneGeometry(2, trailLength);
+        const geometry = new THREE.PlaneGeometry(2, trailLength, 1, 40);
 
         this.trailMaterial = new THREE.ShaderMaterial({
             uniforms: {
@@ -457,8 +496,7 @@ export class LightCycle {
 
         this.cubeGroup.add(this.trail);
 
-        // Zusätzlich: Vertikale Glow-Wand für mehr Präsenz
-        this.createVerticalGlow(trailLength, trailHeight);
+        // Vertical glow panels removed for the calm ocean look (they read as flickering bars)
 
         this.trailLength = trailLength;
         this.trailHeight = trailHeight;
@@ -540,6 +578,15 @@ export class LightCycle {
         // Create pushing block in front of bike
         this.createPushingBlock(blockData);
         this.reset();
+
+        // Explosion where the block appears: sparks, light pillar, shockwave across the grid
+        if (this.pushingBlock) this.effects.blockBurst?.(this.pushingBlock.position);
+
+        // The bike celebrates with a barrel roll
+        this.trickState = 'barrelRoll';
+        this.trickTime = 0;
+        this.trickDuration = 4;
+        this.curveDirection = Math.random() > 0.5 ? 1 : -1;
     }
 
     createPushingBlock(blockData) {
@@ -555,21 +602,24 @@ export class LightCycle {
 
         const group = new THREE.Group();
 
-        // Use SHARED geometry
-        const material = new THREE.MeshBasicMaterial({
-            color: BITCOIN_ORANGE,
-            transparent: true,
-            opacity: 0.9
-        });
-        const block = new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.block, material);
+        // Glowing circuit cube (key art): textured core, additive glow shell, bright edges
+        const coreMat = new THREE.MeshBasicMaterial({ map: circuitTexture(), color: new THREE.Color(0xffffff).multiplyScalar(1.6) });
+        const block = new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.block, coreMat);
         group.add(block);
-
-        // Outline
+        const shellMat = new THREE.MeshBasicMaterial({
+            color: BITCOIN_ORANGE, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false
+        });
+        const shell = new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.block, shellMat);
+        shell.scale.setScalar(1.25);
+        group.add(shell);
         const outline = new THREE.LineSegments(
             SHARED_MONUMENT_EDGES,
-            new THREE.LineBasicMaterial({ color: 0xffffff })
+            new THREE.LineBasicMaterial({ color: new THREE.Color(0xffd9a0).multiplyScalar(1.8) })
         );
         group.add(outline);
+        group.userData.core = coreMat;
+        group.userData.shell = shell;
+        group.userData.born = performance.now();
 
         // Position in front of bike (negative Z is forward direction)
         group.position.set(
@@ -700,18 +750,18 @@ export class LightCycle {
 
         switch (trick) {
             case 'curve':
-                this.trickDuration = 3; // 3s S-curve
+                this.trickDuration = 6; // slow S-curve
                 break;
             case 'barrelRoll':
-                this.trickDuration = 2; // 2s gentle roll
+                this.trickDuration = 4; // slow roll
                 break;
             case 'wiggle':
-                this.trickDuration = 2; // 2s wiggle
+                this.trickDuration = 4; // slow sway
                 break;
         }
 
-        // Next trick in 8-20s
-        this.nextTrickIn = 8 + Math.random() * 12;
+        // Next trick in 20-40s (calm ocean)
+        this.nextTrickIn = 20 + Math.random() * 20;
     }
 
     updateTrick(delta, time) {
@@ -735,7 +785,7 @@ export class LightCycle {
                 const curveX = Math.sin(t * Math.PI * 2) * 3 * this.curveDirection;
                 const banking = Math.cos(t * Math.PI * 2) * 0.15 * this.curveDirection;
 
-                this.bike.position.x = this.vehiclePosition.x + curveX;
+                this.bike.position.x = this.baseX + curveX;
                 this.bike.position.y = 1 + hover;
                 this.bike.rotation.x = 0;
                 this.bike.rotation.y = Math.PI;
@@ -746,7 +796,7 @@ export class LightCycle {
                 // Gentle 360° roll around Z axis
                 const rollAngle = t * Math.PI * 2 * this.curveDirection;
 
-                this.bike.position.x = this.vehiclePosition.x;
+                this.bike.position.x = this.baseX;
                 this.bike.position.y = 1 + hover + ease * 0.5; // Slight lift during roll
                 this.bike.rotation.x = 0;
                 this.bike.rotation.y = Math.PI;
@@ -755,10 +805,10 @@ export class LightCycle {
 
             case 'wiggle':
                 // Quick side-to-side wiggle
-                const wiggleX = Math.sin(t * Math.PI * 6) * 1.5 * ease;
-                const wiggleZ = Math.cos(t * Math.PI * 6) * 0.1;
+                const wiggleX = Math.sin(t * Math.PI * 4) * 1.5 * ease;
+                const wiggleZ = Math.cos(t * Math.PI * 4) * 0.1;
 
-                this.bike.position.x = this.vehiclePosition.x + wiggleX;
+                this.bike.position.x = this.baseX + wiggleX;
                 this.bike.position.y = 1 + hover;
                 this.bike.rotation.x = 0;
                 this.bike.rotation.y = Math.PI;
@@ -797,17 +847,24 @@ export class LightCycle {
             this.updateTrick(delta, time);
         }
 
+        // Carving path (base for cruise and tricks): two slow waves, never jerky
+        const cx = Math.sin(time * 0.23) * 3.2 + Math.sin(time * 0.57 + 1.3) * 0.9;
+        this.baseVX = (cx - (this.baseX ?? cx)) / Math.max(delta, 1e-3);
+        this.baseX = cx;
+        this.recordTrailX(this.bike ? this.bike.position.x : cx, time);
+
         // Bike schweben + trick position
         if (this.bike) {
             const hover = Math.sin(time * 2) * 0.15;
 
             if (this.trickState === 'cruise') {
-                // Gentle idle sway
-                this.bike.position.x = this.vehiclePosition.x + Math.sin(time * 0.3) * 0.5;
+                // Slow carving through the ocean: lean into the curves, yaw with the path
+                const vx = this.baseVX || 0;
+                this.bike.position.x = this.baseX;
                 this.bike.position.y = 1 + hover;
                 this.bike.rotation.x = 0;
-                this.bike.rotation.y = Math.PI;
-                this.bike.rotation.z = Math.sin(time * 0.3) * 0.02; // Tiny banking
+                this.bike.rotation.y = Math.PI - vx * 0.05;
+                this.bike.rotation.z = THREE.MathUtils.clamp(vx * 0.12, -0.35, 0.35);
             }
         }
 
@@ -822,14 +879,12 @@ export class LightCycle {
                 if (glow.material.uniforms) {
                     glow.material.uniforms.time.value = time + i * 0.5;
                 }
-                glow.position.x = this.bike.position.x;
+                glow.position.x = this.trailXAt(time, glow.position.z - this.vehiclePosition.z);
             });
         }
 
-        // Trail folgt Bike X-Position (falls Bike sich bewegt)
-        if (this.trail && this.bike) {
-            this.trail.position.x = this.bike.position.x;
-        }
+        // Trail bends along the path the bike actually took
+        this.bendTrail(time);
 
         // Particles
         for (let i = this.particles.length - 1; i >= 0; i--) {
@@ -844,6 +899,46 @@ export class LightCycle {
                 this.particles.splice(i, 1);
             }
         }
+    }
+
+    // History of the bike's x position, so the trail can follow the curve it rode
+    recordTrailX(x, time) {
+        this.trailHist = this.trailHist || [];
+        this.trailHist.push(time, x);
+        while (this.trailHist.length > 2 && time - this.trailHist[0] > 6) this.trailHist.splice(0, 2);
+    }
+
+    // x of the bike `dist` units behind it (the seabed drifts back at TRAIL_SPEED units per second)
+    trailXAt(time, dist) {
+        const h = this.trailHist;
+        if (!h || h.length < 2) return this.bike ? this.bike.position.x : 0;
+        const target = time - Math.max(0, dist) / 14;
+        for (let i = h.length - 2; i >= 0; i -= 2) {
+            if (h[i] <= target) {
+                const j = i + 2;
+                if (j >= h.length) return h[i + 1];
+                const f = (target - h[i]) / Math.max(1e-6, h[j] - h[i]);
+                return h[i + 1] + (h[j + 1] - h[i + 1]) * f;
+            }
+        }
+        return h[1];
+    }
+
+    bendTrail(time) {
+        if (!this.trail) return;
+        const geo = this.trail.geometry;
+        const pos = geo.attributes.position;
+        if (!this.trailBase) this.trailBase = Float32Array.from(pos.array);
+        // Plane rotated flat: local y maps to world -z. Distance behind the bike for each vertex row:
+        const centerZ = this.trail.position.z;
+        for (let i = 0; i < pos.count; i++) {
+            const ly = this.trailBase[i * 3 + 1];
+            const worldZ = centerZ - ly;
+            const dist = worldZ - this.vehiclePosition.z;
+            pos.array[i * 3] = this.trailBase[i * 3] + this.trailXAt(time, dist);
+        }
+        pos.needsUpdate = true;
+        this.trail.position.x = 0;
     }
 
     getStats() {

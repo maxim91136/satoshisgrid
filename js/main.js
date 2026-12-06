@@ -12,8 +12,7 @@ import { AudioManager } from './audio.js';
 import { HUD } from './hud.js';
 import { Effects } from './effects.js';
 import { ShareManager } from './share.js';
-import { Aurora } from './aurora.js';
-import { Stars } from './stars.js';
+import { Ocean } from './ocean.js';
 import { Logbook } from './logbook.js';
 import { TxTracker } from './tracker.js';
 import { initHome } from './home.js';
@@ -33,8 +32,7 @@ class SatoshisGrid {
         this.hud = null;
         this.effects = null;
         this.shareManager = null;
-        this.aurora = null;
-        this.stars = null;
+        this.ocean = null;
         this._rafId = null;
 
         this._onBeforeUnload = () => this.destroy();
@@ -365,13 +363,8 @@ class SatoshisGrid {
             // Initialize Grid
             this.grid = new Grid(this.sceneManager);
 
-            // Initialize Stars (background)
-            this.stars = new Stars(this.sceneManager);
-            this.stars.init();
-
-            // Initialize Aurora (horizon lights)
-            this.aurora = new Aurora(this.sceneManager);
-            this.aurora.init();
+            // Deep ocean around the grid: water, light shafts, plankton, kelp
+            this.ocean = new Ocean(this.sceneManager);
 
             // Initialize Light Cycle
             this.lightCycle = new LightCycle(this.sceneManager, this.effects);
@@ -445,8 +438,7 @@ class SatoshisGrid {
 
         // Update components
         this.grid.update(delta);
-        this.stars.update(delta);
-        this.aurora.update(delta);
+        this.ocean.update(delta);
         this.transactionManager.update(delta);
         this.lightCycle.update(delta);
         this.effects.update(delta);
@@ -513,15 +505,7 @@ class SatoshisGrid {
         }
         this.grid = null;
 
-        if (this.aurora && typeof this.aurora.dispose === 'function') {
-            this.aurora.dispose();
-        }
-        this.aurora = null;
-
-        if (this.stars && typeof this.stars.dispose === 'function') {
-            this.stars.dispose();
-        }
-        this.stars = null;
+        if (this.ocean) { this.ocean.dispose(); this.ocean = null; }
 
         // Audio
         if (this.audioManager && typeof this.audioManager.dispose === 'function') {

@@ -14,6 +14,7 @@ All notable changes to SatoshisGrid will be documented in this file.
 - **New Social Card** - Preview image for shared links
 
 ### Changed
+- **Deep Ocean** - The grid now lies on the floor of a calm, bioluminescent ocean: water that brightens toward the surface with slow caustics, light shafts, drifting plankton and glowing kelp. Payments swim as glowing fish, whales (10 BTC+) as orange whales made of light with swimming tail and fins. New blocks are glowing circuit cubes with a slow ring and rising bubbles. No screen flashes and no camera shake anymore; the camera drifts gently
 - **New Look** - Grid redrawn after the key art: thin glowing cyan lines on a near-black floor that flows toward you, brighter neon bloom, green-teal aurora, warm block reflection and an orange shockwave ring across the grid at every new block
 - **Start Page** - Ride, audio, radio and whale hours moved into a collapsible options section; the main actions come first
 - **Home Screen App** - Pull to refresh removed (live view updates itself); quiet new-version check remains

@@ -72,7 +72,7 @@ export class SceneManager {
         const pixelRatioCap = isSmallScreen ? 1.25 : 2;
         this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, pixelRatioCap));
         this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        this.renderer.toneMappingExposure = 0.75; // Dunkler, augenfreundlicher
+        this.renderer.toneMappingExposure = 0.85; // Dunkler, augenfreundlicher
 
         container.appendChild(this.renderer.domElement);
     }
@@ -114,9 +114,9 @@ export class SceneManager {
         // Bloom pass - gedimmt für Augenfreundlichkeit
         const bloomPass = new UnrealBloomPass(
             new THREE.Vector2(window.innerWidth, window.innerHeight),
-            0.8,   // strength: neon glow like the key art
-            0.45,  // radius
-            0.25   // threshold: lines glow, dark floor stays dark
+            0.75,  // strength: soft bioluminescent glow
+            0.6,   // radius: wide and soft
+            0.3    // threshold: only the glowing things bloom
         );
         this.composer.addPass(bloomPass);
         this.bloomPass = bloomPass;
@@ -163,24 +163,18 @@ export class SceneManager {
         this.composer.setSize(width, height);
     }
 
-    // Camera shake effect
-    shake(intensity = 0.5) {
-        this.cameraShakeIntensity = intensity;
-    }
+    // Calm ocean: no camera shake. Instead the camera floats gently, like drifting in the current.
+    shake() {}
 
     updateCameraShake() {
-        if (this.cameraShakeIntensity > 0.01) {
-            const shakeX = (Math.random() - 0.5) * this.cameraShakeIntensity;
-            const shakeY = (Math.random() - 0.5) * this.cameraShakeIntensity;
-
-            this.camera.position.x = this.cameraBasePosition.x + shakeX;
-            this.camera.position.y = this.cameraBasePosition.y + shakeY;
-
-            this.cameraShakeIntensity *= this.cameraShakeDecay;
-        } else {
-            this.camera.position.x = this.cameraBasePosition.x;
-            this.camera.position.y = this.cameraBasePosition.y;
+        if (this.reducedMotion === undefined) {
+            this.reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
         }
+        if (this.reducedMotion) return;
+        const t = this.clock.elapsedTime;
+        this.camera.position.x = this.cameraBasePosition.x + Math.sin(t * 0.07) * 2.2;
+        this.camera.position.y = this.cameraBasePosition.y + Math.sin(t * 0.11) * 1.0;
+        this.camera.lookAt(this.cameraLookAt);
     }
 
     // Render with post-processing

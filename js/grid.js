@@ -12,8 +12,6 @@ export class Grid {
         this.reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
         this.createLineGrid();
-        this.createCenterHighway();
-        this.createHorizonGlow();
 
         this.sceneManager.add(this.gridGroup);
     }
@@ -26,9 +24,9 @@ export class Grid {
             uniforms: {
                 uScroll: { value: 0 },
                 uCell: { value: 10.0 },
-                uLine: { value: new THREE.Color(0x00ffff) },
-                uFloor: { value: new THREE.Color(0x000a0d) },
-                uHorizon: { value: new THREE.Color(0x00b3b3) },
+                uLine: { value: new THREE.Color(0x00e6d2) },
+                uFloor: { value: new THREE.Color(0x010b10) },
+                uHorizon: { value: new THREE.Color(0x04222c) }, // ocean fog (js/ocean.js)
                 uWarm: { value: new THREE.Color(0xf7931a) }
             },
             vertexShader: `
@@ -49,18 +47,19 @@ export class Grid {
                 varying vec3 vWorld;
                 void main() {
                     vec2 coord = vec2(vWorld.x, vWorld.z + uScroll) / uCell;
-                    vec2 g = abs(fract(coord - 0.5) - 0.5) / fwidth(coord);
+                    vec2 fw = fwidth(coord);
+                    vec2 g = abs(fract(coord - 0.5) - 0.5) / (fw * 1.4);
                     float line = 1.0 - min(min(g.x, g.y), 1.0);
+                    // Anti-flicker: where lines get thinner than a pixel, fade them out instead of shimmering
+                    line *= 1.0 - smoothstep(0.12, 0.45, max(fw.x, fw.y));
                     float dist = max(0.0, -vWorld.z + 30.0);
-                    float fade = exp(-dist * 0.006);
-                    // Lines get thinner/denser with distance: blend them into a soft glow so the horizon does not flicker
-                    float far = smoothstep(150.0, 520.0, dist);
-                    vec3 col = uFloor;
-                    col += uLine * line * 1.25 * fade * (1.0 - far * 0.9);
-                    col += uHorizon * far * far * 0.12;
-                    // Warm reflection of the block on the floor, straight ahead
-                    float warm = exp(-abs(vWorld.x) * 0.06) * smoothstep(20.0, 140.0, dist) * (1.0 - far);
-                    col += uWarm * warm * 0.06;
+                    vec3 col = uFloor + uLine * line * 0.75;
+                    // Warm glow of the block on the seabed, straight ahead
+                    float warm = exp(-abs(vWorld.x) * 0.05) * smoothstep(10.0, 80.0, dist) * exp(-dist * 0.01);
+                    col += uWarm * warm * 0.08;
+                    // Deep-water fog: the floor dissolves into the ocean
+                    float fog = 1.0 - exp(-pow(dist * 0.0055, 2.0) * 3.0);
+                    col = mix(col, uHorizon, clamp(fog, 0.0, 1.0));
                     gl_FragColor = vec4(col, 1.0);
                 }
             `,
@@ -74,47 +73,11 @@ export class Grid {
         this.gridGroup.add(floor);
     }
 
-    // Subtle center lane (the ride line); the floor grid itself carries the look
-    createCenterHighway() {
-        const geometry = new THREE.PlaneGeometry(0.6, 550);
-        const material = new THREE.MeshBasicMaterial({
-            color: 0x00ffff, transparent: true, opacity: 0.18, depthWrite: false, fog: false
-        });
-        const lane = new THREE.Mesh(geometry, material);
-        lane.rotation.x = -Math.PI / 2;
-        lane.position.set(0, 0.02, -175);
-        lane.renderOrder = -1;
-        this.gridGroup.add(lane);
-    }
-
-    createHorizonGlow() {
-        // Bright horizon line where the grid meets the sky
-        const geometry = new THREE.PlaneGeometry(2000, 6);
-        const material = new THREE.ShaderMaterial({
-            uniforms: { color: { value: new THREE.Color(0x00ffff) } },
-            vertexShader: `
-                varying vec2 vUv;
-                void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
-            `,
-            fragmentShader: `
-                uniform vec3 color;
-                varying vec2 vUv;
-                void main() {
-                    float a = pow(1.0 - abs(vUv.y - 0.5) * 2.0, 3.0);
-                    gl_FragColor = vec4(color, a * 0.35);
-                }
-            `,
-            transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
-        });
-        const glow = new THREE.Mesh(geometry, material);
-        glow.position.set(0, 2, -900);
-        this.gridGroup.add(glow);
-    }
-
     update(delta) {
         // The floor flows slowly toward the viewer (a sense of riding); paused for reduced motion
+        // The seabed drifts very slowly toward the viewer: calm, no shimmer
         if (!this.floorMaterial || this.reducedMotion) return;
-        this.floorMaterial.uniforms.uScroll.value = (this.floorMaterial.uniforms.uScroll.value + delta * 12) % 1000;
+        this.floorMaterial.uniforms.uScroll.value = (this.floorMaterial.uniforms.uScroll.value - delta * 2.5) % 1000;
     }
 
     setScrollSpeed(speed) {

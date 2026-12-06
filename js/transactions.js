@@ -1,10 +1,12 @@
 /**
  * SATOSHIS GRID - Transaction Visualization
- * Light Cycles (small TX), Armored Transports (medium), Recognizers (whales)
+ * Glowing fish (small and medium payments) and light whales (10 BTC and more) in the deep-ocean grid
  */
 
 import * as THREE from 'three';
-import { THRESHOLDS, txType, txSpeed, yPositionForType } from './logic.js';
+import { THRESHOLDS, txType, txSpeed, yPositionForType, whaleTier } from './logic.js';
+import { createWhale } from './whale.js';
+import { createFish } from './fish.js';
 
 // Colors
 const COLORS = {
@@ -12,37 +14,6 @@ const COLORS = {
     ORANGE: 0xf7931a,
     RED: 0xff0000,
     WHITE: 0xffffff
-};
-
-// SHARED GEOMETRIES - Prevents memory leak!
-// These are created once and reused by all transactions
-const SHARED_GEOMETRIES = {
-    // Light Cycle
-    lightCycleBody: new THREE.BoxGeometry(0.3, 0.3, 3),
-    lightCycleGlow: new THREE.BoxGeometry(0.5, 0.5, 4),
-    lightCycleTrail: new THREE.PlaneGeometry(0.2, 8),
-    lightCycleHitbox: new THREE.BoxGeometry(3, 3, 8), // Larger invisible hitbox
-
-    // Armored Transport
-    transportBody: new THREE.BoxGeometry(1.5, 0.8, 4),
-    transportPanel: new THREE.BoxGeometry(0.1, 1, 3),
-    transportGlow: new THREE.BoxGeometry(2, 1.2, 5),
-    transportTrail: new THREE.PlaneGeometry(0.5, 10),
-    transportHitbox: new THREE.BoxGeometry(4, 3, 8), // Larger invisible hitbox
-
-    // Recognizer
-    recognizerArm: new THREE.BoxGeometry(2, 1, 8),
-    recognizerArmLarge: new THREE.BoxGeometry(3, 1.5, 12),
-    recognizerBar: new THREE.BoxGeometry(10, 1, 2),
-    recognizerBarLarge: new THREE.BoxGeometry(15, 1.5, 3),
-    recognizerCore: new THREE.SphereGeometry(1, 16, 16),
-    recognizerCoreLarge: new THREE.SphereGeometry(1.5, 16, 16),
-    recognizerGlow: new THREE.BoxGeometry(12, 3, 10),
-    recognizerGlowLarge: new THREE.BoxGeometry(18, 4.5, 15),
-    recognizerShadow: new THREE.PlaneGeometry(12, 10),
-    recognizerShadowLarge: new THREE.PlaneGeometry(18, 15),
-    recognizerHitbox: new THREE.BoxGeometry(14, 5, 12), // Larger invisible hitbox
-    recognizerHitboxLarge: new THREE.BoxGeometry(20, 6, 16) // Larger invisible hitbox
 };
 
 // Invisible material for hitboxes
@@ -56,7 +27,7 @@ class Transaction {
         this.sceneManager = sceneManager;
         this.mesh = null;
         this.trail = null;
-        this.speed = this.calculateSpeed();
+        this.speed = this.calculateSpeed() * 0.35; // calm ocean: everything swims slowly
         this.active = true;
         this.type = this.determineType();
 
@@ -91,16 +62,21 @@ class Transaction {
         // Position at horizon
         const xOffset = (Math.random() - 0.5) * 80;
         this.mesh.position.set(xOffset, this.getYPosition(), -150);
+        if (this.whale) this.mesh.position.x = -this.swimDir * (12 + Math.random() * 18);
+        if (this.fish) {
+            this.mesh.position.y = 1.5 + Math.random() * 14;
+            this.baseY = this.mesh.position.y;
+            this.wave = Math.random() * 6;
+        }
         this.mesh.userData.txData = this.data;
 
         // Your own tracked transaction: Bitcoin orange and larger, so it stands out in the stream
         if (this.data.tracked) {
             this.mesh.traverse((obj) => {
-                if (obj.material && obj.material !== HITBOX_MATERIAL && obj.material.color) {
-                    obj.material.color.setHex(COLORS.ORANGE);
-                }
+                if (obj.material?.uniforms?.uColor) obj.material.uniforms.uColor.value.setHex(COLORS.ORANGE);
+                else if (obj.material && obj.material !== HITBOX_MATERIAL && obj.material.color) obj.material.color.setHex(COLORS.ORANGE);
             });
-            this.mesh.scale.setScalar(1.8);
+            this.mesh.scale.multiplyScalar(1.8);
             this.mesh.position.x = 0;
         }
 
@@ -111,186 +87,27 @@ class Transaction {
         return yPositionForType(this.type);
     }
 
+    // Ordinary transactions are glowing fish (js/fish.js); medium ones are bigger and violet or green
     createLightCycle() {
-        // Sleek, thin light trail - like a motorcycle
-        const group = new THREE.Group();
-
-        // Invisible hitbox for easier clicking
-        const hitbox = new THREE.Mesh(SHARED_GEOMETRIES.lightCycleHitbox, HITBOX_MATERIAL);
-        group.add(hitbox);
-
-        // Main body - SHARED geometry
-        const bodyMaterial = new THREE.MeshBasicMaterial({
-            color: COLORS.CYAN,
-            transparent: true,
-            opacity: 0.6
-        });
-        const body = new THREE.Mesh(SHARED_GEOMETRIES.lightCycleBody, bodyMaterial);
-        group.add(body);
-
-        // Glow effect - SHARED geometry
-        const glowMaterial = new THREE.MeshBasicMaterial({
-            color: COLORS.CYAN,
-            transparent: true,
-            opacity: 0.3
-        });
-        const glow = new THREE.Mesh(SHARED_GEOMETRIES.lightCycleGlow, glowMaterial);
-        group.add(glow);
-
-        // Trail - SHARED geometry
-        this.createTrail(group, COLORS.CYAN, 'lightCycle');
-
-        this.mesh = group;
+        this.fish = createFish('small');
+        this.mesh = this.fish.group;
     }
 
     createArmoredTransport() {
-        // Wider, more substantial vehicle
-        const group = new THREE.Group();
-
-        // Invisible hitbox for easier clicking
-        const hitbox = new THREE.Mesh(SHARED_GEOMETRIES.transportHitbox, HITBOX_MATERIAL);
-        group.add(hitbox);
-
-        // Main body - SHARED geometry
-        const bodyMaterial = new THREE.MeshBasicMaterial({
-            color: COLORS.CYAN,
-            transparent: true,
-            opacity: 0.6
-        });
-        const body = new THREE.Mesh(SHARED_GEOMETRIES.transportBody, bodyMaterial);
-        group.add(body);
-
-        // Side panels - SHARED geometry
-        const panelMaterial = new THREE.MeshBasicMaterial({
-            color: COLORS.WHITE,
-            transparent: true,
-            opacity: 0.5
-        });
-
-        const leftPanel = new THREE.Mesh(SHARED_GEOMETRIES.transportPanel, panelMaterial);
-        leftPanel.position.set(-0.8, 0, 0);
-        group.add(leftPanel);
-
-        const rightPanel = new THREE.Mesh(SHARED_GEOMETRIES.transportPanel, panelMaterial.clone());
-        rightPanel.position.set(0.8, 0, 0);
-        group.add(rightPanel);
-
-        // Glow - SHARED geometry
-        const glowMaterial = new THREE.MeshBasicMaterial({
-            color: COLORS.CYAN,
-            transparent: true,
-            opacity: 0.2
-        });
-        const glow = new THREE.Mesh(SHARED_GEOMETRIES.transportGlow, glowMaterial);
-        group.add(glow);
-
-        // Trail - SHARED geometry
-        this.createTrail(group, COLORS.CYAN, 'transport');
-
-        this.mesh = group;
+        this.fish = createFish('medium');
+        this.mesh = this.fish.group;
     }
 
     createRecognizer(isLarge) {
-        // U-shaped flying machine hovering over the grid
-        const group = new THREE.Group();
-        const scale = isLarge ? 1.5 : 1;
-        const color = COLORS.ORANGE;
-
-        // Invisible hitbox for easier clicking
-        const hitboxGeo = isLarge ? SHARED_GEOMETRIES.recognizerHitboxLarge : SHARED_GEOMETRIES.recognizerHitbox;
-        const hitbox = new THREE.Mesh(hitboxGeo, HITBOX_MATERIAL);
-        group.add(hitbox);
-
-        // Select appropriate shared geometries
-        const armGeo = isLarge ? SHARED_GEOMETRIES.recognizerArmLarge : SHARED_GEOMETRIES.recognizerArm;
-        const barGeo = isLarge ? SHARED_GEOMETRIES.recognizerBarLarge : SHARED_GEOMETRIES.recognizerBar;
-        const coreGeo = isLarge ? SHARED_GEOMETRIES.recognizerCoreLarge : SHARED_GEOMETRIES.recognizerCore;
-        const glowGeo = isLarge ? SHARED_GEOMETRIES.recognizerGlowLarge : SHARED_GEOMETRIES.recognizerGlow;
-        const shadowGeo = isLarge ? SHARED_GEOMETRIES.recognizerShadowLarge : SHARED_GEOMETRIES.recognizerShadow;
-
-        // Main U-shape body - SHARED geometry
-        const armMaterial = new THREE.MeshBasicMaterial({
-            color: color,
-            transparent: true,
-            opacity: 0.6
-        });
-
-        const leftArm = new THREE.Mesh(armGeo, armMaterial);
-        leftArm.position.set(-4 * scale, 0, 0);
-        group.add(leftArm);
-
-        const rightArm = new THREE.Mesh(armGeo, armMaterial.clone());
-        rightArm.position.set(4 * scale, 0, 0);
-        group.add(rightArm);
-
-        // Connecting bar - SHARED geometry
-        const bar = new THREE.Mesh(barGeo, armMaterial.clone());
-        bar.position.set(0, 0, 3 * scale);
-        group.add(bar);
-
-        // Central core - SHARED geometry
-        const coreMaterial = new THREE.MeshBasicMaterial({
-            color: isLarge ? COLORS.RED : color
-        });
-        const core = new THREE.Mesh(coreGeo, coreMaterial);
-        core.position.set(0, -0.5 * scale, 2 * scale);
-        group.add(core);
-
-        // Glow effect - SHARED geometry
-        const glowMaterial = new THREE.MeshBasicMaterial({
-            color: color,
-            transparent: true,
-            opacity: 0.15
-        });
-        const glow = new THREE.Mesh(glowGeo, glowMaterial);
-        group.add(glow);
-
-        // Shadow on grid - SHARED geometry
-        const shadowMaterial = new THREE.MeshBasicMaterial({
-            color: 0x000000,
-            transparent: true,
-            opacity: 0.5,
-            side: THREE.DoubleSide
-        });
-        const shadow = new THREE.Mesh(shadowGeo, shadowMaterial);
-        shadow.rotation.x = -Math.PI / 2;
-        shadow.position.y = -this.getYPosition() + 0.1;
-        group.add(shadow);
-
+        // Whales swim through the grid as glowing orange whales made of light (js/whale.js)
+        const tier = whaleTier(this.data.value) ?? (isLarge ? 1 : 0);
+        this.whale = createWhale(tier);
+        const group = this.whale.group;
+        // Swim diagonally across the grid so the side profile shows
+        this.swimDir = Math.random() < 0.5 ? -1 : 1;
+        group.rotation.y = 0.55 * this.swimDir;
         this.mesh = group;
-        this.speed = this.speed * 0.85; // Recognizers slightly slower but reach camera
-    }
-
-    createTrail(group, color, type) {
-        // Use shared geometry based on type
-        let trailGeo;
-        let trailZ;
-        switch (type) {
-            case 'lightCycle':
-                trailGeo = SHARED_GEOMETRIES.lightCycleTrail;
-                trailZ = 8 / 2 + 1; // length/2 + 1
-                break;
-            case 'transport':
-                trailGeo = SHARED_GEOMETRIES.transportTrail;
-                trailZ = 10 / 2 + 1;
-                break;
-            default:
-                trailGeo = SHARED_GEOMETRIES.lightCycleTrail;
-                trailZ = 8 / 2 + 1;
-        }
-
-        const trailMaterial = new THREE.MeshBasicMaterial({
-            color: color,
-            transparent: true,
-            opacity: 0.4,
-            side: THREE.DoubleSide
-        });
-        const trail = new THREE.Mesh(trailGeo, trailMaterial);
-        trail.rotation.x = -Math.PI / 2;
-        trail.position.y = -0.2;
-        trail.position.z = trailZ;
-        group.add(trail);
-        this.trail = trail;
+        this.speed = this.speed * 0.6; // majestic: whales glide slower than the fish
     }
 
     update(delta) {
@@ -299,9 +116,21 @@ class Transaction {
         // Move toward camera
         this.mesh.position.z += this.speed * delta;
 
-        // Subtle hover motion for recognizers
-        if (this.type.includes('recognizer')) {
-            this.mesh.position.y = this.getYPosition() + Math.sin(Date.now() * 0.002) * 0.5;
+        // Fish: gentle wavy path
+        if (this.fish) {
+            const t = performance.now() * 0.001;
+            this.mesh.position.y = this.baseY + Math.sin(t * 0.9 + this.wave) * 0.8;
+            this.mesh.position.x += Math.cos(t * 0.6 + this.wave) * delta * 1.2;
+            this.mesh.rotation.y = Math.cos(t * 0.6 + this.wave) * 0.12;
+            this.fish.update(t);
+        }
+
+        // Whales: swim diagonally, rise and fall gently, animate tail and fins
+        if (this.whale) {
+            const t = performance.now() * 0.001;
+            this.mesh.position.x += this.swimDir * this.speed * delta * 0.6;
+            this.mesh.position.y = this.getYPosition() + Math.sin(t * 0.8) * 1.2;
+            this.whale.update(t);
         }
 
         // Deactivate when past camera

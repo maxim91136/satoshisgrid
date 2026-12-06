@@ -7,22 +7,22 @@ const CARDS = [
     {
         img: 'img/guide/mempool.webp',
         en: ['What is the mempool?', 'Every Bitcoin payment first lands in a waiting room, the mempool. Miners pick from it what goes into the next block. Each glowing trail in the grid is one of these waiting payments.'],
-        de: ['Was ist der Mempool?', 'Jede Bitcoin-Zahlung landet zuerst in einem Warteraum, dem Mempool. Miner wählen daraus aus, was in den nächsten Block kommt. Jede Lichtspur im Grid ist eine dieser wartenden Zahlungen.']
+        de: ['Was ist der Mempool?', 'Jede Bitcoin-Zahlung landet zuerst in einem Warteraum, dem Mempool. Miner wählen daraus aus, was in den nächsten Block kommt. Jeder leuchtende Fisch im Grid ist eine dieser Zahlungen.']
     },
     {
         img: 'img/guide/block.webp',
-        en: ['What happens at a new block?', 'About every 10 minutes a miner seals a new block: a batch of payments is written into the blockchain for good. In the grid you see it as a flash and an orange cube.'],
-        de: ['Was passiert bei einem neuen Block?', 'Etwa alle 10 Minuten versiegelt ein Miner einen neuen Block: Ein Stapel Zahlungen wird dauerhaft in die Blockchain geschrieben. Im Grid siehst du das als Lichtblitz und orangen Würfel.']
+        en: ['What happens at a new block?', 'About every 10 minutes a miner seals a new block: a batch of payments is written into the blockchain for good. In the grid an orange circuit cube appears and glowing bubbles rise from it.'],
+        de: ['Was passiert bei einem neuen Block?', 'Etwa alle 10 Minuten versiegelt ein Miner einen neuen Block: Ein Stapel Zahlungen wird dauerhaft in die Blockchain geschrieben. Im Grid erscheint ein oranger Schaltkreis-Würfel, und leuchtende Blasen steigen auf.']
     },
     {
         img: 'img/guide/whale.webp',
-        en: ['What is a whale?', 'A whale is a single payment of 10 BTC or more. From 50 BTC it is a mega whale, from 500 BTC a leviathan. Big payments get big vehicles and a horn.'],
-        de: ['Was ist ein Wal?', 'Ein Wal ist eine einzelne Zahlung ab 10 BTC. Ab 50 BTC heißt sie Mega-Wal, ab 500 BTC Leviathan. Große Zahlungen bekommen große Fahrzeuge und ein Horn.']
+        en: ['What is a whale?', 'A whale is a single payment of 10 BTC or more. From 50 BTC it is a mega whale, from 500 BTC a leviathan. Big payments swim through the grid as whales made of light.'],
+        de: ['Was ist ein Wal?', 'Ein Wal ist eine einzelne Zahlung ab 10 BTC. Ab 50 BTC heißt sie Mega-Wal, ab 500 BTC Leviathan. Große Zahlungen schwimmen als Wale aus Licht durchs Grid.']
     },
     {
         img: 'img/guide/track.webp',
-        en: ['Follow your own payment', 'Sent Bitcoin? Paste the transaction ID (TXID) on the start page or press T in the grid. Your payment rides in orange until it is in a block. Only the TXID goes to mempool.space.'],
-        de: ['Deine eigene Zahlung verfolgen', 'Bitcoin gesendet? Füge die Transaktions-ID (TXID) auf der Startseite ein oder drück T im Grid. Deine Zahlung fährt orange, bis sie in einem Block steht. Nur die TXID geht an mempool.space.']
+        en: ['Follow your own payment', 'Sent Bitcoin? Paste the transaction ID (TXID) on the start page or press T in the grid. Your payment swims in orange until it is in a block. Only the TXID goes to mempool.space.'],
+        de: ['Deine eigene Zahlung verfolgen', 'Bitcoin gesendet? Füge die Transaktions-ID (TXID) auf der Startseite ein oder drück T im Grid. Deine Zahlung schwimmt orange, bis sie in einem Block steht. Nur die TXID geht an mempool.space.']
     },
     {
         img: 'img/guide/halving.webp',
