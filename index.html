@@ -86,32 +86,13 @@
                 <h1 class="logo-text">SATOSHIS GRID</h1>
                 <span class="beta-badge">BETA</span>
             </div>
-            <p class="splash-tagline">VISUALIZING TRUTH</p>
-            <div id="home-live" class="home-live offline" aria-label="Live network data">
-                <div class="home-live-item"><span class="home-live-label">BLOCK</span><span id="home-block" class="home-live-value">---</span></div>
-                <div class="home-live-item"><span class="home-live-label">BTC/USD</span><span id="home-price" class="home-live-value">---</span></div>
-                <div class="home-live-item"><span class="home-live-label">FEE</span><span id="home-fee" class="home-live-value">---</span></div>
-                <div class="home-live-item"><span class="home-live-label">MEMPOOL</span><span id="home-mempool" class="home-live-value">---</span></div>
-            </div>
-            <div class="splash-intro">
-                <div lang="en">
-                    <p class="intro-lead">Watch Bitcoin at work, live.</p>
-                    <p>Every new payment swims through a glowing deep-sea grid as a fish of light, the big ones glide by as whales. About every ten minutes a new block takes shape.</p>
-                    <p class="intro-note">No expertise needed. The <span class="tip" title="Mempool: the waiting room of transactions not yet written into a block">mempool</span> is the waiting room for payments that are not in a block yet.</p>
-                </div>
-                <div lang="de">
-                    <p class="intro-lead">Bitcoin bei der Arbeit zusehen, live.</p>
-                    <p>Jede neue Zahlung schwimmt als leuchtender Fisch durch ein Tiefsee-Grid, die großen ziehen als Wale vorbei. Etwa alle zehn Minuten entsteht ein neuer Block.</p>
-                    <p class="intro-note">Ganz ohne Vorwissen. Der <span class="tip" title="Mempool: der Warteraum für Überweisungen, die noch in keinem Block stehen">Mempool</span> ist der Warteraum für Zahlungen, die noch in keinem Block stehen.</p>
-                </div>
-            </div>
+            <p class="splash-tagline">Bitcoin live as a deep-sea world.</p>
             <noscript>
                 <p class="splash-noscript" lang="en">SatoshisGrid is a live 3D visualization of the Bitcoin network. It needs JavaScript and WebGL; the live data (block height, price, mempool, fees) is loaded by script. Please enable JavaScript to enter the grid.</p>
                 <p class="splash-noscript" lang="de">SatoshisGrid ist eine 3D-Live-Darstellung des Bitcoin-Netzwerks. Sie braucht JavaScript und WebGL; die Live-Daten (Blockhöhe, Preis, Mempool, Gebühren) werden per Skript nachgeladen. Bitte JavaScript aktivieren, um das Grid zu betreten.</p>
             </noscript>
-            <a href="#guide" class="home-guide-link" data-open-guide><svg class="ico"><use href="#i-compass"/></svg>NEW HERE? 5 THINGS IN 1 MINUTE</a>
             <button id="enter-btn" class="enter-button">
-                <span class="btn-text">ENTER THE GRID</span>
+                <span class="btn-text">DIVE IN</span>
                 <span class="btn-icon"><svg class="ico"><use href="#i-play"/></svg></span>
             </button>
             <div class="ride-selector">
@@ -124,24 +105,24 @@
                     <span class="ride-label">WILD</span>
                 </button>
             </div>
-            <p class="ride-hint">CHILLED: slow and calm, in Bitcoin's 10-minute rhythm · WILD: faster</p>
-            <form id="home-track-form" class="home-track" autocomplete="off">
-                <label for="home-track-input" class="home-track-label"><svg class="ico"><use href="#i-target"/></svg>FOLLOW YOUR TRANSACTION</label>
+            <div id="home-welcome" class="home-welcome hidden"><span id="home-welcome-text"></span></div>
+            <nav class="splash-links" aria-label="More">
+                <a href="#guide" data-open-guide><svg class="ico"><use href="#i-compass"/></svg><span>New here?</span></a>
+                <button type="button" data-splash-panel="track" aria-expanded="false"><svg class="ico"><use href="#i-target"/></svg><span>Follow a payment</span></button>
+                <button type="button" data-splash-panel="options" aria-expanded="false"><svg class="ico"><use href="#i-sliders"/></svg><span>Options</span></button>
+            </nav>
+            <div id="splash-panel-track" class="splash-panel hidden">
+                <form id="home-track-form" class="home-track" autocomplete="off">
+                    <label for="home-track-input" class="sr-only">Paste TXID or mempool.space link</label>
                 <div class="home-track-row">
                     <input type="text" id="home-track-input" class="home-track-input" placeholder="Paste TXID or mempool.space link" spellcheck="false" inputmode="text">
                     <button type="submit" class="home-track-btn">TRACK</button>
                 </div>
                 <p id="home-track-error" class="home-track-error hidden" role="alert"></p>
-                <p class="home-track-hint">Sent Bitcoin? Watch your own payment swim through the grid until it lands in a block.</p>
-            </form>
-            <div id="home-welcome" class="home-welcome hidden"><span id="home-welcome-text"></span></div>
-            <div id="home-events" class="home-events hidden">
-                <div class="home-events-title"><svg class="ico"><use href="#i-clock"/></svg>UPCOMING ON THE NETWORK</div>
-                <ul id="home-events-list" class="home-events-list"></ul>
+                <p class="home-track-hint">Your payment swims in orange until it is in a block.</p>
+                </form>
             </div>
-            <details class="splash-options">
-                <summary class="splash-options-summary"><svg class="ico"><use href="#i-sliders"/></svg>OPTIONS · AUDIO · RADIO · WHALE HOURS</summary>
-                <div class="splash-options-body">
+            <div id="splash-panel-options" class="splash-panel hidden">
                 <div class="audio-options">
                     <label class="audio-option">
                         <input type="checkbox" id="music-enabled" checked>
@@ -182,10 +163,7 @@
                     </div>
                     <div class="whale-hours-low"><svg class="ico"><use href="#i-moon"/></svg>Low-fee window: 00:00-06:00</div>
                 </div>
-                </div>
-            </details>
-            <p class="splash-hint">Click to enable audio experience</p>
-            <p class="splash-warning">Calm motion, no flashing lights. Bright glow when whales pass.</p>
+            </div>
             <p class="splash-dedication">for Flynn</p>
             <div class="series-footer">
                 <p class="series-footer-label">PART OF A SERIES ON NETWORK DECENTRALIZATION</p>
@@ -431,6 +409,10 @@
             <a href="https://mempool.space" target="_blank" rel="noopener" class="menu-item"><svg class="ico"><use href="#i-wave"/></svg><span>mempool.space</span><svg class="ico ico-ext"><use href="#i-external"/></svg></a>
             <div class="menu-item menu-lang"><svg class="ico"><use href="#i-compass"/></svg><span>Language</span><span class="lang-switch lang-switch-inline" role="group" aria-label="Language / Sprache"><button type="button" data-set-lang="de">DE</button><button type="button" data-set-lang="en">EN</button></span></div>
             <a href="https://github.com/maxim91136/satoshisgrid" target="_blank" rel="noopener" class="menu-item"><svg class="ico"><use href="#i-github"/></svg><span>Source on GitHub</span><svg class="ico ico-ext"><use href="#i-external"/></svg></a>
+        </div>
+        <div id="home-events" class="menu-events hidden">
+            <p class="menu-about-title">Upcoming on the network</p>
+            <ul id="home-events-list" class="home-events-list"></ul>
         </div>
         <div class="menu-about">
             <p class="menu-about-title">What you see</p>

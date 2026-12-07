@@ -2,6 +2,13 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.3.0] - 2026-12-07 - Quiet Start
+
+### Changed
+- **Start page** - Reduced to logo, one sentence, the DIVE IN button and the ride choice, with three quiet links: New here?, Follow a payment, Options (the last two open in place). The key art shows through more
+- **Moved** - Upcoming events into the menu; live numbers only in the grid's HUD; the long intro, hints and notes are gone (the guide explains)
+- **Series links** - Compact chips on phones
+
 ## [2.2.1] - 2026-12-07 - Typography
 
 ### Changed

@@ -5,7 +5,7 @@
  */
 
 import { parseTxInput, buildEvents, formatCountdown, sanitizeLog, streakDays, unlockedAchievements, ACHIEVEMENTS } from './logic.js';
-import { getTipHeight, getDifficulty, getFees, getMempoolCount, getPriceUsd } from './mempool-api.js';
+import { getTipHeight, getDifficulty } from './mempool-api.js';
 import { TRACK_SESSION_KEY } from './tracker.js';
 import { getLang } from './i18n.js';
 
@@ -20,20 +20,9 @@ function setText(id, text) {
     if (el) el.textContent = text;
 }
 
+// Upcoming events for the menu (block height + difficulty); the start page itself stays quiet
 async function refreshLive() {
-    const [height, fees, count, price, difficulty] = await Promise.all([
-        getTipHeight(), getFees(), getMempoolCount(), getPriceUsd(), getDifficulty()
-    ]);
-    const strip = $('home-live');
-    if (height === null && fees === null && price === null) {
-        strip?.classList.add('offline');
-        return;
-    }
-    strip?.classList.remove('offline');
-    if (height !== null) setText('home-block', height.toLocaleString(LOCALE()));
-    if (price !== null) setText('home-price', '$' + Math.round(price).toLocaleString(LOCALE()));
-    if (fees && Number.isFinite(fees.fastestFee)) setText('home-fee', `${fees.fastestFee} sat/vB`);
-    if (count !== null) setText('home-mempool', `${count.toLocaleString(LOCALE())} TX`);
+    const [height, difficulty] = await Promise.all([getTipHeight(), getDifficulty()]);
     if (height !== null) renderEvents(buildEvents({ height, difficulty, now: Date.now() }));
 }
 
@@ -73,8 +62,8 @@ function renderWelcome() {
     const streak = streakDays(log.days);
     const whales = log.whales[0] + log.whales[1] + log.whales[2];
     setText('home-welcome-text',
-        `Welcome back. ${log.blocks} blocks and ${whales} whales seen · ${unlocked}/${ACHIEVEMENTS.length} achievements` +
-        (streak > 1 ? ` · ${streak}-day streak` : ''));
+        `Welcome back · ${log.blocks} blocks · ${whales} whales · ${unlocked}/${ACHIEVEMENTS.length} achievements` +
+        (streak > 1 ? ` · ${streak} days in a row` : ''));
     $('home-welcome')?.classList.remove('hidden');
 }
 
@@ -103,15 +92,30 @@ function setupTrackForm(onEnter) {
     });
 }
 
+// Start page: "Follow a payment" and "Options" open below the links, one at a time
+function setupSplashPanels() {
+    const buttons = document.querySelectorAll('[data-splash-panel]');
+    buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const id = btn.dataset.splashPanel;
+            buttons.forEach((b) => {
+                const panel = $(`splash-panel-${b.dataset.splashPanel}`);
+                const open = b === btn && panel?.classList.contains('hidden');
+                panel?.classList.toggle('hidden', !open);
+                b.setAttribute('aria-expanded', String(open));
+                b.classList.toggle('active', open);
+                if (open && id === 'track') setTimeout(() => $('home-track-input')?.focus({ preventScroll: true }), 0);
+            });
+        });
+    });
+    // Opened with a TXID in the address: show the field right away
+    if (parseTxInput(location.hash)) document.querySelector('[data-splash-panel="track"]')?.click();
+}
+
 export function initHome({ onEnter }) {
+    setupSplashPanels();
     setupTrackForm(onEnter);
     renderWelcome();
     refreshLive();
-    const timer = setInterval(() => {
-        if ($('splash')?.classList.contains('hidden')) {
-            clearInterval(timer);
-            return;
-        }
-        refreshLive();
-    }, REFRESH_MS);
+    setInterval(refreshLive, REFRESH_MS * 5); // events in the menu stay current (every 5 min)
 }

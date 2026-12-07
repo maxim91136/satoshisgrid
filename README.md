@@ -16,7 +16,8 @@ Bitcoin live as a calm, bioluminescent deep-sea world on a neon grid. Every paym
 
 - **Follow your transaction** - Paste a TXID or a mempool.space link on the start page or press T in the grid. Your payment swims in orange until it is confirmed. Shareable as `#tx=<txid>`. Only the TXID is sent, to mempool.space.
 - **Logbook and achievements** - Blocks and whales you saw live, biggest whale, visit streak and 10 achievements (press L). Stored only in your browser.
-- **Live start page** - Block height, price, fee and mempool at a glance, upcoming events (difficulty adjustment, next round block, halving) and a short beginner guide ("New here?", German or English).
+- **Quiet start page** - One sentence, one button (DIVE IN) and the ride choice; "New here?" opens a short picture guide, "Follow a payment" and "Options" open in place. Upcoming events (difficulty adjustment, next round block, halving) are in the menu.
+- **German and English** - Follows the browser language, with a DE/EN switch on the start page and in the menu.
 - **HUD** - Block height, last block, halving countdown, difficulty adjustment, price, hash rate, chain size, mempool load, fee rate (coloured by level), Lightning capacity.
 - **Details on click** - Click a fish or whale for TXID, value, fee and size; click the block for miner, height, hash, transaction count, size and time.
 - **Share moment** - Branded 1200x630 screenshot with HUD (press S): download it, copy the text, or share it through your device's share menu to any app you like.

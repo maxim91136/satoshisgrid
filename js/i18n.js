@@ -28,6 +28,10 @@ export function setLang(next) {
 const DE = {
     // Start page
     'VISUALIZING TRUTH': 'WAHRHEIT SICHTBAR GEMACHT',
+    'Bitcoin live as a deep-sea world.': 'Bitcoin live als Tiefsee-Welt.',
+    'DIVE IN': 'EINTAUCHEN', 'New here?': 'Neu hier?', 'Follow a payment': 'Zahlung verfolgen', 'Options': 'Optionen', 'More': 'Mehr',
+    'Your payment swims in orange until it is in a block.': 'Deine Zahlung schwimmt orange, bis sie in einem Block steht.',
+    'Upcoming on the network': 'Demnächst im Netzwerk',
     'BLOCK': 'BLOCK', 'FEE': 'GEBÜHR', 'MEMPOOL': 'MEMPOOL',
     'NEW HERE? 5 THINGS IN 1 MINUTE': 'NEU HIER? 5 DINGE IN 1 MINUTE',
     'ENTER THE GRID': 'INS GRID TAUCHEN',
@@ -135,8 +139,8 @@ const PATTERNS = [
     [/^ACHIEVEMENT · (.+)$/, (m) => `ERFOLG · ${tr(m[1])}`],
     [/^ROUND BLOCK · (.+)$/, (m) => `RUNDER BLOCK · ${m[1]}`],
     [/^(WHALE|MEGA WHALE|LEVIATHAN): (.+)$/, (m) => `${tr(m[1])}: ${m[2]}`],
-    [/^Welcome back\. (\d+) blocks and (\d+) whales seen · (\d+)\/(\d+) achievements( · (\d+)-day streak)?$/,
-        (m) => `Willkommen zurück. ${m[1]} Blöcke und ${m[2]} Wale gesehen · ${m[3]}/${m[4]} Erfolge` + (m[6] ? ` · ${m[6]} Tage in Folge` : '')],
+    [/^Welcome back · (\d+) blocks · (\d+) whales · (\d+)\/(\d+) achievements( · (\d+) days in a row)?$/,
+        (m) => `Willkommen zurück · ${m[1]} Blöcke · ${m[2]} Wale · ${m[3]}/${m[4]} Erfolge` + (m[6] ? ` · ${m[6]} Tage in Folge` : '')],
     [/^(\d+)\. (.+)$/, (m) => `${m[1]}. ${tr(m[2])}`],
     [/^Block ([\d,]+)$/, (m) => `Block ${m[1]}`],
     [/^by (.+)$/, (m) => `von ${m[1]}`]
