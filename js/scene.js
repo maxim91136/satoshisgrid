@@ -4,6 +4,7 @@
  */
 
 import * as THREE from 'three';
+import { isLow } from './quality.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -69,7 +70,7 @@ export class SceneManager {
 
         this.renderer.setSize(window.innerWidth, window.innerHeight);
         const isSmallScreen = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
-        const pixelRatioCap = isSmallScreen ? 1.25 : 2;
+        const pixelRatioCap = isLow() ? 1 : (isSmallScreen ? 1.5 : 2);
         this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, pixelRatioCap));
         this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
         this.renderer.toneMappingExposure = 0.85; // Dunkler, augenfreundlicher
@@ -120,6 +121,8 @@ export class SceneManager {
         );
         this.composer.addPass(bloomPass);
         this.bloomPass = bloomPass;
+        // Sparsam: no glow pass (the biggest cost on older GPUs)
+        if (isLow()) bloomPass.enabled = false;
 
         // OutputPass für korrektes Tone Mapping
         const outputPass = new OutputPass();
@@ -153,7 +156,7 @@ export class SceneManager {
         const height = window.innerHeight;
 
         const isSmallScreen = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
-        const pixelRatioCap = isSmallScreen ? 1.25 : 2;
+        const pixelRatioCap = isLow() ? 1 : (isSmallScreen ? 1.5 : 2);
         this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, pixelRatioCap));
 
         this.camera.aspect = width / height;

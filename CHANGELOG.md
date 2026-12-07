@@ -2,6 +2,12 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## 2.4.0 – Drei Wale, ein Garten, zwei Grafikstufen
+
+- **Jeder Walrang hat jetzt sein eigenes Tier.** Wal: ein orangefarbener Buckelwal mit langen Flossen und Kehlfurchen. Mega-Wal: ein goldener Pottwal mit kantigem Kopf und Höckern auf dem Rücken, der Sonar-Ringe aussendet. Leviathan: ein glutrotes, schlangenartiges Seeungeheuer mit leuchtenden Stacheln, Lichtfäden, drei Augenpaaren und einer dunklen Aura.
+- **Die Pflanzenwelt sieht jetzt aus wie auf dem Startbild.** Üppiger, leuchtender Tang in Cyan, Blau und Violett rahmt die Szene und wiegt sich im Takt der Blöcke.
+- **Neuer Grafik-Schalter** in den Optionen und im Menü. HOCH ist der Standard. SPARSAM zeigt weniger Pflanzen und Plankton, schaltet das Leuchten aus und rendert in niedrigerer Auflösung, für ältere Geräte.
+
 ## [2.3.1] - 2026-12-07
 
 ### Changed

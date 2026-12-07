@@ -67,7 +67,8 @@ const DE = {
     'HASH': 'HASHRATE', 'CHAIN': 'BLOCKCHAIN', 'HALVED!': 'HALBIERT!', 'just now': 'gerade eben', 'now': 'jetzt',
     'Mempool Load: Clear': 'Mempool: frei', 'Mempool Load: Normal': 'Mempool: normal', 'Mempool Load: Busy': 'Mempool: voll beschäftigt',
     'Mempool Load: Congested': 'Mempool: verstopft', 'Mempool Load: Full': 'Mempool: übervoll',
-    'Open menu': 'Menü öffnen', 'Language': 'Sprache', 'Controls': 'Steuerung',
+    'Open menu': 'Menü öffnen', 'Language': 'Sprache', 'Graphics': 'Grafik', 'HIGH': 'HOCH', 'LOW': 'SPARSAM',
+    'LOW: fewer plants and less glow, for older devices.': 'SPARSAM: weniger Pflanzen und weniger Leuchten, für ältere Geräte.', 'Controls': 'Steuerung',
     // Dock
     'Follow your payment · T': 'Zahlung verfolgen · T', 'Follow your transaction (T)': 'Zahlung verfolgen (T)',
     'Logbook · L': 'Logbuch · L', 'Logbook (L)': 'Logbuch (L)',

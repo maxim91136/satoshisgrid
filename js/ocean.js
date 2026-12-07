@@ -8,6 +8,8 @@
 import * as THREE from 'three';
 import { breathe, progress } from './blockclock.js';
 import { rideLife } from './ride.js';
+import { Flora } from './flora.js';
+import { isLow } from './quality.js';
 
 export const OCEAN_FOG = 0x04222c;
 
@@ -25,8 +27,9 @@ export class Ocean {
 
         this.createWater();
         this.createShafts();
-        this.createPlankton(small ? 700 : 1400);
-        this.createKelp(small ? 50 : 90);
+        const low = isLow();
+        this.createPlankton(low ? 500 : (small ? 900 : 1500));
+        this.flora = new Flora(sceneManager, { low, small });
         sceneManager.add(this.group);
     }
 
@@ -158,64 +161,6 @@ export class Ocean {
         this.group.add(this.plankton);
     }
 
-    // Bioluminescent kelp along both sides of the grid, swaying in the current
-    createKelp(count) {
-        const pos = [];
-        const t = [];
-        const base = [];
-        const hue = [];
-        const SEG = 10;
-        for (let i = 0; i < count; i++) {
-            const side = i % 2 ? 1 : -1;
-            const x = side * (22 + Math.random() * 90);
-            const z = -300 + Math.random() * 250; // not right in front of the camera
-            const h = 10 + Math.random() * 28;
-            const c = Math.random();
-            for (let s = 0; s < SEG; s++) {
-                for (const k of [s, s + 1]) {
-                    pos.push(x, (k / SEG) * h, z);
-                    t.push(k / SEG);
-                    base.push(x * 0.37 + z * 0.21);
-                    hue.push(c);
-                }
-            }
-        }
-        const geo = new THREE.BufferGeometry();
-        geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-        geo.setAttribute('aT', new THREE.Float32BufferAttribute(t, 1));
-        geo.setAttribute('aSeed', new THREE.Float32BufferAttribute(base, 1));
-        geo.setAttribute('aHue', new THREE.Float32BufferAttribute(hue, 1));
-        this.kelpMat = new THREE.ShaderMaterial({
-            uniforms: { uTime: { value: 0 } },
-            vertexShader: `
-                uniform float uTime; attribute float aT; attribute float aSeed; attribute float aHue;
-                varying float vT; varying float vHue; varying float vPulse;
-                void main() {
-                    vec3 p = position;
-                    float sway = sin(uTime * 0.5 + aSeed + aT * 2.5) * aT * aT * 3.0;
-                    p.x += sway; p.z += cos(uTime * 0.4 + aSeed) * aT * aT * 1.5;
-                    vT = aT; vHue = aHue;
-                    vPulse = 0.6 + 0.4 * sin(uTime * 0.7 - aT * 4.0 + aSeed);
-                    gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
-                }
-            `,
-            fragmentShader: `
-                varying float vT; varying float vHue; varying float vPulse;
-                void main() {
-                    vec3 a = vec3(0.1, 0.9, 0.75);
-                    vec3 b = vec3(0.6, 0.35, 1.0);
-                    vec3 col = mix(a, b, step(0.65, vHue));
-                    float glow = (0.25 + vT * 0.9) * vPulse;
-                    gl_FragColor = vec4(col * glow, 0.85);
-                }
-            `,
-            transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
-        });
-        const kelp = new THREE.LineSegments(geo, this.kelpMat);
-        kelp.frustumCulled = false;
-        this.group.add(kelp);
-    }
-
     update(delta) {
         // Bitcoin rhythm: the ocean breathes once a minute (ten breaths per block) and grows a little
         // brighter while the next block is being found
@@ -228,11 +173,12 @@ export class Ocean {
         this.waterMat.uniforms.uTime.value = t;
         this.shaftMat.uniforms.uTime.value = t;
         this.planktonMat.uniforms.uTime.value = t;
-        this.kelpMat.uniforms.uTime.value = t;
+        this.flora?.update(delta * rideLife());
         for (const s of this.shafts) s.rotation.z = -0.2 + Math.sin(t * 0.08 + s.userData.phase) * 0.06;
     }
 
     dispose() {
+        this.flora?.dispose();
         this.sceneManager.remove(this.group);
         this.group.traverse((o) => {
             o.geometry?.dispose();

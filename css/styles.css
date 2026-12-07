@@ -2444,3 +2444,6 @@ h1, h2, h3, .intro-lead, .guide-text h3, .feature-panel-title, .home-events-titl
     .series-card-desc { display: none; }
     .series-footer-label { font-size: 9px; }
 }
+.quality-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.quality-label { font: 600 11px var(--font-mono); letter-spacing: 2px; color: var(--ink); text-transform: uppercase; }
+.quality-hint { font: 12px/1.5 var(--font-text); color: #8fb0b2; margin: 0 0 14px; }

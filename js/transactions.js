@@ -8,6 +8,7 @@ import { THRESHOLDS, txType, txSpeed, yPositionForType, whaleTier } from './logi
 import { createWhale } from './whale.js';
 import { createFish } from './fish.js';
 import { rideSpeed } from './ride.js';
+import { isLow } from './quality.js';
 
 // Colors
 const COLORS = {
@@ -180,7 +181,7 @@ export class TransactionManager {
         this.effects = effects;
         this.transactions = [];
         // Enough room for slow fish to actually reach the viewer (the oldest fish are the closest ones)
-        this.maxTransactions = (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) ? 80 : 130;
+        this.maxTransactions = isLow() ? 60 : ((window.matchMedia && window.matchMedia('(max-width: 768px)').matches) ? 90 : 130);
 
         // For click detection
         this.raycaster = new THREE.Raycaster();
