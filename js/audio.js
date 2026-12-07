@@ -213,7 +213,6 @@ export class AudioManager {
         const muteBtn = document.getElementById('audio-toggle');
         if (muteBtn) {
             muteBtn.classList.toggle('muted', this.isMuted);
-            muteBtn.querySelector('.audio-icon').textContent = this.isMuted ? '🔇' : '🔊';
         }
     }
 
@@ -258,15 +257,12 @@ export class AudioManager {
     updateMusicButton() {
         const musicBtn = document.getElementById('music-toggle');
         if (musicBtn) {
+            // Icons switch by class (see .dock-btn in the CSS): note or radio, crossed out when muted
             musicBtn.classList.toggle('muted', this.isMusicMuted);
-            // Show radio icon when in radio mode
-            if (this.isRadioMode) {
-                musicBtn.querySelector('.music-icon').textContent = this.isMusicMuted ? '📻' : '📻';
-                musicBtn.title = 'Toggle Radio (M)';
-            } else {
-                musicBtn.querySelector('.music-icon').textContent = this.isMusicMuted ? '🎵' : '🎶';
-                musicBtn.title = 'Toggle Music (M)';
-            }
+            musicBtn.classList.toggle('radio', !!this.isRadioMode);
+            musicBtn.dataset.label = this.isRadioMode ? 'Radio · M' : 'Music · M';
+            musicBtn.setAttribute('aria-label', this.isRadioMode ? 'Toggle radio (M)' : 'Toggle music (M)');
+            musicBtn.setAttribute('aria-pressed', String(!this.isMusicMuted));
         }
     }
 
@@ -275,7 +271,7 @@ export class AudioManager {
         const sfxBtn = document.getElementById('sfx-toggle');
         if (sfxBtn) {
             sfxBtn.classList.toggle('muted', this.isSfxMuted);
-            sfxBtn.querySelector('.sfx-icon').textContent = this.isSfxMuted ? '🔕' : '🔔';
+            sfxBtn.setAttribute('aria-pressed', String(!this.isSfxMuted));
         }
     }
 

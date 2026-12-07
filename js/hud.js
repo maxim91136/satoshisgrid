@@ -193,10 +193,7 @@ export class HUD {
 
     updateFullscreenIcon() {
         if (this.elements.fullscreenToggle) {
-            const icon = this.elements.fullscreenToggle.querySelector('.fullscreen-icon');
-            if (icon) {
-                icon.textContent = document.fullscreenElement ? '⤡' : '⤢';
-            }
+            this.elements.fullscreenToggle.classList.toggle('active', !!document.fullscreenElement);
         }
     }
 
@@ -326,7 +323,7 @@ export class HUD {
     // Update Lightning Network capacity display
     updateLightningCapacity(capacitySats) {
         if (this.elements.lightningCapacity && this.elements.lightningItem && capacitySats != null && capacitySats > 0) {
-            this.elements.lightningCapacity.textContent = `⚡ ${lightningBtc(capacitySats)} BTC`;
+            this.elements.lightningCapacity.textContent = `LN ${lightningBtc(capacitySats)} BTC`;
             this.elements.lightningItem.style.display = 'block';
         }
     }
@@ -581,7 +578,7 @@ export class HUD {
     // tier: 0 = whale, 1 = mega whale, 2 = leviathan
     showWhaleAlert(btcAmount, tier = 0) {
         const formatted = btcAmount.toFixed(2);
-        const labels = ['🐋 WHALE', '🐋🐋 MEGA WHALE', '🐋🐋🐋 LEVIATHAN'];
+        const labels = ['WHALE', 'MEGA WHALE', 'LEVIATHAN'];
         const types = ['whale', 'megawhale', 'leviathan'];
         this.showNotification(`${labels[tier] || labels[0]}: ${formatted} BTC`, types[tier] || types[0]);
     }

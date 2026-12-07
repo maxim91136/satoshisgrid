@@ -2140,3 +2140,180 @@ html, body {
 .home-guide-link { display: table; margin: 0 auto 14px; }
 .home-live { background: rgba(0, 10, 16, 0.55); }
 .splash-intro { color: #a9bcc2; }
+
+/* ============================================
+   DEEP SEA UI 2.1: stroke icons, glass dock, glass menu
+   ============================================ */
+:root {
+    --glass: rgba(4, 22, 30, 0.55);
+    --glass-strong: rgba(3, 16, 22, 0.9);
+    --glass-line: rgba(120, 230, 220, 0.22);
+    --glass-line-hi: rgba(120, 240, 230, 0.55);
+    --ink: #cfeeea;
+    --ink-dim: #7fa6a6;
+    --amber: #f7a93a;
+}
+
+.ico {
+    width: 20px; height: 20px; flex: none;
+    fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+    vertical-align: middle;
+}
+
+/* Control dock: one quiet column on the right edge */
+.hud-dock {
+    position: fixed; right: max(14px, env(safe-area-inset-right)); top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    padding: 10px 7px; border-radius: 28px;
+    background: var(--glass); border: 1px solid var(--glass-line);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    pointer-events: auto; z-index: 60;
+}
+.dock-sep { width: 18px; height: 1px; background: var(--glass-line); margin: 2px 0; }
+.dock-btn {
+    position: relative; width: 42px; height: 42px; border-radius: 50%;
+    display: grid; place-items: center; padding: 0;
+    background: transparent; border: 1px solid transparent; color: var(--ink);
+    cursor: pointer; transition: background .25s ease, border-color .25s ease, color .25s ease, box-shadow .25s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+/* reset the old fixed positions of these buttons */
+.hud-dock .audio-toggle, .hud-dock .share-toggle, .hud-dock .fullscreen-toggle, .hud-dock .music-toggle, .hud-dock .sfx-toggle {
+    position: relative; inset: auto; left: auto; right: auto; bottom: auto; top: auto; transform: none;
+    width: 42px; height: 42px; font-size: inherit; opacity: 1; filter: none;
+}
+.dock-btn .ico { grid-area: 1 / 1; width: 20px; height: 20px; }
+.dock-btn:hover, .dock-btn:focus-visible {
+    background: rgba(120, 240, 230, 0.08); border-color: var(--glass-line-hi); color: #fff;
+    box-shadow: 0 0 18px rgba(0, 230, 210, 0.18); outline: none;
+}
+.dock-accent { color: var(--amber); }
+.dock-accent:hover, .dock-accent:focus-visible { color: #ffd08a; border-color: rgba(247, 169, 58, 0.6); box-shadow: 0 0 18px rgba(247, 147, 26, 0.22); background: rgba(247, 147, 26, 0.08); }
+
+/* State icons: music or radio, crossed out when muted; expand or shrink for fullscreen */
+.dock-btn .ico-slash, .dock-btn .ico-radio, .dock-btn .ico-shrink { display: none; }
+.dock-btn.radio .ico-music { display: none; }
+.dock-btn.radio .ico-radio { display: block; }
+.dock-btn.muted { color: var(--ink-dim); }
+.dock-btn.muted .ico-slash { display: block; color: var(--ink-dim); }
+.dock-btn.active .ico-expand { display: none; }
+.dock-btn.active .ico-shrink { display: block; }
+.hud-dock .audio-toggle.muted { opacity: 1; }
+
+/* Tooltip label on hover (pointer devices only) */
+@media (hover: hover) {
+    .dock-btn::after {
+        content: attr(data-label); position: absolute; right: calc(100% + 12px); top: 50%;
+        transform: translate(6px, -50%); white-space: nowrap; pointer-events: none;
+        font: 500 11px var(--font-mono); letter-spacing: 1px; color: var(--ink);
+        background: var(--glass-strong); border: 1px solid var(--glass-line); border-radius: 8px; padding: 6px 10px;
+        opacity: 0; transition: opacity .2s ease, transform .2s ease;
+    }
+    .dock-btn:hover::after { opacity: 1; transform: translate(0, -50%); }
+}
+
+/* Menu button bottom left: icon + wordmark as one quiet pill */
+.hud-logo {
+    font: inherit; color: inherit; cursor: pointer; opacity: 0.85;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 14px 8px 10px; border-radius: 999px;
+    background: var(--glass); border: 1px solid var(--glass-line);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.hud-logo::before { display: none; }
+.hud-logo .ico-menu { color: var(--ink); width: 18px; height: 18px; }
+.hud-logo:hover { opacity: 1; border-color: var(--glass-line-hi); }
+.hud-logo:hover .logo-text-small { text-decoration: none; }
+.hud-logo .logo-symbol-small { font-size: 18px; line-height: 1; }
+.hud-logo .logo-text-small { font-size: 11px; color: var(--ink); }
+
+/* Side menu as a glass sheet */
+.side-menu {
+    width: min(340px, 88vw); top: 0; left: 0; bottom: 0; max-height: none; height: 100%;
+    transform: translateX(-104%); border-radius: 0 22px 22px 0;
+    background: rgba(3, 18, 25, 0.82); border: 1px solid var(--glass-line); border-left: none;
+    -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3);
+    box-shadow: 20px 0 60px rgba(0, 0, 0, 0.45);
+    transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+.side-menu:not(.hidden) { transform: translateX(0); }
+.menu-header { padding: 22px 22px 18px; border-bottom: 1px solid var(--glass-line); }
+.menu-brand { font-size: 12px; letter-spacing: 3px; color: var(--ink); font-weight: 700; }
+.menu-brand-symbol { color: var(--core-orange); font-size: 16px; margin-right: 6px; }
+.menu-close, .feature-panel-close, .share-modal-close, .tx-panel-close, .block-panel-close {
+    width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; padding: 0;
+    background: transparent; border: 1px solid var(--glass-line); color: var(--ink-dim); cursor: pointer;
+    transition: color .2s ease, border-color .2s ease; font-size: 0;
+}
+.menu-close:hover, .feature-panel-close:hover, .share-modal-close:hover, .tx-panel-close:hover, .block-panel-close:hover { color: #fff; border-color: var(--glass-line-hi); }
+.menu-close .ico, .feature-panel-close .ico, .share-modal-close .ico, .tx-panel-close .ico, .block-panel-close .ico { width: 16px; height: 16px; }
+.menu-content { padding: 12px 12px 6px; flex: none; }
+.menu-item {
+    display: flex; align-items: center; gap: 14px; padding: 13px 12px; border: none; border-radius: 12px;
+    font-size: 13px; letter-spacing: 0.5px; color: var(--ink); transition: background .2s ease, color .2s ease;
+}
+.menu-item .ico { color: var(--ink-dim); }
+.menu-item .ico-ext { margin-left: auto; width: 14px; height: 14px; opacity: 0.6; }
+.menu-item:hover { background: rgba(120, 240, 230, 0.07); color: #fff; }
+.menu-item:hover .ico { color: var(--electric-cyan); }
+.menu-about { border-top: 1px solid var(--glass-line); padding: 18px 24px; }
+.menu-about-title { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-dim); }
+.menu-about-text { color: #a9c4c4; font-size: 12px; }
+.menu-keys { display: grid; grid-template-columns: auto 1fr; gap: 7px 12px; align-items: center; font-size: 12px; color: #a9c4c4; }
+.menu-keys .key {
+    justify-self: start; min-width: 26px; text-align: center; padding: 3px 7px; border-radius: 6px;
+    border: 1px solid var(--glass-line); color: var(--ink); font-size: 11px; background: rgba(255, 255, 255, 0.03);
+}
+.menu-hint { margin-top: 12px; }
+.menu-footer { border-top: 1px solid var(--glass-line); }
+
+/* Panels: same glass language */
+.feature-panel, .guide-inner {
+    background: rgba(3, 18, 25, 0.88); border: 1px solid var(--glass-line); border-radius: 20px;
+    -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.feature-panel-header { border-bottom: 1px solid var(--glass-line); }
+.feature-panel-title { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
+.feature-panel-title .ico { color: var(--amber); }
+.log-ach-name { display: flex; align-items: center; gap: 8px; }
+.log-ach-name .ico { width: 15px; height: 15px; color: var(--ink-dim); }
+.log-ach.unlocked .log-ach-name .ico { color: #ffd166; }
+.log-ach { border-radius: 10px; border-color: var(--glass-line); }
+.guide-card { border-radius: 14px; overflow: hidden; border-color: var(--glass-line); }
+
+/* Start page labels and buttons with icons */
+.home-guide-link, .home-track-label, .home-events-title, .splash-options-summary, .whale-hours-title, .whale-hours-low {
+    display: inline-flex; align-items: center; gap: 8px;
+}
+.home-guide-link { display: flex; width: max-content; }
+.home-guide-link .ico, .home-track-label .ico, .home-events-title .ico, .splash-options-summary .ico { width: 16px; height: 16px; }
+.splash-options-summary { justify-content: center; width: 100%; border-radius: 12px; }
+.splash-options-summary .ico { color: var(--ink-dim); }
+.enter-button .btn-icon .ico { width: 16px; height: 16px; fill: currentColor; stroke-width: 0; }
+.ride-icon .ico { width: 16px; height: 16px; }
+.audio-option-icon .ico, .radio-option-icon .ico { width: 18px; height: 18px; }
+.radio-test-btn .ico { width: 14px; height: 14px; fill: currentColor; stroke-width: 0; }
+.radio-test-btn .ico-stop, .radio-test-btn.playing .ico-play { display: none; }
+.radio-test-btn.playing .ico-stop { display: inline-block; }
+.audio-resume-icon .ico { width: 22px; height: 22px; }
+.whale-hours-title .ico, .whale-hours-low .ico { width: 15px; height: 15px; }
+.enter-button, .ride-selector, .home-track-input, .home-track-btn, .track-input, .track-submit, .home-live { border-radius: 12px; }
+.ride-selector { overflow: hidden; }
+.ride-option { border-radius: 0; }
+
+/* Phones: dock a little smaller; low screens (landscape): tighter */
+@media (max-width: 500px) {
+    .hud-dock { right: max(8px, env(safe-area-inset-right)); padding: 8px 5px; gap: 6px; }
+    .dock-btn, .hud-dock .audio-toggle, .hud-dock .share-toggle, .hud-dock .fullscreen-toggle { width: 38px; height: 38px; }
+    .dock-btn .ico { width: 18px; height: 18px; }
+    .hud-logo .logo-text-small { display: none; }
+}
+@media (max-height: 520px) {
+    .hud-dock { gap: 2px; padding: 6px 4px; }
+    .dock-btn, .hud-dock .audio-toggle, .hud-dock .share-toggle, .hud-dock .fullscreen-toggle { width: 34px; height: 34px; }
+    .dock-sep { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .side-menu, .dock-btn { transition: none; } }
+.hud-dock .audio-toggle, .hud-dock .audio-toggle.muted, .hud-dock .share-toggle, .hud-dock .fullscreen-toggle { border-color: transparent; background: transparent; box-shadow: none; }
+.hud-dock .dock-btn:hover, .hud-dock .dock-btn:focus-visible { border-color: var(--glass-line-hi); background: rgba(120, 240, 230, 0.08); }

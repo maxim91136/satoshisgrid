@@ -262,7 +262,7 @@ class SatoshisGrid {
         radioTestBtn.addEventListener('click', () => {
             if (this.isRadioPlaying) {
                 this.stopRadio();
-                radioTestBtn.textContent = '▶';
+                radioTestBtn.classList.remove('playing');
                 radioTestBtn.classList.remove('playing');
                 radioStatus.classList.add('hidden');
             } else {
@@ -273,7 +273,7 @@ class SatoshisGrid {
         // Handle audio events
         this.radioAudio.addEventListener('playing', () => {
             this.isRadioPlaying = true;
-            radioTestBtn.textContent = '⏹';
+            radioTestBtn.classList.add('playing');
             radioTestBtn.classList.add('playing');
             radioStatus.textContent = 'STREAM ACTIVE';
             radioStatus.className = 'radio-stream-status success';
@@ -282,7 +282,7 @@ class SatoshisGrid {
 
         this.radioAudio.addEventListener('error', () => {
             this.isRadioPlaying = false;
-            radioTestBtn.textContent = '▶';
+            radioTestBtn.classList.remove('playing');
             radioTestBtn.classList.remove('playing');
             radioStatus.textContent = 'STREAM ERROR';
             radioStatus.className = 'radio-stream-status error';

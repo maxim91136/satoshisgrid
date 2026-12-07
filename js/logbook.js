@@ -56,7 +56,7 @@ export class Logbook {
         save(next);
         added.forEach((id) => {
             const a = ACHIEVEMENTS.find((x) => x.id === id);
-            if (a && this.hud) this.hud.showNotification(`🏆 ${a.label}`, 'achievement');
+            if (a && this.hud) this.hud.showNotification(`ACHIEVEMENT · ${a.label}`, 'achievement');
         });
         if (this.panel && !this.panel.classList.contains('hidden')) this.render();
     }
@@ -104,7 +104,8 @@ export class Logbook {
             const li = document.createElement('li');
             li.className = unlocked.has(a.id) ? 'log-ach unlocked' : 'log-ach';
             const name = document.createElement('span'); name.className = 'log-ach-name';
-            name.textContent = `${unlocked.has(a.id) ? '🏆' : '🔒'} ${a.label}`;
+            name.innerHTML = `<svg class="ico"><use href="#i-${unlocked.has(a.id) ? 'trophy' : 'lock'}"/></svg>`;
+            name.append(document.createTextNode(a.label));
             const desc = document.createElement('span'); desc.className = 'log-ach-desc'; desc.textContent = a.desc;
             li.append(name, desc);
             list.appendChild(li);

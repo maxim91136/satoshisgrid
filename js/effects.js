@@ -178,7 +178,7 @@ export class Effects {
         }
 
         // 3-tier configuration
-        const labels = ['🐋 WHALE ALERT', '🐋🐋 MEGA WHALE DETECTED', '🐋🐋🐋 LEVIATHAN'];
+        const labels = ['WHALE', 'MEGA WHALE', 'LEVIATHAN'];
         const fontSizes = ['14px', '18px', '24px'];
         const colors = ['#f7931a', '#ff8800', '#ff0000'];
         const glows = [

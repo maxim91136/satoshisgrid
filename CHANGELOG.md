@@ -2,6 +2,13 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.1.0] - 2026-12-07 - Deep Sea UI
+
+### Changed
+- **Controls** - All emoji buttons replaced by a custom set of thin stroke icons. Track, logbook, music, effects, share and fullscreen now sit together in one glass dock on the right edge (labels on hover), instead of scattered along the bottom
+- **Menu** - Redesigned as a glass sheet with icons, an updated "What you see" text and a key list
+- **Panels and start page** - Same glass look and icons for guide, tracking, logbook, info panels, options and ride choice; notifications without emojis
+
 ## [2.0.1] - 2026-12-06
 
 ### Added

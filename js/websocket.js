@@ -194,7 +194,7 @@ export class WebSocketManager {
         const special = this.demoMode ? null : specialBlock(block.height);
         if (special) {
             this.hud.showNotification(
-                special === 'halving' ? `⚡ HALVING! BLOCK ${block.height.toLocaleString('en-US')}` : `🎉 BLOCK ${block.height.toLocaleString('en-US')}`,
+                special === 'halving' ? `HALVING · BLOCK ${block.height.toLocaleString('en-US')}` : `ROUND BLOCK · ${block.height.toLocaleString('en-US')}`,
                 'event'
             );
             this.effects?.onNewBlock();

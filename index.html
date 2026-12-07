@@ -48,6 +48,35 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+    <!-- Icon set (stroke icons, drawn for SatoshisGrid; use: <svg class="ico"><use href="#i-name"/></svg>) -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+        <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+        <symbol id="i-slash" viewBox="0 0 24 24"><path d="M3 3l18 18"/></symbol>
+        <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h3l1.6-2.4h5.8L16.5 7h3A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.8" r="3.6"/></symbol>
+        <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+        <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/></symbol>
+        <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></symbol>
+        <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 16.5V21M7 3.5h10V9a5 5 0 0 1-10 0z"/><path d="M17 5h2.5a.5.5 0 0 1 .5.5V7a3 3 0 0 1-3 3M7 5H4.5a.5.5 0 0 0-.5.5V7a3 3 0 0 0 3 3"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+        <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1"/></symbol>
+        <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L4 14h7l-1 7.5L19 10h-7z"/></symbol>
+        <symbol id="i-whale" viewBox="0 0 24 24"><path d="M2.5 12.5c1.5-3.8 6-5.6 10.2-4.8 2.8.5 4.8 2.2 5.9 3.9l2.9-1.9-.9 3.6.9 3.7-2.9-1.9c-1.9 2.8-5.7 3.9-9.5 3.1-3.9-.8-6.1-2.9-6.6-5.7z"/><circle cx="7" cy="11.6" r=".6"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 20v-6M4 10V4M12 20v-8M12 8V4M20 20v-4M20 12V4M1.5 14h5M9.5 8h5M17.5 16h5"/></symbol>
+        <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+        <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+        <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></symbol>
+    </svg>
     <!-- Splash Screen -->
     <div id="splash" class="splash">
         <div class="splash-content">
@@ -71,48 +100,48 @@
                 <p class="splash-noscript" lang="en">SatoshisGrid is a live 3D visualization of the Bitcoin network. It needs JavaScript and WebGL; the live data (block height, price, mempool, fees) is loaded by script. Please enable JavaScript to enter the grid.</p>
                 <p class="splash-noscript" lang="de">SatoshisGrid ist eine 3D-Live-Darstellung des Bitcoin-Netzwerks. Sie braucht JavaScript und WebGL; die Live-Daten (Blockhöhe, Preis, Mempool, Gebühren) werden per Skript nachgeladen. Bitte JavaScript aktivieren, um das Grid zu betreten.</p>
             </noscript>
-            <a href="#guide" class="home-guide-link" data-open-guide>👋 NEW HERE? 5 THINGS IN 1 MINUTE</a>
+            <a href="#guide" class="home-guide-link" data-open-guide><svg class="ico"><use href="#i-compass"/></svg>NEW HERE? 5 THINGS IN 1 MINUTE</a>
             <button id="enter-btn" class="enter-button">
                 <span class="btn-text">ENTER THE GRID</span>
-                <span class="btn-icon">▶</span>
+                <span class="btn-icon"><svg class="ico"><use href="#i-play"/></svg></span>
             </button>
             <div class="ride-selector">
                 <button class="ride-option active" data-ride="chilled">
-                    <span class="ride-icon">▶</span>
+                    <span class="ride-icon"><svg class="ico"><use href="#i-wave"/></svg></span>
                     <span class="ride-label">CHILLED</span>
                 </button>
                 <button class="ride-option" data-ride="wild">
-                    <span class="ride-icon">⚡</span>
+                    <span class="ride-icon"><svg class="ico"><use href="#i-bolt"/></svg></span>
                     <span class="ride-label">WILD</span>
                 </button>
             </div>
             <p class="ride-hint">CHILLED: slow and calm, in Bitcoin's 10-minute rhythm · WILD: faster</p>
             <form id="home-track-form" class="home-track" autocomplete="off">
-                <label for="home-track-input" class="home-track-label">🔎 FOLLOW YOUR TRANSACTION</label>
+                <label for="home-track-input" class="home-track-label"><svg class="ico"><use href="#i-target"/></svg>FOLLOW YOUR TRANSACTION</label>
                 <div class="home-track-row">
                     <input type="text" id="home-track-input" class="home-track-input" placeholder="Paste TXID or mempool.space link" spellcheck="false" inputmode="text">
-                    <button type="submit" class="home-track-btn">TRACK ▶</button>
+                    <button type="submit" class="home-track-btn">TRACK</button>
                 </div>
                 <p id="home-track-error" class="home-track-error hidden" role="alert"></p>
                 <p class="home-track-hint">Sent Bitcoin? Watch your own payment swim through the grid until it lands in a block.</p>
             </form>
             <div id="home-welcome" class="home-welcome hidden"><span id="home-welcome-text"></span></div>
             <div id="home-events" class="home-events hidden">
-                <div class="home-events-title">⏳ UPCOMING ON THE NETWORK</div>
+                <div class="home-events-title"><svg class="ico"><use href="#i-clock"/></svg>UPCOMING ON THE NETWORK</div>
                 <ul id="home-events-list" class="home-events-list"></ul>
             </div>
             <details class="splash-options">
-                <summary class="splash-options-summary">⚙ OPTIONS · AUDIO · RADIO · WHALE HOURS</summary>
+                <summary class="splash-options-summary"><svg class="ico"><use href="#i-sliders"/></svg>OPTIONS · AUDIO · RADIO · WHALE HOURS</summary>
                 <div class="splash-options-body">
                 <div class="audio-options">
                     <label class="audio-option">
                         <input type="checkbox" id="music-enabled" checked>
-                        <span class="audio-option-icon">🎶</span>
+                        <span class="audio-option-icon"><svg class="ico"><use href="#i-music"/></svg></span>
                         <span class="audio-option-label">MUSIC</span>
                     </label>
                     <label class="audio-option">
                         <input type="checkbox" id="sfx-enabled" checked>
-                        <span class="audio-option-icon">🔔</span>
+                        <span class="audio-option-icon"><svg class="ico"><use href="#i-bell"/></svg></span>
                         <span class="audio-option-label">SFX</span>
                     </label>
                 </div>
@@ -120,13 +149,13 @@
                     <div class="radio-stream-header">
                         <label class="radio-option">
                             <input type="checkbox" id="radio-enabled">
-                            <span class="radio-option-icon">📻</span>
+                            <span class="radio-option-icon"><svg class="ico"><use href="#i-radio"/></svg></span>
                             <span class="radio-option-label">CUSTOM RADIO</span>
                         </label>
                     </div>
                     <div class="radio-stream-input hidden" id="radio-input-container">
                         <input type="text" id="radio-url" placeholder="Paste stream URL..." autocomplete="off">
-                        <button id="radio-test" class="radio-test-btn" title="Test Stream">▶</button>
+                        <button id="radio-test" class="radio-test-btn" title="Test stream" aria-label="Test stream"><svg class="ico ico-play"><use href="#i-play"/></svg><svg class="ico ico-stop"><use href="#i-stop"/></svg></button>
                     </div>
                     <div class="radio-stream-hint hidden" id="radio-hint">
                         Paste direct stream URL (MP3/OGG)<br>
@@ -137,17 +166,17 @@
                     <div class="radio-stream-status hidden" id="radio-status"></div>
                 </div>
                 <div class="whale-hours">
-                    <div class="whale-hours-title">🐋 WHALE WATCHING HOURS (UTC)</div>
+                    <div class="whale-hours-title"><svg class="ico"><use href="#i-whale"/></svg>WHALE WATCHING HOURS (UTC)</div>
                     <div class="whale-hours-content">
                         <span class="whale-peak">Peak: 16:00-17:00</span>
                         <span class="whale-extended">Extended: 13:00-17:00</span>
                     </div>
-                    <div class="whale-hours-low">🌙 Low-Fee Window: 00:00-06:00</div>
+                    <div class="whale-hours-low"><svg class="ico"><use href="#i-moon"/></svg>Low-fee window: 00:00-06:00</div>
                 </div>
                 </div>
             </details>
             <p class="splash-hint">Click to enable audio experience</p>
-            <p class="splash-warning">⚠️ Photosensitivity warning: Contains flashing lights</p>
+            <p class="splash-warning">Calm motion, no flashing lights. Bright glow when whales pass.</p>
             <p class="splash-dedication">for Flynn</p>
             <div class="series-footer">
                 <p class="series-footer-label">PART OF A SERIES ON NETWORK DECENTRALIZATION</p>
@@ -213,10 +242,11 @@
 
         <!-- Bottom Left -->
         <div class="hud-corner hud-bottom-left">
-            <div class="hud-logo" id="logo-btn">
+            <button class="hud-logo" id="logo-btn" aria-label="Open menu">
+                <svg class="ico ico-menu"><use href="#i-menu"/></svg>
                 <span class="logo-symbol-small">₿</span>
                 <span class="logo-text-small">SATOSHIS GRID</span>
-            </div>
+            </button>
         </div>
 
         <!-- Bottom Right -->
@@ -230,38 +260,37 @@
                 <span id="fee-rate" class="hud-value">-- sat/vB</span>
             </div>
             <div class="hud-item" id="lightning-item" style="display: none;">
-                <a id="lightning-capacity" href="https://mempool.space/lightning" target="_blank" class="hud-value hud-link hud-value-small">⚡ ---.--- BTC</a>
+                <a id="lightning-capacity" href="https://mempool.space/lightning" target="_blank" class="hud-value hud-link hud-value-small">LN ---.--- BTC</a>
             </div>
         </div>
 
-        <!-- Audio Toggles -->
-        <button id="music-toggle" class="audio-toggle music-toggle" title="Toggle Music (M)">
-            <span class="music-icon">🎶</span>
-        </button>
-        <button id="sfx-toggle" class="audio-toggle sfx-toggle" title="Toggle Sound Effects (X)">
-            <span class="sfx-icon">🔔</span>
-        </button>
-
-        <!-- Share Moment -->
-        <button id="share-toggle" class="share-toggle" title="Share Moment (S)">
-            <span class="share-icon">📷</span>
-        </button>
-
-        <!-- Track my transaction / Logbook -->
-        <div class="hud-actions">
-            <button id="track-toggle" class="hud-action" title="Follow your transaction (T)" aria-label="Follow your transaction">
-                <span class="hud-action-icon">🔎</span><span class="hud-action-label">TRACK</span>
+        <!-- Control dock (right edge): your stuff, sound, capture -->
+        <nav class="hud-dock" aria-label="Controls">
+            <button id="track-toggle" class="dock-btn dock-accent" data-label="Follow your payment · T" aria-label="Follow your transaction (T)">
+                <svg class="ico"><use href="#i-target"/></svg>
             </button>
-            <button id="log-toggle" class="hud-action" title="Logbook (L)" aria-label="Logbook">
-                <span class="hud-action-icon">🏆</span><span class="hud-action-label">LOG</span>
+            <button id="log-toggle" class="dock-btn dock-accent" data-label="Logbook · L" aria-label="Logbook (L)">
+                <svg class="ico"><use href="#i-trophy"/></svg>
             </button>
-        </div>
-
-        <!-- Fullscreen Toggle -->
-        <button id="fullscreen-toggle" class="fullscreen-toggle" title="Toggle Fullscreen (F)">
-            <span class="fullscreen-icon">⛶</span>
-        </button>
-
+            <span class="dock-sep" aria-hidden="true"></span>
+            <button id="music-toggle" class="dock-btn audio-toggle music-toggle" data-label="Music · M" aria-label="Toggle music (M)">
+                <svg class="ico ico-music"><use href="#i-music"/></svg>
+                <svg class="ico ico-radio"><use href="#i-radio"/></svg>
+                <svg class="ico ico-slash"><use href="#i-slash"/></svg>
+            </button>
+            <button id="sfx-toggle" class="dock-btn audio-toggle sfx-toggle" data-label="Sound effects · X" aria-label="Toggle sound effects (X)">
+                <svg class="ico"><use href="#i-bell"/></svg>
+                <svg class="ico ico-slash"><use href="#i-slash"/></svg>
+            </button>
+            <span class="dock-sep" aria-hidden="true"></span>
+            <button id="share-toggle" class="dock-btn share-toggle" data-label="Share moment · S" aria-label="Share moment (S)">
+                <svg class="ico"><use href="#i-camera"/></svg>
+            </button>
+            <button id="fullscreen-toggle" class="dock-btn fullscreen-toggle" data-label="Fullscreen · F" aria-label="Fullscreen (F)">
+                <svg class="ico ico-expand"><use href="#i-expand"/></svg>
+                <svg class="ico ico-shrink"><use href="#i-shrink"/></svg>
+            </button>
+        </nav>
     </div>
 
     <!-- Share Moment Modal -->
@@ -269,7 +298,7 @@
         <div class="share-modal-panel" role="dialog" aria-modal="true" aria-label="Share Moment">
             <div class="share-modal-header">
                 <span class="share-modal-title">SHARE MOMENT</span>
-                <button id="share-close" class="share-modal-close" aria-label="Close">×</button>
+                <button id="share-close" class="share-modal-close" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
             </div>
             <div class="share-modal-content">
                 <img id="share-preview" class="share-preview" alt="Share preview" />
@@ -286,7 +315,7 @@
     <div id="tx-panel" class="tx-panel hidden">
         <div class="tx-panel-header">
             <span class="tx-panel-title">TRANSACTION</span>
-            <button id="tx-panel-close" class="tx-panel-close">×</button>
+            <button id="tx-panel-close" class="tx-panel-close" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
         </div>
         <div class="tx-panel-content">
             <div class="tx-item">
@@ -312,7 +341,7 @@
     <div id="block-panel" class="block-panel hidden">
         <div class="block-panel-header">
             <span class="block-panel-title">BLOCK</span>
-            <button id="block-panel-close" class="block-panel-close">×</button>
+            <button id="block-panel-close" class="block-panel-close" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
         </div>
         <div class="block-panel-content">
             <div class="block-item">
@@ -346,8 +375,8 @@
     <div id="guide-panel" class="guide-panel hidden" role="dialog" aria-modal="true" aria-label="Beginner guide">
         <div class="guide-inner">
             <div class="feature-panel-header">
-                <span class="feature-panel-title">👋 NEW HERE? / NEU HIER?</span>
-                <button id="guide-close" class="feature-panel-close" aria-label="Close">×</button>
+                <span class="feature-panel-title"><svg class="ico"><use href="#i-compass"/></svg>NEW HERE?</span>
+                <button id="guide-close" class="feature-panel-close" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
             </div>
             <div id="guide-body" class="guide-body"></div>
         </div>
@@ -356,12 +385,12 @@
     <!-- Track Panel -->
     <div id="track-panel" class="feature-panel track-panel hidden" role="dialog" aria-label="Follow your transaction">
         <div class="feature-panel-header">
-            <span class="feature-panel-title">🔎 FOLLOW YOUR TRANSACTION</span>
-            <button id="track-panel-close" class="feature-panel-close" aria-label="Close">×</button>
+            <span class="feature-panel-title"><svg class="ico"><use href="#i-target"/></svg>FOLLOW YOUR TRANSACTION</span>
+            <button id="track-panel-close" class="feature-panel-close" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
         </div>
         <form id="track-form" class="track-form" autocomplete="off">
             <input type="text" id="track-input" class="track-input" placeholder="Paste TXID or mempool.space link" spellcheck="false">
-            <button type="submit" class="track-submit">TRACK ▶</button>
+            <button type="submit" class="track-submit">TRACK</button>
         </form>
         <p id="track-status" class="track-status" data-kind="info">Paste a TXID to follow it through the grid.</p>
         <p id="track-info" class="track-info"></p>
@@ -375,41 +404,42 @@
     <!-- Logbook Panel -->
     <div id="log-panel" class="feature-panel log-panel hidden" role="dialog" aria-label="Logbook">
         <div class="feature-panel-header">
-            <span class="feature-panel-title">🏆 YOUR LOGBOOK</span>
-            <button id="log-panel-close" class="feature-panel-close" aria-label="Close">×</button>
+            <span class="feature-panel-title"><svg class="ico"><use href="#i-trophy"/></svg>YOUR LOGBOOK</span>
+            <button id="log-panel-close" class="feature-panel-close" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
         </div>
         <div id="log-panel-body" class="log-panel-body"></div>
     </div>
 
     <!-- Side Menu -->
-    <div id="side-menu" class="side-menu hidden">
+    <div id="side-menu" class="side-menu hidden" role="dialog" aria-label="Menu">
         <div class="menu-header">
-            <span class="menu-title">MENU</span>
-            <button id="menu-close" class="menu-close">×</button>
+            <span class="menu-brand"><span class="menu-brand-symbol">₿</span> SATOSHIS GRID</span>
+            <button id="menu-close" class="menu-close" aria-label="Close menu"><svg class="ico"><use href="#i-close"/></svg></button>
         </div>
         <div class="menu-content">
-            <a href="#" id="change-ride" class="menu-item">CHANGE RIDE</a>
-            <a href="#guide" class="menu-item" data-open-guide>NEW HERE? GUIDE</a>
-            <a href="https://github.com/maxim91136/satoshisgrid" target="_blank" class="menu-item">GITHUB</a>
-            <a href="https://mempool.space" target="_blank" class="menu-item">MEMPOOL.SPACE</a>
+            <a href="#guide" class="menu-item" data-open-guide><svg class="ico"><use href="#i-compass"/></svg><span>New here? The guide</span></a>
+            <a href="#" id="change-ride" class="menu-item"><svg class="ico"><use href="#i-refresh"/></svg><span>Change ride</span></a>
+            <a href="https://mempool.space" target="_blank" rel="noopener" class="menu-item"><svg class="ico"><use href="#i-wave"/></svg><span>mempool.space</span><svg class="ico ico-ext"><use href="#i-external"/></svg></a>
+            <a href="https://github.com/maxim91136/satoshisgrid" target="_blank" rel="noopener" class="menu-item"><svg class="ico"><use href="#i-github"/></svg><span>Source on GitHub</span><svg class="ico ico-ext"><use href="#i-external"/></svg></a>
         </div>
         <div class="menu-about">
-            <p class="menu-about-title">WHAT YOU SEE</p>
+            <p class="menu-about-title">What you see</p>
             <p class="menu-about-text">
-                Real-time Bitcoin transactions visualized as glowing light trails.
-                A light cycle rides through the grid while live blockchain data
-                flows around you — block height, price, mempool, and fees.
+                Bitcoin live as a deep-sea world. Every payment swims by as a glowing fish,
+                payments of 10 BTC and more as whales of light. The next block takes shape on
+                the horizon in Bitcoin's rhythm of about ten minutes.
             </p>
-            <p class="menu-about-title">CONTROLS</p>
-            <p class="menu-about-text">
-                <span class="key">M</span> Toggle music<br>
-                <span class="key">X</span> Toggle sound effects<br>
-                <span class="key">S</span> Share screenshot<br>
-                <span class="key">F</span> Fullscreen<br>
-                <span class="key">T</span> Follow your transaction<br>
-                <span class="key">L</span> Logbook &amp; achievements<br>
-                <span class="key">Click TX</span> View transaction details
-            </p>
+            <p class="menu-about-title">Keys</p>
+            <div class="menu-keys">
+                <span class="key">T</span><span>Follow your payment</span>
+                <span class="key">L</span><span>Logbook</span>
+                <span class="key">M</span><span>Music</span>
+                <span class="key">X</span><span>Sound effects</span>
+                <span class="key">S</span><span>Share moment</span>
+                <span class="key">F</span><span>Fullscreen</span>
+                <span class="key">Esc</span><span>Close</span>
+            </div>
+            <p class="menu-about-text menu-hint">Tap a fish, a whale or the block for details.</p>
         </div>
         <div class="menu-footer">
             <p class="menu-quote">"Bitcoin is not just code. It is energy."</p>
@@ -433,7 +463,7 @@
     <!-- Audio Resume Overlay (iOS PWA workaround) -->
     <div id="audio-resume-overlay" class="audio-resume-overlay hidden">
         <div class="audio-resume-content">
-            <span class="audio-resume-icon">🔊</span>
+            <span class="audio-resume-icon"><svg class="ico"><use href="#i-volume"/></svg></span>
             <span class="audio-resume-text">TAP TO ENABLE AUDIO</span>
         </div>
     </div>

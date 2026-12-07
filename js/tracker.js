@@ -164,7 +164,7 @@ export class TxTracker {
 
     celebrate() {
         this.effects?.onNewBlock();
-        this.hud?.showNotification('✅ YOUR TRANSACTION IS CONFIRMED', 'achievement');
+        this.hud?.showNotification('YOUR PAYMENT IS CONFIRMED', 'achievement');
         this.logbook?.recordTracked(true);
     }
 

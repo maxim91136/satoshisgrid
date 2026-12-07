@@ -58,7 +58,7 @@ export function initGuide() {
     body.replaceChildren(frag);
     panel.setAttribute('lang', lang);
     const title = panel.querySelector('.feature-panel-title');
-    if (title) title.textContent = lang === 'de' ? '👋 NEU HIER? 5 DINGE IN 1 MINUTE' : '👋 NEW HERE? 5 THINGS IN 1 MINUTE';
+    if (title) title.textContent = lang === 'de' ? 'NEU HIER? 5 DINGE IN 1 MINUTE' : 'NEW HERE? 5 THINGS IN 1 MINUTE';
 
     const open = (e) => { e?.preventDefault(); panel.classList.remove('hidden'); closeBtn?.focus({ preventScroll: true }); };
     const close = () => panel.classList.add('hidden');
