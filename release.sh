@@ -89,27 +89,8 @@ echo -e "${GREEN}[5/6]${NC} Pushing to GitHub..."
 git push origin main
 echo "  ✅ Pushed to origin/main"
 
-# Step 6: Create GitHub Release
+# Step 6: GitHub Release
 echo ""
-echo -e "${GREEN}[6/6]${NC} Creating GitHub Release..."
-
-# Check if release already exists
-if gh release view "v${NEW_VERSION}" &>/dev/null; then
-    echo -e "${RED}  ❌ Release v${NEW_VERSION} already exists. Aborting to avoid deleting anything.${NC}"
-    echo "  If you intended to re-release the same version, delete it manually first."
-    exit 1
-fi
-
-# Create release with --latest flag
-gh release create "v${NEW_VERSION}" \
-    --title "v${NEW_VERSION}" \
-    --notes-file CHANGELOG.md \
-    --latest
-
-echo ""
-echo -e "${GREEN}════════════════════════════════════════${NC}"
-echo -e "${GREEN}  ✅ Release v${NEW_VERSION} created successfully!${NC}"
-echo -e "${GREEN}════════════════════════════════════════${NC}"
-echo ""
-echo "Release URL:"
-gh release view "v${NEW_VERSION}" --json url --jq '.url'
+echo -e "${GREEN}[6/6]${NC} GitHub Release..."
+echo "  The release is created on GitHub by .github/workflows/release.yml"
+echo "  (it runs when VERSION changes on main; notes come from CHANGELOG.md)."
