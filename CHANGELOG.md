@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.5.2] - 2026-12-07 - Ohne Salto
+
+- **Looping und Rolle entfernt.** Das Bike fährt keinen Looping mehr und dreht sich bei einem neuen Block nicht mehr um die eigene Achse. Es fährt jetzt nur noch sanfte Kurven und wiegt sich leicht hin und her.
+
 ## [2.5.1] - 2026-12-07 - Pflanzen ziehen vorbei
 
 - **Die Pflanzen fahren nicht mehr mit.** Der ganze Pflanzengarten zieht jetzt im Tempo des Grids auf dich zu und am Bike vorbei. Hinten im Nebel wachsen ständig neue Pflanzen nach.

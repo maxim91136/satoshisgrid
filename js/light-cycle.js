@@ -82,32 +82,12 @@ export class LightCycle {
         this.trail = null;
 
         // Trick animation system
-        this.trickState = 'cruise';  // cruise, curve, barrelRoll, loop
+        this.trickState = 'cruise';  // cruise, curve, wiggle
         this.trickTime = 0;
         this.trickDuration = 0;
         this.nextTrickIn = 15 + Math.random() * 15; // calm: 15-30s before the first trick
         this.baseRotation = { x: 0, y: Math.PI, z: 0 };
         this.curveDirection = 1;
-
-        // Road loop (visual + bike follows it) - every few minutes
-        this.roadLoop = {
-            enabled: true,
-            active: false,
-            phase: 'idle', // idle | pre | loop | post
-            time: 0,
-            duration: 4.5, // seconds
-            preDuration: 2.0,
-            postDuration: 2.0,
-            radius: 10, // world units
-            nextIn: 150 + Math.random() * 120, // 2.5-4.5 minutes
-            startPos: null, // THREE.Vector3
-            startYaw: Math.PI,
-            center: null // THREE.Vector3
-        };
-
-        this.roadLoopMesh = null;
-        this.roadLoopMaterial = null;
-        this.roadLoopCurve = null;
 
         // Reusable math objects (avoid per-frame allocations)
         this._tmpPos = new THREE.Vector3();
@@ -132,222 +112,7 @@ export class LightCycle {
         this.sceneManager.add(this.cubeGroup);
 
         // Console command for testing
-        window.doLoop = () => this.startRoadLoop();
         window.doBlock = (height = 0) => this.onBlockFound({ height }); // test: doBlock(1050000) shows the halving
-    }
-
-    ensureRoadLoopMesh(radius) {
-        if (this.roadLoopMesh) return;
-
-        // Build a loop "road" ribbon using Frenet frames for proper orientation
-        const segments = 100;
-        const roadWidth = 8;
-
-        // Curve in YZ plane, entry tangent points toward -Z
-        const points = [];
-        for (let i = 0; i <= segments; i++) {
-            const t = i / segments;
-            const theta = (-Math.PI / 2) - (t * Math.PI * 2);
-            points.push(new THREE.Vector3(
-                0,
-                Math.sin(theta) * radius,
-                Math.cos(theta) * radius
-            ));
-        }
-
-        this.roadLoopCurve = new THREE.CatmullRomCurve3(points, true, 'centripetal');
-
-        // Compute Frenet frames for proper ribbon orientation
-        const frames = this.roadLoopCurve.computeFrenetFrames(segments, true);
-
-        // Build ribbon geometry manually
-        const vertices = [];
-        const indices = [];
-        const uvs = [];
-
-        for (let i = 0; i <= segments; i++) {
-            const t = i / segments;
-            const pos = this.roadLoopCurve.getPointAt(t);
-            const binormal = frames.binormals[i];
-
-            // Road extends in binormal direction (perpendicular to path)
-            const halfWidth = roadWidth / 2;
-            const left = pos.clone().add(binormal.clone().multiplyScalar(-halfWidth));
-            const right = pos.clone().add(binormal.clone().multiplyScalar(halfWidth));
-
-            vertices.push(left.x, left.y, left.z);
-            vertices.push(right.x, right.y, right.z);
-
-            uvs.push(0, t);
-            uvs.push(1, t);
-        }
-
-        // Build triangle indices
-        for (let i = 0; i < segments; i++) {
-            const a = i * 2;
-            const b = i * 2 + 1;
-            const c = (i + 1) * 2;
-            const d = (i + 1) * 2 + 1;
-
-            indices.push(a, b, c);
-            indices.push(b, d, c);
-        }
-
-        const geo = new THREE.BufferGeometry();
-        geo.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
-        geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-        geo.setIndex(indices);
-        geo.computeVertexNormals();
-
-        const mat = new THREE.MeshBasicMaterial({
-            color: ROAD_CYAN,
-            transparent: true,
-            opacity: 0,
-            side: THREE.DoubleSide,
-            depthWrite: false
-        });
-
-        const mesh = new THREE.Mesh(geo, mat);
-        mesh.renderOrder = 5;
-        mesh.visible = false;
-
-        this.roadLoopMesh = mesh;
-        this.roadLoopMaterial = mat;
-        this.cubeGroup.add(mesh);
-    }
-
-    startRoadLoop() {
-        if (!this.bike) return;
-        if (!this.roadLoop.enabled || this.roadLoop.phase !== 'idle') return;
-
-        // Don’t overlap with other tricks for simplicity
-        if (this.trickState !== 'cruise') return;
-
-        this.roadLoop.active = true;
-        this.roadLoop.phase = 'pre';
-        this.roadLoop.time = 0;
-        this.roadLoop.startPos = this.bike.position.clone();
-        this.roadLoop.startYaw = Math.PI;
-        this.roadLoop.center = new THREE.Vector3(
-            this.roadLoop.startPos.x,
-            0.15 + this.roadLoop.radius,
-            this.roadLoop.startPos.z
-        );
-
-        this.ensureRoadLoopMesh(this.roadLoop.radius);
-        if (this.roadLoopMesh) {
-            this.roadLoopMesh.position.copy(this.roadLoop.center);
-            this.roadLoopMesh.rotation.set(0, 0, 0);
-            this.roadLoopMesh.visible = true;
-            if (this.roadLoopMaterial) this.roadLoopMaterial.opacity = 0;
-        }
-    }
-
-    updateRoadLoop(delta, time) {
-        if (!this.roadLoop.active || !this.bike) return false;
-
-        // PRE: fade in the road loop mesh for a couple seconds
-        if (this.roadLoop.phase === 'pre') {
-            this.roadLoop.time += delta;
-            const p = Math.min(this.roadLoop.time / this.roadLoop.preDuration, 1);
-
-            if (this.roadLoopMaterial) {
-                this.roadLoopMaterial.opacity = 0.85 * p;
-            }
-
-            // Keep bike in a stable cruise pose during pre-roll
-            const hover = Math.sin(time * 2) * 0.15;
-            this.bike.position.y = 1 + hover;
-            this.bike.rotation.x = 0;
-            this.bike.rotation.y = Math.PI;
-            this.bike.rotation.z = 0;
-
-            if (p >= 1) {
-                this.roadLoop.phase = 'loop';
-                this.roadLoop.time = 0;
-            }
-            return true;
-        }
-
-        // POST: fade out after loop
-        if (this.roadLoop.phase === 'post') {
-            this.roadLoop.time += delta;
-            const p = Math.min(this.roadLoop.time / this.roadLoop.postDuration, 1);
-
-            if (this.roadLoopMaterial) {
-                this.roadLoopMaterial.opacity = 0.85 * (1 - p);
-            }
-
-            // Back to normal cruise pose while fading out
-            const hover = Math.sin(time * 2) * 0.15;
-            this.bike.position.y = 1 + hover;
-            this.bike.rotation.x = 0;
-            this.bike.rotation.y = Math.PI;
-            this.bike.rotation.z = 0;
-
-            if (p >= 1) {
-                if (this.roadLoopMesh) this.roadLoopMesh.visible = false;
-                if (this.roadLoopMaterial) this.roadLoopMaterial.opacity = 0;
-
-                this.roadLoop.active = false;
-                this.roadLoop.phase = 'idle';
-                this.roadLoop.time = 0;
-
-                // Schedule next loop
-                this.roadLoop.nextIn = 150 + Math.random() * 120;
-            }
-            return true;
-        }
-
-        // LOOP: bike follows the visible loop
-        this.roadLoop.time += delta;
-        const p = Math.min(this.roadLoop.time / this.roadLoop.duration, 1);
-
-        // Keep loop fully visible during the maneuver
-        if (this.roadLoopMaterial) this.roadLoopMaterial.opacity = 0.85;
-
-        // Sample the road loop curve for both road + bike
-        if (!this.roadLoopMesh || !this.roadLoopCurve) return false;
-
-        // Ensure world matrix is up-to-date before transforming points
-        this.roadLoopMesh.updateMatrixWorld(true);
-
-        // Local point/tangent from curve
-        this.roadLoopCurve.getPointAt(p, this._tmpPos);
-        this.roadLoopCurve.getTangentAt(p, this._tmpTan);
-
-        // Transform to world space
-        this._tmpPos.applyMatrix4(this.roadLoopMesh.matrixWorld);
-        this._tmpTan.transformDirection(this.roadLoopMesh.matrixWorld).normalize();
-
-        // Bike rides on the road: road y is ~0.15, bike baseline is ~1.0
-        const bikeYOffset = 1 - 0.15;
-        this.bike.position.copy(this._tmpPos);
-        this.bike.position.y += bikeYOffset;
-
-        // Orientation from tangent (fixes inverted direction)
-        // Matrix lookAt makes -Z point to target, so we apply model-forward fix (Y=PI)
-        this._tmpMatrix.lookAt(new THREE.Vector3(0, 0, 0), this._tmpTan, this._tmpUp);
-        this._tmpQuat.setFromRotationMatrix(this._tmpMatrix);
-        this.bike.quaternion.copy(this._tmpQuat).multiply(this._modelForwardFixQuat);
-
-        // Keep trail/vertical glows following X during loop
-        if (this.trail) this.trail.position.x = this.bike.position.x;
-        if (this.verticalGlows) {
-            this.verticalGlows.forEach((glow) => {
-                glow.position.x = this.trailXAt(time, glow.position.z - this.vehiclePosition.z);
-            });
-        }
-
-        if (p >= 1) {
-            // Transition to post-fade
-            this.roadLoop.phase = 'post';
-            this.roadLoop.time = 0;
-            this.roadLoop.startPos = null;
-            this.roadLoop.center = null;
-        }
-
-        return true;
     }
 
     loadLightCycle() {
@@ -588,10 +353,10 @@ export class LightCycle {
         this.reset();
 
 
-        // The bike celebrates with a barrel roll
-        this.trickState = 'barrelRoll';
+        // The bike greets the new block with a gentle S-curve
+        this.trickState = 'curve';
         this.trickTime = 0;
-        this.trickDuration = 4;
+        this.trickDuration = 6;
         this.curveDirection = Math.random() > 0.5 ? 1 : -1;
     }
 
@@ -762,7 +527,7 @@ export class LightCycle {
     }
 
     startRandomTrick() {
-        const tricks = ['curve', 'barrelRoll', 'wiggle'];
+        const tricks = ['curve', 'wiggle'];
         const trick = tricks[Math.floor(Math.random() * tricks.length)];
 
         this.trickState = trick;
@@ -772,9 +537,6 @@ export class LightCycle {
         switch (trick) {
             case 'curve':
                 this.trickDuration = 6; // slow S-curve
-                break;
-            case 'barrelRoll':
-                this.trickDuration = 4; // slow roll
                 break;
             case 'wiggle':
                 this.trickDuration = 4; // slow sway
@@ -813,17 +575,6 @@ export class LightCycle {
                 this.bike.rotation.z = banking;
                 break;
 
-            case 'barrelRoll':
-                // Gentle 360° roll around Z axis
-                const rollAngle = t * Math.PI * 2 * this.curveDirection;
-
-                this.bike.position.x = this.baseX;
-                this.bike.position.y = 1 + hover + ease * 0.5; // Slight lift during roll
-                this.bike.rotation.x = 0;
-                this.bike.rotation.y = Math.PI;
-                this.bike.rotation.z = rollAngle;
-                break;
-
             case 'wiggle':
                 // Quick side-to-side wiggle
                 const wiggleX = Math.sin(t * Math.PI * 4) * 1.5 * ease;
@@ -842,19 +593,6 @@ export class LightCycle {
         if (this.isDisposed) return;
         if (!this.isMining) return;
         const time = Date.now() * 0.001;
-
-        // Road loop has priority (bike follows visible road loop)
-        if (this.updateRoadLoop(delta, time)) {
-            return;
-        }
-
-        // Trigger road loop every few minutes (simple)
-        if (this.roadLoop.enabled && this.trickState === 'cruise') {
-            this.roadLoop.nextIn -= delta;
-            if (this.roadLoop.nextIn <= 0) {
-                this.startRoadLoop();
-            }
-        }
 
         // Trick timing
         this.nextTrickIn -= delta;
@@ -1047,25 +785,6 @@ export class LightCycle {
             this.formingShell?.dispose();
             this.formingBlock = null;
         }
-
-        // Stop road loop
-        if (this.roadLoop) {
-            this.roadLoop.active = false;
-            this.roadLoop.startPos = null;
-            this.roadLoop.center = null;
-        }
-
-        if (this.roadLoopMesh) {
-            try { this.cubeGroup.remove(this.roadLoopMesh); } catch (_) { /* ignore */ }
-            if (this.roadLoopMesh.geometry) {
-                try { this.roadLoopMesh.geometry.dispose(); } catch (_) { /* ignore */ }
-            }
-            if (this.roadLoopMesh.material) {
-                try { this.roadLoopMesh.material.dispose(); } catch (_) { /* ignore */ }
-            }
-            this.roadLoopMesh = null;
-        }
-        this.roadLoopMaterial = null;
 
         if (this.pushingBlockTimeout) {
             clearTimeout(this.pushingBlockTimeout);
