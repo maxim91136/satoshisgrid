@@ -2,6 +2,13 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.2.1] - 2026-12-07 - Typography
+
+### Changed
+- **Reading text** - Longer texts (intro, guide, menu, hints, logbook) in a calm sans-serif with proper line height and line breaks; labels and numbers stay in the mono font. Intro rewritten as a short headline, one paragraph and a note
+- **Guide on phones** - Picture on top in a wide crop, text below in full width
+- **German number format** on the start page (979.170 instead of 979,170)
+
 ## [2.2.0] - 2026-12-07 - Deutsch
 
 ### Added

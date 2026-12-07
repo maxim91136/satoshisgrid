@@ -2332,3 +2332,56 @@ html[lang="de"] .splash-intro p[lang="en"], html[lang="en"] .splash-intro p[lang
 .menu-lang { cursor: default; }
 .menu-lang:hover { background: transparent; }
 .lang-switch-inline { margin-left: auto; }
+
+/* ============================================
+   TYPOGRAPHY: reading text in a calm sans, UI labels stay mono
+   ============================================ */
+:root { --font-text: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+html[lang="de"] .splash-intro [lang="en"], html[lang="en"] .splash-intro [lang="de"] { display: none; }
+
+.splash-intro, .ride-hint, .home-track-hint, .home-track-error, .home-welcome, .splash-warning, .splash-hint,
+.guide-text p, .menu-about-text, .menu-keys, .feature-panel-note, .log-note, .log-ach-desc,
+.track-status, .track-info, .series-card-desc, .radio-stream-hint, .splash-noscript {
+    font-family: var(--font-text);
+    letter-spacing: normal;
+    hyphens: auto; -webkit-hyphens: auto;
+    text-wrap: pretty;
+}
+h1, h2, h3, .intro-lead, .guide-text h3, .feature-panel-title, .home-events-title, .menu-about-title { text-wrap: balance; }
+
+.splash-intro { max-width: 34em; margin: 4px auto 18px; font-size: 15px; line-height: 1.6; color: #b9cfd2; }
+.splash-intro p { margin: 0 0 10px; }
+.splash-intro .intro-lead {
+    font-family: var(--font-mono); font-size: 15px; letter-spacing: 1px; color: #e8fbf8; font-weight: 600; margin-bottom: 8px;
+}
+.splash-intro .intro-note { font-size: 13px; color: #8fb0b2; margin-bottom: 0; }
+.splash-intro .tip { color: var(--electric-cyan); border-bottom: 1px dotted rgba(0, 255, 255, 0.5); cursor: help; }
+
+.ride-hint { font-size: 12px; line-height: 1.5; max-width: 30em; }
+.home-track-hint { font-size: 12px; line-height: 1.55; }
+.home-welcome { font-size: 13px; line-height: 1.5; }
+.splash-warning, .splash-hint { font-size: 12px; line-height: 1.5; max-width: 32em; margin-left: auto; margin-right: auto; }
+
+.guide-text { padding: 14px 16px 16px; }
+.guide-text h3 { font-size: 13px; line-height: 1.35; margin-bottom: 8px; }
+.guide-text p { font-size: 14px; line-height: 1.6; color: #c4d8da; }
+
+.menu-about-text { font-size: 14px; line-height: 1.6; color: #b5cccd; }
+.menu-keys { font-size: 13px; color: #b5cccd; }
+.feature-panel-note, .log-note { font-size: 12px; line-height: 1.55; color: #8fb0b2; }
+.log-ach-desc { font-size: 11px; line-height: 1.45; }
+.track-status { font-size: 14px; line-height: 1.5; letter-spacing: 0.3px; }
+.series-card-desc { font-size: 12px; line-height: 1.4; }
+
+@media (max-width: 500px) {
+    .splash-intro { font-size: 14.5px; padding: 0 4px; }
+    .guide-text p { font-size: 13.5px; }
+}
+/* Short hints and the intro: no hyphenation, just clean line breaks */
+.splash-intro, .ride-hint, .home-track-hint, .splash-warning, .splash-hint, .series-card-desc { hyphens: manual; -webkit-hyphens: manual; }
+/* Guide on phones: picture on top (wide crop), text below in full width */
+@media (max-width: 500px) {
+    .guide-card { display: block; }
+    .guide-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 60%; }
+    .guide-text { padding: 14px 16px 18px; }
+}

@@ -7,6 +7,9 @@
 import { parseTxInput, buildEvents, formatCountdown, sanitizeLog, streakDays, unlockedAchievements, ACHIEVEMENTS } from './logic.js';
 import { getTipHeight, getDifficulty, getFees, getMempoolCount, getPriceUsd } from './mempool-api.js';
 import { TRACK_SESSION_KEY } from './tracker.js';
+import { getLang } from './i18n.js';
+
+const LOCALE = () => (getLang() === 'de' ? 'de-DE' : 'en-US');
 
 const REFRESH_MS = 60000;
 
@@ -27,10 +30,10 @@ async function refreshLive() {
         return;
     }
     strip?.classList.remove('offline');
-    if (height !== null) setText('home-block', height.toLocaleString('en-US'));
-    if (price !== null) setText('home-price', '$' + Math.round(price).toLocaleString('en-US'));
+    if (height !== null) setText('home-block', height.toLocaleString(LOCALE()));
+    if (price !== null) setText('home-price', '$' + Math.round(price).toLocaleString(LOCALE()));
     if (fees && Number.isFinite(fees.fastestFee)) setText('home-fee', `${fees.fastestFee} sat/vB`);
-    if (count !== null) setText('home-mempool', `${count.toLocaleString('en-US')} TX`);
+    if (count !== null) setText('home-mempool', `${count.toLocaleString(LOCALE())} TX`);
     if (height !== null) renderEvents(buildEvents({ height, difficulty, now: Date.now() }));
 }
 
