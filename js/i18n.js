@@ -1,0 +1,213 @@
+/**
+ * SATOSHIS GRID - German / English
+ * The page is written in English. With German chosen (browser language or the switch), every visible
+ * text is translated in place: static texts once at start, texts set later by the scripts as they
+ * appear (MutationObserver). English text is the key, so nothing in the other modules has to change.
+ */
+
+const KEY = 'satoshisgrid_lang';
+
+function detect() {
+    try {
+        const saved = localStorage.getItem(KEY);
+        if (saved === 'de' || saved === 'en') return saved;
+    } catch (e) { /* storage blocked */ }
+    return (navigator.language || 'en').toLowerCase().startsWith('de') ? 'de' : 'en';
+}
+
+let lang = detect();
+export function getLang() { return lang; }
+
+/** Switch language; the page reloads so every part starts in the new language. */
+export function setLang(next) {
+    try { localStorage.setItem(KEY, next === 'de' ? 'de' : 'en'); } catch (e) { /* storage blocked */ }
+    location.reload();
+}
+
+// Exact texts (English -> German)
+const DE = {
+    // Start page
+    'VISUALIZING TRUTH': 'WAHRHEIT SICHTBAR GEMACHT',
+    'BLOCK': 'BLOCK', 'FEE': 'GEBÜHR', 'MEMPOOL': 'MEMPOOL',
+    'NEW HERE? 5 THINGS IN 1 MINUTE': 'NEU HIER? 5 DINGE IN 1 MINUTE',
+    'ENTER THE GRID': 'INS GRID TAUCHEN',
+    'CHILLED': 'RUHIG', 'WILD': 'WILD',
+    "CHILLED: slow and calm, in Bitcoin's 10-minute rhythm · WILD: faster": 'RUHIG: langsam und entspannt, im 10-Minuten-Takt von Bitcoin · WILD: schneller',
+    'FOLLOW YOUR TRANSACTION': 'DEINE ZAHLUNG VERFOLGEN',
+    'Paste TXID or mempool.space link': 'TXID oder mempool.space-Link einfügen',
+    'TRACK': 'VERFOLGEN',
+    'Sent Bitcoin? Watch your own payment swim through the grid until it lands in a block.': 'Bitcoin gesendet? Sieh zu, wie deine Zahlung durchs Grid schwimmt, bis sie in einem Block landet.',
+    'Please paste a valid TXID (64 characters) or a mempool.space link.': 'Bitte eine gültige TXID (64 Zeichen) oder einen mempool.space-Link einfügen.',
+    'UPCOMING ON THE NETWORK': 'DEMNÄCHST IM NETZWERK',
+    'Difficulty adjustment': 'Difficulty-Anpassung',
+    'OPTIONS · AUDIO · RADIO · WHALE HOURS': 'OPTIONEN · TON · RADIO · WALZEITEN',
+    'MUSIC': 'MUSIK', 'SFX': 'EFFEKTE', 'CUSTOM RADIO': 'EIGENES RADIO',
+    'Paste stream URL...': 'Stream-URL einfügen …',
+    'Paste direct stream URL (MP3/OGG)': 'Direkte Stream-URL einfügen (MP3/OGG)',
+    'Try:': 'Probier:', 'Click to paste': 'Zum Einfügen klicken', 'Test stream': 'Stream testen',
+    'Pasted!': 'Eingefügt!', 'ENTER URL': 'URL EINGEBEN', 'CONNECTING...': 'VERBINDE …',
+    'STREAM ACTIVE': 'STREAM LÄUFT', 'STREAM ERROR': 'STREAM-FEHLER', 'PLAYBACK FAILED': 'WIEDERGABE FEHLGESCHLAGEN',
+    'WHALE WATCHING HOURS (UTC)': 'WALBEOBACHTUNG (UTC)',
+    'Peak: 16:00-17:00': 'Spitze: 16:00–17:00', 'Extended: 13:00-17:00': 'Erweitert: 13:00–17:00',
+    'Low-fee window: 00:00-06:00': 'Günstige Gebühren: 00:00–06:00',
+    'Click to enable audio experience': 'Klicken, um den Ton einzuschalten',
+    'Calm motion, no flashing lights. Bright glow when whales pass.': 'Ruhige Bewegung, keine Lichtblitze. Helles Leuchten, wenn Wale vorbeiziehen.',
+    'for Flynn': 'für Flynn',
+    'PART OF A SERIES ON NETWORK DECENTRALIZATION': 'TEIL EINER SERIE ÜBER DEZENTRALE NETZWERKE',
+    'Network centralization analyzer': 'Analyse der Netzwerk-Zentralisierung',
+    'DeFi centralization analyzer': 'Analyse der DeFi-Zentralisierung',
+    'Bittensor network & subnet dashboard': 'Dashboard für das Bittensor-Netzwerk und seine Subnetze',
+    'Live network data': 'Live-Netzwerkdaten', 'Beginner guide': 'Einsteiger-Guide',
+    // HUD
+    'HALVING': 'HALVING', 'LAST BLOCK': 'LETZTER BLOCK', 'DIFFICULTY ADJ': 'DIFFICULTY-ANPASSUNG',
+    'HASH': 'HASHRATE', 'CHAIN': 'BLOCKCHAIN', 'HALVED!': 'HALBIERT!', 'just now': 'gerade eben', 'now': 'jetzt',
+    'Mempool Load: Clear': 'Mempool: frei', 'Mempool Load: Normal': 'Mempool: normal', 'Mempool Load: Busy': 'Mempool: voll beschäftigt',
+    'Mempool Load: Congested': 'Mempool: verstopft', 'Mempool Load: Full': 'Mempool: übervoll',
+    'Open menu': 'Menü öffnen', 'Language': 'Sprache', 'Controls': 'Steuerung',
+    // Dock
+    'Follow your payment · T': 'Zahlung verfolgen · T', 'Follow your transaction (T)': 'Zahlung verfolgen (T)',
+    'Logbook · L': 'Logbuch · L', 'Logbook (L)': 'Logbuch (L)',
+    'Music · M': 'Musik · M', 'Radio · M': 'Radio · M', 'Toggle music (M)': 'Musik an/aus (M)', 'Toggle radio (M)': 'Radio an/aus (M)',
+    'Sound effects · X': 'Effekte · X', 'Toggle sound effects (X)': 'Effekte an/aus (X)',
+    'Share moment · S': 'Moment teilen · S', 'Share moment (S)': 'Moment teilen (S)',
+    'Fullscreen · F': 'Vollbild · F', 'Fullscreen (F)': 'Vollbild (F)',
+    // Menu
+    'Menu': 'Menü', 'Close menu': 'Menü schließen', 'Close': 'Schließen',
+    'New here? The guide': 'Neu hier? Der Guide', 'Change ride': 'Modus wechseln', 'Source on GitHub': 'Quellcode auf GitHub',
+    'What you see': 'Was du siehst', 'Keys': 'Tasten',
+    "Bitcoin live as a deep-sea world. Every payment swims by as a glowing fish, payments of 10 BTC and more as whales of light. The next block takes shape on the horizon in Bitcoin's rhythm of about ten minutes.":
+        'Bitcoin live als Tiefsee-Welt. Jede Zahlung schwimmt als leuchtender Fisch vorbei, Zahlungen ab 10 BTC als Wale aus Licht. Der nächste Block entsteht am Horizont, im Bitcoin-Takt von etwa zehn Minuten.',
+    'Follow your payment': 'Zahlung verfolgen', 'Logbook': 'Logbuch', 'Music': 'Musik', 'Sound effects': 'Effekte',
+    'Share moment': 'Moment teilen', 'Fullscreen': 'Vollbild',
+    'Tap a fish, a whale or the block for details.': 'Tippe auf einen Fisch, einen Wal oder den Block für Details.',
+    'Light Cycle:': 'Motorrad:', 'Licensed under': 'Lizenz:', 'Chilled Ride:': 'Ruhiger Modus:', 'Wild Ride:': 'Wilder Modus:',
+    'Licensed from': 'Lizenziert über', 'A project by': 'Ein Projekt von',
+    // Panels
+    'NEW HERE?': 'NEU HIER?', 'NEW HERE? 5 THINGS IN 1 MINUTE ': 'NEU HIER? 5 DINGE IN 1 MINUTE',
+    'Paste a TXID to follow it through the grid.': 'Füge eine TXID ein, um sie durchs Grid zu verfolgen.',
+    'Looking up your transaction …': 'Suche deine Zahlung …',
+    'IN MEMPOOL: waiting for the next block': 'IM MEMPOOL: wartet auf den nächsten Block',
+    'NOT FOUND: unknown or not broadcast yet': 'NICHT GEFUNDEN: unbekannt oder noch nicht gesendet',
+    'NO CONNECTION: retrying': 'KEINE VERBINDUNG: neuer Versuch läuft',
+    'VIEW ON MEMPOOL.SPACE ↗': 'AUF MEMPOOL.SPACE ANSEHEN ↗', 'STOP': 'STOPP',
+    'Your transaction rides in orange. Only the TXID is sent, to mempool.space. Tip: share the link with #tx=<txid>.':
+        'Deine Zahlung schwimmt orange. Nur die TXID geht an mempool.space. Tipp: Teile den Link mit #tx=<txid>.',
+    'YOUR LOGBOOK': 'DEIN LOGBUCH',
+    'BLOCKS SEEN LIVE': 'LIVE GESEHENE BLÖCKE', 'WHALES / MEGA / LEVIATHAN': 'WALE / MEGA / LEVIATHAN',
+    'BIGGEST WHALE': 'GRÖSSTER WAL', 'TRANSACTIONS FOLLOWED': 'VERFOLGTE ZAHLUNGEN',
+    'DAYS VISITED / STREAK': 'BESUCHSTAGE / SERIE', 'FIRST VISIT (UTC)': 'ERSTER BESUCH (UTC)',
+    'Saved only in this browser. Nothing is sent anywhere.': 'Nur in diesem Browser gespeichert. Nichts wird übertragen.',
+    'Watch the grid: blocks and whales you see live are written down here. Saved only in this browser.':
+        'Schau ins Grid: Blöcke und Wale, die du live siehst, landen hier. Nur in diesem Browser gespeichert.',
+    'Block Witness': 'Blockzeuge', 'See a new block arrive live': 'Einen neuen Block live erleben',
+    'Block Regular': 'Stammgast', 'See 10 new blocks live': '10 neue Blöcke live erleben',
+    'First Whale': 'Erster Wal', 'Spot a whale (10 BTC or more)': 'Einen Wal sehen (ab 10 BTC)',
+    'Mega Whale': 'Mega-Wal', 'Spot a mega whale (50 BTC or more)': 'Einen Mega-Wal sehen (ab 50 BTC)',
+    'Leviathan': 'Leviathan', 'Spot a leviathan (500 BTC or more)': 'Einen Leviathan sehen (ab 500 BTC)',
+    'Whale Hunter': 'Walbeobachter', 'Spot 25 whales': '25 Wale sehen',
+    'My Transaction': 'Meine Zahlung', 'Follow your own transaction until it is confirmed': 'Die eigene Zahlung bis zur Bestätigung verfolgen',
+    'Round Number': 'Runde Zahl', 'Be there when a block ends in 10,000': 'Dabei sein, wenn ein Block auf 10.000 endet',
+    'Three Days': 'Drei Tage', 'Visit on 3 days in a row': 'An 3 Tagen hintereinander vorbeischauen',
+    'Seven Days': 'Sieben Tage', 'Visit on 7 days in a row': 'An 7 Tagen hintereinander vorbeischauen',
+    'YOUR PAYMENT IS CONFIRMED': 'DEINE ZAHLUNG IST BESTÄTIGT',
+    'TRANSACTION': 'ZAHLUNG', 'VALUE': 'BETRAG', 'SIZE': 'GRÖSSE', 'HEIGHT': 'HÖHE', 'MINER': 'MINER', 'TIME': 'ZEIT',
+    'TRANSACTIONS': 'ZAHLUNGEN', 'Unknown': 'Unbekannt',
+    'SHARE MOMENT': 'MOMENT TEILEN', 'Share Moment': 'Moment teilen', 'Share preview': 'Vorschau',
+    'DOWNLOAD PNG': 'PNG LADEN', 'COPY TEXT': 'TEXT KOPIEREN', 'SHARE…': 'TEILEN …', 'COPIED': 'KOPIERT',
+    'LINK COPIED': 'LINK KOPIERT', 'COPY FAILED': 'KOPIEREN FEHLGESCHLAGEN',
+    'TAP TO ENABLE AUDIO': 'TIPPEN FÜR TON',
+    'WHALE': 'WAL', 'MEGA WHALE': 'MEGA-WAL', 'LEVIATHAN': 'LEVIATHAN'
+};
+
+// Texts with numbers (English pattern -> German)
+const PATTERNS = [
+    [/^([\d.,]+) blocks$/, (m) => `${m[1]} Blöcke`],
+    [/^(\d+) min ago$/, (m) => `vor ${m[1]} Min.`],
+    [/^(\d+) h (\d+) min ago$/, (m) => `vor ${m[1]} Std. ${m[2]} Min.`],
+    [/^in (\d+) min$/, (m) => `in ${m[1]} Min.`],
+    [/^in (\d+) h (\d+) min$/, (m) => `in ${m[1]} Std. ${m[2]} Min.`],
+    [/^in (\d+) days$/, (m) => `in ${m[1]} Tagen`],
+    [/^in ([\d.]+) years$/, (m) => `in ${m[1].replace('.', ',')} Jahren`],
+    [/^(.+) · ([\d.,]+) blocks · ~(.+)$/, (m) => `${tr(m[1])} · ${m[2]} Blöcke · ~${m[3]}`],
+    [/^CONFIRMED: 1 confirmation$/, () => 'BESTÄTIGT: 1 Bestätigung'],
+    [/^CONFIRMED: (\d+) confirmations$/, (m) => `BESTÄTIGT: ${m[1]} Bestätigungen`],
+    [/^ACHIEVEMENTS (\d+)\/(\d+)$/, (m) => `ERFOLGE ${m[1]}/${m[2]}`],
+    [/^ACHIEVEMENT · (.+)$/, (m) => `ERFOLG · ${tr(m[1])}`],
+    [/^ROUND BLOCK · (.+)$/, (m) => `RUNDER BLOCK · ${m[1]}`],
+    [/^(WHALE|MEGA WHALE|LEVIATHAN): (.+)$/, (m) => `${tr(m[1])}: ${m[2]}`],
+    [/^Welcome back\. (\d+) blocks and (\d+) whales seen · (\d+)\/(\d+) achievements( · (\d+)-day streak)?$/,
+        (m) => `Willkommen zurück. ${m[1]} Blöcke und ${m[2]} Wale gesehen · ${m[3]}/${m[4]} Erfolge` + (m[6] ? ` · ${m[6]} Tage in Folge` : '')],
+    [/^(\d+)\. (.+)$/, (m) => `${m[1]}. ${tr(m[2])}`],
+    [/^Block ([\d,]+)$/, (m) => `Block ${m[1]}`],
+    [/^by (.+)$/, (m) => `von ${m[1]}`]
+];
+
+// 980,000 -> 980.000 (German thousands separator)
+const deNum = (str) => str.replace(/(\d),(?=\d{3}\b)/g, '$1.');
+
+function tr(text) {
+    if (lang !== 'de' || !text) return text;
+    const key = text.replace(/\s+/g, ' ').trim();   // source texts may span several lines
+    if (!key) return text;
+    const lead = text.match(/^\s*/)[0], tail = text.match(/\s*$/)[0];
+    if (Object.prototype.hasOwnProperty.call(DE, key)) return lead + DE[key] + tail;
+    for (const [re, fn] of PATTERNS) {
+        const m = key.match(re);
+        if (m) return lead + deNum(fn(m)) + tail;
+    }
+    return text;
+}
+export { tr as t };
+
+const ATTRS = ['placeholder', 'aria-label', 'title', 'data-label', 'alt'];
+const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'symbol']);
+
+function translateNode(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+        const p = node.parentNode;
+        if (!p || SKIP.has(p.nodeName) || p.closest?.('body [lang], .no-i18n, .floating-quote, .menu-quote')) return;
+        const next = tr(node.nodeValue);
+        if (next !== node.nodeValue) node.nodeValue = next;
+        return;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE || SKIP.has(node.nodeName) || node.classList?.contains('no-i18n')) return;
+    for (const a of ATTRS) {
+        const v = node.getAttribute(a);
+        if (v) {
+            const next = tr(v);
+            if (next !== v) node.setAttribute(a, next);
+        }
+    }
+    for (const c of node.childNodes) translateNode(c);
+}
+
+/** Translate the page now and keep translating whatever the scripts write later. */
+export function initI18n() {
+    document.documentElement.lang = lang;
+    document.documentElement.classList.toggle('lang-de', lang === 'de');
+    // Language switches (start page and menu)
+    document.querySelectorAll('[data-set-lang]').forEach((el) => {
+        el.classList.toggle('active', el.dataset.setLang === lang);
+        el.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (el.dataset.setLang !== lang) setLang(el.dataset.setLang);
+        });
+    });
+    if (lang !== 'de') return;
+    translateNode(document.body);
+    const obs = new MutationObserver((list) => {
+        for (const m of list) {
+            if (m.type === 'characterData') translateNode(m.target);
+            else if (m.type === 'attributes') retranslateAttr(m.target, m.attributeName);
+            else m.addedNodes.forEach(translateNode);
+        }
+    });
+    obs.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+}
+
+function retranslateAttr(el, name) {
+    const v = el.getAttribute(name);
+    if (!v) return;
+    const next = tr(v);
+    if (next !== v) el.setAttribute(name, next);
+}

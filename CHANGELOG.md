@@ -2,6 +2,14 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.2.0] - 2026-12-07 - Deutsch
+
+### Added
+- **German throughout** - With a German browser (or the new DE/EN switch on the start page and in the menu) the whole page is German: start page, HUD, control labels, menu, guide, tracking, logbook and achievements, notices, countdowns and German number format. Quotes stay in their original language
+
+### Changed
+- **Release automation** - GitHub creates the release itself when VERSION changes on main (`.github/workflows/release.yml`, `scripts/publish-release.sh`)
+
 ## [2.1.0] - 2026-12-07 - Deep Sea UI
 
 ### Changed

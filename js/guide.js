@@ -3,6 +3,8 @@
  * Five short cards with a picture each. German or English by browser language. No network, no tracking.
  */
 
+import { getLang } from './i18n.js';
+
 const CARDS = [
     {
         img: 'img/guide/mempool.webp',
@@ -38,7 +40,7 @@ export function initGuide() {
     const closeBtn = document.getElementById('guide-close');
     if (!panel || !body) return;
 
-    const lang = (navigator.language || 'en').toLowerCase().startsWith('de') ? 'de' : 'en';
+    const lang = getLang();
     const frag = document.createDocumentFragment();
     CARDS.forEach((c, i) => {
         const card = document.createElement('article');

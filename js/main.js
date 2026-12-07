@@ -17,11 +17,13 @@ import { Logbook } from './logbook.js';
 import { TxTracker } from './tracker.js';
 import { initHome } from './home.js';
 import { initGuide } from './guide.js';
+import { initI18n } from './i18n.js';
 import { getRide, setRide } from './ride.js';
 
 class SatoshisGrid {
     constructor() {
         initGuide();
+        initI18n();
         this.isInitialized = false;
         this.isDestroyed = false;
         this.sceneManager = null;

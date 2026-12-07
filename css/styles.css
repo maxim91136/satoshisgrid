@@ -2317,3 +2317,18 @@ html, body {
 @media (prefers-reduced-motion: reduce) { .side-menu, .dock-btn { transition: none; } }
 .hud-dock .audio-toggle, .hud-dock .audio-toggle.muted, .hud-dock .share-toggle, .hud-dock .fullscreen-toggle { border-color: transparent; background: transparent; box-shadow: none; }
 .hud-dock .dock-btn:hover, .hud-dock .dock-btn:focus-visible { border-color: var(--glass-line-hi); background: rgba(120, 240, 230, 0.08); }
+
+/* Language: one intro paragraph at a time, small DE/EN switch */
+html[lang="de"] .splash-intro p[lang="en"], html[lang="en"] .splash-intro p[lang="de"] { display: none; }
+.lang-switch { display: inline-flex; border: 1px solid var(--glass-line); border-radius: 999px; overflow: hidden; background: var(--glass); }
+.lang-switch button {
+    font: 600 11px var(--font-mono); letter-spacing: 1px; color: var(--ink-dim); background: transparent; border: 0;
+    padding: 6px 11px; cursor: pointer; transition: color .2s ease, background .2s ease;
+}
+.lang-switch button.active { color: var(--void-black); background: var(--electric-cyan); }
+.lang-switch button:not(.active):hover { color: #fff; }
+.splash-content > .lang-switch { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; }
+.splash-content { position: relative; }
+.menu-lang { cursor: default; }
+.menu-lang:hover { background: transparent; }
+.lang-switch-inline { margin-left: auto; }
