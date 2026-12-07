@@ -173,7 +173,7 @@ export class Ocean {
         this.waterMat.uniforms.uTime.value = t;
         this.shaftMat.uniforms.uTime.value = t;
         this.planktonMat.uniforms.uTime.value = t;
-        this.flora?.update(delta * rideLife());
+        this.flora?.update(delta * rideLife(), delta);
         for (const s of this.shafts) s.rotation.z = -0.2 + Math.sin(t * 0.08 + s.userData.phase) * 0.06;
     }
 

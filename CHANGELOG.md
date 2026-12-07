@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.5.1] - 2026-12-07 - Pflanzen ziehen vorbei
+
+- **Die Pflanzen fahren nicht mehr mit.** Der ganze Pflanzengarten zieht jetzt im Tempo des Grids auf dich zu und am Bike vorbei. Hinten im Nebel wachsen ständig neue Pflanzen nach.
+
 ## [2.5.0] - 2026-12-07 - Megalodon
 
 - **Aus dem Leviathan wird der Megalodon**, ein riesiger Urzeithai aus Licht: spitze Schnauze, hohe Rückenflosse, Kiemenschlitze, leuchtende Zahnreihen und eine Sichelflosse. Er schwimmt mit seitlichem Schlag wie ein Hai.

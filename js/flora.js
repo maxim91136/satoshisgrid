@@ -1,23 +1,29 @@
 /**
  * SATOSHIS GRID - Glowing flora
  * Tall kelp with leafy blades in cyan and violet, like the key art: dense on both sides of the grid,
- * a few large plants close to the viewer as a frame. One instanced mesh for all leaves (cheap to draw);
+ * taller plants close to the path. The whole garden drifts toward the viewer with the grid floor
+ * and wraps around far away in the fog, so new plants keep coming instead of riding along. One instanced mesh for all leaves (cheap to draw);
  * the current sways stems and leaves in the vertex shader.
  */
 
 import * as THREE from 'three';
+import { rideSpeed } from './ride.js';
 
 const STALK_SEG = 14;
+// Plants live between Z_FAR (hidden in the fog) and Z_NEAR (behind the camera at z 30)
+const Z_FAR = -320, SPAN = 365;
+const GRID_SPEED = 2.5; // same as the grid floor scroll
 
 export class Flora {
     constructor(sceneManager, { low = false, small = false } = {}) {
         this.sceneManager = sceneManager;
         this.group = new THREE.Group();
         this.time = 0;
+        this.drift = 0;
         this.reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
         const far = low ? 26 : (small ? 46 : 70);    // plants along the sides
-        const near = low ? 4 : 8;                     // big framing plants close to the viewer
+        const near = low ? 6 : 16;                    // big plants close to the path
         const plants = [];
         let seed = 11;
         const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -26,7 +32,7 @@ export class Flora {
             const side = i % 2 ? 1 : -1;
             plants.push({
                 x: side * (18 + rnd() * 80),
-                z: -320 + rnd() * 300,
+                z: Z_FAR + rnd() * SPAN,
                 h: 16 + rnd() * 30,
                 hue: rnd(),
                 phase: rnd() * 6.28,
@@ -37,7 +43,7 @@ export class Flora {
             const side = i % 2 ? 1 : -1;
             plants.push({
                 x: side * (19 + rnd() * 10),
-                z: -12 + rnd() * 24,
+                z: Z_FAR + ((i + rnd() * 0.6) / near) * SPAN,
                 h: 30 + rnd() * 14,
                 hue: rnd(),
                 phase: rnd() * 6.28,
@@ -52,6 +58,8 @@ export class Flora {
     // Shared sway (same formula in both shaders): stronger toward the tip
     static swayGLSL() {
         return `
+            uniform float uDrift;
+            float wrapZ(float z) { return mod(z + uDrift - ${Z_FAR.toFixed(1)}, ${SPAN.toFixed(1)}) + ${Z_FAR.toFixed(1)}; }
             vec2 sway(float t, float phase, float time) {
                 float k = t * t;
                 return vec2(sin(time * 0.45 + phase + t * 2.2) * 3.2 * k,
@@ -80,13 +88,14 @@ export class Flora {
         geo.setAttribute('aHue', new THREE.Float32BufferAttribute(hue, 1));
         geo.setAttribute('aH', new THREE.Float32BufferAttribute(hgt, 1));
         this.stalkMat = new THREE.ShaderMaterial({
-            uniforms: { uTime: { value: 0 } },
+            uniforms: { uTime: { value: 0 }, uDrift: { value: 0 } },
             vertexShader: `
                 uniform float uTime; attribute float aT; attribute float aPhase; attribute float aHue; attribute float aH;
                 varying float vT; varying float vHue;
                 ${Flora.swayGLSL()}
                 void main() {
                     vec3 p = position;
+                    p.z = wrapZ(p.z);
                     vec2 s = sway(aT, aPhase, uTime);
                     p.x += s.x; p.z += s.y; p.y = aT * aH;
                     vT = aT; vHue = aHue;
@@ -136,7 +145,7 @@ export class Flora {
         geo.instanceCount = count;
 
         this.leafMat = new THREE.ShaderMaterial({
-            uniforms: { uTime: { value: 0 } },
+            uniforms: { uTime: { value: 0 }, uDrift: { value: 0 } },
             vertexShader: `
                 uniform float uTime;
                 attribute vec3 aRoot; attribute vec4 aLeaf; attribute float aHue;
@@ -146,7 +155,7 @@ export class Flora {
                     float t = aLeaf.x, side = aLeaf.y, size = aLeaf.z, ph = aLeaf.w;
                     // Point on the swaying stalk
                     vec2 s = sway(t, ph - floor(ph / 6.2831) * 6.2831, uTime);
-                    vec3 stem = vec3(aRoot.x + s.x, t * aRoot.y, aRoot.z + s.y);
+                    vec3 stem = vec3(aRoot.x + s.x, t * aRoot.y, wrapZ(aRoot.z) + s.y);
                     // Leaf: long blade, tilted outward and up, fluttering
                     float ang = side * (0.75 + 0.2 * sin(uTime * 1.1 + ph)) ;
                     vec2 q = vec2(position.x * size * 0.42, position.y * size * 1.9);
@@ -186,10 +195,14 @@ export class Flora {
         this.group.add(mesh);
     }
 
-    update(delta) {
+    update(delta, real = delta) {
         if (!this.reducedMotion) this.time += delta;
         this.stalkMat.uniforms.uTime.value = this.time;
         this.leafMat.uniforms.uTime.value = this.time;
+        // Drift with the grid floor (real time, ride speed) so plants come toward the viewer
+        this.drift = (this.drift + real * GRID_SPEED * rideSpeed()) % SPAN;
+        this.stalkMat.uniforms.uDrift.value = this.drift;
+        this.leafMat.uniforms.uDrift.value = this.drift;
     }
 
     dispose() {
