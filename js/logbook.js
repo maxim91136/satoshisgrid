@@ -78,7 +78,7 @@ export class Logbook {
         const whalesTotal = l.whales[0] + l.whales[1] + l.whales[2];
         const rows = [
             ['BLOCKS SEEN LIVE', String(l.blocks)],
-            ['WHALES / MEGA / LEVIATHAN', `${l.whales[0]} / ${l.whales[1]} / ${l.whales[2]}`],
+            ['WHALES / MEGA / MEGALODON', `${l.whales[0]} / ${l.whales[1]} / ${l.whales[2]}`],
             ['BIGGEST WHALE', l.biggest ? `${(l.biggest.sats / SATS_PER_BTC).toFixed(2)} BTC` : '—'],
             ['TRANSACTIONS FOLLOWED', String(l.trackedConfirmed)],
             ['DAYS VISITED / STREAK', `${l.days.length} / ${streakDays(l.days)}`],

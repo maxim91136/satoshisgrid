@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.5.0] - 2026-12-07 - Megalodon
+
+- **Aus dem Leviathan wird der Megalodon**, ein riesiger Urzeithai aus Licht: spitze Schnauze, hohe Rückenflosse, Kiemenschlitze, leuchtende Zahnreihen und eine Sichelflosse. Er schwimmt mit seitlichem Schlag wie ein Hai.
+- **Die Ränge unterscheiden sich jetzt deutlich in der Größe:** Der Mega-Wal ist rund doppelt so lang wie der Wal, der Megalodon mehr als dreimal so lang.
+
 ## [2.4.0] - 2026-12-07 - Drei Wale, ein Garten, zwei Grafikstufen
 
 - **Jeder Walrang hat jetzt sein eigenes Tier.** Wal: ein orangefarbener Buckelwal mit langen Flossen und Kehlfurchen. Mega-Wal: ein goldener Pottwal mit kantigem Kopf und Höckern auf dem Rücken, der Sonar-Ringe aussendet. Leviathan: ein glutrotes, schlangenartiges Seeungeheuer mit leuchtenden Stacheln, Lichtfäden, drei Augenpaaren und einer dunklen Aura.

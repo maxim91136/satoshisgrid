@@ -18,8 +18,8 @@ const CARDS = [
     },
     {
         img: 'img/guide/whale.webp',
-        en: ['What is a whale?', 'A whale is a single payment of 10 BTC or more. From 50 BTC it is a mega whale, from 500 BTC a leviathan. Big payments swim through the grid as whales made of light.'],
-        de: ['Was ist ein Wal?', 'Ein Wal ist eine einzelne Zahlung ab 10 BTC. Ab 50 BTC heißt sie Mega-Wal, ab 500 BTC Leviathan. Große Zahlungen schwimmen als Wale aus Licht durchs Grid.']
+        en: ['What is a whale?', 'A whale is a single payment of 10 BTC or more. From 50 BTC it is a mega whale, from 500 BTC a megalodon, a giant prehistoric shark. Big payments swim through the grid as creatures made of light.'],
+        de: ['Was ist ein Wal?', 'Ein Wal ist eine einzelne Zahlung ab 10 BTC. Ab 50 BTC heißt sie Mega-Wal, ab 500 BTC Megalodon, ein riesiger Urzeithai. Große Zahlungen schwimmen als Tiere aus Licht durchs Grid.']
     },
     {
         img: 'img/guide/track.webp',

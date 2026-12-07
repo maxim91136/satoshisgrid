@@ -578,7 +578,7 @@ export class HUD {
     // tier: 0 = whale, 1 = mega whale, 2 = leviathan
     showWhaleAlert(btcAmount, tier = 0) {
         const formatted = btcAmount.toFixed(2);
-        const labels = ['WHALE', 'MEGA WHALE', 'LEVIATHAN'];
+        const labels = ['WHALE', 'MEGA WHALE', 'MEGALODON'];
         const types = ['whale', 'megawhale', 'leviathan'];
         this.showNotification(`${labels[tier] || labels[0]}: ${formatted} BTC`, types[tier] || types[0]);
     }

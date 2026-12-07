@@ -383,7 +383,7 @@ export const ACHIEVEMENTS = [
     { id: 'block-ten', label: 'Block Regular', desc: 'See 10 new blocks live', test: (l) => l.blocks >= 10 },
     { id: 'whale-first', label: 'First Whale', desc: 'Spot a whale (10 BTC or more)', test: (l) => l.whales[0] + l.whales[1] + l.whales[2] >= 1 },
     { id: 'whale-mega', label: 'Mega Whale', desc: 'Spot a mega whale (50 BTC or more)', test: (l) => l.whales[1] + l.whales[2] >= 1 },
-    { id: 'whale-leviathan', label: 'Leviathan', desc: 'Spot a leviathan (500 BTC or more)', test: (l) => l.whales[2] >= 1 },
+    { id: 'whale-leviathan', label: 'Megalodon', desc: 'Spot a megalodon (500 BTC or more)', test: (l) => l.whales[2] >= 1 },
     { id: 'whale-25', label: 'Whale Hunter', desc: 'Spot 25 whales', test: (l) => l.whales[0] + l.whales[1] + l.whales[2] >= 25 },
     { id: 'tracker', label: 'My Transaction', desc: 'Follow your own transaction until it is confirmed', test: (l) => l.trackedConfirmed >= 1 },
     { id: 'round-block', label: 'Round Number', desc: 'Be there when a block ends in 10,000', test: (l) => l.roundBlocks >= 1 },

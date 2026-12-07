@@ -98,7 +98,7 @@ const DE = {
     'Your transaction rides in orange. Only the TXID is sent, to mempool.space. Tip: share the link with #tx=<txid>.':
         'Deine Zahlung schwimmt orange. Nur die TXID geht an mempool.space. Tipp: Teile den Link mit #tx=<txid>.',
     'YOUR LOGBOOK': 'DEIN LOGBUCH',
-    'BLOCKS SEEN LIVE': 'LIVE GESEHENE BLÖCKE', 'WHALES / MEGA / LEVIATHAN': 'WALE / MEGA / LEVIATHAN',
+    'BLOCKS SEEN LIVE': 'LIVE GESEHENE BLÖCKE', 'WHALES / MEGA / MEGALODON': 'WALE / MEGA / MEGALODON',
     'BIGGEST WHALE': 'GRÖSSTER WAL', 'TRANSACTIONS FOLLOWED': 'VERFOLGTE ZAHLUNGEN',
     'DAYS VISITED / STREAK': 'BESUCHSTAGE / SERIE', 'FIRST VISIT (UTC)': 'ERSTER BESUCH (UTC)',
     'Saved only in this browser. Nothing is sent anywhere.': 'Nur in diesem Browser gespeichert. Nichts wird übertragen.',
@@ -108,7 +108,7 @@ const DE = {
     'Block Regular': 'Stammgast', 'See 10 new blocks live': '10 neue Blöcke live erleben',
     'First Whale': 'Erster Wal', 'Spot a whale (10 BTC or more)': 'Einen Wal sehen (ab 10 BTC)',
     'Mega Whale': 'Mega-Wal', 'Spot a mega whale (50 BTC or more)': 'Einen Mega-Wal sehen (ab 50 BTC)',
-    'Leviathan': 'Leviathan', 'Spot a leviathan (500 BTC or more)': 'Einen Leviathan sehen (ab 500 BTC)',
+    'Megalodon': 'Megalodon', 'Spot a megalodon (500 BTC or more)': 'Einen Megalodon sehen (ab 500 BTC)',
     'Whale Hunter': 'Walbeobachter', 'Spot 25 whales': '25 Wale sehen',
     'My Transaction': 'Meine Zahlung', 'Follow your own transaction until it is confirmed': 'Die eigene Zahlung bis zur Bestätigung verfolgen',
     'Round Number': 'Runde Zahl', 'Be there when a block ends in 10,000': 'Dabei sein, wenn ein Block auf 10.000 endet',
@@ -121,7 +121,7 @@ const DE = {
     'DOWNLOAD PNG': 'PNG LADEN', 'COPY TEXT': 'TEXT KOPIEREN', 'SHARE…': 'TEILEN …', 'COPIED': 'KOPIERT',
     'LINK COPIED': 'LINK KOPIERT', 'COPY FAILED': 'KOPIEREN FEHLGESCHLAGEN',
     'TAP TO ENABLE AUDIO': 'TIPPEN FÜR TON',
-    'WHALE': 'WAL', 'MEGA WHALE': 'MEGA-WAL', 'LEVIATHAN': 'LEVIATHAN'
+    'WHALE': 'WAL', 'MEGA WHALE': 'MEGA-WAL', 'MEGALODON': 'MEGALODON'
 };
 
 // Texts with numbers (English pattern -> German)
@@ -139,7 +139,7 @@ const PATTERNS = [
     [/^ACHIEVEMENTS (\d+)\/(\d+)$/, (m) => `ERFOLGE ${m[1]}/${m[2]}`],
     [/^ACHIEVEMENT · (.+)$/, (m) => `ERFOLG · ${tr(m[1])}`],
     [/^ROUND BLOCK · (.+)$/, (m) => `RUNDER BLOCK · ${m[1]}`],
-    [/^(WHALE|MEGA WHALE|LEVIATHAN): (.+)$/, (m) => `${tr(m[1])}: ${m[2]}`],
+    [/^(WHALE|MEGA WHALE|MEGALODON): (.+)$/, (m) => `${tr(m[1])}: ${m[2]}`],
     [/^Welcome back · (\d+) blocks · (\d+) whales · (\d+)\/(\d+) achievements( · (\d+) days in a row)?$/,
         (m) => `Willkommen zurück · ${m[1]} Blöcke · ${m[2]} Wale · ${m[3]}/${m[4]} Erfolge` + (m[6] ? ` · ${m[6]} Tage in Folge` : '')],
     [/^(\d+)\. (.+)$/, (m) => `${m[1]}. ${tr(m[2])}`],

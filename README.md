@@ -7,7 +7,7 @@ Bitcoin live, where a neon grid meets a calm, bioluminescent deep sea. Every pay
 ## What you see
 
 - **Deep ocean** - A neon grid on the sea floor, water that brightens toward the surface with slow caustics, light shafts, drifting plankton and glowing kelp. No screen flashes, no camera shake; the camera drifts gently.
-- **Fish and whales** - Small payments are cyan fish, medium ones bigger violet or green fish. From 10 BTC a whale of light swims by (mega whale from 50 BTC, leviathan from 500 BTC, each larger), with a horn if sound effects are on.
+- **Fish and whales** - Small payments are cyan fish, medium ones bigger violet or green fish. From 10 BTC a whale of light swims by (mega whale from 50 BTC, megalodon, a giant prehistoric shark, from 500 BTC; each one much larger), with a horn if sound effects are on.
 - **Bitcoin rhythm** - The next block grows and brightens on the horizon over about ten minutes; the ocean breathes once a minute (ten breaths per block). When the block is found, a glowing circuit cube appears, a ring spreads across the floor and bubbles rise. The HUD shows the time since the last block.
 - **Light cycle** - A bike with a Bitcoin-orange trail carves slow curves along the grid.
 - **CHILLED or WILD** - Chosen on the start page: CHILLED is the calm ocean, WILD makes fish, seabed and bike clearly faster and has its own soundtrack.

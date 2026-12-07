@@ -102,7 +102,7 @@ test('buildTxData: normalisierter Datensatz, kein NaN', () => {
     assert.equal(typeof buildTxData({ txid: 'ef' }).timestamp, 'number');
 });
 
-test('whaleTier: keine, Wal, Mega, Leviathan', () => {
+test('whaleTier: keine, Wal, Mega, Megalodon', () => {
     assert.equal(whaleTier(0), null);
     assert.equal(whaleTier(9.99 * SATS_PER_BTC), null);
     assert.equal(whaleTier(10 * SATS_PER_BTC), 0);

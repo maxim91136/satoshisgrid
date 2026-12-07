@@ -3,8 +3,9 @@
  * Big payments swim through the grid as whales made of light. Each rank has its own creature:
  *   WHALE (10 BTC+)       humpback: long wing-like flippers, belly grooves, Bitcoin orange
  *   MEGA WHALE (50 BTC+)  sperm whale: huge faceted block head, golden, sends out sonar rings
- *   LEVIATHAN (500 BTC+)  ancient sea serpent: long, glowing red, spines on its back, light tendrils,
- *                         three pairs of eyes and a dark aura; it winds sideways like a snake
+ *   MEGALODON (500 BTC+)  giant prehistoric shark: pointed snout, tall dorsal fin, gill slits,
+ *                         rows of glowing teeth, a sickle tail; glowing red, swims with a sideways sweep
+ * Sizes grow strongly with rank: about 12, 25 and 42 units long.
  * Procedural geometry (built once per kind), a fresnel "hologram" shader, segment-wise swimming.
  */
 
@@ -16,7 +17,7 @@ const KINDS = [
     {   // humpback
         name: 'humpback',
         color: 0xf7931a, hot: 0xffd27a,
-        length: 16, radial: 28, flat: 0.8, scale: 0.85, strength: 0.75,
+        length: 16, radial: 28, flat: 0.8, scale: 0.75, strength: 0.75,
         profile: [[0, 0.15], [0.03, 1.0], [0.08, 1.5], [0.16, 1.85], [0.28, 2.05], [0.4, 2.05], [0.52, 1.85], [0.62, 1.5], [0.72, 1.1], [0.82, 0.7], [0.92, 0.38], [1, 0.22]],
         cuts: [0, 0.6, 1],
         swim: 'vertical', beat: 2.2, amp: 0.16,
@@ -28,7 +29,7 @@ const KINDS = [
     {   // sperm whale
         name: 'sperm',
         color: 0xffbf2e, hot: 0xfff0b5,
-        length: 20, radial: 8, flat: 0.95, scale: 1.0, strength: 0.8,
+        length: 20, radial: 8, flat: 0.95, scale: 1.25, strength: 0.8,
         profile: [[0, 1.55], [0.015, 1.95], [0.08, 2.15], [0.3, 2.2], [0.38, 2.0], [0.5, 1.7], [0.64, 1.25], [0.78, 0.8], [0.9, 0.45], [1, 0.22]],
         cuts: [0, 0.45, 0.75, 1],
         swim: 'vertical', beat: 1.7, amp: 0.13,
@@ -37,18 +38,18 @@ const KINDS = [
         fluke: 1.25,
         sonar: true
     },
-    {   // leviathan
-        name: 'leviathan',
+    {   // megalodon
+        name: 'megalodon',
         color: 0xff3d14, hot: 0xffb36b,
-        length: 34, radial: 20, flat: 0.85, scale: 1.05, strength: 1.25,
-        profile: [[0, 0.35], [0.03, 1.25], [0.08, 1.75], [0.15, 1.95], [0.3, 1.8], [0.45, 1.55], [0.6, 1.25], [0.75, 0.9], [0.88, 0.55], [1, 0.16]],
-        cuts: [0, 0.2, 0.4, 0.6, 0.8, 1],
-        swim: 'serpent', beat: 1.1, amp: 0.2,
-        pectoral: { at: 0.14, len: 3.2, width: 1.3, pairs: 2 },
-        spines: 22,
-        fluke: 1.4,
-        tendrils: true,
-        eyes: 3,
+        length: 22, radial: 20, flat: 1.0, wide: 0.78, scale: 1.9, strength: 1.1,
+        profile: [[0, 0.08], [0.04, 0.75], [0.1, 1.35], [0.2, 1.8], [0.32, 2.0], [0.45, 1.85], [0.6, 1.4], [0.75, 0.85], [0.88, 0.42], [1, 0.22]],
+        cuts: [0, 0.35, 0.6, 0.8, 1],
+        swim: 'lateral', beat: 1.3, amp: 0.15,
+        pectoral: { at: 0.3, len: 5.2, width: 1.9, pairs: 1 },
+        dorsal: [{ at: 0.36, len: 4.4 }, { at: 0.8, len: 0.9 }],
+        sharkTail: 1.25,
+        gills: true,
+        teeth: 11,
         aura: true
     }
 ];
@@ -75,7 +76,7 @@ function segmentGeometry(kind, from, to) {
     }
     const geo = new THREE.LatheGeometry(pts, kind.radial);
     geo.rotateX(Math.PI / 2);
-    geo.scale(1, kind.flat, 1);
+    geo.scale(kind.wide || 1, kind.flat, 1);
     return geo;
 }
 
@@ -99,6 +100,20 @@ function flukeGeometry(k) {
     return geo;
 }
 
+// Vertical sickle tail of a shark, upper lobe longer; lies in the YZ plane, pointing back (-Z)
+function sharkTailGeometry(k) {
+    const s = new THREE.Shape();
+    s.moveTo(0, 0.5 * k);
+    s.bezierCurveTo(1.4 * k, 1.6 * k, 2.8 * k, 3.4 * k, 3.6 * k, 4.6 * k);
+    s.bezierCurveTo(2.6 * k, 2.6 * k, 1.8 * k, 1.0 * k, 1.1 * k, 0.1 * k);
+    s.bezierCurveTo(1.8 * k, -0.9 * k, 2.4 * k, -1.8 * k, 2.6 * k, -2.8 * k);
+    s.bezierCurveTo(1.6 * k, -1.8 * k, 0.8 * k, -0.9 * k, 0, -0.5 * k);
+    s.lineTo(0, 0.5 * k);
+    const geo = new THREE.ShapeGeometry(s, 16);
+    geo.rotateY(Math.PI / 2);
+    return geo;
+}
+
 const CACHE = new Map();
 function kindGeometry(tier) {
     if (CACHE.has(tier)) return CACHE.get(tier);
@@ -110,9 +125,9 @@ function kindGeometry(tier) {
         segs,
         pectoral: pec, pectoralEdge: new THREE.EdgesGeometry(pec),
         dorsal: (kind.dorsal || []).map((d) => { const f = finGeometry(d.len, d.len * 0.75); return { geo: f, edge: new THREE.EdgesGeometry(f) }; }),
-        fluke: flukeGeometry(kind.fluke), flukeEdge: null,
+        fluke: kind.sharkTail ? sharkTailGeometry(kind.sharkTail) : flukeGeometry(kind.fluke), flukeEdge: null,
         eye: new THREE.SphereGeometry(0.14, 8, 8),
-        wake: (() => { const w = new THREE.PlaneGeometry(3.2 * kind.fluke, 26, 1, 1); w.rotateX(Math.PI / 2); return w; })(),
+        wake: (() => { const w = new THREE.PlaneGeometry(3.2 * (kind.fluke || kind.sharkTail), 26, 1, 1); w.rotateX(Math.PI / 2); return w; })(),
         hitbox: new THREE.BoxGeometry(10 * kind.scale, 6 * kind.scale, kind.length * 1.2)
     };
     g.flukeEdge = new THREE.EdgesGeometry(g.fluke);
@@ -130,7 +145,20 @@ function kindGeometry(tier) {
         g.grooves = new THREE.BufferGeometry();
         g.grooves.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
     }
-    if (kind.spines) g.spine = new THREE.ConeGeometry(0.28, 1.6, 6);
+    if (kind.teeth) { g.tooth = new THREE.ConeGeometry(0.09, 0.42, 4); g.tooth.rotateX(Math.PI); }
+    if (kind.gills) {
+        const pts = [];
+        for (const side of [-1, 1]) for (let k = 0; k < 5; k++) {
+            const sz = 0.2 + k * 0.022, r = radiusAt(kind.profile, sz) * 1.01, w = kind.wide || 1;
+            for (let i = 0; i < 6; i++) {
+                const a0 = -0.55 + i * 0.18, a1 = a0 + 0.18;
+                pts.push(side * Math.cos(a0) * r * w, Math.sin(a0) * r * kind.flat, -sz * kind.length);
+                pts.push(side * Math.cos(a1) * r * w, Math.sin(a1) * r * kind.flat, -sz * kind.length);
+            }
+        }
+        g.gills = new THREE.BufferGeometry();
+        g.gills.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+    }
     if (kind.sonar) g.ring = new THREE.RingGeometry(0.92, 1, 48);
     if (kind.aura) g.aura = new THREE.SphereGeometry(1, 24, 16);
     CACHE.set(tier, g);
@@ -198,7 +226,7 @@ function wakeMaterial(color) {
     });
 }
 
-// Dark-red halo around the leviathan: bright at the silhouette, invisible in the middle
+// Dark-red halo around the megalodon: bright at the silhouette, invisible in the middle
 function auraMaterial(color) {
     return new THREE.ShaderMaterial({
         uniforms: { uColor: { value: color.clone() }, uStrength: { value: 1 } },
@@ -214,7 +242,7 @@ function auraMaterial(color) {
             uniform vec3 uColor; uniform float uStrength; varying vec3 vN; varying vec3 vV;
             void main() {
                 float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 3.0);
-                gl_FragColor = vec4(uColor * 0.6, f * 0.22 * uStrength);
+                gl_FragColor = vec4(uColor * 0.6, f * 0.1 * uStrength);
             }
         `,
         transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.BackSide
@@ -225,7 +253,7 @@ function auraMaterial(color) {
 
 /**
  * Build a whale of the given rank. tier 0 = whale (humpback), 1 = mega whale (sperm whale),
- * 2 = leviathan (sea serpent). Returns { group, hitbox, update(time, near) }.
+ * 2 = megalodon (giant shark). Returns { group, hitbox, update(time, near) }.
  */
 export function createWhale(tier = 0) {
     const t = Math.max(0, Math.min(2, tier | 0));
@@ -267,6 +295,7 @@ export function createWhale(tier = 0) {
     };
 
     if (g.grooves) pivots[0].add(new THREE.LineSegments(g.grooves, lineMat));
+    if (g.gills) pivots[0].add(new THREE.LineSegments(g.gills, edgeMat));
 
     // Flippers
     const fins = [];
@@ -276,7 +305,7 @@ export function createWhale(tier = 0) {
         const r = radiusAt(kind.profile, s);
         for (const side of [-1, 1]) {
             const holder = new THREE.Group();
-            holder.position.set(side * r * 0.85, -r * 0.45 * kind.flat, z);
+            holder.position.set(side * r * 0.85 * (kind.wide || 1), -r * 0.45 * kind.flat, z);
             const fin = flat(g.pectoral, g.pectoralEdge);
             fin.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0.82 * side, -0.38, -0.45).normalize());
             holder.add(fin);
@@ -289,23 +318,25 @@ export function createWhale(tier = 0) {
     (kind.dorsal || []).forEach((d, i) => {
         const { pivot, z } = at(d.at);
         const f = flat(g.dorsal[i].geo, g.dorsal[i].edge);
-        f.rotation.set(0, Math.PI / 2, -0.9);
+        f.rotation.set(0, Math.PI / 2, kind.sharkTail ? -0.45 : -0.9);
         f.position.set(0, radiusAt(kind.profile, d.at) * kind.flat * 0.95, z);
         pivot.add(f);
     });
 
-    // Leviathan: glowing spines along the back, getting smaller toward the tail
-    if (kind.spines) {
-        for (let i = 0; i < kind.spines; i++) {
-            const s = 0.1 + (i / kind.spines) * 0.82;
-            const { pivot, z } = at(s);
-            const spine = new THREE.Mesh(g.spine, hotMat);
-            const r = radiusAt(kind.profile, s);
-            const k = 1.25 - s * 0.9;
-            spine.scale.setScalar(k);
-            spine.position.set(0, r * kind.flat + 0.6 * k, z);
-            spine.rotation.x = -0.35;
-            pivot.add(spine);
+    // Megalodon: two rows of glowing teeth along the open jaw
+    if (kind.teeth) {
+        for (let i = 0; i < kind.teeth; i++) {
+            const u = i / (kind.teeth - 1) * 2 - 1;          // -1..1 around the mouth
+            const sz = 0.05 + Math.abs(u) * 0.07;
+            const r = radiusAt(kind.profile, sz) * 0.9;
+            const x = u * r * (kind.wide || 1), y = -r * 0.55 * kind.flat;
+            const top = new THREE.Mesh(g.tooth, hotMat);
+            top.position.set(x, y + 0.3, -sz * L);
+            pivots[0].add(top);
+            const bottom = new THREE.Mesh(g.tooth, hotMat);
+            bottom.rotation.x = Math.PI;
+            bottom.position.set(x, y - 0.25, -sz * L - 0.15);
+            pivots[0].add(bottom);
         }
     }
 
@@ -319,13 +350,12 @@ export function createWhale(tier = 0) {
     // Eyes
     const eyeBase = hot.clone();
     const eyeMat = new THREE.MeshBasicMaterial({ color: eyeBase.clone(), transparent: true, opacity: 0.85 });
-    const eyes = kind.eyes || 1;
-    for (let e = 0; e < eyes; e++) {
+        for (let e = 0; e < 1; e++) {
         const s = 0.1 + e * 0.035;
         const r = radiusAt(kind.profile, s);
         for (const side of [-1, 1]) {
             const eye = new THREE.Mesh(g.eye, eyeMat);
-            eye.position.set(side * r * 0.92, r * 0.05 + e * 0.12, -s * L);
+            eye.position.set(side * r * 0.92 * (kind.wide || 1), r * 0.25, -s * L);
             pivots[0].add(eye);
         }
     }
@@ -348,25 +378,11 @@ export function createWhale(tier = 0) {
         }
     }
 
-    // Leviathan: two long light tendrils from the head
-    const tendrils = [];
-    if (kind.tendrils) {
-        for (const side of [-1, 1]) {
-            const n = 28;
-            const geo = new THREE.BufferGeometry();
-            geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
-            const line = new THREE.Line(geo, edgeMat);
-            line.position.set(side * 1.1, -0.6, -0.4);
-            pivots[0].add(line);
-            tendrils.push({ geo, side, n });
-        }
-    }
-
-    // Leviathan: dark-red aura
+    // Megalodon: dark-red aura
     let aura = null;
     if (g.aura) {
         aura = new THREE.Mesh(g.aura, auraMaterial(color));
-        aura.scale.set(5, 4, L * 0.62);
+        aura.scale.set(4.5, 4.5, L * 0.6);
         body.add(aura);
     }
 
@@ -393,12 +409,13 @@ export function createWhale(tier = 0) {
             // Swimming: each segment follows the one in front with a delay
             for (let i = 1; i < pivots.length; i++) {
                 const w = Math.sin(tt * kind.beat - i * 0.9) * kind.amp * (0.6 + i * 0.25);
-                if (kind.swim === 'serpent') pivots[i].rotation.y = w;
+                if (kind.swim === 'lateral') pivots[i].rotation.y = w;
                 else pivots[i].rotation.x = w;
             }
-            flukePivot.rotation.x = Math.sin(tt * kind.beat - pivots.length * 0.9) * 0.4;
-            if (kind.swim === 'serpent') {
-                body.rotation.y = Math.sin(tt * kind.beat * 0.5) * 0.08;
+            const flap = Math.sin(tt * kind.beat - pivots.length * 0.9) * 0.4;
+            if (kind.swim === 'lateral') flukePivot.rotation.y = flap; else flukePivot.rotation.x = flap;
+            if (kind.swim === 'lateral') {
+                body.rotation.y = Math.sin(tt * kind.beat * 0.5) * 0.05;
             } else {
                 body.rotation.x = Math.sin(tt * kind.beat + 1.4) * 0.05;
                 body.rotation.z = Math.sin(tt * 0.6) * 0.06;
@@ -410,18 +427,6 @@ export function createWhale(tier = 0) {
                 s.ring.scale.setScalar(1 + k * 7);
                 s.ring.position.z = 0.5 + k * 5;
                 s.m.opacity = (1 - k) * (1 - k) * 0.55 * near;
-            });
-
-            tendrils.forEach((td) => {
-                const a = td.geo.attributes.position.array;
-                for (let i = 0; i < td.n; i++) {
-                    const u = i / (td.n - 1);
-                    // Whiskers of light: sweep out sideways and back, waving slowly
-                    a[i * 3] = td.side * (u * 6.5 + Math.sin(tt * 1.4 + u * 5) * u * 1.6);
-                    a[i * 3 + 1] = -u * 2.2 + Math.sin(tt * 1.1 + u * 4 + td.side) * u * 1.2;
-                    a[i * 3 + 2] = -u * L * 0.3;
-                }
-                td.geo.attributes.position.needsUpdate = true;
             });
 
             if (aura) aura.material.uniforms.uStrength.value = (0.7 + 0.3 * Math.sin(tt * 0.8)) * near;

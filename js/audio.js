@@ -709,7 +709,7 @@ export class AudioManager {
         subOsc.start(now);
         subOsc.stop(now + duration + 0.1);
 
-        const labels = ['WHALE', 'MEGA WHALE', 'LEVIATHAN'];
+        const labels = ['WHALE', 'MEGA WHALE', 'MEGALODON'];
         console.log(`🐋 ${labels[tier] || 'WHALE'} ALERT!`);
     }
 
