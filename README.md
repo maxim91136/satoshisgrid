@@ -1,6 +1,6 @@
 # SatoshisGrid
 
-Bitcoin live as a calm, bioluminescent deep-sea world on a neon grid. Every payment swims through the water as a glowing fish, payments of 10 BTC and more as whales made of light, and the next block takes shape on the horizon in Bitcoin's own rhythm of about ten minutes.
+Bitcoin live, where a neon grid meets a calm, bioluminescent deep sea. Every payment swims through the water as a glowing fish, payments of 10 BTC and more as whales made of light, and the next block takes shape on the horizon in Bitcoin's own rhythm of about ten minutes.
 
 **Live:** [satoshisgrid.com](https://satoshisgrid.com) · public repository · MIT license
 

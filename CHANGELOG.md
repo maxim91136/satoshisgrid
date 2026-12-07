@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.3.1] - 2026-12-07
+
+### Changed
+- **Wording** - SatoshisGrid is a mix, not just a sea: "Bitcoin live, where the neon grid meets the glowing deep sea" on the start page, in the menu, the social card and the page description
+
 ## [2.3.0] - 2026-12-07 - Quiet Start
 
 ### Changed

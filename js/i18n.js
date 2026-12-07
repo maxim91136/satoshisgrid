@@ -28,7 +28,7 @@ export function setLang(next) {
 const DE = {
     // Start page
     'VISUALIZING TRUTH': 'WAHRHEIT SICHTBAR GEMACHT',
-    'Bitcoin live as a deep-sea world.': 'Bitcoin live als Tiefsee-Welt.',
+    'Bitcoin live, where the neon grid meets the glowing deep sea.': 'Bitcoin live, wo das Neon-Grid auf die leuchtende Tiefsee trifft.',
     'DIVE IN': 'EINTAUCHEN', 'New here?': 'Neu hier?', 'Follow a payment': 'Zahlung verfolgen', 'Options': 'Optionen', 'More': 'Mehr',
     'Your payment swims in orange until it is in a block.': 'Deine Zahlung schwimmt orange, bis sie in einem Block steht.',
     'Upcoming on the network': 'Demnächst im Netzwerk',
@@ -79,8 +79,8 @@ const DE = {
     'Menu': 'Menü', 'Close menu': 'Menü schließen', 'Close': 'Schließen',
     'New here? The guide': 'Neu hier? Der Guide', 'Change ride': 'Modus wechseln', 'Source on GitHub': 'Quellcode auf GitHub',
     'What you see': 'Was du siehst', 'Keys': 'Tasten',
-    "Bitcoin live as a deep-sea world. Every payment swims by as a glowing fish, payments of 10 BTC and more as whales of light. The next block takes shape on the horizon in Bitcoin's rhythm of about ten minutes.":
-        'Bitcoin live als Tiefsee-Welt. Jede Zahlung schwimmt als leuchtender Fisch vorbei, Zahlungen ab 10 BTC als Wale aus Licht. Der nächste Block entsteht am Horizont, im Bitcoin-Takt von etwa zehn Minuten.',
+    "Bitcoin live, where the neon grid meets the glowing deep sea. Every payment swims by as a glowing fish, payments of 10 BTC and more as whales of light. The next block takes shape on the horizon in Bitcoin's rhythm of about ten minutes.":
+        'Bitcoin live, wo das Neon-Grid auf die leuchtende Tiefsee trifft. Jede Zahlung schwimmt als leuchtender Fisch vorbei, Zahlungen ab 10 BTC als Wale aus Licht. Der nächste Block entsteht am Horizont, im Bitcoin-Takt von etwa zehn Minuten.',
     'Follow your payment': 'Zahlung verfolgen', 'Logbook': 'Logbuch', 'Music': 'Musik', 'Sound effects': 'Effekte',
     'Share moment': 'Moment teilen', 'Fullscreen': 'Vollbild',
     'Tap a fish, a whale or the block for details.': 'Tippe auf einen Fisch, einen Wal oder den Block für Details.',
