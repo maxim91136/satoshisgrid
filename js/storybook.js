@@ -139,7 +139,7 @@ export const ENTRIES = {
 };
 
 // Every entry is recorded in German and English by one warm storyteller voice (assets/voice/<id>-<lang>.mp3).
-const SILENT = new Set(['hud-block', 'hud-halving', 'hud-last', 'hud-difficulty', 'hud-price', 'hud-hash', 'hud-chain', 'hud-mempool', 'hud-fee', 'hud-ln', 'satoshi']);   // not recorded yet
+const SILENT = new Set();   // ids without a recording yet
 const RECORDED = { has: (key) => { const id = key.replace(/-(de|en)$/, ''); return !!ENTRIES[id] && !SILENT.has(id); } };
 
 const KEY = 'satoshisgrid_book';

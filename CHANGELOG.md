@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.32.0] - 2026-12-08 - Der Erzähler liest jede Zahl vor, und Satoshi spricht
+
+- Alle zehn Zahlen-Karten werden jetzt vorgelesen, auf Deutsch und Englisch, vom selben gemütlichen Erzähler wie die Tierkarten.
+- Versteckt im CHILD-Modus: Wer dreimal auf Satoshis Stein tippt, hört Satoshi selbst. Er erzählt seine Idee von 2008 in einfachen Sätzen, mit eigener, leiser Stimme.
+
 ## [2.31.0] - 2026-12-08 - Jede Zahl erklärt sich selbst
 
 - Ein Tipp auf eine Zahl am Bildschirmrand öffnet ihre Karte, in beiden Modi: Block-Nummer, Halving, letzter Block, Schwierigkeit, Preis, Hashrate, Größe der Blockchain, Mempool, Gebühr und Lightning. Alles in einfachen Sätzen, mit Schatzkiste, Wartezimmer und Trinkgeld statt Fachwörtern.
