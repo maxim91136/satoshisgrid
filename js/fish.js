@@ -14,8 +14,8 @@ const HIT_MAT = new THREE.MeshBasicMaterial({ visible: false });
 export function createFish(kind = 'small') {
     const medium = kind === 'medium';
     const { mesh, material } = medium
-        ? createSprite('fish-medium', { width: 5.2, aspect: 391 / 480, amp: 0.07, beat: 5, gain: 1.1 })
-        : createSprite('fish-small', { width: 4.4, aspect: 246 / 420, amp: 0.1, beat: 7, gain: 1.15 });
+        ? createSprite('fish-medium', { width: 5.2, aspect: 397 / 480, amp: 0.07, beat: 5, gain: 1.1 })
+        : createSprite('fish-small', { width: 4.4, aspect: 242 / 420, amp: 0.1, beat: 7, gain: 1.15 });
     const group = new THREE.Group();
     group.add(mesh);
     const hitbox = new THREE.Mesh(HITBOX, HIT_MAT);

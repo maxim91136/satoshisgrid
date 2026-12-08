@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { THRESHOLDS, txType, txSpeed, yPositionForType, whaleTier } from './logic.js';
 import { createWhale } from './whale.js';
 import { createFish } from './fish.js';
-import { rideSpeed } from './ride.js';
+import { rideSpeed, getRide } from './ride.js';
 import { fmtInt } from './i18n.js';
 import { isLow } from './quality.js';
 
@@ -118,7 +118,8 @@ class Transaction {
         const group = this.whale.group;
         // Swim diagonally across the grid so the side profile shows
         this.swimDir = Math.random() < 0.5 ? -1 : 1;
-        this.whaleBaseY = this.whale.height * 0.5 + 4 + Math.random() * 3; // belly well above the sea floor
+        // CHILLED: well above the sea floor. WILD: at the manta's flying height, so they have to be dodged (sideways or over the top)
+        this.whaleBaseY = this.whale.height * 0.5 + (getRide() === 'wild' ? 1.5 + Math.random() * 1.5 : 4 + Math.random() * 3);
         this.mesh = group;
         // Whales glide at their own calm pace (not by fee), the bigger the slower: ~30 to 45 s to pass by
         this.speed = (7 - tier * 1.2) * rideSpeed();
@@ -149,7 +150,8 @@ class Transaction {
             // Dim the glow as the whale comes close, so it never dazzles
             const dist = Math.hypot(this.mesh.position.x, this.mesh.position.y - 15, this.mesh.position.z - 30);
             const near = Math.min(1, Math.max(0.3, (dist - 12) / 55));
-            this.whale.update(t, near);
+            // Once past the manta a whale fades out, so it never hangs between the camera and the hero
+            this.whale.update(t, near, 1 - Math.min(1, Math.max(0, (this.mesh.position.z + 11) / 9)));
             // slow dive and rise: the nose follows the path up and down
             this.mesh.rotation.z = (0.07 + Math.cos(t * 0.8) * 0.06) * -this.swimDir;
         }

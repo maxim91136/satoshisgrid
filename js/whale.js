@@ -9,9 +9,9 @@ import * as THREE from 'three';
 import { createSprite } from './sprite.js';
 
 const KINDS = [
-    { name: 'humpback',  art: 'whale-humpback', width: 17, aspect: 451 / 1100, beat: 1.5, amp: 0.07, halo: 0xf7931a },
-    { name: 'sperm',     art: 'whale-sperm',    width: 27, aspect: 339 / 1100, beat: 1.2, amp: 0.06, halo: 0xe9a93c },
-    { name: 'megalodon', art: 'whale-shark',    width: 40, aspect: 460 / 1100, beat: 1.0, amp: 0.05, halo: 0xff4a3a }
+    { name: 'humpback',  art: 'whale-humpback', width: 17, aspect: 422 / 1100, beat: 1.5, amp: 0.07, halo: 0xf7931a },
+    { name: 'sperm',     art: 'whale-sperm',    width: 27, aspect: 311 / 1100, beat: 1.2, amp: 0.06, halo: 0xe9a93c },
+    { name: 'megalodon', art: 'whale-shark',    width: 40, aspect: 442 / 1100, beat: 1.0, amp: 0.05, halo: 0xff4a3a }
 ];
 
 let haloTex = null;
@@ -60,11 +60,12 @@ export function createWhale(tier = 0) {
         // the artwork looks left; swimming to the right it is mirrored
         face(dir) { mesh.scale.x = Math.abs(mesh.scale.x) * (dir > 0 ? -1 : 1); },
         // near: 1 far away, smaller close to the camera (no glare up close)
-        update(time, near = 1) {
+        update(time, near = 1, fade = 1) {
             const tt = time + phase;
             material.uniforms.uTime.value = tt;
             material.uniforms.uStrength.value = near;
-            haloMat.opacity = (0.16 + 0.06 * Math.sin(tt * 0.8)) * near;
+            material.uniforms.uFade.value = fade;
+            haloMat.opacity = (0.16 + 0.06 * Math.sin(tt * 0.8)) * near * fade;
         }
     };
 }

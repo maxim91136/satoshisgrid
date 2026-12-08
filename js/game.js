@@ -143,7 +143,7 @@ export class Game {
     buildHud() {
         const hint = document.createElement('div');
         hint.className = 'game-hint';
-        hint.textContent = t(this.wild ? 'Eat fish. Space shoots them into the block. Dodge whales and stones.' : 'Steer with mouse, finger or arrow keys.');
+        hint.textContent = t(this.wild ? 'Eat fish. Space shoots them into the block. Dodge whales, jellyfish and stones.' : 'Steer with mouse, finger or arrow keys.');
         document.body.appendChild(hint);
         this.hint = hint;
         setTimeout(() => hint.classList.add('gone'), 10000);
@@ -263,9 +263,11 @@ export class Game {
             if (!tx.mesh || !tx.active) continue;
             const m = tx.mesh.position;
             if (tx.whale) {
-                const w = tx.whale.height;     // roughly: long body, slimmer than the artwork plate
-                if (Math.abs(m.z - P.z) < 3 && Math.abs(m.x - P.x) < w * 1.0 && Math.abs(m.y - P.y) < w * 0.38) {
-                    this.crash(Math.sign(P.x - m.x) || 1, 'CRASH! CARGO SCATTERED');
+                // Same rule as for fish: what the manta covers on screen, it touches. A whale it touches wins.
+                if (m.z < P.z + 3 && m.z > P.z - 7) {
+                    const h = tx.whale.height, k = (m.z - C.z) / (P.z - C.z);
+                    const dx = m.x - (C.x + (P.x - C.x) * k), dy = m.y - (C.y + (P.y - C.y) * k);
+                    if (Math.abs(dx) < h * 1.05 * k && Math.abs(dy) < h * 0.5 * k) this.crash(Math.sign(-dx) || 1, 'CRASH! CARGO SCATTERED');
                 }
                 continue;
             }
@@ -335,6 +337,16 @@ export class Game {
                     this.audio()?.playBonusSound();
                     this.toast(t('BLOCK FULL! KEEP GOING'), 3500);
                 }
+            }
+        }
+
+        // Jellyfish in the lane sting a little: same bump as a stone
+        for (const j of this.ocean?.sealife?.jellies || []) {
+            if (!j.lane) continue;
+            const m = j.mesh.position;
+            if (m.z < P.z + 2 && m.z > P.z - 4) {
+                const k = (m.z - C.z) / (P.z - C.z);
+                if (Math.hypot(m.x - (C.x + (P.x - C.x) * k), (m.y - (C.y + (P.y - C.y) * k)) * 0.6) < j.w * 0.7 * k) this.crash(Math.sign(P.x - m.x) || 1, 'OUCH! CARGO SCATTERED');
             }
         }
 

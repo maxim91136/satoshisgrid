@@ -2,6 +2,13 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.20.0] - 2026-12-08 - Wale stoßen zurück, kein schwarzer Rand, Manta immer sichtbar
+
+- WILD: Wale und Megalodon schwimmen jetzt auf Flughöhe des Mantas und stoßen ihn wirklich zurück (vorher flog man unter ihnen durch). Ausweichen geht seitlich oder oben drüber.
+- WILD: Quallen in der Flugbahn brennen ein bisschen: „Autsch“, Fracht verstreut.
+- Alle Tiere und der Manta sind neu ausgeschnitten, ohne den dunklen Rand um die Figur.
+- Der Manta wird immer zuoberst gezeichnet, und Wale blenden aus, sobald sie an ihm vorbei sind: Nichts verdeckt mehr den Helden. Die Oktopusse in CHILLED schwimmen hinter ihm.
+
 ## [2.19.1] - 2026-12-08 - Mehr Oktopus im Aquarium
 
 - In CHILLED kommen drei größere Oktopusse öfter und näher am Manta vorbei (Pause 5 bis 14 Sekunden). In WILD bleiben es zwei, etwas weiter weg, damit die Bahn frei ist.

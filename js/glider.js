@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 
 const ART_URL = new URL('../assets/manta.webp', import.meta.url).href;
-const ART_W = 8.5, ART_H = ART_W * 481 / 1200;
+const ART_W = 8.5, ART_H = ART_W * 470 / 1200;
 
 function glowTexture() {
     const c = document.createElement('canvas');
@@ -31,9 +31,12 @@ export function createGlider() {
         new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, opacity: 0 }));
     art.rotation.y = Math.PI;
     art.position.set(0, 1.2, 0);
+    art.renderOrder = 10;                 // the hero is never hidden behind a passing animal
+    art.material.depthTest = false;
     root.add(art);
 
-    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.85 }));
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, opacity: 0.85 }));
+    glow.renderOrder = 11;
     glow.scale.set(1.8, 1.8, 1);
     glow.position.set((0.503 - 0.5) * ART_W, (0.5 - 0.617) * ART_H, 0.05);
     art.add(glow);

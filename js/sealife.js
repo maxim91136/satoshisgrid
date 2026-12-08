@@ -41,16 +41,18 @@ export class SeaLife {
             }
         };
         // Octopus: swims in jets, head first, the arms trailing
-        swimmer('octopus', { width: calm ? 21 : 16, aspect: 490 / 1000, amp: 0.06, beat: 2.2, gain: 1.4, jet: true, speed: 5.5, z: calm ? [-26, -9] : [-40, -22], y: [4, 10], gap: calm ? 9 : 26 }, low ? 1 : (calm ? 3 : 2));
+        swimmer('octopus', { width: calm ? 21 : 16, aspect: 473 / 1000, amp: 0.06, beat: 2.2, gain: 1.4, jet: true, speed: 5.5, z: calm ? [-38, -19] : [-44, -24], y: [4, 10], gap: calm ? 9 : 26 }, low ? 1 : (calm ? 3 : 2));
         // Sea turtle: a slow, steady glide higher up
-        swimmer('turtle', { width: 12, aspect: 546 / 800, amp: 0.035, beat: 1.4, gain: 1.3, jet: false, speed: 3.6, z: [-48, -22], y: [9, 15], gap: 38 }, low ? 1 : 2);
+        swimmer('turtle', { width: 12, aspect: 522 / 800, amp: 0.035, beat: 1.4, gain: 1.3, jet: false, speed: 3.6, z: [-48, -22], y: [9, 15], gap: 38 }, low ? 1 : 2);
 
         const count = low ? 4 : (small ? 6 : 9);
         for (let i = 0; i < count; i++) {
             const w = 3.2 + rnd() * 3.2;
             const { mesh, material } = createSprite('jelly', { width: w, aspect: 760 / 393, amp: 0, gain: 1.15 });
             const side = i % 2 ? 1 : -1;
-            const j = { mesh, material, w, x: side * (9 + rnd() * 46), y: 7 + rnd() * 14, z0: Z_FAR + ((i + rnd() * 0.6) / count) * SPAN, phase: rnd() * 6.28 };
+            // WILD: every second jellyfish drifts in the flight lane and has to be dodged (js/game.js)
+            const lane = !calm && i % 2 === 0;
+            const j = { mesh, material, w, lane, x: lane ? (rnd() * 2 - 1) * 13 : side * (9 + rnd() * 46), y: lane ? 3 + rnd() * 7 : 7 + rnd() * 14, z0: Z_FAR + ((i + rnd() * 0.6) / count) * SPAN, phase: rnd() * 6.28 };
             this.jellies.push(j);
             this.group.add(mesh);
         }
@@ -76,7 +78,7 @@ export class SeaLife {
             const m = s.mesh;
             m.position.set(s.x, s.y + Math.sin(t * 0.5 + s.phase) * 1.2, s.z);
             m.rotation.z = Math.sin(t * 0.5 + s.phase + 1.2) * 0.08 * -s.dir;
-            if (s.jet) m.scale.y = s.w * (490 / 1000) * (1 - beat * 0.1);
+            if (s.jet) m.scale.y = s.w * (473 / 1000) * (1 - beat * 0.1);
             s.material.uniforms.uTime.value = t + s.phase;
             s.material.uniforms.uFade.value = Math.min(1, (75 - Math.abs(s.x)) / 14);
             if (Math.abs(s.x) > 76) { s.active = false; s.mesh.visible = false; s.wait = s.jet ? this.pause[0] + Math.random() * this.pause[1] : 14 + Math.random() * 22; }
