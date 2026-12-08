@@ -2,7 +2,7 @@
  * SATOSHIS GRID - Sea life
  * The ocean's own inhabitants, painted with Gemini. They are not transactions, they simply live here.
  * Swimmers (octopus, dolphin, sea turtle, orca, narwhal, thresher shark, hammerhead, whale shark, pufferfish) cross the path one after the other,
- * each in its own way. Drifters (jellyfish, seahorses) bob in the water, crabs scuttle over the sea floor;
+ * each in its own way. Drifters (jellyfish, seahorses, clownfish) bob in the water, crabs and starfish keep to the sea floor;
  * these drift toward the viewer with the grid floor and wrap around in the fog.
  * CHILLED: one swimmer at a time, close and unhurried. WILD: two at a time, further away.
  */
@@ -24,6 +24,10 @@ const SWIMMERS = [
     { name: 'thresher',   width: 15, aspect: 322 / 807, amp: 0.08, beat: 2.6, speed: 7.0, y: [5, 10], move: 'glide' },
     { name: 'hammerhead', width: 14, aspect: 358 / 785, amp: 0.07, beat: 2.4, speed: 6.0, y: [4, 9],  move: 'glide' },
     { name: 'whaleshark', width: 22, aspect: 314 / 775, amp: 0.05, beat: 1.4, speed: 4.0, y: [7, 12], move: 'glide' },
+    { name: 'seal',       width: 9,  aspect: 289 / 728, amp: 0.08, beat: 3.5, speed: 7.5, y: [5, 10], move: 'leap' },
+    { name: 'swordfish',  width: 13, aspect: 351 / 900, amp: 0.06, beat: 4.0, speed: 12,  y: [6, 11], move: 'glide' },
+    { name: 'squid',      width: 15, aspect: 314 / 782, amp: 0.05, beat: 2.0, speed: 5.0, y: [5, 11], move: 'jet' },
+    { name: 'anglerfish', width: 6,  aspect: 531 / 790, amp: 0.04, beat: 3.0, speed: 2.2, y: [3, 7],  move: 'bob' },
     { name: 'puffer',  width: 5,  aspect: 277 / 385,  amp: 0.05,  beat: 4.0, speed: 2.4, y: [3, 8],   move: 'bob' }
 ];
 
@@ -41,7 +45,7 @@ export class SeaLife {
         let seed = 404;
         const rnd = this.rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
-        const order = ['octopus', 'hammerhead', 'dolphin', 'thresher', 'turtle', 'orca', 'whaleshark', 'narwhal', 'puffer'];
+        const order = ['octopus', 'hammerhead', 'dolphin', 'seal', 'thresher', 'turtle', 'anglerfish', 'orca', 'swordfish', 'whaleshark', 'squid', 'narwhal', 'puffer'];
         this.swimmers = order.map((n) => SWIMMERS.find((k) => k.name === n)).map((k) => {
             const { mesh, material } = createSprite(k.name, { width: k.width, aspect: k.aspect, amp: k.amp, beat: k.beat, gain: 1.3 });
             mesh.visible = false;
@@ -71,6 +75,11 @@ export class SeaLife {
         }
         for (let i = 0; i < 2; i++) {
             add('crab', 339 / 407, 3.4, { x: (i ? -1 : 1) * (6 + rnd() * 9), y: 0, z0: Z_FAR + (0.1 + i * 0.5) * SPAN, floor: true });
+        }
+        // Clownfish hover in pairs, starfish rest on the sea floor
+        for (let i = 0; i < 2; i++) {
+            add('clownfish', 463 / 717, 3.4, { x: (i ? -1 : 1) * (5 + rnd() * 8), y: 2.5 + rnd() * 3, z0: Z_FAR + (0.2 + i * 0.5) * SPAN, sway: true });
+            add('starfish', 640 / 670, 3.4, { x: (i ? 1 : -1) * (4 + rnd() * 9), y: 0, z0: Z_FAR + (0.42 + i * 0.5) * SPAN, floor: true, still: true });
         }
         this.drift = 0;
         sceneManager.add(this.group);
@@ -107,7 +116,7 @@ export class SeaLife {
             if (!s.active) continue;
             const k = s.k, m = s.mesh;
             let pace = 1, lift = Math.sin(t * 0.5 + s.phase) * 1.2, tilt = Math.sin(t * 0.5 + s.phase + 1.2) * 0.08;
-            if (k.move === 'jet') {                     // octopus: push, glide, push
+            if (k.move === 'jet') {                     // octopus and squid: push, glide, push
                 const beat = Math.pow(Math.max(0, Math.sin(t * 1.5 + s.phase)), 3);
                 pace = 0.35 + beat * 1.9;
                 m.scale.y = k.width * k.aspect * (1 - beat * 0.1);
@@ -131,7 +140,10 @@ export class SeaLife {
         for (const j of this.jellies) {
             const z = ((j.z0 + this.drift - Z_FAR) % SPAN + SPAN) % SPAN + Z_FAR;
             const h = j.w * j.aspect, m = j.mesh;
-            if (j.floor) {                              // crab: sideways steps over the sea floor
+            if (j.still) {                              // starfish: lies on the floor, turning ever so slowly
+                m.position.set(j.x, h * 0.45, z);
+                m.rotation.z = Math.sin(t * 0.15 + j.phase) * 0.25;
+            } else if (j.floor) {                       // crab: sideways steps over the sea floor
                 m.position.set(j.x + Math.sin(t * 0.5 + j.phase) * 3, h * 0.5 + Math.abs(Math.sin(t * 6 + j.phase)) * 0.12, z);
                 m.rotation.z = Math.sin(t * 6 + j.phase) * 0.05;
             } else if (j.sway) {                        // seahorse: upright, gently rocking

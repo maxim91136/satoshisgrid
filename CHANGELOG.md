@@ -2,6 +2,12 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.30.0] - 2026-12-08 - Mehr zu entdecken: sechs neue Tiere, Walskelett und Satoshis Stein
+
+- Sechs neue Tiere, mit Gemini gemalt und vom Erzähler vorgestellt: Robbe, Schwertfisch, Riesenkalmar, Anglerfisch mit Laterne, Clownfisch und Seestern.
+- Der schwebende Stein mit dem Ruinentor ist jetzt antippbar: „Satoshis Stein“ erzählt, wer Bitcoin erfunden hat und dass es nie mehr als 21 Millionen geben wird. Auch das Walskelett hat eine Karte (ein versunkener Wal wird zum Zuhause für viele Tiere).
+- Das Meeresbuch hat jetzt 31 Felder, alle auf Deutsch und Englisch vorgelesen.
+
 ## [2.29.0] - 2026-12-08 - Die Pflanzen bekommen ihre Karten
 
 - Vier neue Karten, vom Erzähler vorgelesen (Deutsch und Englisch): Riesentang, Blasentang, Federalge und Korallen. Antippen genügt; Tiere haben beim Tippen Vorrang, weil die Pflanzen groß sind und hinter ihnen stehen.

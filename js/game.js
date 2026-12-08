@@ -242,7 +242,7 @@ export class Game {
         return list;
     }
 
-    // The plants and corals: asked only when no animal is under the finger (they are big and stand behind everything)
+    // Plants, corals, the whale skeleton and Satoshi's stone: asked only when no animal is under the finger (they are big and stand behind everything)
     plants() {
         const list = [], fl = this.ocean?.flora;
         const names = ['kelp-giant', 'kelp-bladder', 'kelp-feather'];
@@ -251,7 +251,7 @@ export class Game {
             if (pos.z < -2 && pos.z > -150) list.push([names[p.kind], pos, p.h * 0.32]);
         }
         for (const it of this.ocean?.landmarks?.items || []) {
-            if (it.name === 'coral' && it.mesh.material.opacity > 0.3) list.push(['coral', it.mesh.position, 22]);
+            if (it.mesh.material.opacity > 0.3) list.push([it.name, it.mesh.position, { coral: 22, ribs: 20, monolith: 11 }[it.name]]);
         }
         return list;
     }
