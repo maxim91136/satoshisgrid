@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.33.1] - 2026-12-08 - Papas Brief auch auf Englisch
+
+- Der Brief in der Schatzkiste erscheint in der Sprache der Seite: auf Deutsch von Papa, auf Englisch von Dad.
+
 ## [2.33.0] - 2026-12-08 - Eine Schatzkiste für Flynn
 
 - Statt der kleinen Zeile „für Flynn“ steht unten auf der Startseite jetzt eine gemalte Schatzkiste, die leise schimmert. Wer sie antippt, öffnet sie, und ein Brief von Papa steigt mit kleinen Sternen heraus.

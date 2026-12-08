@@ -2712,3 +2712,5 @@ h1, h2, h3, .intro-lead, .guide-text h3, .feature-panel-title, .home-events-titl
 @keyframes chest-star { 0% { opacity: 0; transform: translate(0, 0) scale(0.6); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx, 0), -90px) scale(1.1); } }
 @media (max-width: 640px) { .chest-img { width: 74px; } .chest-lit { width: 70px; } .chest-note-card { padding: 22px 22px 26px; } .chest-note-text { font-size: 18px; } .chest-note-img { width: 104px; } }
 @media (prefers-reduced-motion: reduce) { .chest-img, .chest-btn::before, .chest-heart, .chest-note.show .chest-stars i { animation: none; } .chest-note-card { transition: none; } }
+/* The letter speaks the page's language */
+html[lang="de"] .chest-note [lang="en"], html:not([lang="de"]) .chest-note [lang="de"] { display: none; }
