@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.36.1] - 2026-12-09 - Der Eintauchen-Knopf bleibt ruhig
+
+- Fährt man mit der Maus über „Eintauchen“ und wieder weg, verschwand der Knopf kurz und glitt von unten neu herein. Grund: Das Schweben schaltete die Einblend-Bewegung ab, und beim Verlassen begann sie von vorn. Jetzt läuft sie nur einmal beim Öffnen der Seite.
+
 ## [2.36.0] - 2026-12-09 - Die Tiere kennen den Code
 
 - Das Zahlenschloss ist jetzt ein Rätsel aus dem Meer, mit sechs Rädern: Über jedem steht ein Tier mit einer Frage (Herzen, Arme, Scheren, Fangarme, Meter breit). Die Antworten erzählen die Tierkarten. Wer zuhört, öffnet die Kiste.
