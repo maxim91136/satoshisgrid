@@ -1,10 +1,15 @@
 /**
  * SATOSHIS GRID - Radio
  * Pick a station with one tap (start page and menu), switch live inside the grid, or bring your own stream.
- * The built-in soundtrack stays the default. All curated stations are SomaFM (listener-supported, CORS-open).
+ * The built-in soundtrack stays the default. The music box is our own (played by code); all other curated
+ * stations are SomaFM (listener-supported, CORS-open).
  */
 
+import { musicBox } from './musicbox.js';
+
 export const STATIONS = [
+    // Played live by code (js/musicbox.js): the sound of the sea with whale song and a gentle music box, made for children; no stream needed
+    { id: 'musicbox', name: 'Ocean World', mood: 'Whale song, soft chimes', gen: true, url: '' },
     { id: 'dronezone', name: 'Drone Zone', mood: 'Ambient drones', url: 'https://ice1.somafm.com/dronezone-128-mp3' },
     { id: 'deepspaceone', name: 'Deep Space One', mood: 'Deep ambient', url: 'https://ice1.somafm.com/deepspaceone-128-mp3' },
     { id: 'spacestation', name: 'Space Station', mood: 'Spacey electronica', url: 'https://ice1.somafm.com/spacestation-128-mp3' },
@@ -66,7 +71,25 @@ class Radio {
     }
     setCustomUrl(url) { write(KEY_URL, url.trim()); }
 
+    /** Pause or resume whatever is playing: a stream or the generated ocean music */
+    get paused() { return this.generated ? !musicBox.playing : this.audio.paused; }
+    setPaused(paused) {
+        if (this.generated) { if (paused) musicBox.stop(); else musicBox.start(this.audio); return; }
+        if (paused) this.audio.pause(); else this.audio.play().catch(() => { this.state = 'error'; this.emit(); });
+    }
+
+    get generated() { return !!STATIONS.find((s) => s.id === this.choice)?.gen; }
+
     play() {
+        if (this.generated) {
+            this.audio.pause();
+            this.audio.removeAttribute('src');
+            musicBox.start(this.audio);
+            this.state = 'playing';
+            this.emit();
+            return;
+        }
+        musicBox.stop();
         const url = this.url;
         if (!url) return;
         this.state = 'loading';
@@ -76,6 +99,7 @@ class Radio {
         this.audio.play().catch(() => { this.state = 'error'; this.emit(); });
     }
     stop() {
+        musicBox.stop();
         this.audio.pause();
         this.audio.removeAttribute('src');
         this.audio.load();

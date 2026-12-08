@@ -3,6 +3,8 @@
  * Web Audio API sound system with procedural audio generation
  */
 
+import { radio } from './radio.js';
+
 export class AudioManager {
     constructor() {
         this.audioContext = null;
@@ -222,11 +224,7 @@ export class AudioManager {
 
         // If radio mode is active, control radio instead of built-in music
         if (this.isRadioMode && this.radioAudio) {
-            if (this.isMusicMuted) {
-                this.radioAudio.pause();
-            } else {
-                this.radioAudio.play().catch(e => console.warn('Radio play failed:', e));
-            }
+            radio.setPaused(this.isMusicMuted);
         } else if (this.musicGain) {
             this.musicGain.gain.setTargetAtTime(
                 this.isMusicMuted ? 0 : 1.0,
@@ -308,11 +306,7 @@ export class AudioManager {
     toggleRadio() {
         if (!this.radioAudio) return;
 
-        if (this.radioAudio.paused) {
-            this.radioAudio.play().catch(e => console.warn('Radio play failed:', e));
-        } else {
-            this.radioAudio.pause();
-        }
+        radio.setPaused(!radio.paused);
     }
 
     // Tron-Style Ambient Drone - Deep cinematic synth pad

@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.24.0] - 2026-12-08 - Meereswelt: Klang wie unter Wasser
+
+- Neuer Sender „Meereswelt“ unter Musik & Radio, für Kinder gemacht und live vom Code gespielt (kein Stream): tiefes, wogendes Wasserrauschen, aufsteigende Blasen, ferne Walgesänge, Delfinpfiffe und Klicks, Orca-Rufe und darüber eine sanfte Spieluhr im Walzertakt, deren Melodie sich immer neu bildet.
+- Die Tiere melden sich abwechselnd mit langen stillen Strecken dazwischen. Lautstärke und Musik-Schalter (Taste M) wirken wie gewohnt.
+
 ## [2.23.0] - 2026-12-08 - Mehr Meerestiere, weniger Fischflut
 
 - Neue Bewohner, mit Gemini gemalt: Delfin (springt in Bögen), Orca, Narwal, Kugelfisch, Seepferdchen und Krabben, die über den Meeresboden trippeln. Dazu wie bisher Oktopus, Schildkröte und Quallen.

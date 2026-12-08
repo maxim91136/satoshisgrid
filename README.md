@@ -23,6 +23,7 @@ Bitcoin live, where a neon grid meets a calm, bioluminescent deep sea. Every pay
 - **Details on click** - Click a fish or whale for TXID, value, fee and size; click the block for miner, height, hash, transaction count, size and time.
 - **Share moment** - Branded 1200x630 screenshot with HUD (press S): download it, copy the text, or share it through your device's share menu to any app you like.
 - **Sound** - Two licensed soundtracks with a procedural fallback, separate music and effects toggles, or your own radio stream (MP3/OGG).
+- **Ocean World** - A station made for children and played live by code: the sound of the sea with whale song, dolphins, an orca and a gentle music box.
 - **Keyboard** - T (track), L (logbook), M (music), X (effects), S (share), F (fullscreen), Esc (close).
 - **Home screen app** - Installed on the home screen, the page quietly checks for a new version when you come back after 30 s or more.
 - **Accessibility** - `prefers-reduced-motion` stops the ambient motion; mobile layout from 320 px.
