@@ -2639,15 +2639,15 @@ h1, h2, h3, .intro-lead, .guide-text h3, .feature-panel-title, .home-events-titl
 .wild-gate-opts { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; }
 .wild-gate-opts button { width: 72px; height: 56px; border-radius: 14px; border: 1px solid rgba(46, 242, 255, 0.5); background: rgba(46, 242, 255, 0.1); color: #fff; font: 700 20px 'JetBrains Mono', monospace; cursor: pointer; }
 .wild-gate-back { border: 0; background: transparent; color: rgba(191, 248, 255, 0.7); font: 500 13px 'Inter', system-ui, sans-serif; cursor: pointer; text-decoration: underline; }
-.story-card { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 65; display: flex; gap: 18px; align-items: center;
-    width: min(760px, 94vw); max-height: 62vh; overflow: auto; padding: 18px 20px; border-radius: 22px;
+.story-card { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 65; display: flex; gap: 18px; align-items: safe center;
+    width: min(760px, 94vw); max-height: 72vh; overflow: auto; padding: 18px 20px; border-radius: 22px;
     background: rgba(2, 18, 24, 0.88); backdrop-filter: blur(12px); border: 1px solid rgba(46, 242, 255, 0.35);
     box-shadow: 0 12px 60px rgba(0, 0, 0, 0.55); animation: story-in 0.35s ease; }
 @keyframes story-in { from { opacity: 0; transform: translate(-50%, 16px); } }
 .story-pic { flex: 0 0 34%; display: flex; align-items: center; justify-content: center; }
 .story-pic img { max-width: 100%; max-height: 200px; object-fit: contain; filter: drop-shadow(0 0 18px rgba(46, 242, 255, 0.35)); }
 .story-pic .book-cube { font-size: 90px; line-height: 1; color: #f7931a; text-shadow: 0 0 30px rgba(247, 147, 26, 0.8); }
-.story-body h2 { margin: 0 0 8px; font: 800 24px 'Inter', system-ui, sans-serif; color: #2ef2ff; letter-spacing: 0.3px; }
+.story-body h2 { margin: 0 0 8px; padding-right: 96px; font: 800 24px 'Inter', system-ui, sans-serif; color: #2ef2ff; letter-spacing: 0.3px; }
 .story-facts { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 10px; }
 .story-fact { padding: 4px 10px; border-radius: 10px; background: rgba(46, 242, 255, 0.08); border: 1px solid rgba(46, 242, 255, 0.18); font: 400 12px 'Inter', system-ui, sans-serif; color: #dffcff; }
 .story-fact span { display: block; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(191, 248, 255, 0.6); }

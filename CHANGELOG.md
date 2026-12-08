@@ -2,6 +2,12 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.32.2] - 2026-12-08 - Meereswelt als Standard, Satoshis Stein reagiert sofort
+
+- Im CHILD-Modus läuft von Anfang an die Meereswelt (Meeresrauschen, Walgesang, Spieluhr), solange niemand selbst einen Sender gewählt hat. WILD behält den Soundtrack.
+- Satoshis Geheimnis: Drei Tipps auf seinen Stein genügen jetzt wirklich. Vorher schloss der zweite Tipp nur die Karte, sodass fünf nötig waren.
+- Lange Karten wie Satoshis Botschaft beginnen oben bei der Überschrift und lassen sich scrollen; die Knöpfe verdecken den Titel nicht mehr.
+
 ## [2.32.1] - 2026-12-08 - Der Looping folgt der Hand
 
 - Der Looping (Leertaste oder Tipp ins Wasser) dreht jetzt in die Richtung, in die du steuerst: nach links gesteuert rollt der Manta links herum, nach rechts gesteuert rechts herum. Ohne Steuern nimmt er die Richtung, in die er zuletzt geschwommen ist.

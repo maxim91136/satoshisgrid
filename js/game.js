@@ -244,15 +244,17 @@ export class Game {
         // Tap something: a voice says what it is, with one sentence about it. Tap the open water: a loop.
         this._tap = (e) => {
             if (e.target?.tagName !== 'CANVAS') return;
-            if (cardOpen()) { closeCard(); return; }               // a tap on the water puts the card away
             const id = this.pick(e.clientX, e.clientY);
-            // A secret: tap Satoshi's stone three times and Satoshi himself tells his idea
+            // A secret: tap Satoshi's stone three times and Satoshi himself tells his idea.
+            // Every tap on the stone counts, also the ones that land while its own card is open.
             if (id === 'monolith') {
                 const now = performance.now();
-                this.stoneTaps = now - (this.stoneAt || 0) < 8000 ? (this.stoneTaps || 0) + 1 : 1;
+                this.stoneTaps = now - (this.stoneAt || 0) < 12000 ? (this.stoneTaps || 0) + 1 : 1;
                 this.stoneAt = now;
                 if (this.stoneTaps >= 3) { this.stoneTaps = 0; this.say('satoshi', true); return; }
+                if (cardOpen()) return;                            // keep the stone's card while the child keeps tapping
             }
+            if (cardOpen()) { closeCard(); return; }               // a tap on the water puts the card away
             if (id) this.say(id, true); else loop();
         };
         this.said = {}; this.quietUntil = 0;
