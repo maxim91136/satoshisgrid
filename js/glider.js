@@ -52,10 +52,12 @@ export function createGlider() {
         art.material.needsUpdate = true;
     });
 
-    root.userData.update = (time) => {
+    root.userData.update = (time, height = 1) => {
         const k = 0.5 + 0.5 * Math.sin(time * 2.4);
         glow.material.opacity = 0.7 + 0.3 * k;
-        under.material.opacity = 0.32 + 0.12 * k;
+        // the glow stays on the sea floor and fades as the manta climbs
+        under.position.y = (0.12 - height) / root.scale.y;
+        under.material.opacity = (0.32 + 0.12 * k) / (1 + Math.max(0, height - 1) * 0.35);
     };
     root.userData.disposable = true;
     return root;

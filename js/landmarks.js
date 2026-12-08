@@ -53,7 +53,7 @@ export class Landmarks {
             mesh.position.x = kind.x(side, rnd());
             mesh.position.y = (kind.foot - 0.5) * h + kind.lift;
             mesh.renderOrder = -1;                       // behind the plants and the glider
-            this.items.push({ mesh, kind, z0: Z_FAR + ((i + 0.3 + rnd() * 0.4) / total) * SPAN, y0: mesh.position.y, phase: rnd() * 6.28 });
+            this.items.push({ mesh, kind, name: order[i], z0: Z_FAR + ((i + 0.3 + rnd() * 0.4) / total) * SPAN, y0: mesh.position.y, phase: rnd() * 6.28 });
             this.group.add(mesh);
         }
         sceneManager.add(this.group);

@@ -2567,3 +2567,37 @@ h1, h2, h3, .intro-lead, .guide-text h3, .feature-panel-title, .home-events-titl
 .menu-radio .station-mood { display: none; }
 .menu-radio .station { padding: 9px 11px; }
 .menu-radio .station .eq { top: 10px; right: 9px; }
+
+/* ---- Pilot hint and WILD game HUD (js/game.js) ---- */
+.game-hint { position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%); z-index: 60; pointer-events: none;
+    padding: 8px 16px; border-radius: 999px; background: rgba(2, 18, 24, 0.6); backdrop-filter: blur(6px);
+    border: 1px solid rgba(46, 242, 255, 0.25); color: #bff8ff; font: 500 12px/1.4 'JetBrains Mono', monospace; letter-spacing: 0.5px;
+    text-align: center; max-width: 86vw; opacity: 1; transition: opacity 1.2s ease; }
+.game-hint.gone { opacity: 0; }
+.game-hud { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 14px;
+    padding: 8px 14px; border-radius: 18px; background: rgba(2, 18, 24, 0.62); backdrop-filter: blur(8px);
+    border: 1px solid rgba(46, 242, 255, 0.22); box-shadow: 0 0 30px rgba(0, 230, 210, 0.08); font-family: 'JetBrains Mono', monospace; }
+.game-stat { display: flex; flex-direction: column; align-items: center; min-width: 58px; }
+.game-label { font-size: 9px; letter-spacing: 2px; color: rgba(191, 248, 255, 0.6); }
+.game-value { font-size: 20px; font-weight: 700; color: #2ef2ff; text-shadow: 0 0 12px rgba(46, 242, 255, 0.5); font-variant-numeric: tabular-nums; }
+.game-value.hot { color: #f7931a; text-shadow: 0 0 12px rgba(247, 147, 26, 0.6); }
+.game-btn { position: relative; overflow: hidden; height: 40px; min-width: 76px; padding: 0 16px; border-radius: 12px; cursor: pointer;
+    border: 1px solid rgba(46, 242, 255, 0.5); background: rgba(46, 242, 255, 0.1); color: #dffcff;
+    font: 700 12px 'JetBrains Mono', monospace; letter-spacing: 2px; transition: transform 0.1s ease, background 0.2s ease; }
+.game-btn:active { transform: scale(0.94); background: rgba(46, 242, 255, 0.28); }
+.game-emp { border-color: rgba(247, 147, 26, 0.45); background: rgba(247, 147, 26, 0.06); color: rgba(255, 226, 176, 0.55); cursor: default; }
+.game-emp-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, rgba(247, 147, 26, 0.25), rgba(247, 147, 26, 0.55)); transition: width 0.3s ease; }
+.game-emp-text { position: relative; }
+.game-emp.ready { color: #fff; cursor: pointer; box-shadow: 0 0 18px rgba(247, 147, 26, 0.6); animation: emp-ready 1.2s ease-in-out infinite; }
+@keyframes emp-ready { 50% { box-shadow: 0 0 30px rgba(247, 147, 26, 0.95); } }
+.game-toast { position: fixed; left: 50%; top: 27%; transform: translate(-50%, 8px); z-index: 61; pointer-events: none; opacity: 0;
+    padding: 10px 20px; border-radius: 14px; background: rgba(2, 18, 24, 0.7); backdrop-filter: blur(8px); border: 1px solid rgba(247, 147, 26, 0.4);
+    color: #ffe2b0; font: 700 14px 'JetBrains Mono', monospace; letter-spacing: 2px; text-align: center; max-width: 88vw;
+    transition: opacity 0.35s ease, transform 0.35s ease; }
+.game-toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 768px) {
+    .game-hud { gap: 8px; padding: 6px 10px; bottom: 14px; }
+    .game-stat { min-width: 44px; } .game-value { font-size: 16px; } .game-btn { min-width: 62px; padding: 0 10px; }
+    .game-hud .game-stat:last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .game-emp.ready { animation: none; } }

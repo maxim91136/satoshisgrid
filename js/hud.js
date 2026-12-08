@@ -494,13 +494,17 @@ export class HUD {
         this.congestionContainer.className = 'congestion-display';
         this.congestionContainer.style.cssText = `
             position: fixed;
-            top: 21%;
+            top: 17%;
             left: 50%;
             transform: translateX(-50%);
             text-align: center;
             pointer-events: none;
             z-index: 50;
-            opacity: 0.7;
+            opacity: 0.9;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(2, 18, 24, 0.55);
+            backdrop-filter: blur(4px);
             text-shadow: 0 1px 6px rgba(2, 18, 24, 0.9);
             font-family: 'JetBrains Mono', monospace;
             font-size: 11px;

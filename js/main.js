@@ -21,6 +21,7 @@ import { initGuide } from './guide.js';
 import { initI18n } from './i18n.js';
 import { initQualitySwitches } from './quality.js';
 import { getRide, setRide } from './ride.js';
+import { Game } from './game.js';
 
 class SatoshisGrid {
     constructor() {
@@ -249,6 +250,12 @@ class SatoshisGrid {
                 this.effects
             );
 
+            // Pilot (steer the manta) and, in the WILD ride, the collecting game
+            this.game = new Game({
+                sceneManager: this.sceneManager, transactionManager: this.transactionManager,
+                lightCycle: this.lightCycle, effects: this.effects, ocean: this.ocean
+            });
+
             // Create Audio Manager (init happens after user gesture)
             if (!this.audioManager) {
                 this.audioManager = new AudioManager();
@@ -319,6 +326,7 @@ class SatoshisGrid {
         this.grid.update(delta);
         this.ocean.update(delta);
         this.transactionManager.update(delta);
+        this.game?.update(delta);
         this.lightCycle.update(delta);
         this.effects.update(delta);
 
@@ -348,6 +356,7 @@ class SatoshisGrid {
             this.wsManager = null;
         }
 
+        if (this.game) { this.game.dispose(); this.game = null; }
         if (this.tracker) { this.tracker.dispose(); this.tracker = null; }
         if (this.logbook) { this.logbook.dispose(); this.logbook = null; }
 

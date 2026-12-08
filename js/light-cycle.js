@@ -265,6 +265,7 @@ export class LightCycle {
         if (!this.isMining) return;
         console.log('🔶 Block found!', blockData);
         this.effects.flash();
+        window.dispatchEvent(new CustomEvent('sg:block', { detail: blockData }));
 
         // Create pushing block in front of bike
         this.createPushingBlock(blockData);
@@ -540,7 +541,6 @@ export class LightCycle {
 
         // Bike schweben + trick position
         if (this.bike) {
-            this.bike.userData.update?.(time);
             const hover = Math.sin(time * 2) * 0.15;
 
             if (this.trickState === 'cruise') {
@@ -552,6 +552,18 @@ export class LightCycle {
                 this.bike.rotation.y = Math.PI - vx * 0.05;
                 this.bike.rotation.z = THREE.MathUtils.clamp(vx * 0.12, -0.35, 0.35);
             }
+            // You fly: blend from the autopilot path to the pilot's hand (js/game.js)
+            const pl = this.pilot;
+            if (pl && pl.k > 0.001) {
+                if (pl.k > 0.5) { this.trickState = 'cruise'; this.nextTrickIn = Math.max(this.nextTrickIn, 6); }
+                const b = this.bike;
+                b.position.x += (pl.x - b.position.x) * pl.k;
+                b.position.y += pl.y * pl.k;
+                b.rotation.y += (Math.PI - pl.vx * 0.012 - b.rotation.y) * pl.k;
+                b.rotation.z += (THREE.MathUtils.clamp(pl.vx * 0.03, -0.5, 0.5) - b.rotation.z) * pl.k;
+            }
+            this.bike.userData.update?.(time, this.bike.position.y);
+            if (this.trail) this.trail.position.y = Math.max(0.15, this.bike.position.y - 0.6);
         }
 
         // Trail Animation

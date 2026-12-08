@@ -2,6 +2,13 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.14.0] - 2026-12-08 - Du fliegst den Manta
+
+- Steuern: Der Manta folgt Maus, Finger oder Pfeiltasten (auch WASD), legt sich in die Kurve und steigt auf. Fünf Sekunden ohne Eingabe, und er fliegt wieder von selbst.
+- WILD ist jetzt ein Spiel ab 6: Der Manta sammelt als Miner die Zahlungs-Fische ein. Lichtpuls (Leertaste, Tippen) ruft Fische heran, die EMP-Welle (E) einen ganzen Schwarm. Serien geben Multiplikator, der Flug durch die Mitte des Walbogens verdoppelt, Wale grüßen gibt Bonus. Nichts wird zerstört.
+- Jeder echte Bitcoin-Block beendet eine Runde und zeigt, wie viele Zahlungen du in den Block getragen hast. Rekord bleibt im Browser.
+- Mempool-Zeile mit dunklem Hintergrund, damit sie vor dem Walbogen lesbar bleibt.
+
 ## [2.13.0] - 2026-12-08 - Der Block wird zum Tesseract
 
 - Der Bitcoin-Block ist jetzt ein Hyperwürfel: Lichtkanten drehen sich durch die vierte Dimension um das Schaltkreis-Herz. Am Horizont erwacht er mit dem Blockrhythmus (erst langsam und blass, dann schnell und hell), beim Fund fällt er wirbelnd herab und schwebt über der Bahn.
