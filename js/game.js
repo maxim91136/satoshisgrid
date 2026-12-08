@@ -12,6 +12,7 @@ import * as THREE from 'three';
 import { getRide } from './ride.js';
 import { t, fmtInt } from './i18n.js';
 import { createSprite } from './sprite.js';
+import { tell, mountBook } from './storybook.js';
 
 const X_RANGE = 15, Y_MAX = 10;
 const BEST_KEY = 'satoshisgrid_best';
@@ -168,11 +169,15 @@ export class Game {
     buildHud() {
         const hint = document.createElement('div');
         hint.className = 'game-hint';
-        hint.textContent = t(this.wild ? 'Eat fish. Space shoots them into the block. Dodge everything big.' : 'Steer with mouse or finger. Touch the animals. Tap for a loop.');
+        hint.textContent = t(this.wild ? 'Eat fish. Space shoots them into the block. Dodge everything big.' : 'Steer with mouse or finger. Tap an animal to hear what it is.');
         document.body.appendChild(hint);
         this.hint = hint;
         setTimeout(() => hint.classList.add('gone'), 10000);
-        if (!this.wild) return;
+        const toast = document.createElement('div');
+        toast.className = 'game-toast';
+        document.body.appendChild(toast);
+        this.toastEl = toast;
+        if (!this.wild) { this.book = mountBook({ title: t('Animal book'), hint: t('Tap a picture to hear about it. Shadows are still to find.') }); return; }
 
         const el = document.createElement('div');
         el.className = 'game-hud';
@@ -185,10 +190,6 @@ export class Game {
         document.body.appendChild(el);
         this.el = el;
         this.$ = (k) => el.querySelector(`[data-g="${k}"]`);
-        const toast = document.createElement('div');
-        toast.className = 'game-toast';
-        document.body.appendChild(toast);
-        this.toastEl = toast;
     }
 
     bindActions() {
@@ -212,9 +213,59 @@ export class Game {
         this.calmCool = 0;
         const loop = () => { if (!(this.lc.loopT > 0)) { this.lc.loopT = 1.1; this.audio()?.playLoopSound(); } };
         this._key = (e) => { if (e.code === 'Space' && !e.target?.closest?.('input, textarea, select, button, a')) { e.preventDefault(); loop(); } };
-        this._tap = (e) => { if (e.target?.tagName === 'CANVAS') loop(); };
+        // Tap something: a voice says what it is, with one sentence about it. Tap the open water: a loop.
+        this._tap = (e) => {
+            if (e.target?.tagName !== 'CANVAS') return;
+            const id = this.pick(e.clientX, e.clientY);
+            if (id) this.say(id, true); else loop();
+        };
+        this.said = {}; this.quietUntil = 0;
         window.addEventListener('keydown', this._key);
         window.addEventListener('pointerdown', this._tap);
+    }
+
+    // Everything a child can ask about, with its place in the world
+    things() {
+        const list = [];
+        const sl = this.ocean?.sealife;
+        for (const s of sl?.swimmers || []) if (s.active) list.push([s.k.name, s.mesh.position, s.w * 0.5]);
+        for (const j of sl?.jellies || []) list.push([j.name, j.mesh.position, Math.max(2.5, j.w * 0.8)]);
+        for (const tx of this.tm.transactions) {
+            if (!tx.mesh || !tx.active) continue;
+            if (tx.whale) list.push([tx.whale.kind, tx.mesh.position, tx.whale.height * 1.1]);
+            else if (tx.fish) list.push([tx.type === 'lightCycle' ? 'fish-small' : 'fish-medium', tx.mesh.position, 2.6]);
+        }
+        if (this.lc.formingBlock) list.push(['block', this.lc.formingBlock.position, 12]);
+        if (this.lc.pushingBlock) list.push(['block', this.lc.pushingBlock.position, 4]);
+        if (this.lc.bike) list.push(['manta', this.P, 5]);
+        return list;
+    }
+
+    // What is under the finger? The nearest thing on screen, with a generous margin for small hands
+    pick(cx, cy) {
+        const cam = this.sceneManager.camera, v = new THREE.Vector3();
+        let best = null, bestD = Infinity;
+        for (const [id, pos, r] of this.things()) {
+            v.copy(pos).project(cam);
+            if (v.z > 1) continue;
+            const sx = (v.x + 1) / 2 * window.innerWidth, sy = (1 - v.y) / 2 * window.innerHeight;
+            const dist = cam.position.distanceTo(pos);
+            const px = Math.max(34, r / dist * window.innerHeight * 1.1);     // its size on screen, never smaller than a fingertip
+            const d = Math.hypot(sx - cx, sy - cy) / px;
+            if (d < 1 && d < bestD) { bestD = d; best = id; }
+        }
+        return best;
+    }
+
+    // full: name and sentence (after a tap). Otherwise only the name, and not the same one again right away.
+    say(id, full) {
+        const now = performance.now();
+        if (!full && (now < this.quietUntil || now - (this.said[id] || -1e9) < 30000)) return;
+        this.said[id] = now;
+        this.quietUntil = now + (full ? 5000 : 2500);
+        const a = this.audio();
+        const text = tell(id, { full, silent: !!(a && (a.isMuted || a.isSfxMuted)) });
+        if (text) this.toast(text, full ? 5000 : 2200);
     }
 
     updateCalm(delta) {
@@ -236,6 +287,7 @@ export class Game {
             if (tx.whale) {
                 if (!tx.sang && covers(m, tx.whale.height * 1.0, tx.whale.height * 0.5)) {
                     tx.sang = true;                                   // the whale sings and nudges the manta gently aside
+                    this.say(tx.whale.kind, false);
                     this.audio()?.playWhaleSong();
                     this.pilot.tx = THREE.MathUtils.clamp(this.pilot.tx + (Math.sign(P.x - m.x) || 1) * 4, -X_RANGE, X_RANGE);
                     this.lc.swirlT = 0.5;
@@ -264,11 +316,11 @@ export class Game {
 
         // Jellyfish are chimes: each one lights up and rings its own note
         (this.ocean?.sealife?.jellies || []).forEach((j, i) => {
-            if (!(j.glow > 0.4) && covers(j.mesh.position, j.w * 0.8, j.w * j.aspect * 0.6)) { j.glow = 1; this.audio()?.playNote(i * 2); }
+            if (!(j.glow > 0.4) && covers(j.mesh.position, j.w * 0.8, j.w * j.aspect * 0.6)) { j.glow = 1; this.audio()?.playNote(i * 2); this.say(j.name, false); }
         });
         // The octopus and the turtle wiggle hello
         for (const s of this.ocean?.sealife?.swimmers || []) {
-            if (s.active && !(s.react > 0) && covers(s.mesh.position, s.w * 0.45, s.w * 0.22)) { s.react = 1.6; this.audio()?.playNote(s.jet ? 0 : 3); }
+            if (s.active && !(s.react > 0) && covers(s.mesh.position, s.w * 0.45, s.w * 0.22)) { s.react = 1.6; this.audio()?.playNote(s.jet ? 0 : 3); this.say(s.k.name, false); }
         }
     }
 
@@ -532,6 +584,7 @@ export class Game {
         this.rocks.forEach((r) => { this.sceneManager.remove(r.mesh); r.material.dispose(); });
         [...this.arms, ...this.swirls].forEach((r) => { this.sceneManager.remove(r.mesh); r.material.dispose(); });
         this.tex?.dispose();
-        this.el?.remove(); this.hint?.remove(); this.toastEl?.remove();
+        this.el?.remove(); this.hint?.remove(); this.toastEl?.remove(); this.book?.remove();
+        try { window.speechSynthesis?.cancel(); } catch (e) { /* no voice */ }
     }
 }

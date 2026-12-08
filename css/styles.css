@@ -2607,3 +2607,35 @@ h1, h2, h3, .intro-lead, .guide-text h3, .feature-panel-title, .home-events-titl
 .game-bar-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono', monospace; color: #fff; text-shadow: 0 1px 3px #000; }
 .game-btn.armed { background: rgba(46, 242, 255, 0.28); box-shadow: 0 0 16px rgba(46, 242, 255, 0.45); }
 @media (max-width: 768px) { .game-fill, .game-bar { min-width: 96px; width: 96px; } }
+
+/* ---- CHILD mode: animal book and the gate in front of WILD (js/storybook.js, js/main.js) ---- */
+.book-btn { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 8px;
+    height: 48px; padding: 0 18px; border-radius: 24px; cursor: pointer; border: 1px solid rgba(46, 242, 255, 0.45);
+    background: rgba(2, 18, 24, 0.66); backdrop-filter: blur(8px); color: #dffcff; font: 700 13px 'JetBrains Mono', monospace; }
+.book-btn svg { width: 24px; height: 24px; }
+.book-btn.new { animation: book-new 0.9s ease; }
+@keyframes book-new { 30% { transform: translateX(-50%) scale(1.18); box-shadow: 0 0 26px rgba(46, 242, 255, 0.8); } }
+.book-panel { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 70; width: min(680px, 94vw); max-height: 84vh; overflow: auto;
+    padding: 16px 18px 12px; border-radius: 20px; background: rgba(2, 18, 24, 0.9); backdrop-filter: blur(12px);
+    border: 1px solid rgba(46, 242, 255, 0.3); box-shadow: 0 10px 60px rgba(0, 0, 0, 0.6); }
+.book-panel.hidden { display: none; }
+.book-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.book-title { font: 700 16px 'JetBrains Mono', monospace; letter-spacing: 2px; color: #2ef2ff; }
+.book-close { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(46, 242, 255, 0.35); background: transparent; color: #dffcff; font-size: 22px; cursor: pointer; }
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.book-item { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 112px; padding: 8px; border-radius: 14px;
+    border: 1px solid rgba(46, 242, 255, 0.15); background: rgba(46, 242, 255, 0.04); color: rgba(191, 248, 255, 0.5); font: 600 12px 'Inter', system-ui, sans-serif; cursor: default; }
+.book-item img { max-width: 100%; max-height: 64px; object-fit: contain; filter: brightness(0) invert(0.35) sepia(1) hue-rotate(150deg); opacity: 0.45; }
+.book-item.on { cursor: pointer; color: #eaffff; border-color: rgba(46, 242, 255, 0.4); }
+.book-item.on img { filter: none; opacity: 1; }
+.book-item.on:active { transform: scale(0.96); }
+.book-cube { font-size: 40px; line-height: 64px; color: rgba(247, 147, 26, 0.35); }
+.book-item.on .book-cube { color: #f7931a; text-shadow: 0 0 18px rgba(247, 147, 26, 0.8); }
+.book-hint { margin: 10px 2px 0; font: 400 12px 'Inter', system-ui, sans-serif; color: rgba(191, 248, 255, 0.6); }
+.wild-gate { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; background: rgba(1, 10, 14, 0.72); backdrop-filter: blur(6px); }
+.wild-gate-box { width: min(360px, 90vw); padding: 22px; border-radius: 20px; text-align: center; background: rgba(2, 18, 24, 0.95); border: 1px solid rgba(247, 147, 26, 0.4); }
+.wild-gate-title { margin: 0 0 12px; font: 600 14px 'Inter', system-ui, sans-serif; color: #ffe2b0; }
+.wild-gate-q { margin: 0 0 14px; font: 700 30px 'JetBrains Mono', monospace; color: #fff; }
+.wild-gate-opts { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; }
+.wild-gate-opts button { width: 72px; height: 56px; border-radius: 14px; border: 1px solid rgba(46, 242, 255, 0.5); background: rgba(46, 242, 255, 0.1); color: #fff; font: 700 20px 'JetBrains Mono', monospace; cursor: pointer; }
+.wild-gate-back { border: 0; background: transparent; color: rgba(191, 248, 255, 0.7); font: 500 13px 'Inter', system-ui, sans-serif; cursor: pointer; text-decoration: underline; }

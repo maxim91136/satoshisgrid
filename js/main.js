@@ -22,6 +22,7 @@ import { initI18n } from './i18n.js';
 import { initQualitySwitches } from './quality.js';
 import { getRide, setRide } from './ride.js';
 import { Game } from './game.js';
+import { t } from './i18n.js';
 
 class SatoshisGrid {
     constructor() {
@@ -70,10 +71,14 @@ class SatoshisGrid {
         const rideOptions = document.querySelectorAll('.ride-option:not(.disabled)');
         rideOptions.forEach(option => {
             option.classList.toggle('active', option.dataset.ride === this.selectedRide);
-            option.addEventListener('click', () => {
+            const choose = () => {
                 document.querySelectorAll('.ride-option').forEach(o => o.classList.remove('active'));
                 option.classList.add('active');
                 this.selectedRide = setRide(option.dataset.ride);
+            };
+            // WILD is for older children and grown-ups: a small sum stands in front of it
+            option.addEventListener('click', () => {
+                if (option.dataset.ride === 'wild' && getRide() !== 'wild') wildGate(choose); else choose();
             });
         });
 
@@ -416,6 +421,21 @@ class SatoshisGrid {
 }
 
 // Start application
+// A sum a four-year-old cannot do yet, a seven-year-old can: the gate in front of WILD
+function wildGate(onPass) {
+    const a = 3 + Math.floor(Math.random() * 6), b = 3 + Math.floor(Math.random() * 6), right = a + b;
+    const opts = [right, right + 2, right - 1].sort(() => Math.random() - 0.5);
+    const el = document.createElement('div');
+    el.className = 'wild-gate';
+    el.innerHTML = `<div class="wild-gate-box"><p class="wild-gate-title">${t('WILD is for older children and grown-ups')}</p><p class="wild-gate-q">${a} + ${b} = ?</p><div class="wild-gate-opts">${opts.map((o) => `<button type="button" data-v="${o}">${o}</button>`).join('')}</div><button type="button" class="wild-gate-back">${t('Back')}</button></div>`;
+    document.body.appendChild(el);
+    el.addEventListener('click', (e) => {
+        const v = e.target.closest('[data-v]')?.dataset.v;
+        if (v !== undefined && Number(v) === right) onPass();
+        if (v !== undefined || e.target === el || e.target.closest('.wild-gate-back')) el.remove();
+    });
+}
+
 const app = new SatoshisGrid();
 
 // Export for debugging

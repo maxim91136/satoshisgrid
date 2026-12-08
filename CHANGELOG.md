@@ -2,6 +2,14 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.26.0] - 2026-12-08 - Kindermodus mit Stimme und Tierbuch
+
+- CHILLED heißt jetzt CHILD (auf Deutsch KINDER) und funktioniert wie ein sprechendes Lernbuch: Antippen, und eine Stimme sagt, was es ist, mit einem wahren Satz dazu („Oktopus. Der Oktopus hat acht Arme und drei Herzen.“). Berührt der Manta ein Tier, sagt die Stimme nur den Namen.
+- Das gilt für alle 18 Tiere und für Bitcoin: Kleine Fische sind Zahlungen, Wale sehr große Zahlungen, der leuchtende Würfel ist der nächste Block.
+- Tierbuch: Jedes entdeckte Tier bekommt sein Bild, alle anderen sind Schatten. Ein Tipp aufs Bild erzählt noch einmal. Gespeichert nur im Browser.
+- Vor WILD steht eine kleine Rechenaufgabe, damit kleine Kinder nicht versehentlich dort landen.
+- Im Kindermodus öffnet ein Tipp keine Datenfenster mehr. Die Stimme folgt dem Schalter für Soundeffekte.
+
 ## [2.25.1] - 2026-12-08 - Haie in voller Auflösung
 
 - Fuchshai, Hammerhai und Walhai sind aus dem Originalbild neu ausgeschnitten und deutlich schärfer.

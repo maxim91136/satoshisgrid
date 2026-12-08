@@ -53,7 +53,7 @@ export class SeaLife {
         this.jellies = [];
         const add = (name, aspect, w, opt) => {
             const { mesh, material } = createSprite(name, { width: w, aspect, amp: 0, gain: 1.15 });
-            const d = { mesh, material, w, aspect, phase: rnd() * 6.28, ...opt };
+            const d = { name, mesh, material, w, aspect, phase: rnd() * 6.28, ...opt };
             this.jellies.push(d);
             this.group.add(mesh);
         };

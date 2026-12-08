@@ -234,6 +234,8 @@ export class TransactionManager {
 
         // Raycast click handler - ignore UI elements
         this._windowClickHandler = (event) => {
+            // CHILD mode: a tap tells a story instead (js/game.js), no data panels for small children
+            if (this.calm) return;
             // Ignore clicks on UI elements
             if (event.target.closest('.tx-panel') ||
                 event.target.closest('.block-panel') ||
