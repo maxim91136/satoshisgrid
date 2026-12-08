@@ -2,6 +2,12 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.8.1] - 2026-12-08 - Kleine Politur
+
+- **Zitat kräftiger:** Es ist heller und liegt auf einem weichen Schatten. Der Mempool-Status sitzt tiefer und hat mehr Abstand dazu.
+- **„Letzter Block" ist sofort da:** Der Zeitpunkt wird schon auf der Startseite geholt, im Grid steht beim Eintauchen gleich ein Wert statt „---".
+- **Fischfarben erklärt:** Im Menü steht jetzt, dass kleine Zahlungen cyanfarbene Fische sind und größere violett und grün.
+
 ## [2.8.0] - 2026-12-08 - Radio mit Senderkacheln
 
 - **Radio neu gedacht:** Statt eine Stream-Adresse einzutippen, tippst du einen Sender an. Acht ausgesuchte SomaFM-Sender von Ambient bis Hacker-Beats stehen bereit, dazu der eingebaute Soundtrack und „Eigener Stream" für jede https-Adresse.

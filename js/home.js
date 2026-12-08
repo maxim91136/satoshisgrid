@@ -5,7 +5,8 @@
  */
 
 import { parseTxInput, whaleWatch, buildEvents, formatCountdown, sanitizeLog, streakDays, unlockedAchievements, ACHIEVEMENTS } from './logic.js';
-import { getTipHeight, getDifficulty } from './mempool-api.js';
+import { getTipHeight, getDifficulty, getLastBlockTime } from './mempool-api.js';
+import { setLastBlock } from './blockclock.js';
 import { TRACK_SESSION_KEY } from './tracker.js';
 import { getLang } from './i18n.js';
 
@@ -130,7 +131,13 @@ function renderWhaleHours() {
     [['wh-peak', 16, 17], ['wh-ext', 13, 17], ['wh-low', 0, 6]].forEach(([id, a, b]) => { const el = $(id); if (el) el.textContent = local(a, b); });
 }
 
+// "Last block" is known before diving in, so the HUD never starts on a placeholder
+function primeBlockClock() {
+    getLastBlockTime().then((ts) => { if (ts) setLastBlock(ts); });
+}
+
 export function initHome({ onEnter }) {
+    primeBlockClock();
     setupSplashPanels();
     renderWhaleHours();
     setInterval(renderWhaleHours, 30000);

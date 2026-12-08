@@ -89,8 +89,8 @@ const DE = {
     'Menu': 'Menü', 'Close menu': 'Menü schließen', 'Close': 'Schließen',
     'New here? The guide': 'Neu hier? Der Guide', 'Change ride': 'Modus wechseln', 'Source on GitHub': 'Quellcode auf GitHub',
     'What you see': 'Was du siehst', 'Keys': 'Tasten',
-    "Bitcoin live, where the neon grid meets the glowing deep sea. Every payment swims by as a glowing fish, payments of 10 BTC and more as whales of light. The next block takes shape on the horizon in Bitcoin's rhythm of about ten minutes.":
-        'Bitcoin live, wo das Neon-Grid auf die leuchtende Tiefsee trifft. Jede Zahlung schwimmt als leuchtender Fisch vorbei, Zahlungen ab 10 BTC als Wale aus Licht. Der nächste Block entsteht am Horizont, im Bitcoin-Takt von etwa zehn Minuten.',
+    "Bitcoin live, where the neon grid meets the glowing deep sea. Every payment swims by as a glowing fish: small ones in cyan, larger ones in violet and green. Payments of 10 BTC and more come as whales of light. The next block takes shape on the horizon in Bitcoin's rhythm of about ten minutes.":
+        'Bitcoin live, wo das Neon-Grid auf die leuchtende Tiefsee trifft. Jede Zahlung schwimmt als leuchtender Fisch vorbei: kleine in Cyan, größere in Violett und Grün. Zahlungen ab 10 BTC kommen als Wale aus Licht. Der nächste Block entsteht am Horizont, im Bitcoin-Takt von etwa zehn Minuten.',
     'Follow your payment': 'Zahlung verfolgen', 'Logbook': 'Logbuch', 'Music': 'Musik', 'Sound effects': 'Effekte',
     'Share moment': 'Moment teilen', 'Fullscreen': 'Vollbild',
     'Tap a fish, a whale or the block for details.': 'Tippe auf einen Fisch, einen Wal oder den Block für Details.',

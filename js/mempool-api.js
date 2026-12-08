@@ -39,6 +39,13 @@ export async function getTipHeight() {
     return http === 200 && Number.isInteger(body) ? body : null;
 }
 
+/** Zeitstempel des letzten Blocks in Sekunden oder null. */
+export async function getLastBlockTime() {
+    const { http, body } = await request('/blocks');
+    const ts = http === 200 && Array.isArray(body) && body[0] ? Number(body[0].timestamp) : NaN;
+    return Number.isFinite(ts) ? ts : null;
+}
+
 /** Difficulty-Anpassung (remainingBlocks, estimatedRetargetDate, ...) oder null. */
 export async function getDifficulty() {
     const { http, body } = await request('/v1/difficulty-adjustment');

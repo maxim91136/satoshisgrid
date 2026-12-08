@@ -407,8 +407,8 @@ export class HUD {
             font-family: 'JetBrains Mono', monospace;
             font-size: 16px;
             font-style: italic;
-            color: rgba(0, 255, 255, 0.4);
-            text-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+            color: rgba(150, 255, 250, 0.62);
+            text-shadow: 0 1px 8px rgba(2, 18, 24, 0.9), 0 0 20px rgba(0, 255, 255, 0.2);
             letter-spacing: 1px;
             line-height: 1.6;
             margin-bottom: 12px;
@@ -418,8 +418,8 @@ export class HUD {
         this.quoteAuthor.style.cssText = `
             font-family: 'JetBrains Mono', monospace;
             font-size: 12px;
-            color: rgba(247, 147, 26, 0.5);
-            text-shadow: 0 0 15px rgba(247, 147, 26, 0.2);
+            color: rgba(255, 179, 71, 0.7);
+            text-shadow: 0 1px 6px rgba(2, 18, 24, 0.9);
             letter-spacing: 2px;
         `;
 
@@ -494,7 +494,7 @@ export class HUD {
         this.congestionContainer.className = 'congestion-display';
         this.congestionContainer.style.cssText = `
             position: fixed;
-            top: 17.5%;
+            top: 21%;
             left: 50%;
             transform: translateX(-50%);
             text-align: center;
