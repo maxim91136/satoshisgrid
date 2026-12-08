@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.25.1] - 2026-12-08 - Haie in voller Auflösung
+
+- Fuchshai, Hammerhai und Walhai sind aus dem Originalbild neu ausgeschnitten und deutlich schärfer.
+
 ## [2.25.0] - 2026-12-08 - Mehr Haie
 
 - Drei neue Haie, mit Gemini gemalt: Fuchshai mit seiner langen Schwanzflosse, Hammerhai und ein gepunkteter Walhai. Sie wechseln sich mit Oktopus, Delfin, Schildkröte, Orca, Narwal und Kugelfisch ab.

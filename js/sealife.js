@@ -21,9 +21,9 @@ const SWIMMERS = [
     { name: 'turtle',  width: 11, aspect: 522 / 800,  amp: 0.035, beat: 1.4, speed: 3.6, y: [8, 14],  move: 'glide' },
     { name: 'orca',    width: 17, aspect: 211 / 425,  amp: 0.06,  beat: 2.0, speed: 6.5, y: [6, 11],  move: 'glide' },
     { name: 'narwhal', width: 14, aspect: 173 / 430,  amp: 0.06,  beat: 2.2, speed: 5.5, y: [5, 10],  move: 'glide' },
-    { name: 'thresher',   width: 15, aspect: 179 / 445, amp: 0.08, beat: 2.6, speed: 7.0, y: [5, 10], move: 'glide' },
-    { name: 'hammerhead', width: 14, aspect: 199 / 433, amp: 0.07, beat: 2.4, speed: 6.0, y: [4, 9],  move: 'glide' },
-    { name: 'whaleshark', width: 22, aspect: 175 / 428, amp: 0.05, beat: 1.4, speed: 4.0, y: [7, 12], move: 'glide' },
+    { name: 'thresher',   width: 15, aspect: 322 / 807, amp: 0.08, beat: 2.6, speed: 7.0, y: [5, 10], move: 'glide' },
+    { name: 'hammerhead', width: 14, aspect: 358 / 785, amp: 0.07, beat: 2.4, speed: 6.0, y: [4, 9],  move: 'glide' },
+    { name: 'whaleshark', width: 22, aspect: 314 / 775, amp: 0.05, beat: 1.4, speed: 4.0, y: [7, 12], move: 'glide' },
     { name: 'puffer',  width: 5,  aspect: 277 / 385,  amp: 0.05,  beat: 4.0, speed: 2.4, y: [3, 8],   move: 'bob' }
 ];
 
