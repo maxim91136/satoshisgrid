@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.33.2] - 2026-12-08 - Der Brief ist für jedes Kind
+
+- Über Papas Brief steht jetzt eine kleine goldene Zeile: „Für Flynn und jedes Kind dieser Welt“. Unter der Kiste bleibt es bei „für Flynn“.
+
 ## [2.33.1] - 2026-12-08 - Papas Brief auch auf Englisch
 
 - Der Brief in der Schatzkiste erscheint in der Sprache der Seite: auf Deutsch von Papa, auf Englisch von Dad.
