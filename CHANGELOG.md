@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.16.0] - 2026-12-08 - Gemaltes Kelp
+
+- Die Pflanzen sind jetzt mit Gemini gemalt: drei Arten leuchtendes Kelp (Cyan, Violett mit Leuchtkugeln, gefiedertes Teal), die sich in der Strömung wiegen. Das alte Kelp aus Linien und Blättern ist entfernt.
+
 ## [2.15.0] - 2026-12-08 - Gemalte Fische, Wale und der Megalodon
 
 - Fische, Buckelwal, Pottwal und Megalodon sind jetzt mit Gemini gemalt: dunkles Glas mit leuchtenden Schaltkreislinien, passend zum Manta. Eine Schwimmwelle läuft vom Kopf zur Schwanzflosse.
