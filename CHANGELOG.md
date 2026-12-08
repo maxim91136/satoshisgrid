@@ -2,6 +2,13 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.8.0] - 2026-12-08 - Radio mit Senderkacheln
+
+- **Radio neu gedacht:** Statt eine Stream-Adresse einzutippen, tippst du einen Sender an. Acht ausgesuchte SomaFM-Sender von Ambient bis Hacker-Beats stehen bereit, dazu der eingebaute Soundtrack und „Eigener Stream" für jede https-Adresse.
+- **Live umschalten im Grid:** Dieselben Kacheln stehen im Menü. Du wechselst den Sender mitten in der Fahrt, ohne neu zu laden.
+- **Zeigt, was passiert:** Der Sender, der läuft, hat einen kleinen Equalizer. Beim Verbinden pulsiert er, und wenn ein Stream nicht erreichbar ist, steht das dort.
+- **Mehr Streams spielen:** Das Radio verlangt keine CORS-Freigabe mehr, auch Sender ohne diese Freigabe laufen jetzt.
+
 ## [2.7.0] - 2026-12-08 - Die Tür wird einladender
 
 - **Startseite schicker:** Das ₿ sitzt jetzt in einem atmenden Leuchtring, der Titel hat einen Farbverlauf von Cyan zu Blau, der Button ist größer und glimmt ruhig. Alles blendet beim Laden sanft nacheinander ein.

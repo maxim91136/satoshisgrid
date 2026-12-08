@@ -15,6 +15,7 @@ import { ShareManager } from './share.js';
 import { Ocean } from './ocean.js';
 import { Logbook } from './logbook.js';
 import { TxTracker } from './tracker.js';
+import { radio, mountRadioPickers } from './radio.js';
 import { initHome } from './home.js';
 import { initGuide } from './guide.js';
 import { initI18n } from './i18n.js';
@@ -151,11 +152,8 @@ class SatoshisGrid {
         const sfxEnabled = sessionStorage.getItem('satoshisgrid_sfx') !== 'off';
         const radioEnabled = this.isRadioEnabled();
 
-        // Create radio audio element if radio was enabled
-        if (radioEnabled) {
-            this.radioAudio = new Audio();
-            this.radioAudio.crossOrigin = 'anonymous';
-        }
+        // Station tiles in the menu (the start page is skipped)
+        this.setupRadioStream();
 
         // Start grid immediately
         await this.init();
@@ -185,171 +183,39 @@ class SatoshisGrid {
         document.addEventListener('keydown', startAudioOnce);
     }
 
-    // Custom Radio Stream Setup
+    // Radio: station tiles on the start page and in the menu (js/radio.js)
     setupRadioStream() {
-        const radioCheckbox = document.getElementById('radio-enabled');
-        const radioInputContainer = document.getElementById('radio-input-container');
-        const radioUrlInput = document.getElementById('radio-url');
-        const radioTestBtn = document.getElementById('radio-test');
-        const radioStatus = document.getElementById('radio-status');
-        const radioHint = document.getElementById('radio-hint');
-        const radioStreamBox = document.querySelector('.radio-stream');
-        const musicCheckbox = document.getElementById('music-enabled');
-
-        if (!radioCheckbox || !radioInputContainer || !radioUrlInput) return;
-
-        // Create audio element for radio stream
-        this.radioAudio = new Audio();
-        this.radioAudio.crossOrigin = 'anonymous';
-        this.isRadioPlaying = false;
-
-        // Load saved URL from localStorage
-        const savedUrl = localStorage.getItem('satoshisgrid_radio_url');
-        if (savedUrl) {
-            radioUrlInput.value = savedUrl;
-        }
-
-        // Load saved radio enabled state
-        const radioWasEnabled = localStorage.getItem('satoshisgrid_radio_enabled') === 'true';
-        if (radioWasEnabled && savedUrl) {
-            radioCheckbox.checked = true;
-            radioInputContainer.classList.remove('hidden');
-            radioHint?.classList.remove('hidden');
-            radioStreamBox?.classList.add('active');
-            // Uncheck built-in music when radio is enabled
-            if (musicCheckbox) {
-                musicCheckbox.checked = false;
-            }
-        }
-
-        // Toggle radio input visibility
-        radioCheckbox.addEventListener('change', () => {
-            if (radioCheckbox.checked) {
-                radioInputContainer.classList.remove('hidden');
-                radioHint?.classList.remove('hidden');
-                radioStreamBox?.classList.add('active');
-                // Uncheck built-in music
-                if (musicCheckbox) {
-                    musicCheckbox.checked = false;
-                }
-                localStorage.setItem('satoshisgrid_radio_enabled', 'true');
-            } else {
-                radioInputContainer.classList.add('hidden');
-                radioHint?.classList.add('hidden');
-                radioStreamBox?.classList.remove('active');
-                this.stopRadio();
-                localStorage.setItem('satoshisgrid_radio_enabled', 'false');
-            }
-        });
-
-        // Music checkbox: when enabled, disable radio
-        if (musicCheckbox) {
-            musicCheckbox.addEventListener('change', () => {
-                if (musicCheckbox.checked && radioCheckbox.checked) {
-                    // Disable radio when music is enabled
-                    radioCheckbox.checked = false;
-                    radioInputContainer.classList.add('hidden');
-                    radioHint?.classList.add('hidden');
-                    radioStreamBox?.classList.remove('active');
-                    this.stopRadio();
-                    localStorage.setItem('satoshisgrid_radio_enabled', 'false');
-                }
-            });
-        }
-
-        // Save URL on input change
-        radioUrlInput.addEventListener('input', () => {
-            localStorage.setItem('satoshisgrid_radio_url', radioUrlInput.value);
-        });
-
-        // Test stream button
-        radioTestBtn.addEventListener('click', () => {
-            if (this.isRadioPlaying) {
-                this.stopRadio();
-                radioTestBtn.classList.remove('playing');
-                radioTestBtn.classList.remove('playing');
-                radioStatus.classList.add('hidden');
-            } else {
-                this.testRadioStream(radioUrlInput.value, radioStatus);
-            }
-        });
-
-        // Handle audio events
-        this.radioAudio.addEventListener('playing', () => {
-            this.isRadioPlaying = true;
-            radioTestBtn.classList.add('playing');
-            radioTestBtn.classList.add('playing');
-            radioStatus.textContent = 'STREAM ACTIVE';
-            radioStatus.className = 'radio-stream-status success';
-            radioStatus.classList.remove('hidden');
-        });
-
-        this.radioAudio.addEventListener('error', () => {
-            this.isRadioPlaying = false;
-            radioTestBtn.classList.remove('playing');
-            radioTestBtn.classList.remove('playing');
-            radioStatus.textContent = 'STREAM ERROR';
-            radioStatus.className = 'radio-stream-status error';
-            radioStatus.classList.remove('hidden');
-        });
-
-        // Example URL clicks to paste
-        const radioExamples = document.querySelectorAll('.radio-example-url');
-        radioExamples.forEach(example => {
-            const originalText = example.textContent;
-            example.addEventListener('click', () => {
-                const exampleUrl = example.dataset.url;
-                radioUrlInput.value = exampleUrl;
-                localStorage.setItem('satoshisgrid_radio_url', exampleUrl);
-                example.textContent = 'Pasted!';
-                setTimeout(() => {
-                    example.textContent = originalText;
-                }, 1500);
-            });
-        });
+        this.radioAudio = radio.audio;
+        mountRadioPickers({ onPick: (choice) => this.applyRadioChoice(choice) });
+        // Choosing a station means: radio instead of the built-in soundtrack
+        const music = document.getElementById('music-enabled');
+        if (music && radio.enabled) music.checked = true;
     }
 
-    testRadioStream(url, statusEl) {
-        if (!url || url.trim() === '') {
-            statusEl.textContent = 'ENTER URL';
-            statusEl.className = 'radio-stream-status error';
-            statusEl.classList.remove('hidden');
-            return;
-        }
-
-        statusEl.textContent = 'CONNECTING...';
-        statusEl.className = 'radio-stream-status loading';
-        statusEl.classList.remove('hidden');
-
-        this.radioAudio.src = url.trim();
-        this.radioAudio.load();
-        this.radioAudio.play().catch(() => {
-            statusEl.textContent = 'PLAYBACK FAILED';
-            statusEl.className = 'radio-stream-status error';
-        });
-    }
-
-    stopRadio() {
-        if (this.radioAudio) {
-            this.radioAudio.pause();
-            this.radioAudio.src = '';
-            this.isRadioPlaying = false;
-        }
-    }
-
-    // Check if radio should play instead of built-in music
+    // Radio replaces the soundtrack only when music is on at all
     isRadioEnabled() {
-        return localStorage.getItem('satoshisgrid_radio_enabled') === 'true' &&
-               localStorage.getItem('satoshisgrid_radio_url');
+        const musicOn = sessionStorage.getItem('satoshisgrid_music') !== 'off' &&
+            (document.getElementById('music-enabled')?.checked ?? true);
+        return radio.enabled && musicOn;
     }
 
-    // Start radio stream (called after entering the grid)
+    // Start radio (called after entering the grid, with a user gesture behind it)
     startRadioStream() {
-        const url = localStorage.getItem('satoshisgrid_radio_url');
-        if (url && this.isRadioEnabled()) {
-            this.radioAudio.src = url;
-            this.radioAudio.load();
-            this.radioAudio.play().catch(e => console.warn('Radio autoplay blocked:', e));
+        if (this.isRadioEnabled()) radio.play();
+    }
+
+    // The visitor picked a source. On the start page it starts when diving in; inside the grid it switches live.
+    applyRadioChoice(choice) {
+        const am = this.audioManager;
+        if (!am || !am.isInitialized) return;
+        if (choice === 'soundtrack') {
+            radio.stop();
+            am.setRadioAudio(null);
+            am.setMusicEnabled(true);
+        } else {
+            am.setMusicEnabled(false);
+            am.setRadioAudio(radio.audio);
+            radio.play();
         }
     }
 
