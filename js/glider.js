@@ -80,7 +80,7 @@ function wingGeometry(side) {
 }
 
 const ART_URL = new URL('../assets/manta.webp', import.meta.url).href;
-const ART_W = 15, ART_H = ART_W * 500 / 985;
+const ART_W = 16, ART_H = ART_W * 481 / 1200;
 
 export function createGlider() {
     const outer = new THREE.Group();
@@ -180,18 +180,18 @@ export function createGlider() {
     const art = new THREE.Mesh(new THREE.PlaneGeometry(ART_W, ART_H),
         new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, opacity: 0 }));
     art.rotation.y = Math.PI;          // the caller turns the glider by PI, this turns it back to the camera
-    art.position.set(0, 2.2, 0);
+    art.position.set(0, 2.0, 0);
     art.visible = false;
     const artGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.85 }));
-    artGlow.scale.set(4.2, 4.2, 1);
-    artGlow.position.set((0.695 - 0.5) * ART_W, (0.5 - 0.58) * ART_H, 0.05);
+    artGlow.scale.set(3.2, 3.2, 1);
+    artGlow.position.set((0.503 - 0.5) * ART_W, (0.5 - 0.617) * ART_H, 0.05);
     art.add(artGlow);
     outer.add(art);
     new THREE.TextureLoader().load(ART_URL, (tex) => {
         tex.colorSpace = THREE.SRGBColorSpace;
         art.material.map = tex;
         art.material.opacity = 1;
-        art.material.color.setScalar(1.9);   // lift the dark hull so it reads against the grid
+        art.material.color.setScalar(1.35);   // lift the dark hull a little so it reads against the grid
         art.material.needsUpdate = true;
         art.visible = true;
         root.visible = false;

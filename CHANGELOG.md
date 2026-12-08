@@ -2,6 +2,12 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.12.0] - 2026-12-08 - Die Welt aus Gemini
+
+- Die Welt ist jetzt mit Gemini gemalt, in unserem Stil: ein Wal-Skelett-Bogen, durch den man fährt, leuchtende Korallenstädte und schwebende Schaltkreis-Monolithen mit Ruinentor. Sie driften auf dich zu, tauchen aus dem Nebel auf und blenden vor der Kamera aus.
+- Der Manta ist die Rückansicht aus Gemini, passend zur Kameraperspektive, mit pulsierender Düse.
+- Weniger Landmarken im Low-Modus.
+
 ## [2.11.0] - 2026-12-08 - Der Gemini-Manta fliegt im Grid
 
 - Der Gleiter ist jetzt das Gemini-Konzept selbst (freigestelltes Bild mit eigenem Düsenglühen), statt eines Code-Modells. Das Code-Modell bleibt als Fallback, falls das Bild nicht lädt.
