@@ -643,6 +643,47 @@ export class AudioManager {
         osc2.stop(now + 0.15);
     }
 
+    // ---- Game sounds (WILD): soft and musical, nothing harsh ----
+    _tone(type, f0, f1, dur, vol, delay = 0) {
+        if (!this.audioContext || this.isMuted || this.isSfxMuted) return;
+        const now = this.audioContext.currentTime + delay;
+        const osc = this.audioContext.createOscillator();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f0, now);
+        osc.frequency.exponentialRampToValueAtTime(f1, now + dur);
+        const gain = this.audioContext.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain);
+        gain.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + dur + 0.05);
+    }
+
+    // Light pulse: a short rising "pew"
+    playPulseSound() { this._tone('triangle', 420, 1500, 0.22, 0.07); this._tone('sine', 840, 2400, 0.18, 0.03); }
+
+    // Fish gathered: a little bell, higher with the streak (pentatonic, so it always sounds friendly)
+    playCollectSound(streak = 0) {
+        const scale = [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568];
+        const f = scale[Math.min(scale.length - 1, Math.floor(streak / 3))];
+        this._tone('sine', f, f * 1.01, 0.16, 0.05);
+    }
+
+    // EMP wave: a deep swell with a sparkle on top
+    playEmpSound() {
+        this._tone('sine', 70, 260, 0.9, 0.16);
+        this._tone('triangle', 300, 1800, 0.7, 0.05, 0.05);
+        [1047, 1319, 1568, 2093].forEach((f, i) => this._tone('sine', f, f, 0.25, 0.035, 0.25 + i * 0.07));
+    }
+
+    // Bumped a stone: a soft low "bonk"
+    playBumpSound() { this._tone('sine', 220, 90, 0.25, 0.14); }
+
+    // Bonus (arch, whale greeting, round end): three rising notes
+    playBonusSound() { [659, 880, 1319].forEach((f, i) => this._tone('triangle', f, f, 0.2, 0.05, i * 0.09)); }
+
     // Whale alert - deep sub-bass "BWAAAH" (Inception horn)
     // tier: 0 = whale (10 BTC), 1 = mega whale (50 BTC), 2 = leviathan (500 BTC)
     playWhaleSound(tier = 0) {

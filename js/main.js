@@ -253,7 +253,8 @@ class SatoshisGrid {
             // Pilot (steer the manta) and, in the WILD ride, the collecting game
             this.game = new Game({
                 sceneManager: this.sceneManager, transactionManager: this.transactionManager,
-                lightCycle: this.lightCycle, effects: this.effects, ocean: this.ocean
+                lightCycle: this.lightCycle, effects: this.effects, ocean: this.ocean,
+                audio: () => this.audioManager
             });
 
             // Create Audio Manager (init happens after user gesture)

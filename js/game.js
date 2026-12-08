@@ -8,9 +8,11 @@
 import * as THREE from 'three';
 import { getRide } from './ride.js';
 import { t } from './i18n.js';
+import { createSprite } from './sprite.js';
 
 const X_RANGE = 15, Y_MAX = 10;
 const BEST_KEY = 'satoshisgrid_best';
+const ROCK_ASPECT = 2.250;
 
 export class Pilot {
     constructor() {
@@ -80,7 +82,9 @@ function ringTexture() {
 }
 
 export class Game {
-    constructor({ sceneManager, transactionManager, lightCycle, effects, ocean }) {
+    constructor({ sceneManager, transactionManager, lightCycle, effects, ocean, audio }) {
+        this.audio = audio || (() => null);
+        this.rocks = []; this.rockIn = 6; this.safeT = 0;
         this.sceneManager = sceneManager;
         this.tm = transactionManager;
         this.lc = lightCycle;
@@ -102,7 +106,7 @@ export class Game {
     buildHud() {
         const hint = document.createElement('div');
         hint.className = 'game-hint';
-        hint.textContent = t(this.wild ? 'Steer with mouse, finger or arrow keys. Space: light pulse. E: EMP wave.' : 'Steer with mouse, finger or arrow keys.');
+        hint.textContent = t(this.wild ? 'Steer with mouse, finger or arrow keys. Space: light pulse. E: EMP wave. Fly around the stones.' : 'Steer with mouse, finger or arrow keys.');
         document.body.appendChild(hint);
         this.hint = hint;
         setTimeout(() => hint.classList.add('gone'), 9000);
@@ -151,6 +155,7 @@ export class Game {
     pulse() {
         if (this.cool > 0) return;
         this.cool = 0.45;
+        this.audio()?.playPulseSound();
         this.ringTex = this.ringTex || ringTexture();
         const ring = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({
             map: this.ringTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide
@@ -164,6 +169,7 @@ export class Game {
     emp() {
         if (this.charge < 1) return;
         this.charge = 0;
+        this.audio()?.playEmpSound();
         this.effects.shockwave?.(this.P.z, 0x2ef2ff, this.P.x);
         for (const tx of this.tm.transactions) {
             if (this.catchable(tx) && tx.mesh.position.z > -130 && tx.mesh.position.z < 20) tx.pull = true;
@@ -177,6 +183,7 @@ export class Game {
         tx.active = false;
         const medium = tx.type !== 'lightCycle';
         this.streak++; this.streakT = 4;
+        this.audio()?.playCollectSound(this.streak);
         const mult = Math.min(5, 1 + Math.floor(this.streak / 10)) * (this.archT > 0 ? 2 : 1);
         this.score += (medium ? 3 : 1) * mult;
         this.round++;
@@ -187,6 +194,7 @@ export class Game {
         if (!this.round) return;
         const h = Number(block?.height);
         const head = Number.isFinite(h) && h > 0 ? `${t('BLOCK')} ${h.toLocaleString('en-US')} · ` : '';
+        this.audio()?.playBonusSound();
         this.toast(`${head}${this.round} ${t('transactions carried into the block')}`, 6000);
         if (this.score > this.best) {
             this.best = this.score;
@@ -228,7 +236,7 @@ export class Game {
             if (!tx.mesh || !tx.active) continue;
             const m = tx.mesh.position;
             if (tx.whale) {
-                if (!tx.greeted && m.distanceTo(P) < 11) { tx.greeted = true; this.score += 10; this.toast(t('WHALE GREETING +10')); }
+                if (!tx.greeted && m.distanceTo(P) < 11) { tx.greeted = true; this.score += 10; this.toast(t('WHALE GREETING +10')); this.audio()?.playBonusSound(); }
                 continue;
             }
             if (!tx.fish || tx.data?.tracked) continue;
@@ -238,16 +246,40 @@ export class Game {
                 const d = m.distanceTo(P);
                 tx.mesh.scale.multiplyScalar(Math.max(0.6, 1 - delta * 2.2));
                 if (d < 1.6) this.collect(tx);
-            } else if (Math.abs(m.x - P.x) < 8 && Math.abs(m.y - P.y) < 3 && Math.abs(m.z - P.z) < 3.5) {
+            } else if (Math.abs(m.x - P.x) < 6 && Math.abs(m.y - P.y) < 2.6 && Math.abs(m.z - P.z) < 3.5) {
                 tx.pull = true;       // the wings sweep it up
             }
+        }
+
+        // Drift stones: fly around them. A bump costs only the streak, never the game.
+        this.rockIn -= delta; this.safeT -= delta;
+        if (this.rockIn <= 0) {
+            this.rockIn = 3.5 + Math.random() * 4;
+            const { mesh, material } = createSprite('rock', { width: 3.2, aspect: ROCK_ASPECT, amp: 0, gain: 1.25 });
+            mesh.position.set((Math.random() * 2 - 1) * 13, 2.5 + Math.random() * 7, -210);
+            mesh.userData.spin = (Math.random() - 0.5) * 0.8;
+            this.sceneManager.add(mesh);
+            this.rocks.push({ mesh, material });
+        }
+        for (let i = this.rocks.length - 1; i >= 0; i--) {
+            const r = this.rocks[i], m = r.mesh.position;
+            m.z += 26 * delta;
+            r.mesh.rotation.z += r.mesh.userData.spin * delta;
+            if (this.safeT <= 0 && Math.abs(m.z - P.z) < 2 && Math.abs(m.x - P.x) < 3.6 && Math.abs(m.y - P.y) < 3.2) {
+                this.safeT = 2;
+                this.streak = 0;
+                this.lc.bumpT = 0.6;
+                this.audio()?.playBumpSound();
+                this.toast(t('BUMP! STREAK LOST'), 1600);
+            }
+            if (m.z > 40) { this.sceneManager.remove(r.mesh); r.material.dispose(); this.rocks.splice(i, 1); }
         }
 
         // Through the middle of the whale arch: double points for a while
         for (const it of this.ocean?.landmarks?.items || []) {
             if (it.name !== 'ribs') continue;
             const z = it.mesh.position.z;
-            if (it.gz !== undefined && it.gz < P.z && z >= P.z && Math.abs(P.x) < 6) { this.archT = 12; this.toast(t('ARCH BONUS ×2')); }
+            if (it.gz !== undefined && it.gz < P.z && z >= P.z && Math.abs(P.x) < 6) { this.archT = 12; this.toast(t('ARCH BONUS ×2')); this.audio()?.playBonusSound(); }
             it.gz = z;
         }
 
@@ -272,6 +304,7 @@ export class Game {
         if (this._block) window.removeEventListener('sg:block', this._block);
         this.rings.forEach((r) => { this.sceneManager.remove(r); r.geometry.dispose(); r.material.dispose(); });
         this.ringTex?.dispose();
+        this.rocks.forEach((r) => { this.sceneManager.remove(r.mesh); r.material.dispose(); });
         this.el?.remove(); this.hint?.remove(); this.toastEl?.remove();
     }
 }

@@ -2,6 +2,12 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.17.0] - 2026-12-08 - Klänge und Driftsteine im Spiel
+
+- WILD hat jetzt eigene Klänge: Lichtpuls, ein Glöckchen pro eingesammeltem Fisch (steigt mit der Serie), EMP-Welle, Bonus und ein weiches „Bonk“. Sie folgen dem Schalter für Soundeffekte.
+- Driftsteine mit Schaltkreislinien treiben auf dich zu. Wer einen streift, verliert nur die Serie, der Manta wackelt kurz.
+- Die Flügel sammeln etwas weniger von allein ein, damit Steuern und Puls mehr zählen.
+
 ## [2.16.0] - 2026-12-08 - Gemaltes Kelp
 
 - Die Pflanzen sind jetzt mit Gemini gemalt: drei Arten leuchtendes Kelp (Cyan, Violett mit Leuchtkugeln, gefiedertes Teal), die sich in der Strömung wiegen. Das alte Kelp aus Linien und Blättern ist entfernt.

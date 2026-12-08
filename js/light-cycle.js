@@ -562,6 +562,11 @@ export class LightCycle {
                 b.rotation.y += (Math.PI - pl.vx * 0.012 - b.rotation.y) * pl.k;
                 b.rotation.z += (THREE.MathUtils.clamp(pl.vx * 0.03, -0.5, 0.5) - b.rotation.z) * pl.k;
             }
+            // A bumped stone makes the manta wobble for a moment
+            if (this.bumpT > 0) {
+                this.bumpT -= delta;
+                this.bike.rotation.z += Math.sin(time * 28) * 0.35 * Math.max(0, this.bumpT) / 0.6;
+            }
             this.bike.userData.update?.(time, this.bike.position.y);
             if (this.trail) this.trail.position.y = Math.max(0.15, this.bike.position.y - 0.6);
         }

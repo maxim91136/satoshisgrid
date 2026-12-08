@@ -132,7 +132,8 @@ const DE = {
     'TAP TO ENABLE AUDIO': 'TIPPEN FÜR TON',
     'WHALE': 'WAL', 'MEGA WHALE': 'MEGA-WAL', 'MEGALODON': 'MEGALODON',
     'Steer with mouse, finger or arrow keys.': 'Steuere mit Maus, Finger oder Pfeiltasten.',
-    'Steer with mouse, finger or arrow keys. Space: light pulse. E: EMP wave.': 'Steuere mit Maus, Finger oder Pfeiltasten. Leertaste: Lichtpuls. E: EMP-Welle.',
+    'Steer with mouse, finger or arrow keys. Space: light pulse. E: EMP wave. Fly around the stones.': 'Steuere mit Maus, Finger oder Pfeiltasten. Leertaste: Lichtpuls. E: EMP-Welle. Weiche den Steinen aus.',
+    'BUMP! STREAK LOST': 'RUMMS! SERIE WEG',
     'POINTS': 'PUNKTE', 'STREAK': 'SERIE', 'PULSE': 'PULS', 'BEST': 'REKORD', 'BLOCK': 'BLOCK',
     'EMP WAVE': 'EMP-WELLE', 'WHALE GREETING +10': 'WALGRUSS +10', 'ARCH BONUS ×2': 'BOGEN-BONUS ×2',
     'transactions carried into the block': 'Zahlungen in den Block getragen'
