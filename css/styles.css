@@ -2666,7 +2666,7 @@ h1, h2, h3, .intro-lead, .guide-text h3, .feature-panel-title, .home-events-titl
 .story-pic .book-cube { font-family: 'JetBrains Mono', monospace; }
 .book-item .book-cube { font: 700 26px/64px 'JetBrains Mono', monospace; }
 
-/* ---- Papa's chest for Flynn (start page) ---- */
+/* ---- Papa's chest for FMP (start page) ---- */
 .splash-dedication.flynn { font-size: inherit; font-style: normal; opacity: 1; letter-spacing: 0; display: flex; justify-content: center; }
 .chest-btn { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 14px 4px; border: 0; background: none; cursor: pointer; color: inherit; -webkit-tap-highlight-color: transparent; }
 .chest-btn::before { content: ''; position: absolute; left: 50%; top: 40%; width: 120px; height: 70px; transform: translate(-50%, -50%); border-radius: 50%;
@@ -2714,7 +2714,7 @@ h1, h2, h3, .intro-lead, .guide-text h3, .feature-panel-title, .home-events-titl
 @media (prefers-reduced-motion: reduce) { .chest-img, .chest-btn::before, .chest-heart, .chest-note.show .chest-stars i { animation: none; } .chest-note-card { transition: none; } }
 /* The letter speaks the page's language */
 
-/* ---- The number lock on Flynn's chest ---- */
+/* ---- The number lock on FMP's chest ---- */
 .chest-lock { display: flex; flex-direction: column; align-items: center; }
 .chest-lock-img { width: 120px; height: auto; margin: 2px auto 6px; filter: drop-shadow(0 0 18px rgba(46, 242, 255, 0.3)); transition: transform 0.5s ease, filter 0.5s ease; }
 .chest-note-card.unlocked .chest-lock-img { transform: scale(1.08); filter: drop-shadow(0 0 28px rgba(247, 180, 60, 0.85)); }
@@ -2743,3 +2743,9 @@ h1, h2, h3, .intro-lead, .guide-text h3, .feature-panel-title, .home-events-titl
 .chest-letter.hidden, .chest-lock.hidden { display: none; }
 @media (max-width: 640px) { .chest-dials { gap: 7px; } .dial-digit, .chest-dial button { width: 46px; } .dial-digit { height: 58px; font-size: 30px; } .chest-lock-hint { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { .dial-digit.roll-up, .dial-digit.roll-down, .chest-note-card.shake { animation: none; } }
+.dial-clue { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-bottom: 4px; }
+.dial-clue img { width: 50px; height: 34px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(46, 242, 255, 0.35)); }
+.dial-clue b { font: 600 11px 'Inter', system-ui, sans-serif; letter-spacing: 0.5px; color: #bff8ff; }
+.splash-content > .chest-note { animation: none; }   /* the page's fade-in must not replay when the dialog opens */
+.dial-clue b { white-space: nowrap; font-size: 10.5px; }
+@media (max-width: 640px) { .chest-dials { gap: 5px; } .dial-digit, .chest-dial button { width: 42px; } .dial-digit { height: 54px; font-size: 28px; } .dial-clue img { width: 40px; height: 28px; } .dial-clue b { font-size: 9.5px; } .chest-note-card { padding-left: 16px; padding-right: 16px; } }

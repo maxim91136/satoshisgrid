@@ -2,11 +2,17 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.36.0] - 2026-12-09 - Die Tiere kennen den Code
+
+- Das Zahlenschloss ist jetzt ein Rätsel aus dem Meer, mit sechs Rädern: Über jedem steht ein Tier mit einer Frage (Herzen, Arme, Scheren, Fangarme, Meter breit). Die Antworten erzählen die Tierkarten. Wer zuhört, öffnet die Kiste.
+- Das Schloss blendet sich nicht mehr halb durchsichtig ein.
+- Unter der Kiste steht jetzt „für FMP“.
+
 ## [2.35.1] - 2026-12-09 - Startseite wieder in Ordnung
 
 - Ein überzähliges schließendes Element hatte die Leiste mit den Schwesterseiten aus der Startseite herausgeschoben; sie stand neben dem Inhalt mitten über dem Wal. Jetzt steht sie wieder unten unter der Schatzkiste.
 
-## [2.35.0] - 2026-12-09 - Ein Zahlenschloss an Flynns Schatzkiste
+## [2.35.0] - 2026-12-09 - Ein Zahlenschloss an FMPs Schatzkiste
 
 - Die Schatzkiste hat jetzt ein Zahlenschloss mit vier Rädern. Mit den Pfeilen, durch Tippen der Zahlen oder mit dem Mausrad dreht man sie; bei der falschen Kombination wackelt die Kiste, bei der richtigen leuchten die Räder auf, die Kiste springt auf und der Brief erscheint.
 - Der Brief steht nicht mehr als Text in der Seite. Er ist mit AES-256-GCM versiegelt, der Schlüssel entsteht aus den vier Zahlen (PBKDF2-SHA-256). Die Kombination selbst steht nirgends. Ein Spielzeugschloss, kein Tresor; das Krypto-Inventar nennt es.
@@ -14,23 +20,23 @@ All notable changes to SatoshisGrid will be documented in this file.
 ## [2.34.0] - 2026-12-08 - Neues Vorschaubild, Beschreibung auf dem neuesten Stand
 
 - Neues Vorschaubild für geteilte Links: Manta, Wal, Oktopus, Hammerhai, Schildkröte, Qualle und Clownfisch über dem leuchtenden Gitter. Die Bildadresse trägt eine neue Kennung, damit LinkedIn und andere Seiten das neue Bild laden.
-- Die README beschreibt jetzt alles, was neu ist: vorgelesene Zahlen-Karten, die Meereswelt als Musik im CHILD-Modus, den Looping in Steuerrichtung und die Schatzkiste für Flynn. Auch llms.txt und das Krypto-Inventar sind nachgezogen.
+- Die README beschreibt jetzt alles, was neu ist: vorgelesene Zahlen-Karten, die Meereswelt als Musik im CHILD-Modus, den Looping in Steuerrichtung und die Schatzkiste für FMP. Auch llms.txt und das Krypto-Inventar sind nachgezogen.
 
-## [2.33.3] - 2026-12-08 - Der Brief ist für Flynn
+## [2.33.3] - 2026-12-08 - Der Brief ist für FMP
 
-- Die Zeile über Papas Brief ist wieder entfernt: Der Brief ist von Papa an Flynn, so wie die Kiste es sagt.
+- Die Zeile über Papas Brief ist wieder entfernt: Der Brief ist von Papa an FMP, so wie die Kiste es sagt.
 
 ## [2.33.2] - 2026-12-08 - Der Brief ist für jedes Kind
 
-- Über Papas Brief steht jetzt eine kleine goldene Zeile: „Für Flynn und jedes Kind dieser Welt“. Unter der Kiste bleibt es bei „für Flynn“.
+- Über Papas Brief steht jetzt eine kleine goldene Zeile: „Für FMP und jedes Kind dieser Welt“. Unter der Kiste bleibt es bei „für FMP“.
 
 ## [2.33.1] - 2026-12-08 - Papas Brief auch auf Englisch
 
 - Der Brief in der Schatzkiste erscheint in der Sprache der Seite: auf Deutsch von Papa, auf Englisch von Dad.
 
-## [2.33.0] - 2026-12-08 - Eine Schatzkiste für Flynn
+## [2.33.0] - 2026-12-08 - Eine Schatzkiste für FMP
 
-- Statt der kleinen Zeile „für Flynn“ steht unten auf der Startseite jetzt eine gemalte Schatzkiste, die leise schimmert. Wer sie antippt, öffnet sie, und ein Brief von Papa steigt mit kleinen Sternen heraus.
+- Statt der kleinen Zeile „für FMP“ steht unten auf der Startseite jetzt eine gemalte Schatzkiste, die leise schimmert. Wer sie antippt, öffnet sie, und ein Brief von Papa steigt mit kleinen Sternen heraus.
 
 ## [2.32.3] - 2026-12-08 - Startseite: nur noch zwei Schwesterseiten
 
@@ -330,7 +336,7 @@ All notable changes to SatoshisGrid will be documented in this file.
 ## [1.0.41] - 2026-01-20
 
 ### Added
-- **Dedication** - "for Flynn" on splash screen
+- **Dedication** - "for FMP" on splash screen
 
 ## [1.0.40] - 2026-01-18
 

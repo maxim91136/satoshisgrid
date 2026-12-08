@@ -1,12 +1,12 @@
 /**
- * The treasure chest at the bottom of the start page: a letter from Papa to Flynn, behind a number lock.
- * Turn the four wheels to the right numbers and the chest opens. Just a game.
+ * The treasure chest at the bottom of the start page: a letter from Papa to FMP, behind a number lock.
+ * The sea animals know the six numbers (their cards tell them). Turn the wheels and the chest opens. Just a game.
  *
- * The letter is not in the page as text. It is sealed with AES-GCM under a key derived from the four
+ * The letter is not in the page as text. It is sealed with AES-GCM under a key derived from the six
  * numbers (PBKDF2-SHA-256), so only the right combination unseals it, and the combination itself
- * appears nowhere. Four digits are only 10,000 tries, so this is a toy lock, not a safe.
+ * appears nowhere. Six digits are only a million tries, so this is a toy lock, not a safe.
  */
-const SEALED = {"iter": 150000, "salt": "6zQCPTIHbq/M8+AmeXC+Uw==", "iv": "GXd2PqlCpjPgGqYY", "ct": "/aOAI1K5POUleb7V9t/5REk6NVkmoPAppJULC7YyKbpA/1D3MN6fTsP7LsfOdD/voZ5qOIh5SZXJk7sDZH2qTeGJfMKePMsMG6F2Kqjdw4DGMCIB3T7m7JIZwtG3lBhWLo9VmYKxLNggwqMuLsOvLKrzHWxFz28aQXzKfo025uXebBIfajlREWbe8bPD5ELa9rhO4rMzQQIeHvGEdswpHdR6MFSPnLjmi8kLGaS7II5ltPWZrcPlrL/iLe/5gwcVCuOOu2T9M0BTvJrKdoIR+m9SWSXfh7/5HV/vJJgBOHNVxRdsFjImLhKH4xYFmvA+tU2qxh8KRneb/VH0m/ILj21mpA0IGccvIrslRoKNP/1266jbZOQeJMP3C8TjPn/6rX9DkNl38Oq9oAdRwb4KhFn2LJ5e8yk+zcm9mW5Sh3HAHww/fI6gExCTjyNCzhdAl0QvGcjpzWRVujMt0lu2BSL6RztwiDjGQ3DCAx+Q/KXi3Z/FCqaFbHcXrot2pKYNsVmj99FLiyecOfoRH+4FnhgX"};
+const SEALED = {"iter": 150000, "salt": "YdNz5Fv781U8cTH8buJCBw==", "iv": "duACD2B+cpnEEUiI", "ct": "LBOBgkcKIRi+gZO5a0S5pWRGBwv3GSkyJDIK/neTbzlXg5FmrjwwO+lHCTr5/3SUZEm/10MUm+lx0siKkG/oxedt4HC+szdIl/Y9Si0LsAdYkS1pe/1//enN722fRa5WZieqlVNItqejG7oFFY1+25OMRe5+2iPJ6DsbHiypmj1rKbAgdVXMew+zhqP1peF0wKS3KZzVQVmIOabPUtVqSvMVwy9HFWG73wba9BEPjeI1WsRtLbrF2yndVQxg/UHIiCdmu3cFSUCdleuVWwC3qt/bywy+JJDuHRjl4afU7HhD36tHb6eR4V5+vjHTCLkndq92yA/lPKfMiDooGYinngkPWBr+S6CQr9tASzKR+dyJ07iBbQVUYm1BboIugrSM8oZOVlBhoSPA+Xwk/3KWQrBqyHyfhvHM+rfvWbEuOfvoISR0nfDNbarDdqksAxrxSEXJJNSHzSF3qEtOPOQbfNyBMX34qx1g/T6lF8wlkZqBIOmDHVSBPATtQnfjYcPIJiyQiKPEl9EOLSnRqTL1KYfP"};
 
 const btn = document.getElementById('chest-btn');
 const note = document.getElementById('chest-note');
@@ -30,7 +30,7 @@ if (btn && note) {
     const msg = note.querySelector('.chest-lock-msg');
     const tryBtn = note.querySelector('.chest-try');
     const digits = [...note.querySelectorAll('.dial-digit')];
-    const val = [0, 0, 0, 0];
+    const val = digits.map(() => 0);
     let cursor = 0, busy = false, letter = null;
     const lang = () => (document.documentElement.lang === 'de' ? 'de' : 'en');
     const say = (de, en) => { msg.textContent = lang() === 'de' ? de : en; };
@@ -112,14 +112,14 @@ if (btn && note) {
         if (/^[0-9]$/.test(e.key)) {                       // typing the numbers fills the wheels from left to right
             e.preventDefault();
             set(cursor, Number(e.key), 1);
-            cursor = Math.min(3, cursor + 1);
+            cursor = Math.min(digits.length - 1, cursor + 1);
             digits[cursor].focus({ preventScroll: true });
             return;
         }
         const i = digits.indexOf(document.activeElement);
         if (i >= 0 && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); set(i, val[i] + (e.key === 'ArrowUp' ? 1 : -1), e.key === 'ArrowUp' ? 1 : -1); return; }
         if (i >= 0 && e.key === 'ArrowLeft') { e.preventDefault(); digits[Math.max(0, i - 1)].focus(); return; }
-        if (i >= 0 && e.key === 'ArrowRight') { e.preventDefault(); digits[Math.min(3, i + 1)].focus(); return; }
+        if (i >= 0 && e.key === 'ArrowRight') { e.preventDefault(); digits[Math.min(digits.length - 1, i + 1)].focus(); return; }
         if (i >= 0 && e.key === 'Backspace') { e.preventDefault(); set(i, 0, -1); digits[Math.max(0, i - 1)].focus(); return; }
         if (e.key === 'Enter' && !e.target.closest('button')) { e.preventDefault(); tryOpen(); }
     });

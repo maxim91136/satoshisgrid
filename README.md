@@ -49,9 +49,9 @@ Manta ray, octopus, hammerhead shark, thresher shark, whale shark, dolphin, orca
 - **Keys:** T (follow a payment), L (logbook), M (music), X (sound effects), S (share), F (full screen), Esc (close).
 - **German and English**, and it works on phones.
 
-## For Flynn
+## For FMP
 
-At the bottom of the start page sits a small treasure chest with a number lock. Whoever knows the four numbers finds a letter inside.
+At the bottom of the start page sits a small treasure chest with a number lock. The sea animals know the six numbers; whoever listens to their cards finds a letter inside.
 
 ## Good to know
 
