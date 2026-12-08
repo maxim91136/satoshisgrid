@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.34.0] - 2026-12-08 - Neues Vorschaubild, Beschreibung auf dem neuesten Stand
+
+- Neues Vorschaubild für geteilte Links: Manta, Wal, Oktopus, Hammerhai, Schildkröte, Qualle und Clownfisch über dem leuchtenden Gitter. Die Bildadresse trägt eine neue Kennung, damit LinkedIn und andere Seiten das neue Bild laden.
+- Die README beschreibt jetzt alles, was neu ist: vorgelesene Zahlen-Karten, die Meereswelt als Musik im CHILD-Modus, den Looping in Steuerrichtung und die Schatzkiste für Flynn. Auch llms.txt und das Krypto-Inventar sind nachgezogen.
+
 ## [2.33.3] - 2026-12-08 - Der Brief ist für Flynn
 
 - Die Zeile über Papas Brief ist wieder entfernt: Der Brief ist von Papa an Flynn, so wie die Kiste es sagt.

@@ -18,11 +18,13 @@ It is made for everyone: for children who just want to play and meet sea animals
 
 **CHILD** is a calm aquarium for small children. Nothing to read, nothing to lose.
 
-- Steer the manta with your finger or the mouse.
+- Steer the manta with your finger, the mouse or the arrow keys.
+- Tap the open water or press Space and the manta does a loop, turning the way you steer.
 - Tap an animal and its card opens: a picture, how big it is, what it eats, where it lives, and a little story. A storyteller reads it aloud.
 - Every animal you meet goes into your animal book. The ones you have not found yet are shadows.
 - Fish you touch become friends and swim along. Jellyfish light up and ring like bells. A whale sings.
 - Only one big animal comes at a time, so it never gets too much.
+- The music is "Ocean World": sea sounds, whale song and a gentle music box. When the storyteller speaks, the music goes quiet.
 
 **WILD** is a game for older children and grown-ups. A small sum stands in front of it so little ones do not land there by accident.
 
@@ -34,18 +36,22 @@ It is made for everyone: for children who just want to play and meet sea animals
 
 ## Who lives here
 
-Manta ray, octopus, hammerhead shark, thresher shark, whale shark, dolphin, orca, narwhal, sea turtle, pufferfish, jellyfish, seahorse, crab, seal, swordfish, giant squid, anglerfish, clownfish, starfish, humpback whale, sperm whale and the megalodon. The plants have cards too: giant kelp, bladderwrack, feather alga and the corals (which are animals, as you will hear). The whale skeleton and Satoshi's stone can be tapped too. Every card has its own story, in German and English.
+Manta ray, octopus, hammerhead shark, thresher shark, whale shark, dolphin, orca, narwhal, sea turtle, pufferfish, jellyfish, seahorse, crab, seal, swordfish, giant squid, anglerfish, clownfish, starfish, humpback whale, sperm whale and the megalodon. The plants have cards too: giant kelp, bladderwrack, feather alga and the corals (which are animals, as you will hear). The whale skeleton and Satoshi's stone can be tapped too. Every card has its own story, in German and English, read aloud by the storyteller. And Satoshi's stone keeps a secret.
 
 ## For grown-ups
 
-- **Every number explains itself:** tap any number on the screen and a card tells you in simple words what it means.
+- **Every number explains itself:** tap any number on the screen and a card tells you in simple words what it means, read aloud like the animal cards. Treasure chests, a waiting room and tips instead of jargon, so children understand it too.
 - **Live numbers** on the screen: block height, time since the last block, halving countdown, price, hash rate, waiting payments, fee, Lightning capacity.
 - **Follow your own payment:** paste a transaction ID on the start page or press T. Your payment swims in orange until it is confirmed.
 - **Logbook and achievements:** blocks and whales you saw, kept only in your browser (press L).
 - **Share a moment:** a picture of what you see (press S).
-- **Music:** a built-in soundtrack, radio stations, or "Ocean World": sea sounds, whale song and a gentle music box, made for children.
+- **Music:** "Ocean World" (sea sounds, whale song and a music box) is the default in CHILD, the built-in soundtrack in WILD; radio stations or your own stream can be picked from the menu.
 - **Keys:** T (follow a payment), L (logbook), M (music), X (sound effects), S (share), F (full screen), Esc (close).
 - **German and English**, and it works on phones.
+
+## For Flynn
+
+At the bottom of the start page sits a small treasure chest. Open it.
 
 ## Good to know
 
@@ -95,7 +101,11 @@ satoshisgrid/
 │   ├── blockclock.js     # Time since the last block, breathing rhythm
 │   ├── ride.js           # CHILD / WILD
 │   ├── game.js           # Steering, CHILD play and the WILD game
-│   ├── storybook.js      # Animal cards and animal book
+│   ├── storybook.js      # Animal cards, number cards and animal book
+│   ├── chest.js          # The treasure chest on the start page
+│   ├── sprite.js         # Painted animals as swimming plates
+│   ├── glider.js         # The manta
+│   ├── tesseract.js      # The block as a glowing cube
 │   ├── sealife.js        # Octopus, sharks, dolphin and friends
 │   ├── landmarks.js      # Whale arch, coral cities, monoliths
 │   ├── flora.js          # Kelp
@@ -111,9 +121,12 @@ satoshisgrid/
 │   ├── audio.js          # Music and sound effects
 │   ├── share.js          # Share moment
 │   ├── frisch.js         # Update check in the home screen app
+│   ├── i18n.js           # German and English
+│   ├── quality.js        # Graphics quality
 │   └── logic.js          # Pure calculations (unit-tested)
 ├── tests/                # Unit tests and smoke test
 ├── assets/               # Painted animals and world, storyteller voice
+├── voice-scripts/        # Texts given to the speech generator
 ├── img/guide/            # Guide pictures
 ├── audio/                # Soundtracks
 ├── vendor/three/         # Three.js (local)
@@ -135,8 +148,8 @@ All data is public. There is no tracking in the page; the logbook stays in your 
 
 ## Credits
 
-- **Pictures** (manta, animals, whale arch, coral cities, monoliths, kelp): painted with Google Gemini for this project.
-- **Storyteller voice:** Gemini text to speech.
+- **Pictures** (manta, animals, whale arch, coral cities, monoliths, kelp, the treasure chest): painted with Google Gemini for this project.
+- **Voices** (the storyteller and Satoshi): Gemini text to speech.
 - **Everything that moves** (water, grid, the block, the game, the sea sounds): code written for this project.
 - **Soundtracks:** "80's Synth Futuristic Cyberpunk" by Roman Forster ([Pond5](https://www.pond5.com/de/royalty-free-music/item/94791064-80s-synth-futuristic-cyberpunk-fashion-film-music-ads-youtub)) and "Cyberpunk Energy Electro" by AleXZavesa ([Pond5](https://www.pond5.com/royalty-free-music/item/163053128-cyberpunk-energy-electro-main-version)).
 - **Radio stations:** [SomaFM](https://somafm.com/).
