@@ -1,10 +1,10 @@
 # SatoshisGrid
 
-> Real-time 3D visualization of the Bitcoin blockchain where a neon grid meets a calm, bioluminescent deep sea. Payments swim as glowing fish, whales (10 BTC and more) as whales of light; the next block takes shape over about ten minutes. Follow your own transaction (#tx=<txid>), logbook with achievements, beginner guide. Live mempool load, fee rates, halving countdown and difficulty adjustment, all drawn from public mempool.space data. A project of Dreier Labs (Steve Dreier). Not investment advice.
+> SatoshisGrid.com is the Bitcoin ocean: a live aquarium, picture book and game for children and grown-ups. Every fish is a real Bitcoin payment, big payments are whales, and the glowing cube is the next block, a treasure chest that fills about every ten minutes. Fly a manta, tap sea animals to hear their story (German and English), or play the WILD game: gather fish, deliver them to the block, dodge the big ones. Grown-ups get live numbers (block height, fees, mempool, halving) and can follow their own transaction (#tx=<txid>). All data is public, from mempool.space. A project of Dreier Labs (Steve Dreier). Not investment advice.
 
 ## Core pages
 
-- [SatoshisGrid](https://satoshisgrid.com/): the live visualization (single page, runs in the browser with WebGL)
+- [SatoshisGrid](https://satoshisgrid.com/): the Bitcoin ocean (single page, runs in the browser with WebGL)
 
 ## Source and legal
 

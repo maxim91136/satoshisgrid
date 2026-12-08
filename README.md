@@ -1,34 +1,60 @@
-# SatoshisGrid
+# SatoshisGrid.com
 
-Bitcoin live, where a neon grid meets a calm, bioluminescent deep sea. Every payment swims through the water as a glowing fish, payments of 10 BTC and more as whales made of light, and the next block takes shape on the horizon in Bitcoin's own rhythm of about ten minutes.
+**The Bitcoin ocean. Every fish is a real payment.**
 
-**Live:** [satoshisgrid.com](https://satoshisgrid.com) · public repository · MIT license
+Open [satoshisgrid.com](https://satoshisgrid.com), dive in, and you are under water. You fly a manta ray. Around you swim fish, sharks, whales and an octopus. It looks like an aquarium, but everything you see is really happening, right now, in Bitcoin.
 
-## What you see
+It is made for everyone: for children who just want to play and meet sea animals, and for grown-ups who want to watch Bitcoin live.
 
-- **Deep ocean** - A neon grid on the sea floor, water that brightens toward the surface with slow caustics, light shafts, drifting plankton and glowing kelp. No screen flashes, no camera shake; the camera drifts gently.
-- **Fish and whales** - Small payments are cyan fish, medium ones bigger violet fish. From 10 BTC a whale of light swims by (mega whale from 50 BTC, megalodon, a giant prehistoric shark, from 500 BTC; each one much larger), with a horn if sound effects are on.
-- **Bitcoin rhythm** - The next block grows and brightens on the horizon over about ten minutes; the ocean breathes once a minute (ten breaths per block). When the block is found, a glowing circuit cube appears, a ring spreads across the floor and bubbles rise. The HUD shows the time since the last block.
-- **Glider** - A manta-like light glider, built in code, with a Bitcoin-orange trail carves slow curves along the grid.
-- **Fly the manta** - Steer the manta glider with mouse, finger or arrow keys; let go and it flies on by itself.
-- **CHILD or WILD** - Chosen on the start page: CHILD is a calm aquarium made for small children that works like a talking picture book (tap anything and a voice says what it is, an animal book keeps what you found): few animals, one thing at a time, nothing to read or lose. Fish you touch become friends and swim along, jellyfish light up and chime, the octopus wiggles hello, a whale sings, and a tap makes the manta loop. WILD is a gentle game for ages 6 and up: eat the payment fish (they follow the manta as glowing cargo), shoot them into the block on the horizon with Space, and dodge whales, the megalodon and drift stones, which scatter your cargo. Each real Bitcoin block tells you how much of it you filled. Nobody dies, nothing is destroyed.
+## What is Bitcoin? (the short version)
 
-## Features
+- **Bitcoin is money that lives on the internet.** You cannot touch it, but you can send it anywhere in the world.
+- **Every fish is a payment.** Each time a person sends Bitcoin, a new fish starts swimming here.
+- **Big payments are big animals.** Small payments are little fish. Very big payments are whales. The very biggest is the megalodon, a giant shark.
+- **The glowing cube is a treasure chest.** It is called a block. All the fish are packed into it. About every ten minutes a chest is full. Then it is locked forever and nobody can change it.
+- **All the chests hang together like a chain.** That chain is called the blockchain.
 
-- **Follow your transaction** - Paste a TXID or a mempool.space link on the start page or press T in the grid. Your payment swims in orange until it is confirmed. Shareable as `#tx=<txid>`. Only the TXID is sent, to mempool.space.
-- **Logbook and achievements** - Blocks and whales you saw live, biggest whale, visit streak and 10 achievements (press L). Stored only in your browser.
-- **Quiet start page** - One sentence, one button (DIVE IN) and the ride choice; "New here?" opens a short picture guide, "Follow a payment" and "Options" open in place. Upcoming events (difficulty adjustment, next round block, halving) are in the menu.
-- **German and English** - Follows the browser language, with a DE/EN switch on the start page and in the menu.
-- **HUD** - Block height, last block, halving countdown, difficulty adjustment, price, hash rate, chain size, mempool load, fee rate (coloured by level), Lightning capacity.
-- **Details on click** - Click a fish or whale for TXID, value, fee and size; click the block for miner, height, hash, transaction count, size and time.
-- **Share moment** - Branded 1200x630 screenshot with HUD (press S): download it, copy the text, or share it through your device's share menu to any app you like.
-- **Sound** - Two licensed soundtracks with a procedural fallback, separate music and effects toggles, or your own radio stream (MP3/OGG).
-- **Ocean World** - A station made for children and played live by code: the sound of the sea with whale song, dolphins, an orca and a gentle music box.
-- **Keyboard** - T (track), L (logbook), M (music), X (effects), S (share), F (fullscreen), Esc (close).
-- **Home screen app** - Installed on the home screen, the page quietly checks for a new version when you come back after 30 s or more.
-- **Accessibility** - `prefers-reduced-motion` stops the ambient motion; mobile layout from 320 px.
+## Two ways to play
 
-## Run locally
+**CHILD** is a calm aquarium for small children. Nothing to read, nothing to lose.
+
+- Steer the manta with your finger or the mouse.
+- Tap an animal and its card opens: a picture, how big it is, what it eats, where it lives, and a little story. A storyteller reads it aloud.
+- Every animal you meet goes into your animal book. The ones you have not found yet are shadows.
+- Fish you touch become friends and swim along. Jellyfish light up and ring like bells. A whale sings.
+- Only one big animal comes at a time, so it never gets too much.
+
+**WILD** is a game for older children and grown-ups. A small sum stands in front of it so little ones do not land there by accident.
+
+- Eat fish: fly into them and they follow you as glowing cargo.
+- Shoot your cargo into the treasure chest on the horizon (Space or tap).
+- Dodge everything big: whales, the megalodon, jellyfish, drift stones, a kraken arm and whirls. A crash scatters your cargo, but you can gather it again.
+- When the real Bitcoin block arrives, you see how much of it you filled.
+- Nobody dies and nothing is destroyed.
+
+## Who lives here
+
+Manta ray, octopus, hammerhead shark, thresher shark, whale shark, dolphin, orca, narwhal, sea turtle, pufferfish, jellyfish, seahorse, crab, humpback whale, sperm whale and the megalodon. Each one has its own card and story, in German and English.
+
+## For grown-ups
+
+- **Live numbers** on the screen: block height, time since the last block, halving countdown, price, hash rate, waiting payments, fee, Lightning capacity.
+- **Follow your own payment:** paste a transaction ID on the start page or press T. Your payment swims in orange until it is confirmed.
+- **Logbook and achievements:** blocks and whales you saw, kept only in your browser (press L).
+- **Share a moment:** a picture of what you see (press S).
+- **Music:** a built-in soundtrack, radio stations, or "Ocean World": sea sounds, whale song and a gentle music box, made for children.
+- **Keys:** T (follow a payment), L (logbook), M (music), X (sound effects), S (share), F (full screen), Esc (close).
+- **German and English**, and it works on phones.
+
+## Good to know
+
+- Everything shown is public Bitcoin data. The page does not track you.
+- What you collect (animal book, logbook, best score) stays in your own browser.
+- This is not investment advice. It is a place to look, play and learn.
+
+## For developers
+
+### Run locally
 
 ```bash
 git clone https://github.com/maxim91136/satoshisgrid.git
@@ -38,7 +64,7 @@ npx serve .   # any static server works; open http://localhost:3000
 
 No build step and no dependencies: plain ES modules, Three.js is served from `vendor/`.
 
-## Tests
+### Tests
 
 ```bash
 npm test          # unit tests and smoke test (offline, Node only)
@@ -49,7 +75,7 @@ npm run coverage  # unit tests with line coverage
 - `tests/smoke.mjs` - checks that the CSP hashes in `_headers` match the inline scripts, that all local files exist and that no external scripts or stylesheets are loaded.
 - The GitHub workflow `.github/workflows/tests.yml` runs both on every push.
 
-## Project structure
+### Project structure
 
 ```
 satoshisgrid/
@@ -63,10 +89,17 @@ satoshisgrid/
 │   ├── fish.js           # Glowing fish for ordinary payments
 │   ├── whale.js          # Whales of light (10 BTC and more)
 │   ├── transactions.js   # Payments in the scene, click details
-│   ├── light-cycle.js    # Bike, trail, forming and found blocks
+│   ├── light-cycle.js    # Manta, light trail, the block (tesseract)
 │   ├── effects.js        # Rings, bubbles, soft bloom
 │   ├── blockclock.js     # Time since the last block, breathing rhythm
-│   ├── ride.js           # CHILLED / WILD
+│   ├── ride.js           # CHILD / WILD
+│   ├── game.js           # Steering, CHILD play and the WILD game
+│   ├── storybook.js      # Animal cards and animal book
+│   ├── sealife.js        # Octopus, sharks, dolphin and friends
+│   ├── landmarks.js      # Whale arch, coral cities, monoliths
+│   ├── flora.js          # Kelp
+│   ├── musicbox.js       # Ocean World (sea sounds and music box)
+│   ├── radio.js          # Radio stations
 │   ├── websocket.js      # mempool.space live connection
 │   ├── mempool-api.js    # mempool.space REST (read only)
 │   ├── home.js           # Start page: live strip, track field, events
@@ -79,6 +112,7 @@ satoshisgrid/
 │   ├── frisch.js         # Update check in the home screen app
 │   └── logic.js          # Pure calculations (unit-tested)
 ├── tests/                # Unit tests and smoke test
+├── assets/               # Painted animals and world, storyteller voice
 ├── img/guide/            # Guide pictures
 ├── audio/                # Soundtracks
 ├── vendor/three/         # Three.js (local)
@@ -87,7 +121,7 @@ satoshisgrid/
 └── CHANGELOG.md
 ```
 
-## Data sources
+### Where the data comes from
 
 | Data | Source | Update |
 |------|--------|--------|
@@ -100,13 +134,14 @@ All data is public. There is no tracking in the page; the logbook stays in your 
 
 ## Credits
 
-- **Glider:** designed and built in code for this project, no external model
-- **CHILLED soundtrack:** "80's Synth Futuristic Cyberpunk" by Roman Forster ([Pond5](https://www.pond5.com/de/royalty-free-music/item/94791064-80s-synth-futuristic-cyberpunk-fashion-film-music-ads-youtub))
-- **WILD soundtrack:** "Cyberpunk Energy Electro" by AleXZavesa ([Pond5](https://www.pond5.com/royalty-free-music/item/163053128-cyberpunk-energy-electro-main-version))
-- **Key art and guide pictures:** created with Google Gemini
-- **Library:** [Three.js](https://threejs.org/)
+- **Pictures** (manta, animals, whale arch, coral cities, monoliths, kelp): painted with Google Gemini for this project.
+- **Storyteller voice:** Gemini text to speech.
+- **Everything that moves** (water, grid, the block, the game, the sea sounds): code written for this project.
+- **Soundtracks:** "80's Synth Futuristic Cyberpunk" by Roman Forster ([Pond5](https://www.pond5.com/de/royalty-free-music/item/94791064-80s-synth-futuristic-cyberpunk-fashion-film-music-ads-youtub)) and "Cyberpunk Energy Electro" by AleXZavesa ([Pond5](https://www.pond5.com/royalty-free-music/item/163053128-cyberpunk-energy-electro-main-version)).
+- **Radio stations:** [SomaFM](https://somafm.com/).
+- **Library:** [Three.js](https://threejs.org/).
 
-A project by [Dreier Labs™](https://dreierlabs.com). Not investment advice.
+A project by [Dreier Labs™](https://dreierlabs.com).
 
 ## License
 

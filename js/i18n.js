@@ -27,8 +27,7 @@ export function setLang(next) {
 // Exact texts (English -> German)
 const DE = {
     // Start page
-    'VISUALIZING TRUTH': 'WAHRHEIT SICHTBAR GEMACHT',
-    'Bitcoin live, where the neon grid meets the glowing deep sea.': 'Bitcoin live, wo das Neon-Grid auf die leuchtende Tiefsee trifft.',
+    'Dive into the Bitcoin ocean. Every fish is a real payment.': 'Tauch ein ins Bitcoin-Meer. Jeder Fisch ist eine echte Zahlung.',
     'DIVE IN': 'EINTAUCHEN', 'New here?': 'Neu hier?', 'Follow a payment': 'Zahlung verfolgen', 'Options': 'Optionen', 'More': 'Mehr',
     'Your payment swims in orange until it is in a block.': 'Deine Zahlung schwimmt orange, bis sie in einem Block steht.',
     'Upcoming on the network': 'Demnächst im Netzwerk',
@@ -94,8 +93,8 @@ const DE = {
     'Menu': 'Menü', 'Close menu': 'Menü schließen', 'Close': 'Schließen',
     'New here? The guide': 'Neu hier? Der Guide', 'Change ride': 'Modus wechseln', 'Source on GitHub': 'Quellcode auf GitHub',
     'What you see': 'Was du siehst', 'Keys': 'Tasten',
-    "Bitcoin live, where the neon grid meets the glowing deep sea. Every payment swims by as a glowing fish: small ones in cyan, larger ones in violet and green. Payments of 10 BTC and more come as whales of light. The next block takes shape on the horizon in Bitcoin's rhythm of about ten minutes.":
-        'Bitcoin live, wo das Neon-Grid auf die leuchtende Tiefsee trifft. Jede Zahlung schwimmt als leuchtender Fisch vorbei: kleine in Cyan, größere in Violett und Grün. Zahlungen ab 10 BTC kommen als Wale aus Licht. Der nächste Block entsteht am Horizont, im Bitcoin-Takt von etwa zehn Minuten.',
+    "This is the Bitcoin ocean. Bitcoin is money that lives on the internet. Every fish is a real payment that someone is sending right now. Small payments are little fish, big payments are whales. The glowing cube is a treasure chest: about every ten minutes it is full, gets locked forever, and the next one begins.":
+        "Das ist das Bitcoin-Meer. Bitcoin ist Geld, das im Internet lebt. Jeder Fisch ist eine echte Zahlung, die gerade jemand verschickt. Kleine Zahlungen sind kleine Fische, große Zahlungen sind Wale. Der leuchtende Würfel ist eine Schatzkiste: Ungefähr alle zehn Minuten ist sie voll, wird für immer verschlossen, und die nächste beginnt.",
     'Follow your payment': 'Zahlung verfolgen', 'Logbook': 'Logbuch', 'Music': 'Musik', 'Sound effects': 'Effekte',
     'Share moment': 'Moment teilen', 'Fullscreen': 'Vollbild',
     'Tap a fish, a whale or the block for details.': 'Tippe auf einen Fisch, einen Wal oder den Block für Details.',
@@ -221,6 +220,7 @@ function translateNode(node) {
 
 /** Translate the page now and keep translating whatever the scripts write later. */
 export function initI18n() {
+    if (lang === 'de') document.title = 'SatoshisGrid.com – Das Bitcoin-Meer';
     document.documentElement.lang = lang;
     document.documentElement.classList.toggle('lang-de', lang === 'de');
     // Language switches (start page and menu)

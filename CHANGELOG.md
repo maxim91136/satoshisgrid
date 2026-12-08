@@ -2,6 +2,12 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.28.1] - 2026-12-08 - Einfach erklärt, für alle
+
+- Der Zusatz „Visualizing Truth“ ist weg. Die Seite heißt „SatoshisGrid.com – Das Bitcoin-Meer“ (englisch „The Bitcoin Ocean“), auch im Browser-Tab und in Link-Vorschauen.
+- Startseite: „Tauch ein ins Bitcoin-Meer. Jeder Fisch ist eine echte Zahlung.“ Die Erklärung im Menü ist neu geschrieben, so dass auch Kinder sie verstehen.
+- README neu geschrieben: Was Bitcoin ist, was man sieht und wie man spielt, in einfachen Sätzen. Der Teil für Entwickler steht am Ende.
+
 ## [2.28.0] - 2026-12-08 - Der Erzähler liest vor
 
 - Alle 19 Karten werden jetzt vorgelesen, auf Deutsch und Englisch, von einer warmen Erzählerstimme (ein gemütlicher, weiser Großvater-Erzähler). Die Aufnahmen sind mit Gemini-Sprachausgabe erzeugt.
