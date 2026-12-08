@@ -570,7 +570,7 @@ export class LightCycle {
             if (this.loopT > 0) {
                 this.loopT -= delta;
                 const u = 1 - Math.max(0, this.loopT) / 1.1, e = u * u * (3 - 2 * u);
-                this.bike.rotation.z += e * Math.PI * 2;
+                this.bike.rotation.z += e * Math.PI * 2 * (this.loopDir || 1);
                 this.bike.position.y += Math.sin(u * Math.PI) * 2.2;
             }
             // Inside a current swirl the manta rolls with the water

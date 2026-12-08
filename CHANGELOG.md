@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.32.1] - 2026-12-08 - Der Looping folgt der Hand
+
+- Der Looping (Leertaste oder Tipp ins Wasser) dreht jetzt in die Richtung, in die du steuerst: nach links gesteuert rollt der Manta links herum, nach rechts gesteuert rechts herum. Ohne Steuern nimmt er die Richtung, in die er zuletzt geschwommen ist.
+
 ## [2.32.0] - 2026-12-08 - Der Erzähler liest jede Zahl vor, und Satoshi spricht
 
 - Alle zehn Zahlen-Karten werden jetzt vorgelesen, auf Deutsch und Englisch, vom selben gemütlichen Erzähler wie die Tierkarten.

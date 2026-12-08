@@ -75,6 +75,7 @@ export class Pilot {
         this.x += (this.tx - this.x) * f;
         this.y += (this.ty - this.y) * f;
         this.vx = (this.x - px) / Math.max(delta, 1e-3);
+        if (Math.abs(this.vx) > 0.5) this.dir = Math.sign(this.vx);   // the way it went last
     }
 
     dispose() {
@@ -230,7 +231,15 @@ export class Game {
     bindCalm() {
         this.friends = [];
         this.calmCool = 0;
-        const loop = () => { if (!(this.lc.loopT > 0)) { this.lc.loopT = 1.1; this.audio()?.playLoopSound(); } };
+        // The roll follows the hand: steering left rolls left, steering right rolls right (else the way it went last)
+        const loop = () => {
+            if (this.lc.loopT > 0) return;
+            const p = this.pilot, k = p?.keys;
+            let d = k?.has('l') && !k.has('r') ? -1 : k?.has('r') && !k.has('l') ? 1 : 0;
+            if (!d && p && Math.abs(p.tx - p.x) > 0.4) d = Math.sign(p.tx - p.x);
+            this.lc.loopDir = d || p?.dir || 1;
+            this.lc.loopT = 1.1; this.audio()?.playLoopSound();
+        };
         this._key = (e) => { if (e.code === 'Space' && !e.target?.closest?.('input, textarea, select, button, a')) { e.preventDefault(); loop(); } };
         // Tap something: a voice says what it is, with one sentence about it. Tap the open water: a loop.
         this._tap = (e) => {
