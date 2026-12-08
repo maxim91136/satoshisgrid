@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.11.0] - 2026-12-08 - Der Gemini-Manta fliegt im Grid
+
+- Der Gleiter ist jetzt das Gemini-Konzept selbst (freigestelltes Bild mit eigenem Düsenglühen), statt eines Code-Modells. Das Code-Modell bleibt als Fallback, falls das Bild nicht lädt.
+
 ## [2.10.0] - 2026-12-08 - Eine echte Welt, ein kühlerer Manta
 
 - Neue Landmarken aus Code: Wal-Skelett-Bögen, schwebende Monolithen mit Schaltkreislinien und leuchtende Korallenstädte, in Cyan und Violett, sie driften wie das Grid auf dich zu.

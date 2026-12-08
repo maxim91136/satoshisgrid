@@ -79,8 +79,13 @@ function wingGeometry(side) {
     return geo;
 }
 
+const ART_URL = new URL('../assets/manta.webp', import.meta.url).href;
+const ART_W = 15, ART_H = ART_W * 500 / 985;
+
 export function createGlider() {
-    const root = new THREE.Group();
+    const outer = new THREE.Group();
+    const root = new THREE.Group();   // procedural fallback, hidden once the artwork has loaded
+    outer.add(root);
     const pulse = [];
 
     // ---- Hull: a flattened teardrop, nose to +Z ----
@@ -171,12 +176,34 @@ export function createGlider() {
     under.scale.set(1.3, 2.0, 1);
     root.add(under);
 
-    root.userData.update = (time) => {
+    // ---- Artwork: the concept manta as a camera-facing plate with its own thruster glow ----
+    const art = new THREE.Mesh(new THREE.PlaneGeometry(ART_W, ART_H),
+        new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, opacity: 0 }));
+    art.rotation.y = Math.PI;          // the caller turns the glider by PI, this turns it back to the camera
+    art.position.set(0, 2.2, 0);
+    art.visible = false;
+    const artGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.85 }));
+    artGlow.scale.set(4.2, 4.2, 1);
+    artGlow.position.set((0.695 - 0.5) * ART_W, (0.5 - 0.58) * ART_H, 0.05);
+    art.add(artGlow);
+    outer.add(art);
+    new THREE.TextureLoader().load(ART_URL, (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        art.material.map = tex;
+        art.material.opacity = 1;
+        art.material.color.setScalar(1.9);   // lift the dark hull so it reads against the grid
+        art.material.needsUpdate = true;
+        art.visible = true;
+        root.visible = false;
+    });
+
+    outer.userData.update = (time) => {
         const k = 0.5 + 0.5 * Math.sin(time * 2.4);
         glow.material.opacity = 0.72 + 0.28 * k;
+        artGlow.material.opacity = 0.7 + 0.3 * k;
         pulse.forEach((m, i) => m.scale.setScalar(0.85 + 0.3 * (0.5 + 0.5 * Math.sin(time * 3 + i * 1.7))));
         under.material.opacity = 0.45 + 0.15 * k;
     };
-    root.userData.disposable = true;
-    return root;
+    outer.userData.disposable = true;
+    return outer;
 }
