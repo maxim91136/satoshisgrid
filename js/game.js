@@ -264,7 +264,7 @@ export class Game {
 
         // Jellyfish are chimes: each one lights up and rings its own note
         (this.ocean?.sealife?.jellies || []).forEach((j, i) => {
-            if (!(j.glow > 0.4) && covers(j.mesh.position, j.w * 0.8, j.w * 1.2)) { j.glow = 1; this.audio()?.playNote(i * 2); }
+            if (!(j.glow > 0.4) && covers(j.mesh.position, j.w * 0.8, j.w * j.aspect * 0.6)) { j.glow = 1; this.audio()?.playNote(i * 2); }
         });
         // The octopus and the turtle wiggle hello
         for (const s of this.ocean?.sealife?.swimmers || []) {

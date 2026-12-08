@@ -2,6 +2,13 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.23.0] - 2026-12-08 - Mehr Meerestiere, weniger Fischflut
+
+- Neue Bewohner, mit Gemini gemalt: Delfin (springt in Bögen), Orca, Narwal, Kugelfisch, Seepferdchen und Krabben, die über den Meeresboden trippeln. Dazu wie bisher Oktopus, Schildkröte und Quallen.
+- Die großen Schwimmer kommen der Reihe nach, in CHILLED immer nur einer zur Zeit. Alle reagieren auf Berührung.
+- CHILLED zeigt höchstens 12 Fische gleichzeitig statt 22.
+- Gebühr: Seite und Teilen-Karte zeigen jetzt immer denselben Wert, die mittlere Gebühr des nächsten Blocks (vorher wechselte die Anzeige zwischen zwei Quellen).
+
 ## [2.22.0] - 2026-12-08 - CHILLED als ruhiges Aquarium für Kinder
 
 - CHILLED ist ausgedünnt: wenige Fische, ein luftiger Kelp-Garten, immer nur ein Wal zur Zeit (weitere warten), ein Oktopus, eine Schildkröte, vier Quallen. Nichts drängt sich mehr vor den Manta.

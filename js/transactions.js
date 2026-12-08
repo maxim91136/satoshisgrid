@@ -191,7 +191,7 @@ export class TransactionManager {
         // CHILLED is the calm aquarium: few fish, one whale at a time (the others wait their turn)
         this.calm = getRide() !== 'wild';
         this.whaleQueue = [];
-        this.maxTransactions = this.calm ? 22 : isLow() ? 60 : ((window.matchMedia && window.matchMedia('(max-width: 768px)').matches) ? 90 : 130);
+        this.maxTransactions = this.calm ? 12 : isLow() ? 60 : ((window.matchMedia && window.matchMedia('(max-width: 768px)').matches) ? 90 : 130);
 
         // For click detection
         this.raycaster = new THREE.Raycaster();

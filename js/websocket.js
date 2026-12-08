@@ -425,10 +425,12 @@ export class WebSocketManager {
     // Fetch fee rate immediately via fast dedicated endpoint
     async fetchFeeRate() {
         try {
-            const response = await fetch('https://mempool.space/api/v1/fees/recommended');
+            // Same meaning everywhere (HUD and share card): the median fee of the next projected block
+            const response = await fetch('https://mempool.space/api/v1/fees/mempool-blocks');
             const data = await response.json();
-            if (data.fastestFee && data.fastestFee > 0) {
-                this.hud.updateFeeRate(data.fastestFee);
+            const fee = Number(data?.[0]?.medianFee);
+            if (Number.isFinite(fee) && fee > 0) {
+                this.hud.updateFeeRate(fee);
             }
         } catch (error) {
             console.error('Fee fetch error:', error);
