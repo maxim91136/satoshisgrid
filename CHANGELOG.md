@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.15.0] - 2026-12-08 - Gemalte Fische, Wale und der Megalodon
+
+- Fische, Buckelwal, Pottwal und Megalodon sind jetzt mit Gemini gemalt: dunkles Glas mit leuchtenden Schaltkreislinien, passend zum Manta. Eine Schwimmwelle läuft vom Kopf zur Schwanzflosse.
+- Die alten Drahtgitter-Modelle für Fische und Wale sind entfernt.
+
 ## [2.14.0] - 2026-12-08 - Du fliegst den Manta
 
 - Steuern: Der Manta folgt Maus, Finger oder Pfeiltasten (auch WASD), legt sich in die Kurve und steigt auf. Fünf Sekunden ohne Eingabe, und er fliegt wieder von selbst.

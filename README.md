@@ -7,10 +7,11 @@ Bitcoin live, where a neon grid meets a calm, bioluminescent deep sea. Every pay
 ## What you see
 
 - **Deep ocean** - A neon grid on the sea floor, water that brightens toward the surface with slow caustics, light shafts, drifting plankton and glowing kelp. No screen flashes, no camera shake; the camera drifts gently.
-- **Fish and whales** - Small payments are cyan fish, medium ones bigger violet or green fish. From 10 BTC a whale of light swims by (mega whale from 50 BTC, megalodon, a giant prehistoric shark, from 500 BTC; each one much larger), with a horn if sound effects are on.
+- **Fish and whales** - Small payments are cyan fish, medium ones bigger violet fish. From 10 BTC a whale of light swims by (mega whale from 50 BTC, megalodon, a giant prehistoric shark, from 500 BTC; each one much larger), with a horn if sound effects are on.
 - **Bitcoin rhythm** - The next block grows and brightens on the horizon over about ten minutes; the ocean breathes once a minute (ten breaths per block). When the block is found, a glowing circuit cube appears, a ring spreads across the floor and bubbles rise. The HUD shows the time since the last block.
 - **Glider** - A manta-like light glider, built in code, with a Bitcoin-orange trail carves slow curves along the grid.
-- **CHILLED or WILD** - Chosen on the start page: CHILLED is the calm ocean, WILD makes fish, seabed and bike clearly faster and has its own soundtrack.
+- **Fly the manta** - Steer the manta glider with mouse, finger or arrow keys; let go and it flies on by itself.
+- **CHILLED or WILD** - Chosen on the start page: CHILLED is the calm ocean. WILD is a gentle game for ages 6 and up: as a miner you gather the payment fish with a light pulse (Space) and an EMP wave (E) and carry them into the next real block. Nothing is destroyed.
 
 ## Features
 
