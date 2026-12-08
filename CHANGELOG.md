@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.35.0] - 2026-12-09 - Ein Zahlenschloss an Flynns Schatzkiste
+
+- Die Schatzkiste hat jetzt ein Zahlenschloss mit vier Rädern. Mit den Pfeilen, durch Tippen der Zahlen oder mit dem Mausrad dreht man sie; bei der falschen Kombination wackelt die Kiste, bei der richtigen leuchten die Räder auf, die Kiste springt auf und der Brief erscheint.
+- Der Brief steht nicht mehr als Text in der Seite. Er ist mit AES-256-GCM versiegelt, der Schlüssel entsteht aus den vier Zahlen (PBKDF2-SHA-256). Die Kombination selbst steht nirgends. Ein Spielzeugschloss, kein Tresor; das Krypto-Inventar nennt es.
+
 ## [2.34.0] - 2026-12-08 - Neues Vorschaubild, Beschreibung auf dem neuesten Stand
 
 - Neues Vorschaubild für geteilte Links: Manta, Wal, Oktopus, Hammerhai, Schildkröte, Qualle und Clownfisch über dem leuchtenden Gitter. Die Bildadresse trägt eine neue Kennung, damit LinkedIn und andere Seiten das neue Bild laden.

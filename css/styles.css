@@ -2713,4 +2713,33 @@ h1, h2, h3, .intro-lead, .guide-text h3, .feature-panel-title, .home-events-titl
 @media (max-width: 640px) { .chest-img { width: 74px; } .chest-lit { width: 70px; } .chest-note-card { padding: 22px 22px 26px; } .chest-note-text { font-size: 18px; } .chest-note-img { width: 104px; } }
 @media (prefers-reduced-motion: reduce) { .chest-img, .chest-btn::before, .chest-heart, .chest-note.show .chest-stars i { animation: none; } .chest-note-card { transition: none; } }
 /* The letter speaks the page's language */
-html[lang="de"] .chest-note [lang="en"], html:not([lang="de"]) .chest-note [lang="de"] { display: none; }
+
+/* ---- The number lock on Flynn's chest ---- */
+.chest-lock { display: flex; flex-direction: column; align-items: center; }
+.chest-lock-img { width: 120px; height: auto; margin: 2px auto 6px; filter: drop-shadow(0 0 18px rgba(46, 242, 255, 0.3)); transition: transform 0.5s ease, filter 0.5s ease; }
+.chest-note-card.unlocked .chest-lock-img { transform: scale(1.08); filter: drop-shadow(0 0 28px rgba(247, 180, 60, 0.85)); }
+.chest-lock-hint { margin: 0 0 16px; font: italic 400 19px/1.5 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; color: #fff4dc; }
+.chest-dials { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; }
+.chest-dial { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.chest-dial button { width: 52px; height: 34px; border-radius: 10px; border: 1px solid rgba(247, 180, 60, 0.35); background: rgba(247, 160, 40, 0.10); color: #ffd28a; font-size: 13px; cursor: pointer; }
+.chest-dial button:active { background: rgba(247, 160, 40, 0.3); }
+.dial-digit { width: 52px; height: 66px; display: grid; place-items: center; overflow: hidden; border-radius: 12px; cursor: ns-resize; user-select: none;
+    background: linear-gradient(180deg, #2a1d0c 0%, #4a3416 22%, #6b4c1f 50%, #4a3416 78%, #2a1d0c 100%);
+    border: 1px solid rgba(255, 210, 140, 0.55); box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.65), 0 0 14px rgba(247, 160, 40, 0.18);
+    font: 700 36px/1 'JetBrains Mono', monospace; color: #ffe8b8; text-shadow: 0 0 10px rgba(247, 170, 50, 0.7); }
+.dial-digit:focus-visible { outline: 2px solid #2ef2ff; outline-offset: 3px; }
+.dial-digit.roll-up { animation: dial-up 0.22s ease; }
+.dial-digit.roll-down { animation: dial-down 0.22s ease; }
+@keyframes dial-up { from { text-indent: 0; padding-top: 40px; } to { padding-top: 0; } }
+@keyframes dial-down { from { padding-bottom: 40px; } to { padding-bottom: 0; } }
+.chest-note-card.unlocked .dial-digit { border-color: #ffd27a; box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.5), 0 0 22px rgba(255, 200, 90, 0.8); }
+.chest-try { display: inline-flex; align-items: center; gap: 8px; padding: 10px 26px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(247, 180, 60, 0.7); background: rgba(247, 150, 30, 0.18); color: #ffe3b0; font: 700 14px 'JetBrains Mono', monospace; letter-spacing: 3px; text-transform: uppercase; }
+.chest-try .ico { width: 16px; height: 16px; }
+.chest-try:disabled { opacity: 0.6; cursor: progress; }
+.chest-lock-msg { min-height: 22px; margin: 12px 0 0; font: 400 14px 'Inter', system-ui, sans-serif; color: #ffcf9a; }
+.chest-note-card.shake { animation: chest-shake 0.45s ease; }
+@keyframes chest-shake { 0%, 100% { translate: 0 0; } 20% { translate: -10px 0; } 40% { translate: 9px 0; } 60% { translate: -6px 0; } 80% { translate: 4px 0; } }
+.chest-letter.hidden, .chest-lock.hidden { display: none; }
+@media (max-width: 640px) { .chest-dials { gap: 7px; } .dial-digit, .chest-dial button { width: 46px; } .dial-digit { height: 58px; font-size: 30px; } .chest-lock-hint { font-size: 17px; } }
+@media (prefers-reduced-motion: reduce) { .dial-digit.roll-up, .dial-digit.roll-down, .chest-note-card.shake { animation: none; } }

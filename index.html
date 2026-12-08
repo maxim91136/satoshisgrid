@@ -162,18 +162,29 @@
                     <span class="chest-label">for Flynn</span>
                 </button>
             </div>
-            <div id="chest-note" class="chest-note hidden" role="dialog" aria-modal="true" aria-labelledby="chest-note-text">
+            <div id="chest-note" class="chest-note hidden" role="dialog" aria-modal="true" aria-labelledby="chest-lock-hint">
                 <div class="chest-note-card">
                     <button type="button" class="chest-note-close" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
-                    <img class="chest-note-img" src="assets/chest-open.webp" alt="" width="817" height="900">
-                    <span class="chest-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                    <div id="chest-note-text">
-                        <p class="chest-note-text" lang="de">Mögest du immer Rückenwind haben und stets Sonnenschein im Gesicht und mögen die Schicksalsstürme dich hinauftragen, auf dass du mit den Sternen tanzt.</p>
-                        <p class="chest-note-text" lang="en">May the wind always be at your back and the sun upon your face and may the wings of destiny carry you aloft to dance with the stars.</p>
+                    <div class="chest-lock">
+                        <img class="chest-lock-img" src="assets/chest-closed.webp" alt="" width="893" height="852">
+                        <p id="chest-lock-hint" class="chest-lock-hint">This chest has a number lock. Do you know the four numbers?</p>
+                        <div class="chest-dials">
+                            <div class="chest-dial"><button type="button" class="dial-up" aria-label="Up">▲</button><span class="dial-digit" tabindex="0" role="spinbutton" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-label="Number 1">0</span><button type="button" class="dial-down" aria-label="Down">▼</button></div>
+                            <div class="chest-dial"><button type="button" class="dial-up" aria-label="Up">▲</button><span class="dial-digit" tabindex="0" role="spinbutton" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-label="Number 2">0</span><button type="button" class="dial-down" aria-label="Down">▼</button></div>
+                            <div class="chest-dial"><button type="button" class="dial-up" aria-label="Up">▲</button><span class="dial-digit" tabindex="0" role="spinbutton" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-label="Number 3">0</span><button type="button" class="dial-down" aria-label="Down">▼</button></div>
+                            <div class="chest-dial"><button type="button" class="dial-up" aria-label="Up">▲</button><span class="dial-digit" tabindex="0" role="spinbutton" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-label="Number 4">0</span><button type="button" class="dial-down" aria-label="Down">▼</button></div>
+                        </div>
+                        <button type="button" class="chest-try"><svg class="ico"><use href="#i-lock"/></svg><span>Open</span></button>
+                        <p class="chest-lock-msg" role="status" aria-live="polite"></p>
                     </div>
-                    <p class="chest-note-sign" lang="de">In Liebe<br>Papa <span class="chest-heart">♥</span></p>
-                    <p class="chest-note-sign" lang="en">With love<br>Dad <span class="chest-heart">♥</span></p>
+                    <div class="chest-letter hidden">
+                        <img class="chest-note-img" src="assets/chest-open.webp" alt="" width="817" height="900">
+                        <span class="chest-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                        <p class="chest-note-text"></p>
+                        <p class="chest-note-sign"><span class="chest-love"></span><br><span class="chest-from"></span> <span class="chest-heart">♥</span></p>
+                    </div>
                 </div>
+            </div>
             </div>
             <div class="series-footer">
                 <p class="series-footer-label">PART OF A SERIES ON NETWORK DECENTRALIZATION</p>

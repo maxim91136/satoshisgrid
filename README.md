@@ -51,7 +51,7 @@ Manta ray, octopus, hammerhead shark, thresher shark, whale shark, dolphin, orca
 
 ## For Flynn
 
-At the bottom of the start page sits a small treasure chest. Open it.
+At the bottom of the start page sits a small treasure chest with a number lock. Whoever knows the four numbers finds a letter inside.
 
 ## Good to know
 

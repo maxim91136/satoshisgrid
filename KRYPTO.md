@@ -1,10 +1,11 @@
 # Krypto-Inventar
 
-Stand: 08.12.2026. Keine eigene Kryptografie (keine eigenen Signaturen, Tokens, Schlüssel oder Verschlüsselung im Code). Nur HTTPS über Cloudflare. Keine Schlüsselwerte und keine Konto-IDs in dieser Datei.
+Stand: 09.12.2026. Eigene Kryptografie nur an einer Stelle: das Spielzeug-Zahlenschloss der Schatzkiste auf der Startseite (`js/chest.js`). Sonst keine eigenen Signaturen, Tokens oder Schlüssel. Nur HTTPS über Cloudflare. Keine Schlüsselwerte, kein Code des Schlosses und keine Konto-IDs in dieser Datei.
 
 | Stelle (Datei oder Dienst) | Verfahren | Zweck | quantenfest? | Plan bis 2030 |
 |---|---|---|---|---|
 | Auslieferung über Cloudflare Workers (satoshisgrid.com, statische Dateien) | TLS (Schlüsselaustausch und Zertifikate durch Cloudflare) | Transportverschlüsselung | teilweise: Der Schlüsselaustausch ist nicht quantenfest, Zertifikate (RSA/ECDSA) auch nicht | hängt vom Anbieter ab (Cloudflare) |
+| `js/chest.js` (WebCrypto im Browser) | PBKDF2-SHA-256 (150.000 Runden) und AES-256-GCM | Brief in der Schatzkiste; nur die richtige vierstellige Kombination öffnet ihn. Ein Spiel, kein Schutz: 10.000 Möglichkeiten sind schnell durchprobiert, der Text steht zudem in der Git-Geschichte | ja (AES-256, SHA-256) | keiner nötig |
 | `_headers` (CSP `script-src`) | SHA-256 | Hashes der zwei Inline-Skripte | ja (SHA-256) | keiner nötig |
 | `tests/smoke.mjs` (`node:crypto`, `createHash`) | SHA-256 | Prüft, dass die CSP-Hashes zu den Inline-Skripten passen | ja | keiner nötig |
 | `.github/workflows/dl360.yml` (`github.token`) | GitHub-Token, Übertragung per HTTPS | Siegelbild abgleichen und committen | hängt vom Anbieter ab (GitHub) | hängt vom Anbieter ab |
@@ -12,4 +13,4 @@ Stand: 08.12.2026. Keine eigene Kryptografie (keine eigenen Signaturen, Tokens, 
 
 Sofort zu beheben: nichts. MD5, SHA-1, DES und RC4 kommen im Projekt nicht vor (geprüft per Suche im Code, ohne `vendor/`). `Math.random()` dient nur Effekten (Kamerawackeln), nicht der Sicherheit.
 
-Nicht quantenfest sind damit nur die Verfahren der Anbieter (TLS); eigene Stellen: 0 von 2.
+Nicht quantenfest sind damit nur die Verfahren der Anbieter (TLS); eigene Stellen: 0 von 3.
