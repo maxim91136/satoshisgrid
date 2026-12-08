@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.19.1] - 2026-12-08 - Mehr Oktopus im Aquarium
+
+- In CHILLED kommen drei größere Oktopusse öfter und näher am Manta vorbei (Pause 5 bis 14 Sekunden). In WILD bleiben es zwei, etwas weiter weg, damit die Bahn frei ist.
+
 ## [2.19.0] - 2026-12-08 - Oktopus, Schildkröte und Quallen
 
 - Das Meer hat eigene Bewohner, mit Gemini gemalt: Oktopusse, die stoßweise über die Bahn schwimmen, Meeresschildkröten, die weiter oben gleiten, und Quallen, die pulsierend im Wasser treiben. Sie sind keine Zahlungen, sie leben einfach hier.

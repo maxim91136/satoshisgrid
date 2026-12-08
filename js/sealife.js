@@ -8,7 +8,7 @@
 
 import * as THREE from 'three';
 import { createSprite } from './sprite.js';
-import { rideSpeed } from './ride.js';
+import { rideSpeed, getRide } from './ride.js';
 
 const Z_FAR = -260, SPAN = 280;
 const GRID_SPEED = 2.5;
@@ -20,6 +20,9 @@ export class SeaLife {
         this.time = 0;
         this.swimmers = [];
         this.jellies = [];
+        // CHILLED is the aquarium: the octopus comes by more often and closer. WILD keeps the path clearer.
+        const calm = getRide() !== 'wild';
+        this.pause = calm ? [5, 9] : [14, 22];
         let seed = 404;
         const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
@@ -38,7 +41,7 @@ export class SeaLife {
             }
         };
         // Octopus: swims in jets, head first, the arms trailing
-        swimmer('octopus', { width: 18, aspect: 490 / 1000, amp: 0.06, beat: 2.2, gain: 1.4, jet: true, speed: 5.5, z: [-34, -14], y: [4, 10], gap: 26 }, low ? 1 : 2);
+        swimmer('octopus', { width: calm ? 21 : 16, aspect: 490 / 1000, amp: 0.06, beat: 2.2, gain: 1.4, jet: true, speed: 5.5, z: calm ? [-26, -9] : [-40, -22], y: [4, 10], gap: calm ? 9 : 26 }, low ? 1 : (calm ? 3 : 2));
         // Sea turtle: a slow, steady glide higher up
         swimmer('turtle', { width: 12, aspect: 546 / 800, amp: 0.035, beat: 1.4, gain: 1.3, jet: false, speed: 3.6, z: [-48, -22], y: [9, 15], gap: 38 }, low ? 1 : 2);
 
@@ -76,7 +79,7 @@ export class SeaLife {
             if (s.jet) m.scale.y = s.w * (490 / 1000) * (1 - beat * 0.1);
             s.material.uniforms.uTime.value = t + s.phase;
             s.material.uniforms.uFade.value = Math.min(1, (75 - Math.abs(s.x)) / 14);
-            if (Math.abs(s.x) > 76) { s.active = false; s.mesh.visible = false; s.wait = 14 + Math.random() * 22; }
+            if (Math.abs(s.x) > 76) { s.active = false; s.mesh.visible = false; s.wait = s.jet ? this.pause[0] + Math.random() * this.pause[1] : 14 + Math.random() * 22; }
         }
 
         this.drift = (this.drift + real * GRID_SPEED * 0.6 * rideSpeed()) % SPAN;
