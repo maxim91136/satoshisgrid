@@ -2657,3 +2657,4 @@ h1, h2, h3, .intro-lead, .guide-text h3, .feature-panel-title, .home-events-titl
 .story-wow span { font-weight: 700; color: #f7931a; }
 .story-close { position: absolute; right: 10px; top: 10px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(46, 242, 255, 0.35); background: rgba(2, 18, 24, 0.6); color: #dffcff; font-size: 22px; cursor: pointer; }
 @media (max-width: 640px) { .story-card { flex-direction: column; bottom: 76px; max-height: 70vh; } .story-pic img { max-height: 120px; } .story-text { font-size: 15px; } }
+.story-play { position: absolute; right: 60px; top: 10px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(247, 147, 26, 0.6); background: rgba(247, 147, 26, 0.18); color: #ffe2b0; font-size: 14px; cursor: pointer; }

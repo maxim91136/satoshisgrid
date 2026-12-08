@@ -4,7 +4,7 @@
  * with a picture, a small fact file (how big, what it eats, where it lives), a short story to read aloud and
  * a "did you know?". The Bitcoin things (fish, whales, the block) are explained the same way.
  * Everything met once is kept in the animal book (stored only in this browser).
- * Voice: only real recordings (assets/voice/<id>-<lang>.mp3, listed in RECORDED). No computer voice.
+ * Read aloud by a storyteller voice (recordings in assets/voice/<id>-<lang>.mp3, made with Gemini text to speech).
  */
 
 import { getLang } from './i18n.js';
@@ -69,8 +69,8 @@ export const ENTRIES = {
         en: {"name": "The block", "size": "a treasure chest full of payments", "food": "", "home": "the blockchain", "story": "The glowing cube is a Bitcoin block. Think of it as a treasure chest. All the fish, that is all the payments, are packed into it. About every ten minutes a chest is full. Then it is locked forever, and nobody can change anything in it. Right after that the next chest comes. All the chests hang together like a long chain. That chain is called the blockchain.", "wow": "So far almost a million chests have been filled. The first one was finished in the year 2009."} },
 };
 
-// Recordings that exist, as "<id>-<lang>". Add an entry when the file is in assets/voice/.
-const RECORDED = new Set([]);
+// Every entry is recorded in German and English by one warm storyteller voice (assets/voice/<id>-<lang>.mp3).
+const RECORDED = { has: (key) => !!ENTRIES[key.replace(/-(de|en)$/, '')] };
 
 const KEY = 'satoshisgrid_book';
 let found = new Set();
@@ -119,6 +119,7 @@ export function tell(id, { muted = false } = {}) {
     const row = (k) => (e[k] ? `<div class="story-fact"><span>${labels[k]}</span><b>${e[k]}</b></div>` : '');
     card.innerHTML = `
         <button type="button" class="story-close" aria-label="Close">×</button>
+        <button type="button" class="story-play" aria-label="Play">▶</button>
         <div class="story-pic">${img ? `<img src="assets/${img}.webp" alt="">` : '<span class="book-cube">₿</span>'}</div>
         <div class="story-body">
             <h2>${e.name}</h2>
@@ -128,7 +129,12 @@ export function tell(id, { muted = false } = {}) {
         </div>`;
     document.body.appendChild(card);
     card.querySelector('.story-close').addEventListener('click', closeCard);
-    speak(id, muted);
+    // The round button reads the card again (or stops the reading)
+    const playBtn = card.querySelector('.story-play');
+    const sync = () => { playBtn.textContent = player && !player.paused ? '❚❚' : '▶'; };
+    const start = () => { if (speak(id, false)) { player.addEventListener('ended', sync); player.addEventListener('pause', sync); player.addEventListener('playing', sync); } sync(); };
+    playBtn.addEventListener('click', () => { if (player && !player.paused) { hush(); sync(); } else start(); });
+    if (!muted) start();
 }
 
 export function closeCard() { hush(); card?.remove(); card = null; }

@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.28.0] - 2026-12-08 - Der Erzähler liest vor
+
+- Alle 19 Karten werden jetzt vorgelesen, auf Deutsch und Englisch, von einer warmen Erzählerstimme (ein gemütlicher, weiser Großvater-Erzähler). Die Aufnahmen sind mit Gemini-Sprachausgabe erzeugt.
+- Ein Tipp auf ein Tier öffnet die Karte und startet die Geschichte. Der runde Knopf auf der Karte hält an oder liest noch einmal vor. Ist der Ton für Effekte aus, bleibt die Karte still.
+
 ## [2.27.0] - 2026-12-08 - Tierkarten wie im Aquarium
 
 - Ein Tipp auf ein Tier öffnet jetzt seine Karte, aufgebaut wie die Tafeln in einem guten Aquarium und geschrieben wie ein Bilderbuch: Bild, Steckbrief (Größe, Futter, Zuhause), eine kleine Geschichte zum Vorlesen und ein „Wusstest du schon?“. Für alle 18 Tiere und für Fische, Wale und den Block als Bitcoin-Erklärung.
