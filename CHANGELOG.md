@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.33.0] - 2026-12-08 - Eine Schatzkiste für Flynn
+
+- Statt der kleinen Zeile „für Flynn“ steht unten auf der Startseite jetzt eine gemalte Schatzkiste, die leise schimmert. Wer sie antippt, öffnet sie, und ein Brief von Papa steigt mit kleinen Sternen heraus.
+
 ## [2.32.3] - 2026-12-08 - Startseite: nur noch zwei Schwesterseiten
 
 - Der Verweis auf Bittensor-Labs ist von der Startseite entfernt. Es bleiben NoSinglePoint und NotSoDeFi.

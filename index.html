@@ -155,7 +155,22 @@
                     <p class="whale-hours-note">Shown in your local time. Big payments are most likely when the US wakes up and Europe is still online.</p>
                 </div>
             </div>
-            <p class="splash-dedication">for Flynn</p>
+            <div class="splash-dedication flynn">
+                <button type="button" id="chest-btn" class="chest-btn" aria-haspopup="dialog" aria-controls="chest-note">
+                    <img class="chest-img chest-shut" src="assets/chest-closed.webp" alt="" width="893" height="852" decoding="async">
+                    <img class="chest-img chest-lit" src="assets/chest-open.webp" alt="" width="817" height="900" decoding="async">
+                    <span class="chest-label">for Flynn</span>
+                </button>
+            </div>
+            <div id="chest-note" class="chest-note hidden" role="dialog" aria-modal="true" aria-labelledby="chest-note-text">
+                <div class="chest-note-card">
+                    <button type="button" class="chest-note-close" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
+                    <img class="chest-note-img" src="assets/chest-open.webp" alt="" width="817" height="900">
+                    <span class="chest-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                    <p id="chest-note-text" class="chest-note-text" lang="de">Mögest du immer Rückenwind haben und stets Sonnenschein im Gesicht und mögen die Schicksalsstürme dich hinauftragen, auf dass du mit den Sternen tanzt.</p>
+                    <p class="chest-note-sign" lang="de">In Liebe<br>Papa <span class="chest-heart">♥</span></p>
+                </div>
+            </div>
             <div class="series-footer">
                 <p class="series-footer-label">PART OF A SERIES ON NETWORK DECENTRALIZATION</p>
                 <div class="series-footer-links">
