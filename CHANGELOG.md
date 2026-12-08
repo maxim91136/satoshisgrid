@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.33.3] - 2026-12-08 - Der Brief ist für Flynn
+
+- Die Zeile über Papas Brief ist wieder entfernt: Der Brief ist von Papa an Flynn, so wie die Kiste es sagt.
+
 ## [2.33.2] - 2026-12-08 - Der Brief ist für jedes Kind
 
 - Über Papas Brief steht jetzt eine kleine goldene Zeile: „Für Flynn und jedes Kind dieser Welt“. Unter der Kiste bleibt es bei „für Flynn“.
