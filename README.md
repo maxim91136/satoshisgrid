@@ -38,6 +38,7 @@ Manta ray, octopus, hammerhead shark, thresher shark, whale shark, dolphin, orca
 
 ## For grown-ups
 
+- **Every number explains itself:** tap any number on the screen and a card tells you in simple words what it means.
 - **Live numbers** on the screen: block height, time since the last block, halving countdown, price, hash rate, waiting payments, fee, Lightning capacity.
 - **Follow your own payment:** paste a transaction ID on the start page or press T. Your payment swims in orange until it is confirmed.
 - **Logbook and achievements:** blocks and whales you saw, kept only in your browser (press L).

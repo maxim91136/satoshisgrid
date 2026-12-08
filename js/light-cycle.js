@@ -559,8 +559,12 @@ export class LightCycle {
                 const b = this.bike;
                 b.position.x += (pl.x - b.position.x) * pl.k;
                 b.position.y += pl.y * pl.k;
-                b.rotation.y += (Math.PI - pl.vx * 0.012 - b.rotation.y) * pl.k;
-                b.rotation.z += (THREE.MathUtils.clamp(pl.vx * 0.03, -0.5, 0.5) - b.rotation.z) * pl.k;
+                // Lean clearly into the turn: steer left and the left wing dips, steer right and the right wing dips.
+                // (No yaw: the manta is a painted plate, turning it sideways only squashes it and looks the same both ways.)
+                const lean = THREE.MathUtils.clamp((pl.tx - pl.x) * 0.09 + pl.vx * 0.02, -0.6, 0.6);
+                this.lean = (this.lean || 0) + (lean - (this.lean || 0)) * Math.min(1, delta * 6);
+                b.rotation.y += (Math.PI - b.rotation.y) * pl.k;
+                b.rotation.z += (this.lean - b.rotation.z) * pl.k;
             }
             // A loop on tap (CHILLED): one slow roll with a little hop
             if (this.loopT > 0) {

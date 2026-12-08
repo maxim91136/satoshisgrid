@@ -12,7 +12,7 @@ import * as THREE from 'three';
 import { getRide } from './ride.js';
 import { t, fmtInt } from './i18n.js';
 import { createSprite } from './sprite.js';
-import { tell, meet, mountBook, cardOpen, closeCard, setNarrationHook } from './storybook.js';
+import { tell, meet, mountBook, cardOpen, closeCard, setNarrationHook, setWords } from './storybook.js';
 
 const X_RANGE = 15, Y_MAX = 10;
 const BEST_KEY = 'satoshisgrid_best';
@@ -156,7 +156,10 @@ export class Game {
         this.swirls = []; this.swirlIn = 22;
         try { this.best = Number(localStorage.getItem(BEST_KEY)) || 0; } catch (e) { this.best = 0; }
         this.buildHud();
-        if (!this.wild) { this.bindCalm(); setNarrationHook((on) => this.audio()?.duckMusic(on)); }
+        setNarrationHook((on) => this.audio()?.duckMusic(on));
+        setWords({ size: t('Size'), food: t('Food'), home: t('Home'), wow: t('Did you know?') });
+        this.bindHud();
+        if (!this.wild) this.bindCalm();
         if (this.wild) {
             this.tex = dotTexture();
             this.swarmPts = pointCloud(this.tex, 0x7ff6ff, 1.5, MAX_SWARM);
@@ -177,7 +180,7 @@ export class Game {
         toast.className = 'game-toast';
         document.body.appendChild(toast);
         this.toastEl = toast;
-        if (!this.wild) { this.book = mountBook({ title: t('Animal book'), hint: t('Tap a picture to open its card. Shadows are still to find.'), words: { size: t('Size'), food: t('Food'), home: t('Home'), wow: t('Did you know?') } }); return; }
+        if (!this.wild) { this.book = mountBook({ title: t('Animal book'), hint: t('Tap a picture to open its card. Shadows are still to find.') }); return; }
 
         const el = document.createElement('div');
         el.className = 'game-hud';
@@ -207,6 +210,22 @@ export class Game {
         window.addEventListener('sg:whale', this._whale);
     }
 
+    // Every number on the screen explains itself: tap it and its card opens (in both rides)
+    bindHud() {
+        const MAP = { 'block-height': 'hud-block', 'halving-countdown': 'hud-halving', 'last-block': 'hud-last', 'difficulty-adj': 'hud-difficulty',
+            'btc-price': 'hud-price', 'hash-rate': 'hud-hash', 'chain-size': 'hud-chain', 'mempool-size': 'hud-mempool', 'fee-rate': 'hud-fee', 'lightning-capacity': 'hud-ln' };
+        this._hud = (e) => {
+            const item = e.target.closest?.('.hud-item, .congestion-display');
+            if (!item) return;
+            const id = item.classList.contains('congestion-display') ? 'hud-mempool' : MAP[item.querySelector('[id]')?.id];
+            if (!id) return;
+            e.preventDefault(); e.stopPropagation();
+            const a = this.audio();
+            tell(id, { muted: !!(a && (a.isMuted || a.isSfxMuted)) });
+        };
+        document.addEventListener('click', this._hud, true);
+    }
+
     // ---- CHILLED: a calm aquarium for small children. Nothing to read, nothing to lose, one thing at a time. ----
     bindCalm() {
         this.friends = [];
@@ -218,6 +237,13 @@ export class Game {
             if (e.target?.tagName !== 'CANVAS') return;
             if (cardOpen()) { closeCard(); return; }               // a tap on the water puts the card away
             const id = this.pick(e.clientX, e.clientY);
+            // A secret: tap Satoshi's stone three times and Satoshi himself tells his idea
+            if (id === 'monolith') {
+                const now = performance.now();
+                this.stoneTaps = now - (this.stoneAt || 0) < 8000 ? (this.stoneTaps || 0) + 1 : 1;
+                this.stoneAt = now;
+                if (this.stoneTaps >= 3) { this.stoneTaps = 0; this.say('satoshi', true); return; }
+            }
             if (id) this.say(id, true); else loop();
         };
         this.said = {}; this.quietUntil = 0;
@@ -592,6 +618,7 @@ export class Game {
 
     dispose() {
         this.pilot.dispose();
+        if (this._hud) document.removeEventListener('click', this._hud, true);
         if (this._key) window.removeEventListener('keydown', this._key);
         if (this._tap) window.removeEventListener('pointerdown', this._tap);
         if (this._block) window.removeEventListener('sg:block', this._block);

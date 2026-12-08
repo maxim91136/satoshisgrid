@@ -2661,3 +2661,7 @@ h1, h2, h3, .intro-lead, .guide-text h3, .feature-panel-title, .home-events-titl
 
 .book-item img[src*='kelp-'], .book-item img[src*='coral'] { filter: grayscale(1) brightness(0.5); opacity: 0.4; }
 .book-item.on img[src*='kelp-'], .book-item.on img[src*='coral'] { filter: none; opacity: 1; }
+.hud .hud-item { pointer-events: auto; cursor: help; }
+.congestion-display { pointer-events: auto !important; cursor: help; }
+.story-pic .book-cube { font-family: 'JetBrains Mono', monospace; }
+.book-item .book-cube { font: 700 26px/64px 'JetBrains Mono', monospace; }

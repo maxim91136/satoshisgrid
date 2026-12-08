@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.31.0] - 2026-12-08 - Jede Zahl erklärt sich selbst
+
+- Ein Tipp auf eine Zahl am Bildschirmrand öffnet ihre Karte, in beiden Modi: Block-Nummer, Halving, letzter Block, Schwierigkeit, Preis, Hashrate, Größe der Blockchain, Mempool, Gebühr und Lightning. Alles in einfachen Sätzen, mit Schatzkiste, Wartezimmer und Trinkgeld statt Fachwörtern.
+- Der Manta legt sich deutlicher in die Kurve: links steuern, linker Flügel senkt sich; rechts steuern, rechter Flügel senkt sich.
+
 ## [2.30.0] - 2026-12-08 - Mehr zu entdecken: sechs neue Tiere, Walskelett und Satoshis Stein
 
 - Sechs neue Tiere, mit Gemini gemalt und vom Erzähler vorgestellt: Robbe, Schwertfisch, Riesenkalmar, Anglerfisch mit Laterne, Clownfisch und Seestern.
