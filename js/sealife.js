@@ -1,7 +1,7 @@
 /**
  * SATOSHIS GRID - Sea life
  * The ocean's own inhabitants, painted with Gemini. They are not transactions, they simply live here.
- * Swimmers (octopus, dolphin, sea turtle, orca, narwhal, pufferfish) cross the path one after the other,
+ * Swimmers (octopus, dolphin, sea turtle, orca, narwhal, thresher shark, hammerhead, whale shark, pufferfish) cross the path one after the other,
  * each in its own way. Drifters (jellyfish, seahorses) bob in the water, crabs scuttle over the sea floor;
  * these drift toward the viewer with the grid floor and wrap around in the fog.
  * CHILLED: one swimmer at a time, close and unhurried. WILD: two at a time, further away.
@@ -21,6 +21,9 @@ const SWIMMERS = [
     { name: 'turtle',  width: 11, aspect: 522 / 800,  amp: 0.035, beat: 1.4, speed: 3.6, y: [8, 14],  move: 'glide' },
     { name: 'orca',    width: 17, aspect: 211 / 425,  amp: 0.06,  beat: 2.0, speed: 6.5, y: [6, 11],  move: 'glide' },
     { name: 'narwhal', width: 14, aspect: 173 / 430,  amp: 0.06,  beat: 2.2, speed: 5.5, y: [5, 10],  move: 'glide' },
+    { name: 'thresher',   width: 15, aspect: 179 / 445, amp: 0.08, beat: 2.6, speed: 7.0, y: [5, 10], move: 'glide' },
+    { name: 'hammerhead', width: 14, aspect: 199 / 433, amp: 0.07, beat: 2.4, speed: 6.0, y: [4, 9],  move: 'glide' },
+    { name: 'whaleshark', width: 22, aspect: 175 / 428, amp: 0.05, beat: 1.4, speed: 4.0, y: [7, 12], move: 'glide' },
     { name: 'puffer',  width: 5,  aspect: 277 / 385,  amp: 0.05,  beat: 4.0, speed: 2.4, y: [3, 8],   move: 'bob' }
 ];
 
@@ -38,7 +41,8 @@ export class SeaLife {
         let seed = 404;
         const rnd = this.rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
-        this.swimmers = SWIMMERS.map((k) => {
+        const order = ['octopus', 'hammerhead', 'dolphin', 'thresher', 'turtle', 'orca', 'whaleshark', 'narwhal', 'puffer'];
+        this.swimmers = order.map((n) => SWIMMERS.find((k) => k.name === n)).map((k) => {
             const { mesh, material } = createSprite(k.name, { width: k.width, aspect: k.aspect, amp: k.amp, beat: k.beat, gain: 1.3 });
             mesh.visible = false;
             this.group.add(mesh);
@@ -96,7 +100,7 @@ export class SeaLife {
         const active = this.swimmers.filter((s) => s.active).length;
         if (active < this.maxActive) {
             this.nextIn -= delta;
-            if (this.nextIn <= 0) { this.launch(); this.nextIn = this.calm ? 9 + this.rnd() * 7 : 7 + this.rnd() * 8; }
+            if (this.nextIn <= 0) { this.launch(); this.nextIn = this.calm ? 6 + this.rnd() * 5 : 6 + this.rnd() * 7; }
         }
 
         for (const s of this.swimmers) {

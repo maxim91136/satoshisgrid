@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.25.0] - 2026-12-08 - Mehr Haie
+
+- Drei neue Haie, mit Gemini gemalt: Fuchshai mit seiner langen Schwanzflosse, Hammerhai und ein gepunkteter Walhai. Sie wechseln sich mit Oktopus, Delfin, Schildkröte, Orca, Narwal und Kugelfisch ab.
+- Die Tiere kommen etwas dichter nacheinander (in CHILLED 6 bis 11 Sekunden Pause statt 9 bis 16), weiterhin nur eines zur Zeit.
+
 ## [2.24.0] - 2026-12-08 - Meereswelt: Klang wie unter Wasser
 
 - Neuer Sender „Meereswelt“ unter Musik & Radio, für Kinder gemacht und live vom Code gespielt (kein Stream): tiefes, wogendes Wasserrauschen, aufsteigende Blasen, ferne Walgesänge, Delfinpfiffe und Klicks, Orca-Rufe und darüber eine sanfte Spieluhr im Walzertakt, deren Melodie sich immer neu bildet.
