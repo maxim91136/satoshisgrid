@@ -2,6 +2,14 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.18.0] - 2026-12-08 - Friss Fische, schieß sie in den Block, weich den Großen aus
+
+- WILD hat jetzt eine klare Spielschleife: Fische, die der Manta überfliegt, folgen ihm als leuchtender Schwarm (die Fracht). Die Leertaste schießt Fracht als Lichtbolzen in den Tesseract am Horizont. Nur Abgeliefertes füllt den Block.
+- Die Anzeige „Dein Block“ zeigt, wie voll er ist. Jeder echte Bitcoin-Block rechnet ab: „Du hast 63 % gefüllt“. Der Rekord bleibt im Browser.
+- Wale, Megalodon und Driftsteine kann man nicht fressen: Ein Zusammenstoß wirft den Manta zurück und verstreut die Fracht, die man wieder einsammeln kann. Beim Megalodon kommt eine Warnung.
+- Gefangen ist, was der Manta auf dem Bildschirm überdeckt: Man fliegt einfach auf das, was man sieht.
+- Der Manta ist etwa halb so breit, damit Wale und Hai groß wirken. Walgruß, Bogen-Bonus, Serie und EMP-Taste sind entfernt.
+
 ## [2.17.1] - 2026-12-08 - Einheitliche Zahlen, schwimmende Wale, Screenshot ohne Ausreißer
 
 - Zahlen folgen jetzt der Seitensprache statt dem Browser: auf Deutsch 979.297, 46.628 $ und 2,21 sat/vB, auf Englisch alles englisch.

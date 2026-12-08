@@ -1,13 +1,16 @@
 /**
  * SATOSHIS GRID - Pilot and game
  * Pilot (both rides): steer the manta with mouse, finger or arrow keys; let go and it flies on by itself.
- * Game (WILD only): the manta is a miner. It gathers the transaction fish and carries them into the next block.
- * Nothing is destroyed: a light pulse calls fish in, the EMP wave calls in a whole swarm. Each real block ends a round.
+ * Game (WILD only), in three sentences: eat fish, shoot them into the block, dodge the big ones.
+ * The manta is a miner. Fish it flies into follow it as a glowing swarm (the cargo). Space shoots cargo as bolts
+ * of light into the tesseract on the horizon; only delivered fish fill the block. Whales, the megalodon and drift
+ * stones cannot be eaten: a crash knocks the manta back and scatters its cargo, which can be gathered again.
+ * Each real Bitcoin block ends a round: "you filled 63 % of this block". Nobody dies, there is no game over.
  */
 
 import * as THREE from 'three';
 import { getRide } from './ride.js';
-import { t } from './i18n.js';
+import { t, fmtInt } from './i18n.js';
 import { createSprite } from './sprite.js';
 
 const X_RANGE = 15, Y_MAX = 10;
@@ -81,26 +84,37 @@ export class Pilot {
 }
 const KEYMAP = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd', a: 'l', d: 'r', w: 'u', s: 'd' };
 
-function ringTexture() {
+function dotTexture() {
     const c = document.createElement('canvas');
-    c.width = c.height = 256;
+    c.width = c.height = 64;
     const g = c.getContext('2d');
-    const grad = g.createRadialGradient(128, 128, 60, 128, 128, 128);
-    grad.addColorStop(0, 'rgba(255,255,255,0)');
-    grad.addColorStop(0.72, 'rgba(160,255,250,0.08)');
-    grad.addColorStop(0.86, 'rgba(200,255,255,1)');
-    grad.addColorStop(1, 'rgba(120,240,255,0)');
+    const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grad.addColorStop(0, 'rgba(255,255,255,1)');
+    grad.addColorStop(0.3, 'rgba(255,255,255,0.5)');
+    grad.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = grad;
-    g.fillRect(0, 0, 256, 256);
-    const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    return tex;
+    g.fillRect(0, 0, 64, 64);
+    return new THREE.CanvasTexture(c);
+}
+
+const MAX_SWARM = 60;        // cargo lights drawn behind the manta (the count itself has no limit)
+const BLOCK_TARGET = 120;    // delivered fish for a full block
+const PER_BOLT = 3;
+
+function pointCloud(tex, color, size, max) {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(max * 3), 3));
+    geo.setDrawRange(0, 0);
+    const pts = new THREE.Points(geo, new THREE.PointsMaterial({
+        map: tex, color, size, sizeAttenuation: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
+    }));
+    pts.frustumCulled = false;
+    return pts;
 }
 
 export class Game {
     constructor({ sceneManager, transactionManager, lightCycle, effects, ocean, audio }) {
         this.audio = audio || (() => null);
-        this.rocks = []; this.rockIn = 6; this.safeT = 0;
         this.sceneManager = sceneManager;
         this.tm = transactionManager;
         this.lc = lightCycle;
@@ -110,32 +124,39 @@ export class Game {
         lightCycle.pilot = this.pilot;
         this.wild = getRide() === 'wild';
         this.P = new THREE.Vector3(0, 1, -15);
-        this.rings = [];
-        this.ringTex = null;
-        this.score = 0; this.round = 0; this.streak = 0; this.streakT = 0;
-        this.charge = 0; this.cool = 0; this.archT = 0;
+        this.cargo = 0; this.delivered = 0; this.cool = 0; this.safeT = 0;
+        this.swarm = [];             // positions of the cargo lights (a chain that follows the manta)
+        this.loose = [];             // scattered cargo drifting in the water
+        this.bolts = [];
+        this.rocks = []; this.rockIn = 6;
         try { this.best = Number(localStorage.getItem(BEST_KEY)) || 0; } catch (e) { this.best = 0; }
         this.buildHud();
-        if (this.wild) this.bindActions();
+        if (this.wild) {
+            this.tex = dotTexture();
+            this.swarmPts = pointCloud(this.tex, 0x7ff6ff, 1.5, MAX_SWARM);
+            this.loosePts = pointCloud(this.tex, 0x7ff6ff, 1.9, MAX_SWARM);
+            sceneManager.add(this.swarmPts); sceneManager.add(this.loosePts);
+            this.bindActions();
+        }
     }
 
     buildHud() {
         const hint = document.createElement('div');
         hint.className = 'game-hint';
-        hint.textContent = t(this.wild ? 'Steer with mouse, finger or arrow keys. Space: light pulse. E: EMP wave. Fly around the stones.' : 'Steer with mouse, finger or arrow keys.');
+        hint.textContent = t(this.wild ? 'Eat fish. Space shoots them into the block. Dodge whales and stones.' : 'Steer with mouse, finger or arrow keys.');
         document.body.appendChild(hint);
         this.hint = hint;
-        setTimeout(() => hint.classList.add('gone'), 9000);
+        setTimeout(() => hint.classList.add('gone'), 10000);
         if (!this.wild) return;
 
         const el = document.createElement('div');
         el.className = 'game-hud';
         el.innerHTML = `
-            <div class="game-stat"><span class="game-label">${t('POINTS')}</span><span class="game-value" data-g="score">0</span></div>
-            <div class="game-stat"><span class="game-label">${t('STREAK')}</span><span class="game-value" data-g="mult">×1</span></div>
-            <button type="button" class="game-btn" data-g="pulse">${t('PULSE')}</button>
-            <button type="button" class="game-btn game-emp" data-g="emp" disabled><span class="game-emp-fill"></span><span class="game-emp-text">EMP</span></button>
-            <div class="game-stat"><span class="game-label">${t('BEST')}</span><span class="game-value" data-g="best">${this.best}</span></div>`;
+            <div class="game-stat"><span class="game-label">${t('CARGO')}</span><span class="game-value" data-g="cargo">0</span></div>
+            <button type="button" class="game-btn" data-g="fire">${t('FIRE')}</button>
+            <div class="game-fill"><span class="game-label">${t('YOUR BLOCK')}</span>
+                <div class="game-bar"><span class="game-bar-fill" data-g="bar"></span><span class="game-bar-text" data-g="pct">0 %</span></div></div>
+            <div class="game-stat"><span class="game-label">${t('BEST')}</span><span class="game-value" data-g="best">${this.best} %</span></div>`;
         document.body.appendChild(el);
         this.el = el;
         this.$ = (k) => el.querySelector(`[data-g="${k}"]`);
@@ -148,16 +169,16 @@ export class Game {
     bindActions() {
         this._key = (e) => {
             if (e.target?.closest?.('input, textarea, select')) return;
-            if (e.code === 'Space') { e.preventDefault(); this.pulse(); }
-            else if ((e.key || '').toLowerCase() === 'e') this.emp();
+            if (e.code === 'Space') { e.preventDefault(); this.fire(); }
         };
         window.addEventListener('keydown', this._key);
-        this._tap = (e) => { if (e.target?.tagName === 'CANVAS') this.pulse(); };
+        this._tap = (e) => { if (e.target?.tagName === 'CANVAS') this.fire(); };
         window.addEventListener('pointerdown', this._tap);
-        this.$('pulse').addEventListener('click', () => this.pulse());
-        this.$('emp').addEventListener('click', () => this.emp());
+        this.$('fire').addEventListener('click', () => this.fire());
         this._block = (e) => this.endRound(e.detail);
         window.addEventListener('sg:block', this._block);
+        this._whale = (e) => { if (e.detail?.tier === 2) this.toast(t('MEGALODON! GET OUT OF THE WAY'), 4000); };
+        window.addEventListener('sg:whale', this._whale);
     }
 
     toast(text, ms = 2600) {
@@ -168,107 +189,157 @@ export class Game {
         this._toastT = setTimeout(() => this.toastEl.classList.remove('show'), ms);
     }
 
-    pulse() {
+    // Shoot cargo into the block on the horizon
+    fire() {
         if (this.cool > 0) return;
-        this.cool = 0.45;
-        this.audio()?.playPulseSound();
-        this.ringTex = this.ringTex || ringTexture();
-        const ring = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({
-            map: this.ringTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide
-        }));
-        ring.position.copy(this.P);
-        ring.userData.t = 0;
-        this.sceneManager.add(ring);
-        this.rings.push(ring);
-    }
-
-    emp() {
-        if (this.charge < 1) return;
-        this.charge = 0;
-        this.audio()?.playEmpSound();
-        this.effects.shockwave?.(this.P.z, 0x2ef2ff, this.P.x);
-        for (const tx of this.tm.transactions) {
-            if (this.catchable(tx) && tx.mesh.position.z > -130 && tx.mesh.position.z < 20) tx.pull = true;
+        if (this.cargo <= 0) {
+            if (!this._emptyT || performance.now() - this._emptyT > 4000) { this._emptyT = performance.now(); this.toast(t('EAT FISH FIRST'), 1500); }
+            return;
         }
-        this.toast(t('EMP WAVE'));
+        this.cool = 0.16;
+        const n = Math.min(PER_BOLT, this.cargo);
+        this.cargo -= n;
+        this.audio()?.playPulseSound();
+        const bolt = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.tex, color: 0xaefcff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+        bolt.scale.setScalar(2.6);
+        bolt.position.copy(this.P);
+        bolt.userData = { t: 0, n, from: this.P.clone() };
+        this.sceneManager.add(bolt);
+        this.bolts.push(bolt);
     }
 
-    catchable(tx) { return tx.fish && tx.active && tx.mesh && !tx.pull && !tx.data?.tracked; }
-
-    collect(tx) {
+    eat(tx) {
         tx.active = false;
-        const medium = tx.type !== 'lightCycle';
-        this.streak++; this.streakT = 4;
-        this.audio()?.playCollectSound(this.streak);
-        const mult = Math.min(5, 1 + Math.floor(this.streak / 10)) * (this.archT > 0 ? 2 : 1);
-        this.score += (medium ? 3 : 1) * mult;
-        this.round++;
-        this.charge = Math.min(1, this.charge + 0.04);
+        this.cargo += tx.type !== 'lightCycle' ? 2 : 1;     // the big violet fish count double
+        this.audio()?.playCollectSound(this.cargo);
+    }
+
+    // A crash: knocked back, and the cargo scatters into the water (fly through the lights to gather it again)
+    crash(awayX, textKey) {
+        if (this.safeT > 0) return;
+        this.safeT = 2.2;
+        this.lc.bumpT = 0.7;
+        this.pilot.tx = THREE.MathUtils.clamp(this.pilot.tx + awayX * 9, -X_RANGE, X_RANGE);
+        this.pilot.last = performance.now();
+        this.audio()?.playBumpSound();
+        const lost = this.cargo;
+        this.cargo = 0;
+        for (let i = 0; i < Math.min(lost, MAX_SWARM); i++) {
+            const a = Math.random() * 6.283, r = 3 + Math.random() * 7;
+            this.loose.push({
+                p: this.P.clone(), life: 9, n: i < MAX_SWARM - 1 ? 1 : lost - (MAX_SWARM - 1),
+                v: new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r * 0.6 + 1, -14 - Math.random() * 16)
+            });
+        }
+        this.toast(t(lost > 0 ? textKey : 'BUMP!'), 1800);
     }
 
     endRound(block) {
-        if (!this.round) return;
-        const h = Number(block?.height);
-        const head = Number.isFinite(h) && h > 0 ? `${t('BLOCK')} ${h.toLocaleString('en-US')} · ` : '';
-        this.audio()?.playBonusSound();
-        this.toast(`${head}${this.round} ${t('transactions carried into the block')}`, 6000);
-        if (this.score > this.best) {
-            this.best = this.score;
-            try { localStorage.setItem(BEST_KEY, String(this.best)); } catch (e) { /* storage blocked */ }
-            this.$('best').textContent = this.best;
+        const pct = Math.min(100, Math.round(this.delivered / BLOCK_TARGET * 100));
+        if (this.delivered > 0) {
+            const h = Number(block?.height);
+            const head = Number.isFinite(h) && h > 0 ? `${t('BLOCK')} ${fmtInt(h)} · ` : '';
+            this.audio()?.playBonusSound();
+            this.toast(`${head}${t('you filled')} ${pct} % (${this.delivered} ${t('payments')})`, 7000);
         }
-        this.round = 0;
+        if (pct > this.best) {
+            this.best = pct;
+            try { localStorage.setItem(BEST_KEY, String(this.best)); } catch (e) { /* storage blocked */ }
+            this.$('best').textContent = `${this.best} %`;
+        }
+        this.delivered = 0; this.full = false;
     }
 
     update(delta) {
         this.pilot.update(delta);
         if (!this.wild) return;
         const bike = this.lc.bike;
-        if (bike) this.P.set(bike.position.x, bike.position.y + 1.5, bike.position.z);
-        const P = this.P;
-        this.cool -= delta;
-        if (this.archT > 0) this.archT -= delta;
-        if (this.streakT > 0) { this.streakT -= delta; if (this.streakT <= 0) this.streak = 0; }
+        if (bike) this.P.set(bike.position.x, bike.position.y + 1.1, bike.position.z);
+        const P = this.P, C = this.sceneManager.camera.position;
+        this.cool -= delta; this.safeT -= delta;
 
-        // Light pulses fly ahead and call in every fish they touch
-        for (let i = this.rings.length - 1; i >= 0; i--) {
-            const r = this.rings[i];
-            const z0 = r.position.z;
-            r.userData.t += delta;
-            const k = r.userData.t / 1.1;
-            r.position.z -= 95 * delta;
-            const rad = 3 + k * 9;
-            r.scale.setScalar(rad * 2.3);
-            r.material.opacity = (1 - k) * 0.9;
-            for (const tx of this.tm.transactions) {
-                if (!this.catchable(tx)) continue;
-                const m = tx.mesh.position;
-                if (m.z <= z0 + 1 && m.z >= r.position.z - 1 && Math.hypot(m.x - r.position.x, m.y - r.position.y) < rad + 1.5) tx.pull = true;
-            }
-            if (k >= 1) { this.sceneManager.remove(r); r.geometry.dispose(); r.material.dispose(); this.rings.splice(i, 1); }
-        }
-
+        // Fish: fly into them to eat them. Whales and the megalodon: stay clear.
         for (const tx of this.tm.transactions) {
             if (!tx.mesh || !tx.active) continue;
             const m = tx.mesh.position;
             if (tx.whale) {
-                if (!tx.greeted && m.distanceTo(P) < 11) { tx.greeted = true; this.score += 10; this.toast(t('WHALE GREETING +10')); this.audio()?.playBonusSound(); }
+                const w = tx.whale.height;     // roughly: long body, slimmer than the artwork plate
+                if (Math.abs(m.z - P.z) < 3 && Math.abs(m.x - P.x) < w * 1.0 && Math.abs(m.y - P.y) < w * 0.38) {
+                    this.crash(Math.sign(P.x - m.x) || 1, 'CRASH! CARGO SCATTERED');
+                }
                 continue;
             }
             if (!tx.fish || tx.data?.tracked) continue;
             if (tx.pull) {
                 tx.speed = 0;
-                m.lerp(P, Math.min(1, delta * 5.5));
-                const d = m.distanceTo(P);
-                tx.mesh.scale.multiplyScalar(Math.max(0.6, 1 - delta * 2.2));
-                if (d < 1.6) this.collect(tx);
-            } else if (Math.abs(m.x - P.x) < 6 && Math.abs(m.y - P.y) < 2.6 && Math.abs(m.z - P.z) < 3.5) {
-                tx.pull = true;       // the wings sweep it up
+                m.lerp(P, Math.min(1, delta * 7));
+                tx.mesh.scale.multiplyScalar(Math.max(0.6, 1 - delta * 3));
+                if (m.distanceTo(P) < 1.5) this.eat(tx);
+            } else if (m.z < P.z + 3 && m.z > P.z - 42) {
+                // "Fly over what you see": a fish counts as caught when the manta covers it on screen,
+                // that is, when it sits on the line of sight from the camera through the manta.
+                const k = (m.z - C.z) / (P.z - C.z);
+                if (Math.hypot(m.x - (C.x + (P.x - C.x) * k), (m.y - (C.y + (P.y - C.y) * k)) * 1.3) < 3.4 * k) tx.pull = true;
             }
         }
 
-        // Drift stones: fly around them. A bump costs only the streak, never the game.
-        this.rockIn -= delta; this.safeT -= delta;
+        // Cargo swarm: a chain of lights behind the manta
+        const want = Math.min(MAX_SWARM, this.cargo);
+        while (this.swarm.length < want) this.swarm.push(P.clone());
+        this.swarm.length = want;
+        const sp = this.swarmPts.geometry.attributes.position;
+        for (let i = 0; i < want; i++) {
+            const lead = i === 0 ? P : this.swarm[i - 1];
+            const s = this.swarm[i];
+            s.x += (lead.x - s.x) * Math.min(1, delta * 9);
+            s.y += (lead.y + Math.sin(performance.now() * 0.004 + i) * 0.25 - s.y) * Math.min(1, delta * 9);
+            s.z = P.z + 2.2 + i * 0.55;
+            sp.setXYZ(i, s.x, s.y, s.z);
+        }
+        sp.needsUpdate = true;
+        this.swarmPts.geometry.setDrawRange(0, want);
+
+        // Scattered cargo drifts and can be gathered again
+        const lp = this.loosePts.geometry.attributes.position;
+        let k = 0;
+        for (let i = this.loose.length - 1; i >= 0; i--) {
+            const o = this.loose[i];
+            o.life -= delta;
+            o.p.addScaledVector(o.v, delta);
+            o.v.x *= 1 - delta * 1.5; o.v.y *= 1 - delta * 1.5;
+            o.v.z += (12 - o.v.z) * delta * 1.2;                  // first flung ahead, then drifting back to you
+            if (this.safeT < 1.2 && Math.abs(o.p.x - P.x) < 4.5 && Math.abs(o.p.y - P.y) < 2.6 && Math.abs(o.p.z - P.z) < 2.5) {
+                this.cargo += o.n; this.audio()?.playCollectSound(this.cargo);
+                this.loose.splice(i, 1); continue;
+            }
+            if (o.life <= 0 || o.p.z > 30) { this.loose.splice(i, 1); continue; }
+            if (k < MAX_SWARM) lp.setXYZ(k++, o.p.x, o.p.y, o.p.z);
+        }
+        lp.needsUpdate = true;
+        this.loosePts.geometry.setDrawRange(0, k);
+
+        // Bolts of light fly into the tesseract on the horizon
+        const goal = this.lc.formingBlock?.position;
+        for (let i = this.bolts.length - 1; i >= 0; i--) {
+            const b = this.bolts[i];
+            b.userData.t += delta / 0.75;
+            const u = Math.min(1, b.userData.t);
+            if (goal) b.position.lerpVectors(b.userData.from, goal, u * u);
+            b.scale.setScalar(2.6 + u * 5);
+            if (u >= 1) {
+                this.delivered += b.userData.n;
+                this.lc.deliverFlash = 1;
+                this.sceneManager.remove(b); b.material.dispose(); this.bolts.splice(i, 1);
+                if (!this.full && this.delivered >= BLOCK_TARGET) {
+                    this.full = true;
+                    this.audio()?.playBonusSound();
+                    this.toast(t('BLOCK FULL! KEEP GOING'), 3500);
+                }
+            }
+        }
+
+        // Drift stones
+        this.rockIn -= delta;
         if (this.rockIn <= 0) {
             this.rockIn = 3.5 + Math.random() * 4;
             const { mesh, material } = createSprite('rock', { width: 3.2, aspect: ROCK_ASPECT, amp: 0, gain: 1.25 });
@@ -281,35 +352,17 @@ export class Game {
             const r = this.rocks[i], m = r.mesh.position;
             m.z += 26 * delta;
             r.mesh.rotation.z += r.mesh.userData.spin * delta;
-            if (this.safeT <= 0 && Math.abs(m.z - P.z) < 2 && Math.abs(m.x - P.x) < 3.6 && Math.abs(m.y - P.y) < 3.2) {
-                this.safeT = 2;
-                this.streak = 0;
-                this.lc.bumpT = 0.6;
-                this.audio()?.playBumpSound();
-                this.toast(t('BUMP! STREAK LOST'), 1600);
-            }
+            if (Math.abs(m.z - P.z) < 2 && Math.abs(m.x - P.x) < 3.2 && Math.abs(m.y - P.y) < 3.2) this.crash(Math.sign(P.x - m.x) || 1, 'CRASH! CARGO SCATTERED');
             if (m.z > 40) { this.sceneManager.remove(r.mesh); r.material.dispose(); this.rocks.splice(i, 1); }
         }
 
-        // Through the middle of the whale arch: double points for a while
-        for (const it of this.ocean?.landmarks?.items || []) {
-            if (it.name !== 'ribs') continue;
-            const z = it.mesh.position.z;
-            if (it.gz !== undefined && it.gz < P.z && z >= P.z && Math.abs(P.x) < 6) { this.archT = 12; this.toast(t('ARCH BONUS ×2')); this.audio()?.playBonusSound(); }
-            it.gz = z;
-        }
-
         // HUD
-        const mult = Math.min(5, 1 + Math.floor(this.streak / 10)) * (this.archT > 0 ? 2 : 1);
-        if (this._s !== this.score) { this.$('score').textContent = this.score; this._s = this.score; }
-        if (this._m !== mult) { this.$('mult').textContent = '×' + mult; this._m = mult; this.$('mult').classList.toggle('hot', mult > 1); }
-        const c = Math.round(this.charge * 100);
-        if (this._c !== c) {
-            this._c = c;
-            const b = this.$('emp');
-            b.querySelector('.game-emp-fill').style.width = c + '%';
-            b.disabled = c < 100;
-            b.classList.toggle('ready', c >= 100);
+        if (this._c !== this.cargo) { this._c = this.cargo; this.$('cargo').textContent = this.cargo; this.$('fire').classList.toggle('armed', this.cargo > 0); }
+        if (this._d !== this.delivered) {
+            this._d = this.delivered;
+            const pct = Math.min(100, Math.round(this.delivered / BLOCK_TARGET * 100));
+            this.$('bar').style.width = pct + '%';
+            this.$('pct').textContent = pct + ' %';
         }
     }
 
@@ -318,9 +371,11 @@ export class Game {
         if (this._key) window.removeEventListener('keydown', this._key);
         if (this._tap) window.removeEventListener('pointerdown', this._tap);
         if (this._block) window.removeEventListener('sg:block', this._block);
-        this.rings.forEach((r) => { this.sceneManager.remove(r); r.geometry.dispose(); r.material.dispose(); });
-        this.ringTex?.dispose();
+        if (this._whale) window.removeEventListener('sg:whale', this._whale);
+        for (const o of [this.swarmPts, this.loosePts]) if (o) { this.sceneManager.remove(o); o.geometry.dispose(); o.material.dispose(); }
+        this.bolts.forEach((b) => { this.sceneManager.remove(b); b.material.dispose(); });
         this.rocks.forEach((r) => { this.sceneManager.remove(r.mesh); r.material.dispose(); });
+        this.tex?.dispose();
         this.el?.remove(); this.hint?.remove(); this.toastEl?.remove();
     }
 }

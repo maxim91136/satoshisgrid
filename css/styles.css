@@ -2601,3 +2601,9 @@ h1, h2, h3, .intro-lead, .guide-text h3, .feature-panel-title, .home-events-titl
     .game-hud .game-stat:last-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .game-emp.ready { animation: none; } }
+.game-fill { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 150px; }
+.game-bar { position: relative; width: 150px; height: 20px; border-radius: 10px; overflow: hidden; background: rgba(247, 147, 26, 0.08); border: 1px solid rgba(247, 147, 26, 0.45); }
+.game-bar-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, rgba(247, 147, 26, 0.5), #f7931a); box-shadow: 0 0 14px rgba(247, 147, 26, 0.7); transition: width 0.35s ease; }
+.game-bar-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono', monospace; color: #fff; text-shadow: 0 1px 3px #000; }
+.game-btn.armed { background: rgba(46, 242, 255, 0.28); box-shadow: 0 0 16px rgba(46, 242, 255, 0.45); }
+@media (max-width: 768px) { .game-fill, .game-bar { min-width: 96px; width: 96px; } }

@@ -11,7 +11,7 @@ Bitcoin live, where a neon grid meets a calm, bioluminescent deep sea. Every pay
 - **Bitcoin rhythm** - The next block grows and brightens on the horizon over about ten minutes; the ocean breathes once a minute (ten breaths per block). When the block is found, a glowing circuit cube appears, a ring spreads across the floor and bubbles rise. The HUD shows the time since the last block.
 - **Glider** - A manta-like light glider, built in code, with a Bitcoin-orange trail carves slow curves along the grid.
 - **Fly the manta** - Steer the manta glider with mouse, finger or arrow keys; let go and it flies on by itself.
-- **CHILLED or WILD** - Chosen on the start page: CHILLED is the calm ocean. WILD is a gentle game for ages 6 and up: as a miner you gather the payment fish with a light pulse (Space) and an EMP wave (E) and carry them into the next real block. Nothing is destroyed.
+- **CHILLED or WILD** - Chosen on the start page: CHILLED is the calm ocean. WILD is a gentle game for ages 6 and up: eat the payment fish (they follow the manta as glowing cargo), shoot them into the block on the horizon with Space, and dodge whales, the megalodon and drift stones, which scatter your cargo. Each real Bitcoin block tells you how much of it you filled. Nobody dies, nothing is destroyed.
 
 ## Features
 

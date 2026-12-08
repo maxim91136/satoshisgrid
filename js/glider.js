@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 
 const ART_URL = new URL('../assets/manta.webp', import.meta.url).href;
-const ART_W = 16, ART_H = ART_W * 481 / 1200;
+const ART_W = 8.5, ART_H = ART_W * 481 / 1200;
 
 function glowTexture() {
     const c = document.createElement('canvas');
@@ -30,15 +30,15 @@ export function createGlider() {
     const art = new THREE.Mesh(new THREE.PlaneGeometry(ART_W, ART_H),
         new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, opacity: 0 }));
     art.rotation.y = Math.PI;
-    art.position.set(0, 2.0, 0);
+    art.position.set(0, 1.2, 0);
     root.add(art);
 
     const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.85 }));
-    glow.scale.set(3.2, 3.2, 1);
+    glow.scale.set(1.8, 1.8, 1);
     glow.position.set((0.503 - 0.5) * ART_W, (0.5 - 0.617) * ART_H, 0.05);
     art.add(glow);
 
-    const under = new THREE.Mesh(new THREE.CircleGeometry(3.2, 32), new THREE.MeshBasicMaterial({ map: glowTexture(), transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const under = new THREE.Mesh(new THREE.CircleGeometry(2.0, 32), new THREE.MeshBasicMaterial({ map: glowTexture(), transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false }));
     under.rotation.x = -Math.PI / 2;
     under.position.set(0, -0.85, -0.4);
     under.scale.set(1.6, 2.0, 1);

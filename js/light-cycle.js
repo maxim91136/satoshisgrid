@@ -678,12 +678,15 @@ export class LightCycle {
         this.formingBlock.rotation.x = Math.sin(this.formingBlock.rotation.y * 0.7) * 0.15;
         this.formingBlock.position.y = 16 + Math.sin(performance.now() * 0.0004) * 1.2;
         const glow = 0.35 + filled * 1.1 + b * 0.25 + late * Math.sin(performance.now() * 0.003) * 0.3;
-        this.formingCore.color.setScalar(glow);
+        // Cargo delivered by the player makes the block flare up for a moment (js/game.js)
+        if (this.deliverFlash > 0) this.deliverFlash = Math.max(0, this.deliverFlash - delta * 2.5);
+        const flash = this.deliverFlash || 0;
+        this.formingCore.color.setScalar(glow + flash * 1.5);
         this.formingShell.opacity = 0.08 + filled * 0.22 + b * 0.06;
         // The hypercube wakes with the block: slow and faint at first, fast and bright when it is due
         const ts = this.formingTess.userData.tesseract;
         ts.speed = 0.35 + filled * 1.1 + late * 1.2;
-        ts.glow = 0.25 + filled * 0.75 + b * 0.15;
+        ts.glow = 0.25 + filled * 0.75 + b * 0.15 + flash * 0.8;
         this.formingTess.userData.updateTesseract(delta);
     }
 
