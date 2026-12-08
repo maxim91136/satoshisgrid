@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.13.0] - 2026-12-08 - Der Block wird zum Tesseract
+
+- Der Bitcoin-Block ist jetzt ein Hyperwürfel: Lichtkanten drehen sich durch die vierte Dimension um das Schaltkreis-Herz. Am Horizont erwacht er mit dem Blockrhythmus (erst langsam und blass, dann schnell und hell), beim Fund fällt er wirbelnd herab und schwebt über der Bahn.
+
 ## [2.12.1] - 2026-12-08 - Aufgeräumt: Code-Gleiter raus, feine Lichtspur
 
 - Das alte Gleiter-Modell aus Code ist entfernt, es fliegt nur noch der Manta.

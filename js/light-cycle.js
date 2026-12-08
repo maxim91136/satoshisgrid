@@ -4,6 +4,7 @@
 
 import * as THREE from 'three';
 import { createGlider } from './glider.js';
+import { createTesseract } from './tesseract.js';
 import { progress, breathe } from './blockclock.js';
 import { rideLife } from './ride.js';
 import { specialBlock } from './logic.js';
@@ -293,12 +294,18 @@ export class LightCycle {
         // Glowing circuit cube (key art), built from two halves so it can split at the halving
         const coreMat = new THREE.MeshBasicMaterial({ map: circuitTexture(), color: new THREE.Color(0xffffff).multiplyScalar(1.6), fog: false });
         const edgeMat = new THREE.LineBasicMaterial({ color: new THREE.Color(0xffd9a0).multiplyScalar(1.8), fog: false });
+        // The circuit cube is the heart; around it the block turns through the fourth dimension
+        const heart = new THREE.Group();
+        heart.scale.setScalar(0.5);
+        group.add(heart);
+        const tess = createTesseract({ size: 1.55 });
+        group.add(tess);
         const halves = [-1, 1].map((side) => {
             const h = new THREE.Group();
             h.add(new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.half, coreMat));
             h.add(new THREE.LineSegments(SHARED_HALF_EDGES, edgeMat));
             h.position.x = side;
-            group.add(h);
+            heart.add(h);
             return h;
         });
         const shellMat = new THREE.MeshBasicMaterial({
@@ -306,7 +313,7 @@ export class LightCycle {
         });
         const shell = new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.block, shellMat);
         shell.scale.setScalar(1.25);
-        group.add(shell);
+        heart.add(shell);
         // Golden seam of light, only visible when the block splits
         const seamMat = new THREE.MeshBasicMaterial({
             color: new THREE.Color(0xffd27a).multiplyScalar(2), transparent: true, opacity: 0,
@@ -314,13 +321,13 @@ export class LightCycle {
         });
         const seam = new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.seam, seamMat);
         seam.rotation.y = Math.PI / 2;
-        group.add(seam);
+        heart.add(seam);
         group.userData.core = coreMat;
         group.userData.shell = shell;
         group.userData.born = performance.now();
         // Landing: the block sinks slowly onto the sea floor, then rings and bubbles (see updatePushingBlock)
         group.userData.anim = {
-            t: 0, landed: false, halves, seamMat, shell,
+            t: 0, landed: false, halves, seamMat, shell, tess,
             halving: specialBlock(Number(blockData?.height)) === 'halving'
         };
 
@@ -590,11 +597,14 @@ export class LightCycle {
         const a = g?.userData.anim;
         if (!a) return;
         a.t += delta;
+        // fast while it falls, calm once it rests
+        a.tess.userData.tesseract.speed = a.landed ? 1 : 3.2;
+        a.tess.userData.updateTesseract(delta);
         const LAND = 3;
         if (!a.landed) {
             const k = Math.min(1, a.t / LAND);
             const ease = 1 - Math.pow(1 - k, 3);
-            g.position.y = 16 - 14 * ease;
+            g.position.y = 16 - 10 * ease;   // the hypercube comes to rest floating above the path
             g.rotation.y = (1 - ease) * 1.2;
             if (k >= 1) {
                 a.landed = true;
@@ -623,12 +633,16 @@ export class LightCycle {
     createFormingBlock() {
         const group = new THREE.Group();
         this.formingCore = new THREE.MeshBasicMaterial({ map: circuitTexture(), color: new THREE.Color(0.4, 0.4, 0.4), transparent: true, opacity: 0.9, fog: false });
-        group.add(new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.block, this.formingCore));
+        const fHeart = new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.block, this.formingCore);
+        fHeart.scale.setScalar(0.5);
+        group.add(fHeart);
+        this.formingTess = createTesseract({ size: 1.55 });
+        group.add(this.formingTess);
         this.formingShell = new THREE.MeshBasicMaterial({
             color: BITCOIN_ORANGE, transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
         });
         const shell = new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.block, this.formingShell);
-        shell.scale.setScalar(1.3);
+        shell.scale.setScalar(0.65);
         group.add(shell);
         group.position.set(0, 16, -230);
         this.formingBlock = group;
@@ -649,6 +663,11 @@ export class LightCycle {
         const glow = 0.35 + filled * 1.1 + b * 0.25 + late * Math.sin(performance.now() * 0.003) * 0.3;
         this.formingCore.color.setScalar(glow);
         this.formingShell.opacity = 0.08 + filled * 0.22 + b * 0.06;
+        // The hypercube wakes with the block: slow and faint at first, fast and bright when it is due
+        const ts = this.formingTess.userData.tesseract;
+        ts.speed = 0.35 + filled * 1.1 + late * 1.2;
+        ts.glow = 0.25 + filled * 0.75 + b * 0.15;
+        this.formingTess.userData.updateTesseract(delta);
     }
 
     // History of the bike's x position, so the trail can follow the curve it rode
