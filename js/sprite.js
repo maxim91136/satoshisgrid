@@ -24,7 +24,7 @@ export function createSprite(name, { width, aspect, amp = 0.08, beat = 2, gain =
     const material = new THREE.ShaderMaterial({
         uniforms: {
             uMap: { value: art(name) }, uTime: { value: 0 }, uAmp: { value: amp }, uBeat: { value: beat },
-            uGain: { value: gain }, uStrength: { value: 1 }, uColor: { value: new THREE.Color(0xffffff) },
+            uGain: { value: gain }, uStrength: { value: 1 }, uFade: { value: 1 }, uColor: { value: new THREE.Color(0xffffff) },
             uFog: { value: new THREE.Color(0x04222c) }
         },
         vertexShader: `
@@ -42,13 +42,13 @@ export function createSprite(name, { width, aspect, amp = 0.08, beat = 2, gain =
             }
         `,
         fragmentShader: `
-            uniform sampler2D uMap; uniform float uGain, uStrength; uniform vec3 uColor, uFog;
+            uniform sampler2D uMap; uniform float uGain, uStrength, uFade; uniform vec3 uColor, uFog;
             varying vec2 vUv; varying float vFog;
             void main() {
                 vec4 t = texture2D(uMap, vUv);
                 if (t.a < 0.02) discard;
                 vec3 col = t.rgb * uColor * uGain * (0.55 + 0.45 * uStrength);
-                gl_FragColor = vec4(mix(col, uFog, vFog), t.a * (1.0 - vFog * 0.85));
+                gl_FragColor = vec4(mix(col, uFog, vFog), t.a * (1.0 - vFog * 0.85) * uFade);
                 #include <colorspace_fragment>
             }
         `,

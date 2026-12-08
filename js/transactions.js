@@ -8,6 +8,7 @@ import { THRESHOLDS, txType, txSpeed, yPositionForType, whaleTier } from './logi
 import { createWhale } from './whale.js';
 import { createFish } from './fish.js';
 import { rideSpeed } from './ride.js';
+import { fmtInt } from './i18n.js';
 import { isLow } from './quality.js';
 
 // Colors
@@ -117,7 +118,7 @@ class Transaction {
         const group = this.whale.group;
         // Swim diagonally across the grid so the side profile shows
         this.swimDir = Math.random() < 0.5 ? -1 : 1;
-        this.whaleBaseY = 5.5 + tier * 1.5 + Math.random() * 2; // low enough to pass right by the camera
+        this.whaleBaseY = this.whale.height * 0.5 + 4 + Math.random() * 3; // belly well above the sea floor
         this.mesh = group;
         // Whales glide at their own calm pace (not by fee), the bigger the slower: ~30 to 45 s to pass by
         this.speed = (7 - tier * 1.2) * rideSpeed();
@@ -135,7 +136,9 @@ class Transaction {
             this.mesh.position.y = this.baseY + Math.sin(t * 0.9 + this.wave) * 0.8;
             this.mesh.position.x += Math.cos(t * 0.6 + this.wave) * delta * 1.2;
             const dist = Math.hypot(this.mesh.position.x, this.mesh.position.y - 15, this.mesh.position.z - 30);
-            this.fish.update(t, Math.min(1, Math.max(0.25, (dist - 6) / 30)));
+            // Fade out before the camera: no fish plate fills the screen or hides the manta
+            const z = this.mesh.position.z;
+            this.fish.update(t, Math.min(1, Math.max(0.25, (dist - 6) / 30)), 1 - Math.min(1, Math.max(0, (z + 22) / 16)));
         }
 
         // Whales: swim diagonally, rise and fall gently, animate tail and fins
@@ -147,6 +150,8 @@ class Transaction {
             const dist = Math.hypot(this.mesh.position.x, this.mesh.position.y - 15, this.mesh.position.z - 30);
             const near = Math.min(1, Math.max(0.3, (dist - 12) / 55));
             this.whale.update(t, near);
+            // slow dive and rise: the nose follows the path up and down
+            this.mesh.rotation.z = (0.07 + Math.cos(t * 0.8) * 0.06) * -this.swimDir;
         }
 
         // Deactivate when past camera
@@ -295,7 +300,7 @@ export class TransactionManager {
 
         // Block height
         document.getElementById('block-height-info').textContent =
-            data.height?.toLocaleString() || '---';
+            (data.height != null ? fmtInt(data.height) : '---');
 
         // Miner/Pool info
         const minerEl = document.getElementById('block-miner');
@@ -325,7 +330,7 @@ export class TransactionManager {
 
         // Transaction count
         document.getElementById('block-tx-count').textContent =
-            data.tx_count?.toLocaleString() || '---';
+            (data.tx_count != null ? fmtInt(data.tx_count) : '---');
 
         // Size in MB
         const sizeMB = data.size ? (data.size / 1000000).toFixed(2) : '---';

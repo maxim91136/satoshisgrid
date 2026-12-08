@@ -2,6 +2,13 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.17.1] - 2026-12-08 - Einheitliche Zahlen, schwimmende Wale, Screenshot ohne Ausreißer
+
+- Zahlen folgen jetzt der Seitensprache statt dem Browser: auf Deutsch 979.297, 46.628 $ und 2,21 sat/vB, auf Englisch alles englisch.
+- Wale schwimmen höher über dem Boden und neigen sich beim Auf- und Abtauchen, statt flach auf dem Grid zu liegen.
+- Fische blenden vor der Kamera aus und die großen sind kleiner: Kein Fisch verdeckt mehr den Manta.
+- Die Maus steuert nur noch im offenen Wasser. Wer zu einem Knopf fährt (Kamera, Menü), zieht den Manta nicht mit: Er kehrt auf den Kurs von vorher zurück.
+
 ## [2.17.0] - 2026-12-08 - Klänge und Driftsteine im Spiel
 
 - WILD hat jetzt eigene Klänge: Lichtpuls, ein Glöckchen pro eingesammeltem Fisch (steigt mit der Serie), EMP-Welle, Bonus und ein weiches „Bonk“. Sie folgen dem Schalter für Soundeffekte.

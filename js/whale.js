@@ -56,6 +56,7 @@ export function createWhale(tier = 0) {
         group,
         hitbox,
         kind: kind.name,
+        height: h,
         // the artwork looks left; swimming to the right it is mirrored
         face(dir) { mesh.scale.x = Math.abs(mesh.scale.x) * (dir > 0 ? -1 : 1); },
         // near: 1 far away, smaller close to the camera (no glare up close)
@@ -64,7 +65,6 @@ export function createWhale(tier = 0) {
             material.uniforms.uTime.value = tt;
             material.uniforms.uStrength.value = near;
             haloMat.opacity = (0.16 + 0.06 * Math.sin(tt * 0.8)) * near;
-            mesh.rotation.z = Math.sin(tt * 0.5) * 0.04;
         }
     };
 }

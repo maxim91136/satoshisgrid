@@ -14,7 +14,7 @@ const HIT_MAT = new THREE.MeshBasicMaterial({ visible: false });
 export function createFish(kind = 'small') {
     const medium = kind === 'medium';
     const { mesh, material } = medium
-        ? createSprite('fish-medium', { width: 6.4, aspect: 391 / 480, amp: 0.07, beat: 5, gain: 1.1 })
+        ? createSprite('fish-medium', { width: 5.2, aspect: 391 / 480, amp: 0.07, beat: 5, gain: 1.1 })
         : createSprite('fish-small', { width: 4.4, aspect: 246 / 420, amp: 0.1, beat: 7, gain: 1.15 });
     const group = new THREE.Group();
     group.add(mesh);
@@ -29,10 +29,11 @@ export function createFish(kind = 'small') {
         hitbox,
         material,
         // near: 1 far away, smaller close to the camera (no glare when a fish swims right past)
-        update(time, near = 1) {
+        update(time, near = 1, fade = 1) {
             if (!faced) { faced = true; if (group.position.x < 0) mesh.scale.x *= -1; }   // look toward the path
             material.uniforms.uTime.value = time * speed + phase;
             material.uniforms.uStrength.value = near;
+            material.uniforms.uFade.value = fade;
         }
     };
 }

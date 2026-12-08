@@ -22,11 +22,27 @@ export class Pilot {
         this.k = 0;                    // 0 = autopilot, 1 = you fly
         this.last = -1e9;
         this.keys = new Set();
+        this.hist = [];
         this._move = (e) => {
-            if (e.pointerType === 'mouse' && e.target?.closest?.('.side-menu, .feature-panel, .tx-panel, #splash:not(.hidden)')) return;
+            // Only the open water steers. Heading for a button (camera, menu) must not drag the manta along:
+            // on reaching any control, the manta returns to where it was aimed before the cursor set off.
+            if (e.target?.tagName !== 'CANVAS') {
+                if (!this.onUi && e.pointerType === 'mouse') {
+                    const now = performance.now();
+                    const old = this.hist[0];
+                    if (old) { this.tx = old.x; this.ty = old.y; }
+                    this.hist.length = 0;
+                }
+                this.onUi = true;
+                return;
+            }
+            this.onUi = false;
+            const now = performance.now();
+            this.hist.push({ t: now, x: this.tx, y: this.ty });
+            while (this.hist.length && now - this.hist[0].t > 1600) this.hist.shift();
             this.tx = (e.clientX / window.innerWidth * 2 - 1) * X_RANGE;
             this.ty = THREE.MathUtils.clamp((0.62 - e.clientY / window.innerHeight) * 30, 0, Y_MAX);
-            this.last = performance.now();
+            this.last = now;
         };
         this._down = (e) => { if (KEYMAP[e.key]) { this.keys.add(KEYMAP[e.key]); if (e.key.startsWith('Arrow')) e.preventDefault(); } };
         this._up = (e) => { if (KEYMAP[e.key]) this.keys.delete(KEYMAP[e.key]); };

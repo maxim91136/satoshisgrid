@@ -180,6 +180,14 @@ function tr(text) {
 }
 export { tr as t };
 
+/** A number text written the English way (46,601 or 1.02) in the page language: German swaps comma and point. */
+export function num(text) {
+    const str = String(text);
+    return lang === 'de' ? str.replace(/[.,]/g, (c) => (c === ',' ? '.' : ',')) : str;
+}
+/** A number in the page language, never in the browser's own locale (that mixed formats on one screen). */
+export function fmtInt(n) { return num(Number(n).toLocaleString('en-US')); }
+
 const ATTRS = ['placeholder', 'aria-label', 'title', 'data-label', 'alt'];
 const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'symbol']);
 

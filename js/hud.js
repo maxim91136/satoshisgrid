@@ -42,7 +42,7 @@ import {
     feeRateColor, congestionLevel, lightningBtc, sinceText
 } from './logic.js';
 import { lastBlockTime } from './blockclock.js';
-import { getLang } from './i18n.js';
+import { getLang, num, fmtInt } from './i18n.js';
 
 export class HUD {
     constructor() {
@@ -229,7 +229,7 @@ export class HUD {
     // Update block height display
     updateBlockHeight(height) {
         if (this.elements.blockHeight && height) {
-            const formatted = height.toLocaleString();
+            const formatted = fmtInt(height);
             this.elements.blockHeight.textContent = formatted;
             this.elements.blockHeight.href = `https://mempool.space/block/${height}`;
 
@@ -253,7 +253,7 @@ export class HUD {
             if (status.halved) {
                 this.elements.halvingCountdown.textContent = 'HALVED!';
             } else {
-                const formatted = status.blocksRemaining.toLocaleString();
+                const formatted = status.blocksRemaining.toLocaleString('en-US');
                 this.elements.halvingCountdown.textContent = `${formatted} blocks`;
             }
             // Color code based on proximity
@@ -266,7 +266,7 @@ export class HUD {
         if (this.elements.difficultyAdj && data) {
             // Show progress and expected change, colour by difficulty change
             const { text, color } = difficultyDisplay(data);
-            this.elements.difficultyAdj.textContent = text;
+            this.elements.difficultyAdj.textContent = num(text);
             this.elements.difficultyAdj.style.color = color;
         }
     }
@@ -275,14 +275,14 @@ export class HUD {
     updateHashRate(hashrate) {
         if (this.elements.hashRate && hashrate) {
             // Convert to EH/s
-            this.elements.hashRate.textContent = `${hashRateEhps(hashrate)} EH/s`;
+            this.elements.hashRate.textContent = `${num(hashRateEhps(hashrate))} EH/s`;
         }
     }
 
     // Update blockchain size display (calculated from block height)
     updateChainSize(blockHeight) {
         if (this.elements.chainSize && blockHeight) {
-            this.elements.chainSize.textContent = `≈${chainSizeGB(blockHeight)} GB`;
+            this.elements.chainSize.textContent = `≈${num(chainSizeGB(blockHeight))} GB`;
         }
     }
 
@@ -295,6 +295,8 @@ export class HUD {
                 minimumFractionDigits: 0,
                 maximumFractionDigits: 0
             }).format(price);
+            // German: 46.601 $ (point for thousands, sign after the number)
+            const shown = getLang() === 'de' ? `${num(formatted.replace('$', ''))} $` : formatted;
 
             // Check for price change
             const previousPrice = this.elements.btcPrice.dataset.price;
@@ -313,7 +315,7 @@ export class HUD {
                 }, 1000);
             }
 
-            this.elements.btcPrice.textContent = formatted;
+            this.elements.btcPrice.textContent = shown;
             this.elements.btcPrice.dataset.price = price;
         }
     }
@@ -321,7 +323,7 @@ export class HUD {
     // Update mempool size display
     updateMempoolSize(size) {
         if (this.elements.mempoolSize && size != null) {
-            const formatted = size.toLocaleString();
+            const formatted = fmtInt(size);
             this.elements.mempoolSize.textContent = `${formatted} TX`;
         }
     }
@@ -330,7 +332,7 @@ export class HUD {
     updateFeeRate(feeRate) {
         // Only update if we have a valid positive fee rate
         if (this.elements.feeRate && feeRate != null && feeRate > 0) {
-            this.elements.feeRate.textContent = `≈${feeRate.toFixed(2)} sat/vB`;
+            this.elements.feeRate.textContent = `≈${num(feeRate.toFixed(2))} sat/vB`;
 
             // Color code based on fee level
             this.elements.feeRate.style.color = feeRateColor(feeRate);
@@ -342,7 +344,7 @@ export class HUD {
     // Update Lightning Network capacity display
     updateLightningCapacity(capacitySats) {
         if (this.elements.lightningCapacity && this.elements.lightningItem && capacitySats != null && capacitySats > 0) {
-            this.elements.lightningCapacity.textContent = `LN ${lightningBtc(capacitySats)} BTC`;
+            this.elements.lightningCapacity.textContent = `LN ${num(lightningBtc(capacitySats))} BTC`;
             this.elements.lightningItem.style.display = 'block';
         }
     }
