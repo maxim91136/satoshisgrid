@@ -2,6 +2,12 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.10.0] - 2026-12-08 - Eine echte Welt, ein kühlerer Manta
+
+- Neue Landmarken aus Code: Wal-Skelett-Bögen, schwebende Monolithen mit Schaltkreislinien und leuchtende Korallenstädte, in Cyan und Violett, sie driften wie das Grid auf dich zu.
+- Der Gleiter ist jetzt kühl (Cyan und Eis), nur Schubdüse und Spur bleiben orange; Platten-Ringlinien am Rumpf.
+- Wale etwas zurückhaltender in der Leuchtkraft, damit kein Gold-Overload entsteht.
+
 ## [2.9.0] - 2026-12-08 - Ein eigenes Fahrzeug
 
 - **Der Gleiter:** Das Fahrzeug ist komplett neu und stammt vollständig aus eigenem Code. Es sieht aus wie ein Mantarochen aus Licht: dunkler Rumpf mit orangefarbenem Rand, nach hinten gepfeilte Flügel mit leuchtenden Kanten, ein cyanfarbenes Cockpit, zwei Heckflossen und ein glühendes Triebwerk. Von hinten ist die Silhouette klar zu erkennen, und es schwebt auf einem weichen Lichtkissen.

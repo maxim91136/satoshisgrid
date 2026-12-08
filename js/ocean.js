@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { breathe, progress } from './blockclock.js';
 import { rideLife } from './ride.js';
 import { Flora } from './flora.js';
+import { Landmarks } from './landmarks.js';
 import { isLow } from './quality.js';
 
 export const OCEAN_FOG = 0x04222c;
@@ -30,6 +31,7 @@ export class Ocean {
         const low = isLow();
         this.createPlankton(low ? 500 : (small ? 900 : 1500));
         this.flora = new Flora(sceneManager, { low, small });
+        this.landmarks = new Landmarks(sceneManager, { low, small });
         sceneManager.add(this.group);
     }
 
@@ -174,11 +176,13 @@ export class Ocean {
         this.shaftMat.uniforms.uTime.value = t;
         this.planktonMat.uniforms.uTime.value = t;
         this.flora?.update(delta * rideLife(), delta);
+        this.landmarks?.update(delta * rideLife(), delta);
         for (const s of this.shafts) s.rotation.z = -0.2 + Math.sin(t * 0.08 + s.userData.phase) * 0.06;
     }
 
     dispose() {
         this.flora?.dispose();
+        this.landmarks?.dispose();
         this.sceneManager.remove(this.group);
         this.group.traverse((o) => {
             o.geometry?.dispose();

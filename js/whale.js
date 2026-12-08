@@ -17,7 +17,7 @@ const KINDS = [
     {   // humpback
         name: 'humpback',
         color: 0xf7931a, hot: 0xffd27a,
-        length: 16, radial: 28, flat: 0.8, scale: 0.75, strength: 0.75,
+        length: 16, radial: 28, flat: 0.8, scale: 0.75, strength: 0.65,
         profile: [[0, 0.15], [0.03, 1.0], [0.08, 1.5], [0.16, 1.85], [0.28, 2.05], [0.4, 2.05], [0.52, 1.85], [0.62, 1.5], [0.72, 1.1], [0.82, 0.7], [0.92, 0.38], [1, 0.22]],
         cuts: [0, 0.6, 1],
         swim: 'vertical', beat: 2.2, amp: 0.16,
@@ -28,8 +28,8 @@ const KINDS = [
     },
     {   // sperm whale
         name: 'sperm',
-        color: 0xffbf2e, hot: 0xfff0b5,
-        length: 20, radial: 8, flat: 0.95, scale: 1.25, strength: 0.8,
+        color: 0xe9a93c, hot: 0xffe2a8,
+        length: 20, radial: 8, flat: 0.95, scale: 1.25, strength: 0.62,
         profile: [[0, 1.55], [0.015, 1.95], [0.08, 2.15], [0.3, 2.2], [0.38, 2.0], [0.5, 1.7], [0.64, 1.25], [0.78, 0.8], [0.9, 0.45], [1, 0.22]],
         cuts: [0, 0.45, 0.75, 1],
         swim: 'vertical', beat: 1.7, amp: 0.13,
@@ -41,7 +41,7 @@ const KINDS = [
     {   // megalodon
         name: 'megalodon',
         color: 0xff3d14, hot: 0xffb36b,
-        length: 22, radial: 20, flat: 1.0, wide: 0.78, scale: 1.9, strength: 1.1,
+        length: 22, radial: 20, flat: 1.0, wide: 0.78, scale: 1.9, strength: 0.92,
         profile: [[0, 0.08], [0.04, 0.75], [0.1, 1.35], [0.2, 1.8], [0.32, 2.0], [0.45, 1.85], [0.6, 1.4], [0.75, 0.85], [0.88, 0.42], [1, 0.22]],
         cuts: [0, 0.35, 0.6, 0.8, 1],
         swim: 'lateral', beat: 1.3, amp: 0.15,

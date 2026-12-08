@@ -7,9 +7,12 @@
 
 import * as THREE from 'three';
 
+// Cool body so the warm whales and the orange trail keep their own colour; orange only at the thruster
 const ORANGE = new THREE.Color(0xf7931a);
 const HOT = new THREE.Color(0xffd27a);
 const CYAN = new THREE.Color(0x00e6d2);
+const ICE = new THREE.Color(0x9ff7ff);
+const BODY = new THREE.Color(0x19c9d8);
 
 // Dark body with a bright fresnel rim: the silhouette reads from every side, even from behind
 function rimMaterial(base, rim, power = 2.2, strength = 1.15) {
@@ -86,36 +89,50 @@ export function createGlider() {
     const hullGeo = new THREE.LatheGeometry(pts, 24);
     hullGeo.rotateX(Math.PI / 2);   // lathe axis Y -> Z, nose to +Z
     hullGeo.scale(1.05, 0.5, 1);
-    const hull = new THREE.Mesh(hullGeo, rimMaterial(new THREE.Color(0x061a22), ORANGE, 2.0, 1.4));
+    const hull = new THREE.Mesh(hullGeo, rimMaterial(new THREE.Color(0x041c26), BODY, 2.0, 1.4));
     root.add(hull);
+
+    // ---- Panel lines: thin glowing rings around the hull, like the concept art ----
+    for (const s of [0.2, 0.36, 0.55, 0.72]) {
+        const r = prof.reduce((a, b) => (Math.abs(b[0] - s) < Math.abs(a[0] - s) ? b : a))[1];
+        const z = 3.4 - s * 7.2;
+        const pts = [];
+        for (let k = 0; k <= 32; k++) {
+            const a = (k / 32) * Math.PI;
+            pts.push(new THREE.Vector3(Math.cos(a) * r * 1.05 * 1.01, Math.sin(a) * r * 0.5 * 1.01, z));
+        }
+        const ring = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+            new THREE.LineBasicMaterial({ color: CYAN, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
+        root.add(ring);
+    }
 
     // ---- Spine light along the top ----
     const spineGeo = new THREE.BoxGeometry(0.08, 0.05, 5.4);
-    const spine = new THREE.Mesh(spineGeo, additive(HOT, 0.95));
+    const spine = new THREE.Mesh(spineGeo, additive(ICE, 0.95));
     spine.position.set(0, 0.42, -0.4);
     root.add(spine);
 
     // ---- Canopy: cyan glass dome ----
     const canopyGeo = new THREE.SphereGeometry(0.62, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2);
     canopyGeo.scale(1, 1.0, 1.9);
-    const canopy = new THREE.Mesh(canopyGeo, rimMaterial(new THREE.Color(0x03242b), CYAN, 1.6, 1.5));
+    const canopy = new THREE.Mesh(canopyGeo, rimMaterial(new THREE.Color(0x03242b), ORANGE, 1.6, 1.3));
     canopy.position.set(0, 0.34, 0.9);
     root.add(canopy);
 
     // ---- Wings ----
     for (const side of [-1, 1]) {
         const wGeo = wingGeometry(side);
-        const wing = new THREE.Mesh(wGeo, rimMaterial(new THREE.Color(0x05161d), ORANGE, 1.4, 0.7));
+        const wing = new THREE.Mesh(wGeo, rimMaterial(new THREE.Color(0x05161d), BODY, 1.4, 0.8));
         wing.rotation.z = side * 0.14;     // slight dihedral
         wing.position.y = -0.05;
         root.add(wing);
-        const edges = glowLine(wGeo, ORANGE, 1);
+        const edges = glowLine(wGeo, ICE, 1);
         edges.rotation.z = wing.rotation.z;
         edges.position.copy(wing.position);
         root.add(edges);
 
         // wing tip light
-        const tip = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 10), additive(HOT, 1));
+        const tip = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 10), additive(ICE, 1));
         tip.position.set(side * 4.35, -0.05 + Math.sin(0.14) * 4.35, -2.85);
         root.add(tip);
         pulse.push(tip);
@@ -126,12 +143,12 @@ export function createGlider() {
         const finGeo = new THREE.ShapeGeometry(finShape);
         finGeo.rotateY(Math.PI / 2);
         finGeo.translate(0, 0, 0);
-        const fin = new THREE.Mesh(finGeo, rimMaterial(new THREE.Color(0x05161d), ORANGE, 1.2, 0.8));
+        const fin = new THREE.Mesh(finGeo, rimMaterial(new THREE.Color(0x05161d), BODY, 1.2, 0.9));
         fin.position.set(side * 0.75, 0.05, -2.6);
         fin.rotation.z = side * -0.35;
         fin.scale.set(1, 1.5, 1);
         root.add(fin);
-        const finEdge = glowLine(finGeo, ORANGE, 1);
+        const finEdge = glowLine(finGeo, ICE, 1);
         finEdge.position.copy(fin.position);
         finEdge.rotation.copy(fin.rotation);
         finEdge.scale.copy(fin.scale);
