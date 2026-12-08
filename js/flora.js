@@ -36,6 +36,7 @@ export class Flora {
             plants.push({ x: side * (21 + rnd() * 9), z: Z_FAR + ((i + rnd() * 0.6) / near) * SPAN, h: 30 + rnd() * 14, kind: i % 3, phase: rnd() * 6.28, flip: rnd() < 0.5 });
         }
 
+        this.plants = plants;                    // kept so a tap can ask which plant this is (js/game.js)
         const geo = new THREE.InstancedBufferGeometry();
         const base = new THREE.PlaneGeometry(1, 1, 1, 10);
         base.translate(0, 0.5, 0);                    // grows from the floor upward
@@ -90,6 +91,9 @@ export class Flora {
         this.group.add(mesh);
         sceneManager.add(this.group);
     }
+
+    /** Where a plant stands right now (it drifts with the floor and wraps around) */
+    placeOf(p, out) { return out.set(p.x, p.h * 0.5, ((p.z + this.drift - Z_FAR) % SPAN + SPAN) % SPAN + Z_FAR); }
 
     update(delta, real = delta) {
         if (!this.reducedMotion) this.time += delta;

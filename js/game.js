@@ -169,7 +169,7 @@ export class Game {
     buildHud() {
         const hint = document.createElement('div');
         hint.className = 'game-hint';
-        hint.textContent = t(this.wild ? 'Eat fish. Space shoots them into the block. Dodge everything big.' : 'Steer with mouse or finger. Tap an animal to learn about it.');
+        hint.textContent = t(this.wild ? 'Eat fish. Space shoots them into the block. Dodge everything big.' : 'Steer with mouse or finger. Tap an animal or a plant to learn about it.');
         document.body.appendChild(hint);
         this.hint = hint;
         setTimeout(() => hint.classList.add('gone'), 10000);
@@ -242,11 +242,27 @@ export class Game {
         return list;
     }
 
+    // The plants and corals: asked only when no animal is under the finger (they are big and stand behind everything)
+    plants() {
+        const list = [], fl = this.ocean?.flora;
+        const names = ['kelp-giant', 'kelp-bladder', 'kelp-feather'];
+        for (const p of fl?.plants || []) {
+            const pos = fl.placeOf(p, new THREE.Vector3());
+            if (pos.z < -2 && pos.z > -150) list.push([names[p.kind], pos, p.h * 0.32]);
+        }
+        for (const it of this.ocean?.landmarks?.items || []) {
+            if (it.name === 'coral' && it.mesh.material.opacity > 0.3) list.push(['coral', it.mesh.position, 22]);
+        }
+        return list;
+    }
+
     // What is under the finger? The nearest thing on screen, with a generous margin for small hands
-    pick(cx, cy) {
+    pick(cx, cy) { return this.pickFrom(this.things(), cx, cy) || this.pickFrom(this.plants(), cx, cy); }
+
+    pickFrom(things, cx, cy) {
         const cam = this.sceneManager.camera, v = new THREE.Vector3();
         let best = null, bestD = Infinity;
-        for (const [id, pos, r] of this.things()) {
+        for (const [id, pos, r] of things) {
             v.copy(pos).project(cam);
             if (v.z > 1) continue;
             const sx = (v.x + 1) / 2 * window.innerWidth, sy = (1 - v.y) / 2 * window.innerHeight;

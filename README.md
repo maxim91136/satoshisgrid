@@ -34,7 +34,7 @@ It is made for everyone: for children who just want to play and meet sea animals
 
 ## Who lives here
 
-Manta ray, octopus, hammerhead shark, thresher shark, whale shark, dolphin, orca, narwhal, sea turtle, pufferfish, jellyfish, seahorse, crab, humpback whale, sperm whale and the megalodon. Each one has its own card and story, in German and English.
+Manta ray, octopus, hammerhead shark, thresher shark, whale shark, dolphin, orca, narwhal, sea turtle, pufferfish, jellyfish, seahorse, crab, humpback whale, sperm whale and the megalodon. The plants have cards too: giant kelp, bladderwrack, feather alga and the corals (which are animals, as you will hear). Every card has its own story, in German and English.
 
 ## For grown-ups
 

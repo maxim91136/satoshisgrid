@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.29.0] - 2026-12-08 - Die Pflanzen bekommen ihre Karten
+
+- Vier neue Karten, vom Erzähler vorgelesen (Deutsch und Englisch): Riesentang, Blasentang, Federalge und Korallen. Antippen genügt; Tiere haben beim Tippen Vorrang, weil die Pflanzen groß sind und hinter ihnen stehen.
+- Das Tierbuch heißt jetzt Meeresbuch und hat 23 Felder.
+
 ## [2.28.2] - 2026-12-08 - Musik macht Platz für den Erzähler
 
 - Sobald der Erzähler vorliest, blendet die Musik aus (Soundtrack, Radio und Meereswelt). Gut eine Sekunde nach dem letzten Wort kommt sie sanft zurück. War die Musik schon stumm, bleibt sie stumm.
