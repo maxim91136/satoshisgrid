@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.35.1] - 2026-12-09 - Startseite wieder in Ordnung
+
+- Ein überzähliges schließendes Element hatte die Leiste mit den Schwesterseiten aus der Startseite herausgeschoben; sie stand neben dem Inhalt mitten über dem Wal. Jetzt steht sie wieder unten unter der Schatzkiste.
+
 ## [2.35.0] - 2026-12-09 - Ein Zahlenschloss an Flynns Schatzkiste
 
 - Die Schatzkiste hat jetzt ein Zahlenschloss mit vier Rädern. Mit den Pfeilen, durch Tippen der Zahlen oder mit dem Mausrad dreht man sie; bei der falschen Kombination wackelt die Kiste, bei der richtigen leuchten die Räder auf, die Kiste springt auf und der Brief erscheint.
