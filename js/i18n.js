@@ -63,7 +63,7 @@ const DE = {
     'Bittensor network & subnet dashboard': 'Dashboard für das Bittensor-Netzwerk und seine Subnetze',
     'Live network data': 'Live-Netzwerkdaten', 'Beginner guide': 'Einsteiger-Guide',
     // HUD
-    'HALVING': 'HALVING', 'LAST BLOCK': 'LETZTER BLOCK', 'DIFFICULTY ADJ': 'DIFFICULTY-ANPASSUNG',
+    'HALVING': 'HALVING', 'LAST BLOCK': 'LETZTER BLOCK', 'DIFFICULTY EPOCH': 'DIFFICULTY-EPOCHE',
     'HASH': 'HASHRATE', 'CHAIN': 'BLOCKCHAIN', 'HALVED!': 'HALBIERT!', 'just now': 'gerade eben', 'now': 'jetzt',
     'Mempool Load: Clear': 'Mempool: frei', 'Mempool Load: Normal': 'Mempool: normal', 'Mempool Load: Busy': 'Mempool: voll beschäftigt',
     'Mempool Load: Congested': 'Mempool: verstopft', 'Mempool Load: Full': 'Mempool: übervoll',

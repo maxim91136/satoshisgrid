@@ -42,19 +42,14 @@ export function halvingStatus(currentBlock, nextHalving = NEXT_HALVING_BLOCK) {
     return { blocksRemaining, halved: false, color };
 }
 
-/** Difficulty adjustment: display text and colour ('' = neutral). */
+/** Difficulty adjustment: display text (epoch progress and expected change); colour is always neutral. */
 export function difficultyDisplay(data) {
     const progress = data.progressPercent || 0;
     const change = data.difficultyChange || 0;
     const changeSign = change >= 0 ? '+' : '';
     const text = `${progress.toFixed(1)}% (${changeSign}${change.toFixed(1)}%)`;
-    let color = '';
-    if (change > 5) {
-        color = '#00ff00'; // hashrate up
-    } else if (change < -5) {
-        color = '#ff0000'; // hashrate down
-    }
-    return { text, color };
+    // A falling difficulty is no alarm: always neutral
+    return { text, color: '' };
 }
 
 /** Hash rate in H/s to EH/s string without unit. */
@@ -75,8 +70,18 @@ export function feeRateColor(feeRate) {
     return '#ff4444';                    // expensive
 }
 
-/** Mempool congestion level (0 = clear ... 4 = full) from the tx count. */
-export function congestionLevel(txCount) {
+/**
+ * Mempool congestion level (0 = clear ... 4 = full). With a fee rate (sat/vB) the fee decides, because
+ * that is what users feel; without one the tx count does. Many cheap txs are not congestion.
+ */
+export function congestionLevel(txCount, feeRate = null) {
+    if (Number.isFinite(feeRate) && feeRate > 0) {
+        if (feeRate < 3) return { level: 0, label: 'Mempool Load: Clear', color: '#00ff88' };
+        if (feeRate < 10) return { level: 1, label: 'Mempool Load: Normal', color: '#00ffff' };
+        if (feeRate < 30) return { level: 2, label: 'Mempool Load: Busy', color: '#ffff00' };
+        if (feeRate < 80) return { level: 3, label: 'Mempool Load: Congested', color: '#ff8800' };
+        return { level: 4, label: 'Mempool Load: Full', color: '#ff4444' };
+    }
     if (txCount < 10000) return { level: 0, label: 'Mempool Load: Clear', color: '#00ff88' };
     if (txCount < 50000) return { level: 1, label: 'Mempool Load: Normal', color: '#00ffff' };
     if (txCount < 100000) return { level: 2, label: 'Mempool Load: Busy', color: '#ffff00' };

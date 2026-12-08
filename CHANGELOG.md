@@ -2,6 +2,14 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.6.0] - 2026-12-08 - Feinschliff an Lesbarkeit und Aussage
+
+- **Besser lesbar:** Hinter den HUD-Ecken liegt ein dezenter dunkler Verlauf, die kleinen Beschriftungen sind heller. Pflanzen und Glühen schlucken sie nicht mehr.
+- **Mempool-Status ehrlich:** Die Anzeige hängt jetzt an der Gebühr, nicht an der Zahl der Transaktionen. Viele günstige Transaktionen bei 0,16 sat/vB heißen „frei“, nicht „voll beschäftigt“. Sie sitzt unter dem Zitat, nicht mehr auf dem glühenden Block.
+- **Difficulty neutral:** Eine sinkende Difficulty ist kein Alarm und nicht mehr rot. Das Feld heißt jetzt „Difficulty-Epoche“.
+- **Zitate auf Deutsch**, die Quelle „Unknown“ ist weg. Bei einem Wal tritt das Zitat für einen Moment zurück, damit der Auftritt allein wirkt.
+- **Laden mit Ruhe:** Werte, die noch auf Daten warten, pulsieren sanft statt „---“ starr anzuzeigen.
+
 ## [2.5.2] - 2026-12-07 - Ohne Salto
 
 - **Looping und Rolle entfernt.** Das Bike fährt keinen Looping mehr und dreht sich bei einem neuen Block nicht mehr um die eigene Achse. Es fährt jetzt nur noch sanfte Kurven und wiegt sich leicht hin und her.

@@ -49,12 +49,13 @@ export class Effects {
     shake() {}
 
     // Combined effect for whale transactions (throttled)
-    // tier: 0 = whale (10 BTC), 1 = mega whale (50 BTC), 2 = leviathan (500 BTC)
+    // tier: 0 = whale (10 BTC), 1 = mega whale (50 BTC), 2 = megalodon (500 BTC)
     onWhaleTransaction(tier = 0) {
         // Throttle to prevent spam
         const now = Date.now();
         if (now - this.lastWhaleTime < this.whaleThrottle) return;
         this.lastWhaleTime = now;
+        window.dispatchEvent(new CustomEvent('sg:whale', { detail: { tier } }));
 
         // Intensity scales with tier
         const intensities = [0.4, 0.7, 1.0];
@@ -151,7 +152,7 @@ export class Effects {
     }
 
     // Show whale indicator (reuses single element)
-    // tier: 0 = whale, 1 = mega whale, 2 = leviathan
+    // tier: 0 = whale, 1 = mega whale, 2 = megalodon
     showWhaleIndicator(tier = 0) {
         // Clear previous timeout
         if (this.whaleTimeout) {
@@ -194,7 +195,7 @@ export class Effects {
         this.whaleIndicator.style.color = colors[tier] || colors[0];
         this.whaleIndicator.style.textShadow = `0 0 20px ${glows[tier] || glows[0]}, 0 0 40px ${glows[tier] || glows[0]}`;
 
-        // Add pulsing animation for leviathan
+        // Add pulsing animation for megalodon
         if (tier === 2) {
             this.whaleIndicator.style.animation = 'pulse 0.5s ease-in-out infinite';
         } else {

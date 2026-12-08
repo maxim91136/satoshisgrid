@@ -30,8 +30,8 @@ test('halvingStatus: Restblöcke, Farbe, Halbierung erreicht', () => {
 });
 
 test('difficultyDisplay: Text, Vorzeichen, Farbe, fehlende Werte', () => {
-    assert.deepEqual(difficultyDisplay({ progressPercent: 42.345, difficultyChange: 6.04 }), { text: '42.3% (+6.0%)', color: '#00ff00' });
-    assert.deepEqual(difficultyDisplay({ progressPercent: 10, difficultyChange: -5.5 }), { text: '10.0% (-5.5%)', color: '#ff0000' });
+    assert.deepEqual(difficultyDisplay({ progressPercent: 42.345, difficultyChange: 6.04 }), { text: '42.3% (+6.0%)', color: '' });
+    assert.deepEqual(difficultyDisplay({ progressPercent: 10, difficultyChange: -5.5 }), { text: '10.0% (-5.5%)', color: '' });
     assert.deepEqual(difficultyDisplay({ progressPercent: 1, difficultyChange: 5 }), { text: '1.0% (+5.0%)', color: '' });
     assert.deepEqual(difficultyDisplay({ progressPercent: 1, difficultyChange: -5 }), { text: '1.0% (-5.0%)', color: '' });
     assert.deepEqual(difficultyDisplay({}), { text: '0.0% (+0.0%)', color: '' });
@@ -52,6 +52,16 @@ test('feeRateColor: vier Stufen', () => {
     assert.equal(feeRateColor(50), '#ff8800');
     assert.equal(feeRateColor(99.9), '#ff8800');
     assert.equal(feeRateColor(100), '#ff4444');
+});
+
+test('congestionLevel: mit Gebühr entscheidet die Gebühr, nicht die Anzahl', () => {
+    assert.equal(congestionLevel(200000, 0.17).level, 0);
+    assert.equal(congestionLevel(5, 5).level, 1);
+    assert.equal(congestionLevel(5, 20).level, 2);
+    assert.equal(congestionLevel(5, 50).level, 3);
+    assert.equal(congestionLevel(5, 120).level, 4);
+    assert.equal(congestionLevel(20000, 0).level, 1);
+    assert.equal(congestionLevel(20000, NaN).level, 1);
 });
 
 test('congestionLevel: fünf Stufen an den Grenzen', () => {

@@ -10,7 +10,6 @@ const QUOTES = [
     { text: "If you don't believe it or don't get it, I don't have the time to try to convince you, sorry.", author: "Satoshi Nakamoto" },
     { text: "The root problem with conventional currency is all the trust that's required to make it work.", author: "Satoshi Nakamoto" },
     { text: "Bitcoin is a remarkable cryptographic achievement.", author: "Eric Schmidt" },
-    { text: "Bitcoin is not just code. It is energy.", author: "Unknown" },
     { text: "In cryptography we trust.", author: "Bitcoiner Wisdom" },
     { text: "Not your keys, not your coins.", author: "Bitcoin Proverb" },
     { text: "Stay humble, stack sats.", author: "Bitcoin Proverb" },
@@ -22,11 +21,28 @@ const QUOTES = [
     { text: "Verify, don't trust.", author: "Bitcoin Proverb" },
 ];
 
+// German wording per quote text (the Genesis block headline and the one-word quotes stay as they are)
+const QUOTES_DE = {
+    "If you don't believe it or don't get it, I don't have the time to try to convince you, sorry.": "Wenn du es nicht glaubst oder nicht verstehst, habe ich leider keine Zeit, dich zu überzeugen.",
+    "The root problem with conventional currency is all the trust that's required to make it work.": "Das Grundproblem herkömmlicher Währungen ist das ganze Vertrauen, das nötig ist, damit sie funktionieren.",
+    "Bitcoin is a remarkable cryptographic achievement.": "Bitcoin ist eine bemerkenswerte kryptografische Leistung.",
+    "In cryptography we trust.": "Wir vertrauen auf Kryptografie.",
+    "Not your keys, not your coins.": "Nicht deine Schlüssel, nicht deine Coins.",
+    "Stay humble, stack sats.": "Bleib bescheiden, stapel Sats.",
+    "Bitcoin is the first money that is not controlled by an army.": "Bitcoin ist das erste Geld, das keine Armee kontrolliert.",
+    "The blockchain is an incorruptible digital ledger.": "Die Blockchain ist ein unbestechliches digitales Kassenbuch.",
+    "21 million. Forever.": "21 Millionen. Für immer.",
+    "Tick Tock, Next Block.": "Tick Tack, nächster Block.",
+    "Verify, don't trust.": "Prüfen, nicht vertrauen."
+};
+const AUTHORS_DE = { "Bitcoin Proverb": "Bitcoin-Sprichwort", "Bitcoiner Wisdom": "Bitcoiner-Weisheit", "The Protocol": "Das Protokoll" };
+
 import {
     formatNumber, halvingStatus, difficultyDisplay, hashRateEhps, chainSizeGB,
     feeRateColor, congestionLevel, lightningBtc, sinceText
 } from './logic.js';
 import { lastBlockTime } from './blockclock.js';
+import { getLang } from './i18n.js';
 
 export class HUD {
     constructor() {
@@ -70,6 +86,7 @@ export class HUD {
         this.setupFullscreenToggle();
         this.startClock();
         this.initQuoteSystem();
+        this.initLoadingState();
         this.initCongestionDisplay();
 
         // Time since the last block (Bitcoin's rhythm), refreshed every 5 s
@@ -317,6 +334,8 @@ export class HUD {
 
             // Color code based on fee level
             this.elements.feeRate.style.color = feeRateColor(feeRate);
+            this._feeRate = feeRate;
+            this.updateCongestion();
         }
     }
 
@@ -348,6 +367,21 @@ export class HUD {
     // Real-time clock (optional)
     startClock() {
         // Could add a clock element if desired
+    }
+
+    // Values that are still waiting for data ("---") pulse softly until the real number arrives
+    initLoadingState() {
+        const root = document.getElementById('hud') || document.querySelector('.hud');
+        if (!root || typeof MutationObserver === 'undefined') return;
+        const mark = (el) => el.classList.toggle('is-loading', /---/.test(el.textContent));
+        root.querySelectorAll('.hud-value').forEach(mark);
+        this._loadingObserver = new MutationObserver((list) => {
+            for (const m of list) {
+                const el = m.target.nodeType === 1 ? m.target : m.target.parentElement;
+                if (el && el.classList && el.classList.contains('hud-value')) mark(el);
+            }
+        });
+        this._loadingObserver.observe(root, { childList: true, characterData: true, subtree: true });
     }
 
     // Initialize rotating quote system
@@ -397,6 +431,18 @@ export class HUD {
         this.shownQuotes = [];
         this.currentQuoteIndex = -1;
 
+        // Big moments (whale, block) get the stage alone: the quote steps back for a while
+        this._quoteHoldUntil = 0;
+        this._onBigMoment = () => {
+            this._quoteHoldUntil = Date.now() + 14000;
+            this.quoteContainer.style.opacity = '0';
+            clearTimeout(this._quoteReturn);
+            this._quoteReturn = setTimeout(() => {
+                if (this.quoteText.textContent) this.quoteContainer.style.opacity = '1';
+            }, 14500);
+        };
+        window.addEventListener('sg:whale', this._onBigMoment);
+
         // Start rotation after a delay
         this._quoteStartTimeout = setTimeout(() => this.showNextQuote(), 3000);
     }
@@ -415,6 +461,9 @@ export class HUD {
         }
 
         const quote = QUOTES[nextIndex];
+        const de = getLang() === 'de';
+        const quoteText = (de && QUOTES_DE[quote.text]) || quote.text;
+        const quoteAuthor = (de && AUTHORS_DE[quote.author]) || quote.author;
 
         // Fade out
         this.quoteContainer.style.opacity = '0';
@@ -424,11 +473,11 @@ export class HUD {
             clearTimeout(this._quoteFadeTimeout);
         }
         this._quoteFadeTimeout = setTimeout(() => {
-            this.quoteText.textContent = `"${quote.text}"`;
-            this.quoteAuthor.textContent = `— ${quote.author}`;
+            this.quoteText.textContent = `"${quoteText}"`;
+            this.quoteAuthor.textContent = `— ${quoteAuthor}`;
 
-            // Fade in
-            this.quoteContainer.style.opacity = '1';
+            // Fade in (unless a big moment is on stage right now)
+            if (Date.now() >= this._quoteHoldUntil) this.quoteContainer.style.opacity = '1';
         }, 2000);
 
         // Schedule next quote (30-45 seconds - longer display time)
@@ -445,13 +494,14 @@ export class HUD {
         this.congestionContainer.className = 'congestion-display';
         this.congestionContainer.style.cssText = `
             position: fixed;
-            top: 33%;
+            top: 17.5%;
             left: 50%;
             transform: translateX(-50%);
             text-align: center;
             pointer-events: none;
             z-index: 50;
-            opacity: 0.6;
+            opacity: 0.7;
+            text-shadow: 0 1px 6px rgba(2, 18, 24, 0.9);
             font-family: 'JetBrains Mono', monospace;
             font-size: 11px;
             letter-spacing: 3px;
@@ -464,9 +514,10 @@ export class HUD {
 
     // Update mempool congestion display
     updateCongestion(txCount) {
-        if (!this.congestionContainer || txCount == null) return;
+        if (txCount != null) this._txCount = txCount;
+        if (!this.congestionContainer || this._txCount == null) return;
 
-        const { label, color, level } = congestionLevel(txCount);
+        const { label, color, level } = congestionLevel(this._txCount, this._feeRate);
 
         // Only update if level changed
         if (level === this.lastCongestionLevel) return;
@@ -474,10 +525,13 @@ export class HUD {
 
         this.congestionContainer.textContent = label;
         this.congestionContainer.style.color = color;
-        this.congestionContainer.style.textShadow = `0 0 20px ${color}40`;
+        this.congestionContainer.style.textShadow = `0 1px 6px rgba(2, 18, 24, 0.9), 0 0 20px ${color}40`;
     }
 
     dispose() {
+        if (this._loadingObserver) this._loadingObserver.disconnect();
+        if (this._onBigMoment) window.removeEventListener('sg:whale', this._onBigMoment);
+        clearTimeout(this._quoteReturn);
         clearInterval(this._lastBlockTimer);
         if (this.elements.logoBtn && this._logoClickHandler) {
             this.elements.logoBtn.removeEventListener('click', this._logoClickHandler);
