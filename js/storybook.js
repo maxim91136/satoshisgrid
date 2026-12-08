@@ -78,6 +78,9 @@ try { found = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e
 const listeners = new Set();
 let player = null;
 let card = null;
+let onNarration = () => {};
+/** fn(true) when the storyteller starts, fn(false) when he stops: the music steps back meanwhile */
+export function setNarrationHook(fn) { onNarration = fn; }
 let labels = { size: 'Size', food: 'Food', home: 'Home', wow: 'Did you know?' };
 
 const lang = () => (getLang() === 'de' ? 'de' : 'en');
@@ -92,7 +95,7 @@ function mark(id) {
     listeners.forEach((fn) => fn(id));
 }
 
-export function hush() { if (player) { player.pause(); player = null; } }
+export function hush() { if (player) { player.pause(); player = null; onNarration(false); } }
 
 /** Play the recording for this entry, if there is one. */
 function speak(id, muted) {
@@ -100,7 +103,10 @@ function speak(id, muted) {
     const key = `${id}-${lang()}`;
     if (muted || !RECORDED.has(key)) return false;
     player = new Audio(new URL(`../assets/voice/${key}.mp3`, import.meta.url).href);
-    player.play().catch(() => { /* needs a tap first */ });
+    const mine = player;
+    onNarration(true);
+    mine.addEventListener('ended', () => { if (player === mine) { player = null; onNarration(false); } });
+    player.play().catch(() => { if (player === mine) { player = null; onNarration(false); } });
     return true;
 }
 

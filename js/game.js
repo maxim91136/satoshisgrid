@@ -12,7 +12,7 @@ import * as THREE from 'three';
 import { getRide } from './ride.js';
 import { t, fmtInt } from './i18n.js';
 import { createSprite } from './sprite.js';
-import { tell, meet, mountBook, cardOpen, closeCard } from './storybook.js';
+import { tell, meet, mountBook, cardOpen, closeCard, setNarrationHook } from './storybook.js';
 
 const X_RANGE = 15, Y_MAX = 10;
 const BEST_KEY = 'satoshisgrid_best';
@@ -156,7 +156,7 @@ export class Game {
         this.swirls = []; this.swirlIn = 22;
         try { this.best = Number(localStorage.getItem(BEST_KEY)) || 0; } catch (e) { this.best = 0; }
         this.buildHud();
-        if (!this.wild) this.bindCalm();
+        if (!this.wild) { this.bindCalm(); setNarrationHook((on) => this.audio()?.duckMusic(on)); }
         if (this.wild) {
             this.tex = dotTexture();
             this.swarmPts = pointCloud(this.tex, 0x7ff6ff, 1.5, MAX_SWARM);

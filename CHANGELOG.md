@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.28.2] - 2026-12-08 - Musik macht Platz für den Erzähler
+
+- Sobald der Erzähler vorliest, blendet die Musik aus (Soundtrack, Radio und Meereswelt). Gut eine Sekunde nach dem letzten Wort kommt sie sanft zurück. War die Musik schon stumm, bleibt sie stumm.
+
 ## [2.28.1] - 2026-12-08 - Einfach erklärt, für alle
 
 - Der Zusatz „Visualizing Truth“ ist weg. Die Seite heißt „SatoshisGrid.com – Das Bitcoin-Meer“ (englisch „The Bitcoin Ocean“), auch im Browser-Tab und in Link-Vorschauen.

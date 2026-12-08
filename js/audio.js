@@ -277,7 +277,8 @@ export class AudioManager {
     setMusicEnabled(enabled) {
         this.isMusicMuted = !enabled;
         if (this.musicGain) {
-            this.musicGain.gain.value = enabled ? 1.0 : 0;
+            this._musicOn = enabled;
+            this.musicGain.gain.value = enabled && !this._ducked ? 1.0 : 0;
         }
         this.updateMusicButton();
     }
@@ -635,6 +636,33 @@ export class AudioManager {
         osc2.start(now);
         osc.stop(now + 0.15);
         osc2.stop(now + 0.15);
+    }
+
+    // The storyteller speaks: all music steps back (soundtrack, radio, Ocean World) and returns a moment after he has finished
+    duckMusic(on) {
+        clearTimeout(this._duckT); clearInterval(this._duckI);
+        const el = radio.audio;
+        const fade = (to, ms) => {
+            const from = el.volume, t0 = performance.now();
+            this._duckI = setInterval(() => {
+                const k = Math.min(1, (performance.now() - t0) / ms);
+                el.volume = from + (to - from) * k;
+                if (k >= 1) clearInterval(this._duckI);
+            }, 40);
+        };
+        if (on) {
+            if (!this._ducked) this._duckVol = el.volume;
+            this._ducked = true;
+            fade(0, 350);
+            if (this.musicGain && this.audioContext) this.musicGain.gain.setTargetAtTime(0, this.audioContext.currentTime, 0.12);
+        } else if (this._ducked) {
+            this._duckT = setTimeout(() => {
+                this._ducked = false;
+                fade(this._duckVol ?? 1, 900);
+                const on2 = this._musicOn !== false && !this.isMusicMuted && !this.isRadioMode;
+                if (this.musicGain && this.audioContext) this.musicGain.gain.setTargetAtTime(on2 ? 1.0 : 0, this.audioContext.currentTime, 0.4);
+            }, 1200);
+        }
     }
 
     // ---- Game sounds (WILD): soft and musical, nothing harsh ----
