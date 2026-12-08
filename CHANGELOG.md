@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.9.0] - 2026-12-08 - Ein eigenes Fahrzeug
+
+- **Der Gleiter:** Das Fahrzeug ist komplett neu und stammt vollständig aus eigenem Code. Es sieht aus wie ein Mantarochen aus Licht: dunkler Rumpf mit orangefarbenem Rand, nach hinten gepfeilte Flügel mit leuchtenden Kanten, ein cyanfarbenes Cockpit, zwei Heckflossen und ein glühendes Triebwerk. Von hinten ist die Silhouette klar zu erkennen, und es schwebt auf einem weichen Lichtkissen.
+- **Kein fremdes Modell mehr:** Das bisherige Lichtrad-Modell (CC BY) ist entfernt, samt Quellenangabe. Die Seite braucht dafür keine 3D-Datei mehr und lädt dadurch ein Stück schneller.
+
 ## [2.8.1] - 2026-12-08 - Kleine Politur
 
 - **Zitat kräftiger:** Es ist heller und liegt auf einem weichen Schatten. Der Mempool-Status sitzt tiefer und hat mehr Abstand dazu.

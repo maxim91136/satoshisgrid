@@ -9,7 +9,7 @@ Bitcoin live, where a neon grid meets a calm, bioluminescent deep sea. Every pay
 - **Deep ocean** - A neon grid on the sea floor, water that brightens toward the surface with slow caustics, light shafts, drifting plankton and glowing kelp. No screen flashes, no camera shake; the camera drifts gently.
 - **Fish and whales** - Small payments are cyan fish, medium ones bigger violet or green fish. From 10 BTC a whale of light swims by (mega whale from 50 BTC, megalodon, a giant prehistoric shark, from 500 BTC; each one much larger), with a horn if sound effects are on.
 - **Bitcoin rhythm** - The next block grows and brightens on the horizon over about ten minutes; the ocean breathes once a minute (ten breaths per block). When the block is found, a glowing circuit cube appears, a ring spreads across the floor and bubbles rise. The HUD shows the time since the last block.
-- **Light cycle** - A bike with a Bitcoin-orange trail carves slow curves along the grid.
+- **Glider** - A manta-like light glider, built in code, with a Bitcoin-orange trail carves slow curves along the grid.
 - **CHILLED or WILD** - Chosen on the start page: CHILLED is the calm ocean, WILD makes fish, seabed and bike clearly faster and has its own soundtrack.
 
 ## Features
@@ -79,7 +79,6 @@ satoshisgrid/
 ├── tests/                # Unit tests and smoke test
 ├── img/guide/            # Guide pictures
 ├── audio/                # Soundtracks
-├── models/               # 3D bike model
 ├── vendor/three/         # Three.js (local)
 ├── fonts/                # Local fonts
 ├── _headers              # Security headers (CSP)
@@ -99,7 +98,7 @@ All data is public. There is no tracking in the page; the logbook stays in your 
 
 ## Credits
 
-- **Light cycle model:** "TRON: Uprising - ArgonCity Light Cycle" by TheTinDog ([CC BY 4.0](https://skfb.ly/pEW9S))
+- **Glider:** designed and built in code for this project, no external model
 - **CHILLED soundtrack:** "80's Synth Futuristic Cyberpunk" by Roman Forster ([Pond5](https://www.pond5.com/de/royalty-free-music/item/94791064-80s-synth-futuristic-cyberpunk-fashion-film-music-ads-youtub))
 - **WILD soundtrack:** "Cyberpunk Energy Electro" by AleXZavesa ([Pond5](https://www.pond5.com/royalty-free-music/item/163053128-cyberpunk-energy-electro-main-version))
 - **Key art and guide pictures:** created with Google Gemini

@@ -1,11 +1,9 @@
 /**
- * SATOSHIS GRID - Tron Light Cycle
- * GLB Model: "TRON: Uprising - ArgonCity Light Cycle" by TheTinDog
- * Licensed under CC BY 4.0 (https://skfb.ly/pEW9S)
+ * SATOSHIS GRID - The glider, its light trail and the forming block
  */
 
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { createGlider } from './glider.js';
 import { progress, breathe } from './blockclock.js';
 import { rideLife } from './ride.js';
 import { specialBlock } from './logic.js';
@@ -116,93 +114,15 @@ export class LightCycle {
     }
 
     loadLightCycle() {
-        const loader = new GLTFLoader();
-
-        loader.load(
-            '/models/light-cycle.glb',
-            (gltf) => {
-                this.bike = gltf.scene;
-
-                // Skalierung
-                this.bike.scale.set(5, 5, 5);
-
-                // Materialien verarbeiten
-                this.bike.traverse((child) => {
-                    if (child.isMesh) {
-                        const materials = Array.isArray(child.material)
-                            ? child.material
-                            : [child.material];
-
-                        materials.forEach((mat) => {
-                            if (!mat) return;
-
-                            // Emissive Map aktivieren falls vorhanden
-                            if (mat.emissiveMap) {
-                                mat.emissive = new THREE.Color(0xffffff);
-                                mat.emissiveIntensity = 0.8;
-                            }
-
-                            // HSL-basierte Farberkennung
-                            if (mat.color) {
-                                const hsl = {};
-                                mat.color.getHSL(hsl);
-
-                                // Rot/Magenta Bereich (Hue 0-0.1 oder 0.8-1.0)
-                                // = leuchtende Teile -> Bitcoin Orange
-                                if ((hsl.h < 0.1 || hsl.h > 0.8) && hsl.s > 0.5 && hsl.l > 0.3) {
-                                    mat.color.setHex(BITCOIN_ORANGE);
-                                    mat.emissive = new THREE.Color(BITCOIN_ORANGE);
-                                    mat.emissiveIntensity = 0.8;
-                                }
-                            }
-
-                            // Namen-basierte Erkennung
-                            const name = (mat.name || child.name || '').toLowerCase();
-                            if (name.includes('light') ||
-                                name.includes('glow') ||
-                                name.includes('neon') ||
-                                name.includes('emission') ||
-                                name.includes('emissive')) {
-                                mat.emissive = new THREE.Color(BITCOIN_ORANGE);
-                                mat.emissiveIntensity = 0.8;
-                            }
-
-                            mat.needsUpdate = true;
-                        });
-                    }
-                });
-
-                // Position und Rotation
-                this.bike.position.copy(this.vehiclePosition);
-                this.bike.position.y = 1;
-                this.bike.rotation.y = Math.PI; // Nach vorne ausrichten
-
-                this.cubeGroup.add(this.bike);
-
-                // Create trail AFTER bike is loaded
-                this.createLightTrail();
-                console.log('🏍️ Light Cycle loaded!');
-            },
-            undefined, // Skip progress logging to reduce console spam
-            (error) => {
-                console.error('Error loading Light Cycle:', error);
-                // Fallback: Einfaches Placeholder-Objekt
-                this.createFallbackBike();
-            }
-        );
-    }
-
-    createFallbackBike() {
-        // Einfacher Fallback falls GLB nicht lädt
-        const geometry = new THREE.BoxGeometry(4, 1, 8);
-        const material = new THREE.MeshBasicMaterial({
-            color: BITCOIN_ORANGE,
-            wireframe: true
-        });
-        this.bike = new THREE.Mesh(geometry, material);
+        // Our own glider, built from code (js/glider.js)
+        this.bike = createGlider();
+        this.bike.scale.setScalar(1.45);
         this.bike.position.copy(this.vehiclePosition);
         this.bike.position.y = 1;
+        this.bike.rotation.y = Math.PI; // Nach vorne ausrichten
         this.cubeGroup.add(this.bike);
+
+        // Create trail after the vehicle exists
         this.createLightTrail();
     }
 
@@ -616,6 +536,7 @@ export class LightCycle {
 
         // Bike schweben + trick position
         if (this.bike) {
+            this.bike.userData.update?.(time);
             const hover = Math.sin(time * 2) * 0.15;
 
             if (this.trickState === 'cruise') {
@@ -835,10 +756,11 @@ export class LightCycle {
         // Dispose bike materials; if fallback bike, also dispose its geometry
         if (this.bike) {
             try { this.cubeGroup.remove(this.bike); } catch (_) { /* ignore */ }
-            const isFallbackBike = this.bike.isMesh === true;
+            const isFallbackBike = false;
 
             this.bike.traverse?.((child) => {
                 if (!child) return;
+                if (child.geometry) { try { child.geometry.dispose(); } catch (_) { /* ignore */ } }
                 if (child.material) {
                     if (Array.isArray(child.material)) {
                         child.material.forEach((m) => {
