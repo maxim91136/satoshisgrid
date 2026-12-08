@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.19.0] - 2026-12-08 - Oktopus, Schildkröte und Quallen
+
+- Das Meer hat eigene Bewohner, mit Gemini gemalt: Oktopusse, die stoßweise über die Bahn schwimmen, Meeresschildkröten, die weiter oben gleiten, und Quallen, die pulsierend im Wasser treiben. Sie sind keine Zahlungen, sie leben einfach hier.
+
 ## [2.18.0] - 2026-12-08 - Friss Fische, schieß sie in den Block, weich den Großen aus
 
 - WILD hat jetzt eine klare Spielschleife: Fische, die der Manta überfliegt, folgen ihm als leuchtender Schwarm (die Fracht). Die Leertaste schießt Fracht als Lichtbolzen in den Tesseract am Horizont. Nur Abgeliefertes füllt den Block.
