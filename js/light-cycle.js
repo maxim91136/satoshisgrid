@@ -132,7 +132,7 @@ export class LightCycle {
 
         // Plane für horizontalen Trail am Boden (wie klassischer Tron Light Cycle Trail)
         // PlaneGeometry(width, depth) - width entlang X, depth entlang Y
-        const geometry = new THREE.PlaneGeometry(2, trailLength, 1, 40);
+        const geometry = new THREE.PlaneGeometry(4, trailLength, 1, 40);
 
         this.trailMaterial = new THREE.ShaderMaterial({
             uniforms: {
@@ -153,18 +153,15 @@ export class LightCycle {
 
                 void main() {
                     // vUv.y = 0 am Bike (vorne), vUv.y = 1 hinten (fade out)
-                    float fade = pow(1.0 - vUv.y, 0.7);
-
-                    // Puls-Effekt
-                    float pulse = 0.85 + 0.15 * sin(time * 4.0 + vUv.y * 20.0);
-
-                    // Horizontaler Gradient - heller in der Mitte
-                    float horizontal = 1.0 - pow(abs(vUv.x - 0.5) * 2.0, 2.0);
-
-                    float alpha = fade * pulse * horizontal * 0.9;
-
-                    // Hellerer Kern
-                    vec3 finalColor = mix(color, vec3(1.0, 0.6, 0.2), horizontal * 0.5);
+                    float fade = pow(1.0 - vUv.y, 1.4) * smoothstep(0.0, 0.04, vUv.y);
+                    float pulse = 0.9 + 0.1 * sin(time * 3.0 + vUv.y * 14.0);
+                    float d = abs(vUv.x - 0.5) * 2.0;
+                    // thin hot core inside a wide soft glow, narrowing toward the end
+                    float narrow = mix(1.0, 2.4, vUv.y);
+                    float core = exp(-pow(d * 9.0 * narrow, 2.0));
+                    float halo = exp(-pow(d * 2.6 * narrow, 2.0));
+                    float alpha = fade * pulse * (core * 0.85 + halo * 0.3);
+                    vec3 finalColor = mix(color, vec3(1.0, 0.78, 0.45), core);
 
                     gl_FragColor = vec4(finalColor, alpha);
                 }

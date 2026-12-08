@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.12.1] - 2026-12-08 - Aufgeräumt: Code-Gleiter raus, feine Lichtspur
+
+- Das alte Gleiter-Modell aus Code ist entfernt, es fliegt nur noch der Manta.
+- Die Spur ist jetzt eine feine Lichtlinie mit weichem Schein statt eines breiten Streifens.
+
 ## [2.12.0] - 2026-12-08 - Die Welt aus Gemini
 
 - Die Welt ist jetzt mit Gemini gemalt, in unserem Stil: ein Wal-Skelett-Bogen, durch den man fährt, leuchtende Korallenstädte und schwebende Schaltkreis-Monolithen mit Ruinentor. Sie driften auf dich zu, tauchen aus dem Nebel auf und blenden vor der Kamera aus.
