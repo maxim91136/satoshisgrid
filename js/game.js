@@ -12,7 +12,7 @@ import * as THREE from 'three';
 import { getRide } from './ride.js';
 import { t, fmtInt } from './i18n.js';
 import { createSprite } from './sprite.js';
-import { tell, mountBook } from './storybook.js';
+import { tell, meet, mountBook, cardOpen, closeCard } from './storybook.js';
 
 const X_RANGE = 15, Y_MAX = 10;
 const BEST_KEY = 'satoshisgrid_best';
@@ -169,7 +169,7 @@ export class Game {
     buildHud() {
         const hint = document.createElement('div');
         hint.className = 'game-hint';
-        hint.textContent = t(this.wild ? 'Eat fish. Space shoots them into the block. Dodge everything big.' : 'Steer with mouse or finger. Tap an animal to hear what it is.');
+        hint.textContent = t(this.wild ? 'Eat fish. Space shoots them into the block. Dodge everything big.' : 'Steer with mouse or finger. Tap an animal to learn about it.');
         document.body.appendChild(hint);
         this.hint = hint;
         setTimeout(() => hint.classList.add('gone'), 10000);
@@ -177,7 +177,7 @@ export class Game {
         toast.className = 'game-toast';
         document.body.appendChild(toast);
         this.toastEl = toast;
-        if (!this.wild) { this.book = mountBook({ title: t('Animal book'), hint: t('Tap a picture to hear about it. Shadows are still to find.') }); return; }
+        if (!this.wild) { this.book = mountBook({ title: t('Animal book'), hint: t('Tap a picture to open its card. Shadows are still to find.'), words: { size: t('Size'), food: t('Food'), home: t('Home'), wow: t('Did you know?') } }); return; }
 
         const el = document.createElement('div');
         el.className = 'game-hud';
@@ -216,6 +216,7 @@ export class Game {
         // Tap something: a voice says what it is, with one sentence about it. Tap the open water: a loop.
         this._tap = (e) => {
             if (e.target?.tagName !== 'CANVAS') return;
+            if (cardOpen()) { closeCard(); return; }               // a tap on the water puts the card away
             const id = this.pick(e.clientX, e.clientY);
             if (id) this.say(id, true); else loop();
         };
@@ -257,15 +258,15 @@ export class Game {
         return best;
     }
 
-    // full: name and sentence (after a tap). Otherwise only the name, and not the same one again right away.
+    // Tapped (full): its card opens, like the sign next to the tank. Met in passing: only the name, as a caption.
     say(id, full) {
         const now = performance.now();
-        if (!full && (now < this.quietUntil || now - (this.said[id] || -1e9) < 30000)) return;
+        if (full) { const a = this.audio(); tell(id, { muted: !!(a && (a.isMuted || a.isSfxMuted)) }); return; }
+        if (cardOpen() || now < this.quietUntil || now - (this.said[id] || -1e9) < 30000) return;
         this.said[id] = now;
-        this.quietUntil = now + (full ? 5000 : 2500);
-        const a = this.audio();
-        const text = tell(id, { full, silent: !!(a && (a.isMuted || a.isSfxMuted)) });
-        if (text) this.toast(text, full ? 5000 : 2200);
+        this.quietUntil = now + 2500;
+        const name = meet(id);
+        if (name) this.toast(name, 2200);
     }
 
     updateCalm(delta) {
@@ -585,6 +586,5 @@ export class Game {
         [...this.arms, ...this.swirls].forEach((r) => { this.sceneManager.remove(r.mesh); r.material.dispose(); });
         this.tex?.dispose();
         this.el?.remove(); this.hint?.remove(); this.toastEl?.remove(); this.book?.remove();
-        try { window.speechSynthesis?.cancel(); } catch (e) { /* no voice */ }
     }
 }
