@@ -300,6 +300,20 @@ export function buildEvents({ height, now = Date.now(), difficulty = null } = {}
     return events.sort((a, b) => a.date - b.date);
 }
 
+/**
+ * Whale hours (UTC): peak 16-17, extended 13-17, low-fee window 0-6.
+ * state: 'peak' | 'extended' | 'waiting'; untilMs = time until the next extended window starts.
+ */
+export function whaleWatch(now = Date.now()) {
+    const d = new Date(now);
+    const hour = d.getUTCHours() + d.getUTCMinutes() / 60;
+    const lowFee = hour < 6;
+    if (hour >= 16 && hour < 17) return { state: 'peak', untilMs: 0, lowFee };
+    if (hour >= 13 && hour < 17) return { state: 'extended', untilMs: 0, lowFee };
+    const next = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + (hour >= 17 ? 1 : 0), 13);
+    return { state: 'waiting', untilMs: next - now, lowFee };
+}
+
 /** "in 3 h 20 min", "in 5 days", "in 2.1 years" aus einer Zeitspanne in ms. */
 export function formatCountdown(ms) {
     if (!Number.isFinite(ms) || ms <= 0) return 'now';

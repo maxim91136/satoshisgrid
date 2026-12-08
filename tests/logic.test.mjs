@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-    SATS_PER_BTC, NEXT_HALVING_BLOCK, formatNumber, halvingStatus, difficultyDisplay,
+    SATS_PER_BTC, NEXT_HALVING_BLOCK, formatNumber, halvingStatus, difficultyDisplay, whaleWatch,
     hashRateEhps, chainSizeGB, feeRateColor, congestionLevel, lightningBtc, txValueSats,
     txFeeRate, buildTxData, whaleTier, txType, txSpeed, yPositionForType, demoValueSats, randomTxid
 } from '../js/logic.js';
@@ -337,4 +337,16 @@ test('Bitcoin-Takt: Fortschritt, Atem, Zeit seit dem Block', () => {
     assert.equal(sinceText(0, 30000), 'just now');
     assert.equal(sinceText(0, 4 * 60000 + 5000), '4 min ago');
     assert.equal(sinceText(0, 72 * 60000), '1 h 12 min ago');
+});
+
+test('whaleWatch: Spitze, erweitert, wartend, günstiges Fenster', () => {
+    const at = (h, m = 0) => Date.UTC(2026, 11, 8, h, m);
+    assert.deepEqual(whaleWatch(at(16, 30)), { state: 'peak', untilMs: 0, lowFee: false });
+    assert.deepEqual(whaleWatch(at(14)), { state: 'extended', untilMs: 0, lowFee: false });
+    assert.equal(whaleWatch(at(13)).state, 'extended');
+    assert.equal(whaleWatch(at(17)).state, 'waiting');
+    assert.equal(whaleWatch(at(17)).untilMs, 20 * 3600000);
+    assert.equal(whaleWatch(at(10)).untilMs, 3 * 3600000);
+    assert.equal(whaleWatch(at(3)).lowFee, true);
+    assert.equal(whaleWatch(at(6)).lowFee, false);
 });

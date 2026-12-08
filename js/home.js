@@ -4,7 +4,7 @@
  * Works on top of the static splash; without JavaScript the splash still explains the site.
  */
 
-import { parseTxInput, buildEvents, formatCountdown, sanitizeLog, streakDays, unlockedAchievements, ACHIEVEMENTS } from './logic.js';
+import { parseTxInput, whaleWatch, buildEvents, formatCountdown, sanitizeLog, streakDays, unlockedAchievements, ACHIEVEMENTS } from './logic.js';
 import { getTipHeight, getDifficulty } from './mempool-api.js';
 import { TRACK_SESSION_KEY } from './tracker.js';
 import { getLang } from './i18n.js';
@@ -112,8 +112,28 @@ function setupSplashPanels() {
     if (parseTxInput(location.hash)) document.querySelector('[data-splash-panel="track"]')?.click();
 }
 
+// Whale hours: live line on the start page and in the menu, times in the visitor's own time zone
+function renderWhaleHours() {
+    const now = Date.now();
+    const w = whaleWatch(now);
+    const text = w.state === 'peak' ? 'Whale hours right now · peak'
+        : w.state === 'extended' ? 'Whale hours right now'
+        : `Next whale hours ${formatCountdown(w.untilMs)}`;
+    ['whale-pill-text', 'menu-whale-text'].forEach((id) => { const el = $(id); if (el) el.textContent = text; });
+    $('whale-pill')?.classList.toggle('live', w.state !== 'waiting');
+    const day = new Date(now);
+    const local = (h1, h2) => {
+        const f = (h) => new Date(Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(), h))
+            .toLocaleTimeString(LOCALE(), { hour: '2-digit', minute: '2-digit' });
+        return `${f(h1)}–${f(h2)}`;
+    };
+    [['wh-peak', 16, 17], ['wh-ext', 13, 17], ['wh-low', 0, 6]].forEach(([id, a, b]) => { const el = $(id); if (el) el.textContent = local(a, b); });
+}
+
 export function initHome({ onEnter }) {
     setupSplashPanels();
+    renderWhaleHours();
+    setInterval(renderWhaleHours, 30000);
     setupTrackForm(onEnter);
     renderWelcome();
     refreshLive();

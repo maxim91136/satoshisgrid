@@ -105,11 +105,13 @@
                     <span class="ride-label">WILD</span>
                 </button>
             </div>
+            <button type="button" id="whale-pill" class="whale-pill" data-splash-panel="whales" aria-expanded="false"><svg class="ico"><use href="#i-whale"/></svg><span id="whale-pill-text">Whale hours</span></button>
             <div id="home-welcome" class="home-welcome hidden"><span id="home-welcome-text"></span></div>
             <nav class="splash-links" aria-label="More">
                 <a href="#guide" data-open-guide><svg class="ico"><use href="#i-compass"/></svg><span>New here?</span></a>
                 <button type="button" data-splash-panel="track" aria-expanded="false"><svg class="ico"><use href="#i-target"/></svg><span>Follow a payment</span></button>
-                <button type="button" data-splash-panel="options" aria-expanded="false"><svg class="ico"><use href="#i-sliders"/></svg><span>Options</span></button>
+                <button type="button" data-splash-panel="sound" aria-expanded="false"><svg class="ico"><use href="#i-music"/></svg><span>Music &amp; radio</span></button>
+                <button type="button" data-splash-panel="options" aria-expanded="false"><svg class="ico"><use href="#i-sliders"/></svg><span>Graphics</span></button>
             </nav>
             <div id="splash-panel-track" class="splash-panel hidden">
                 <form id="home-track-form" class="home-track" autocomplete="off">
@@ -125,6 +127,8 @@
             <div id="splash-panel-options" class="splash-panel hidden">
                 <div class="quality-row"><span class="quality-label">Graphics</span><span class="lang-switch quality-switch" role="group" aria-label="Graphics"><button type="button" data-set-quality="high">HIGH</button><button type="button" data-set-quality="low">LOW</button></span></div>
                 <p class="quality-hint">LOW: fewer plants and less glow, for older devices.</p>
+            </div>
+            <div id="splash-panel-sound" class="splash-panel hidden">
                 <div class="audio-options">
                     <label class="audio-option">
                         <input type="checkbox" id="music-enabled" checked>
@@ -157,13 +161,16 @@
                     </div>
                     <div class="radio-stream-status hidden" id="radio-status"></div>
                 </div>
+            </div>
+            <div id="splash-panel-whales" class="splash-panel hidden">
                 <div class="whale-hours">
-                    <div class="whale-hours-title"><svg class="ico"><use href="#i-whale"/></svg>WHALE WATCHING HOURS (UTC)</div>
-                    <div class="whale-hours-content">
-                        <span class="whale-peak">Peak: 16:00-17:00</span>
-                        <span class="whale-extended">Extended: 13:00-17:00</span>
+                    <div class="whale-hours-title"><svg class="ico"><use href="#i-whale"/></svg>WHALE HOURS</div>
+                    <div class="whale-hours-rows">
+                        <span>Peak</span><b id="wh-peak">16:00–17:00</b>
+                        <span>Extended</span><b id="wh-ext">13:00–17:00</b>
+                        <span>Low-fee window</span><b id="wh-low">00:00–06:00</b>
                     </div>
-                    <div class="whale-hours-low"><svg class="ico"><use href="#i-moon"/></svg>Low-fee window: 00:00-06:00</div>
+                    <p class="whale-hours-note">Shown in your local time. Big payments are most likely when the US wakes up and Europe is still online.</p>
                 </div>
             </div>
             <p class="splash-dedication">for Flynn</p>
@@ -413,6 +420,7 @@
             <div class="menu-item menu-lang"><svg class="ico"><use href="#i-sliders"/></svg><span>Graphics</span><span class="lang-switch quality-switch lang-switch-inline" role="group" aria-label="Graphics"><button type="button" data-set-quality="high">HIGH</button><button type="button" data-set-quality="low">LOW</button></span></div>
             <a href="https://github.com/maxim91136/satoshisgrid" target="_blank" rel="noopener" class="menu-item"><svg class="ico"><use href="#i-github"/></svg><span>Source on GitHub</span><svg class="ico ico-ext"><use href="#i-external"/></svg></a>
         </div>
+        <p class="menu-whale"><svg class="ico"><use href="#i-whale"/></svg><span id="menu-whale-text">Whale hours</span></p>
         <div id="home-events" class="menu-events hidden">
             <p class="menu-about-title">Upcoming on the network</p>
             <ul id="home-events-list" class="home-events-list"></ul>

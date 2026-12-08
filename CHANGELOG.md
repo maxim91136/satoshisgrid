@@ -2,6 +2,12 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.7.0] - 2026-12-08 - Die Tür wird einladender
+
+- **Startseite schicker:** Das ₿ sitzt jetzt in einem atmenden Leuchtring, der Titel hat einen Farbverlauf von Cyan zu Blau, der Button ist größer und glimmt ruhig. Alles blendet beim Laden sanft nacheinander ein.
+- **Walzeiten sind jetzt sichtbar:** Direkt unter der Fahrtwahl steht eine Live-Zeile, zum Beispiel „Nächste Walzeit in 2 Std. 10 Min." oder „Jetzt Walzeit". Ein Klick zeigt die Zeiten in deiner Ortszeit. Dieselbe Zeile steht auch im Menü.
+- **Musik und Radio haben einen eigenen Link** auf der Startseite („Musik & Radio"). „Optionen" heißt jetzt „Grafik".
+
 ## [2.6.0] - 2026-12-08 - Feinschliff an Lesbarkeit und Aussage
 
 - **Besser lesbar:** Hinter den HUD-Ecken liegt ein dezenter dunkler Verlauf, die kleinen Beschriftungen sind heller. Pflanzen und Glühen schlucken sie nicht mehr.
