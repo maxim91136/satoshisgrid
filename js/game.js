@@ -100,6 +100,7 @@ function dotTexture() {
 const MAX_SWARM = 60;        // cargo lights drawn behind the manta (the count itself has no limit)
 const BLOCK_TARGET = 120;    // delivered fish for a full block
 const PER_BOLT = 3;
+const ARM_ASPECT = 3.3129, ARM_W = 4.6;
 
 function pointCloud(tex, color, size, max) {
     const geo = new THREE.BufferGeometry();
@@ -110,6 +111,27 @@ function pointCloud(tex, color, size, max) {
     }));
     pts.frustumCulled = false;
     return pts;
+}
+
+// A turning spiral of light in the water (code, like all water effects)
+function swirlMaterial() {
+    return new THREE.ShaderMaterial({
+        uniforms: { uTime: { value: 0 }, uFade: { value: 0 } },
+        vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        fragmentShader: `
+            uniform float uTime, uFade; varying vec2 vUv;
+            void main() {
+                vec2 p = vUv - 0.5;
+                float r = length(p) * 2.0, a = atan(p.y, p.x);
+                float arms = pow(0.5 + 0.5 * sin(a * 3.0 + log(r + 0.05) * 6.0 + uTime * 3.2), 3.0);
+                float ring = smoothstep(1.0, 0.75, r) * smoothstep(0.0, 0.25, r);
+                float core = exp(-r * r * 30.0);
+                vec3 col = mix(vec3(0.18, 0.95, 1.0), vec3(0.55, 0.45, 1.0), r);
+                gl_FragColor = vec4(col * (arms * ring * 0.5 + core * 0.3) * uFade, 1.0);
+            }
+        `,
+        transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+    });
 }
 
 export class Game {
@@ -129,6 +151,8 @@ export class Game {
         this.loose = [];             // scattered cargo drifting in the water
         this.bolts = [];
         this.rocks = []; this.rockIn = 6;
+        this.arms = []; this.armIn = 14;
+        this.swirls = []; this.swirlIn = 22;
         try { this.best = Number(localStorage.getItem(BEST_KEY)) || 0; } catch (e) { this.best = 0; }
         this.buildHud();
         if (this.wild) {
@@ -143,7 +167,7 @@ export class Game {
     buildHud() {
         const hint = document.createElement('div');
         hint.className = 'game-hint';
-        hint.textContent = t(this.wild ? 'Eat fish. Space shoots them into the block. Dodge whales, jellyfish and stones.' : 'Steer with mouse, finger or arrow keys.');
+        hint.textContent = t(this.wild ? 'Eat fish. Space shoots them into the block. Dodge everything big.' : 'Steer with mouse, finger or arrow keys.');
         document.body.appendChild(hint);
         this.hint = hint;
         setTimeout(() => hint.classList.add('gone'), 10000);
@@ -368,6 +392,58 @@ export class Game {
             if (m.z > 40) { this.sceneManager.remove(r.mesh); r.material.dispose(); this.rocks.splice(i, 1); }
         }
 
+        // Kraken arm: rises out of the sea floor ahead and waves. Fly around it.
+        this.armIn -= delta;
+        if (this.armIn <= 0) {
+            this.armIn = 11 + Math.random() * 9;
+            const { mesh, material } = createSprite('arm', { width: ARM_W, aspect: ARM_ASPECT, amp: 0, gain: 1.25 });
+            mesh.position.set((Math.random() * 2 - 1) * 12, 0, -200);
+            mesh.userData = { h: ARM_W * ARM_ASPECT * (0.75 + Math.random() * 0.3), phase: Math.random() * 6, flip: Math.random() < 0.5 ? -1 : 1 };
+            this.sceneManager.add(mesh);
+            this.arms.push({ mesh, material });
+        }
+        for (let i = this.arms.length - 1; i >= 0; i--) {
+            const a = this.arms[i], m = a.mesh.position, u = a.mesh.userData;
+            m.z += 26 * delta;
+            const grow = THREE.MathUtils.smoothstep(m.z, -150, -70);          // comes up as it gets closer
+            const top = u.h * grow;
+            a.mesh.scale.set(ARM_W * u.flip, Math.max(0.01, top), 1);
+            m.y = top / 2;
+            a.mesh.rotation.z = Math.sin(performance.now() * 0.002 + u.phase) * 0.12 * grow;
+            a.material.uniforms.uFade.value = 1 - Math.min(1, Math.max(0, (m.z + 8) / 10));
+            if (Math.abs(m.z - P.z) < 2 && Math.abs(m.x - P.x) < 3.4 && P.y < top + 0.8) this.crash(Math.sign(P.x - m.x) || 1, 'CAUGHT YOU! CARGO SCATTERED');
+            if (m.z > 6) { this.sceneManager.remove(a.mesh); a.material.dispose(); this.arms.splice(i, 1); }
+        }
+
+        // Current swirl: pulls the manta toward its middle. Steer against it; in the middle the cargo is whirled away.
+        this.swirlIn -= delta;
+        if (this.swirlIn <= 0) {
+            this.swirlIn = 16 + Math.random() * 12;
+            const mat = swirlMaterial();
+            const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
+            mesh.scale.setScalar(15);
+            mesh.position.set((Math.random() * 2 - 1) * 10, 3 + Math.random() * 5, -200);
+            this.sceneManager.add(mesh);
+            this.swirls.push({ mesh, material: mat });
+        }
+        for (let i = this.swirls.length - 1; i >= 0; i--) {
+            const w = this.swirls[i], m = w.mesh.position;
+            m.z += 22 * delta;
+            w.material.uniforms.uTime.value += delta;
+            w.material.uniforms.uFade.value = Math.min(1, (m.z + 200) / 60) * (1 - Math.min(1, Math.max(0, (m.z + 6) / 10)));
+            const dz = Math.abs(m.z - P.z);
+            if (dz < 16) {
+                const dx = m.x - P.x, dy = m.y - P.y, d = Math.hypot(dx, dy);
+                if (d < 9) {
+                    const pull = (1 - dz / 16) * (1 - d / 9) * 16 * delta;
+                    this.pilot.x += Math.sign(dx) * pull; this.pilot.y += Math.sign(dy) * pull * 0.5;
+                    this.lc.swirlT = 0.3;
+                    if (d < 2.2 && dz < 2) this.crash(0, 'WHIRL! CARGO SCATTERED');
+                }
+            }
+            if (m.z > 8) { this.sceneManager.remove(w.mesh); w.mesh.geometry.dispose(); w.material.dispose(); this.swirls.splice(i, 1); }
+        }
+
         // HUD
         if (this._c !== this.cargo) { this._c = this.cargo; this.$('cargo').textContent = this.cargo; this.$('fire').classList.toggle('armed', this.cargo > 0); }
         if (this._d !== this.delivered) {
@@ -387,6 +463,7 @@ export class Game {
         for (const o of [this.swarmPts, this.loosePts]) if (o) { this.sceneManager.remove(o); o.geometry.dispose(); o.material.dispose(); }
         this.bolts.forEach((b) => { this.sceneManager.remove(b); b.material.dispose(); });
         this.rocks.forEach((r) => { this.sceneManager.remove(r.mesh); r.material.dispose(); });
+        [...this.arms, ...this.swirls].forEach((r) => { this.sceneManager.remove(r.mesh); r.material.dispose(); });
         this.tex?.dispose();
         this.el?.remove(); this.hint?.remove(); this.toastEl?.remove();
     }

@@ -562,6 +562,8 @@ export class LightCycle {
                 b.rotation.y += (Math.PI - pl.vx * 0.012 - b.rotation.y) * pl.k;
                 b.rotation.z += (THREE.MathUtils.clamp(pl.vx * 0.03, -0.5, 0.5) - b.rotation.z) * pl.k;
             }
+            // Inside a current swirl the manta rolls with the water
+            if (this.swirlT > 0) { this.swirlT -= delta; this.bike.rotation.z += Math.sin(time * 9) * 0.22; }
             // A bumped stone makes the manta wobble for a moment
             if (this.bumpT > 0) {
                 this.bumpT -= delta;

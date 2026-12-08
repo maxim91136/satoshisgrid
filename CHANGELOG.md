@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.21.0] - 2026-12-08 - Krakenarm und Strömungswirbel
+
+- WILD: Ein Krakenarm (mit Gemini gemalt) wächst vor dir aus dem Meeresboden und winkt. Wer ihn streift, wird erwischt und verliert die Fracht.
+- WILD: Strömungswirbel ziehen den Manta zu ihrer Mitte. Gegensteuern hilft; in der Mitte wirbelt die Fracht davon.
+
 ## [2.20.0] - 2026-12-08 - Wale stoßen zurück, kein schwarzer Rand, Manta immer sichtbar
 
 - WILD: Wale und Megalodon schwimmen jetzt auf Flughöhe des Mantas und stoßen ihn wirklich zurück (vorher flog man unter ihnen durch). Ausweichen geht seitlich oder oben drüber.
