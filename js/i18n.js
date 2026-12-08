@@ -73,7 +73,6 @@ const DE = {
     'PART OF A SERIES ON NETWORK DECENTRALIZATION': 'TEIL EINER SERIE ÜBER DEZENTRALE NETZWERKE',
     'Network centralization analyzer': 'Analyse der Netzwerk-Zentralisierung',
     'DeFi centralization analyzer': 'Analyse der DeFi-Zentralisierung',
-    'Bittensor network & subnet dashboard': 'Dashboard für das Bittensor-Netzwerk und seine Subnetze',
     'Live network data': 'Live-Netzwerkdaten', 'Beginner guide': 'Einsteiger-Guide',
     // HUD
     'HALVING': 'HALVING', 'LAST BLOCK': 'LETZTER BLOCK', 'DIFFICULTY EPOCH': 'DIFFICULTY-EPOCHE',

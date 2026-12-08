@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.32.3] - 2026-12-08 - Startseite: nur noch zwei Schwesterseiten
+
+- Der Verweis auf Bittensor-Labs ist von der Startseite entfernt. Es bleiben NoSinglePoint und NotSoDeFi.
+
 ## [2.32.2] - 2026-12-08 - Meereswelt als Standard, Satoshis Stein reagiert sofort
 
 - Im CHILD-Modus läuft von Anfang an die Meereswelt (Meeresrauschen, Walgesang, Spieluhr), solange niemand selbst einen Sender gewählt hat. WILD behält den Soundtrack.
