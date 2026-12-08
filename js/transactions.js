@@ -188,7 +188,10 @@ export class TransactionManager {
         this.effects = effects;
         this.transactions = [];
         // Enough room for slow fish to actually reach the viewer (the oldest fish are the closest ones)
-        this.maxTransactions = isLow() ? 60 : ((window.matchMedia && window.matchMedia('(max-width: 768px)').matches) ? 90 : 130);
+        // CHILLED is the calm aquarium: few fish, one whale at a time (the others wait their turn)
+        this.calm = getRide() !== 'wild';
+        this.whaleQueue = [];
+        this.maxTransactions = this.calm ? 22 : isLow() ? 60 : ((window.matchMedia && window.matchMedia('(max-width: 768px)').matches) ? 90 : 130);
 
         // For click detection
         this.raycaster = new THREE.Raycaster();
@@ -366,7 +369,15 @@ export class TransactionManager {
         }
     }
 
-    addTransaction(txData) {
+    addTransaction(txData, fromQueue = false) {
+        if (this.calm && !txData.tracked) {
+            const isWhale = txData.value / 100000000 >= THRESHOLDS.WHALE;
+            if (isWhale && this.transactions.some((tx) => tx.whale)) {
+                if (this.whaleQueue.length < 4) this.whaleQueue.push(txData);
+                return null;
+            }
+            if (!isWhale && this.transactions.length >= this.maxTransactions) return null;   // no crowding, no fish cut short
+        }
         // Limit active transactions
         if (this.transactions.length >= this.maxTransactions) {
             this.cleanupOldest();
@@ -385,7 +396,7 @@ export class TransactionManager {
             } else if (btcValue >= THRESHOLDS.MEGA_WHALE) {
                 tier = 1;
             }
-            this.effects.onWhaleTransaction(tier);
+            if (!fromQueue) this.effects.onWhaleTransaction(tier);
         }
 
         return tx;
@@ -402,6 +413,7 @@ export class TransactionManager {
     }
 
     update(delta) {
+        if (this.whaleQueue.length && !this.transactions.some((tx) => tx.whale)) this.addTransaction(this.whaleQueue.shift(), true);
         // Update all transactions
         for (let i = this.transactions.length - 1; i >= 0; i--) {
             const tx = this.transactions[i];

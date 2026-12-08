@@ -2,6 +2,12 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.22.0] - 2026-12-08 - CHILLED als ruhiges Aquarium für Kinder
+
+- CHILLED ist ausgedünnt: wenige Fische, ein luftiger Kelp-Garten, immer nur ein Wal zur Zeit (weitere warten), ein Oktopus, eine Schildkröte, vier Quallen. Nichts drängt sich mehr vor den Manta.
+- Die Welt reagiert sanft auf Berührung, ohne Punkte und ohne Verlieren: Fische werden Freunde und schwimmen eine Weile mit (höchstens fünf, einer nach dem anderen), Quallen leuchten auf und klingen wie ein Glockenspiel, Oktopus und Schildkröte wackeln zur Begrüßung, der Wal singt und schubst den Manta sacht zur Seite.
+- Tippen oder Leertaste: Der Manta macht einen Looping.
+
 ## [2.21.0] - 2026-12-08 - Krakenarm und Strömungswirbel
 
 - WILD: Ein Krakenarm (mit Gemini gemalt) wächst vor dir aus dem Meeresboden und winkt. Wer ihn streift, wird erwischt und verliert die Fracht.

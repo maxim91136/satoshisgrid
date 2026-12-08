@@ -155,6 +155,7 @@ export class Game {
         this.swirls = []; this.swirlIn = 22;
         try { this.best = Number(localStorage.getItem(BEST_KEY)) || 0; } catch (e) { this.best = 0; }
         this.buildHud();
+        if (!this.wild) this.bindCalm();
         if (this.wild) {
             this.tex = dotTexture();
             this.swarmPts = pointCloud(this.tex, 0x7ff6ff, 1.5, MAX_SWARM);
@@ -167,7 +168,7 @@ export class Game {
     buildHud() {
         const hint = document.createElement('div');
         hint.className = 'game-hint';
-        hint.textContent = t(this.wild ? 'Eat fish. Space shoots them into the block. Dodge everything big.' : 'Steer with mouse, finger or arrow keys.');
+        hint.textContent = t(this.wild ? 'Eat fish. Space shoots them into the block. Dodge everything big.' : 'Steer with mouse or finger. Touch the animals. Tap for a loop.');
         document.body.appendChild(hint);
         this.hint = hint;
         setTimeout(() => hint.classList.add('gone'), 10000);
@@ -203,6 +204,72 @@ export class Game {
         window.addEventListener('sg:block', this._block);
         this._whale = (e) => { if (e.detail?.tier === 2) this.toast(t('MEGALODON! GET OUT OF THE WAY'), 4000); };
         window.addEventListener('sg:whale', this._whale);
+    }
+
+    // ---- CHILLED: a calm aquarium for small children. Nothing to read, nothing to lose, one thing at a time. ----
+    bindCalm() {
+        this.friends = [];
+        this.calmCool = 0;
+        const loop = () => { if (!(this.lc.loopT > 0)) { this.lc.loopT = 1.1; this.audio()?.playLoopSound(); } };
+        this._key = (e) => { if (e.code === 'Space' && !e.target?.closest?.('input, textarea, select, button, a')) { e.preventDefault(); loop(); } };
+        this._tap = (e) => { if (e.target?.tagName === 'CANVAS') loop(); };
+        window.addEventListener('keydown', this._key);
+        window.addEventListener('pointerdown', this._tap);
+    }
+
+    updateCalm(delta) {
+        const bike = this.lc.bike;
+        if (!bike) return;
+        const P = this.P.set(bike.position.x, bike.position.y + 1.1, bike.position.z), C = this.sceneManager.camera.position;
+        this.calmCool -= delta;
+        // "Touch" = the manta covers the animal on screen
+        const covers = (m, rx, ry) => {
+            if (m.z > P.z + 4 || m.z < P.z - 60) return false;
+            const k = (m.z - C.z) / (P.z - C.z);
+            return Math.abs(m.x - (C.x + (P.x - C.x) * k)) < rx * k && Math.abs(m.y - (C.y + (P.y - C.y) * k)) < ry * k;
+        };
+
+        // Fish become friends: they swim along behind the manta for a while, then go their own way
+        for (const tx of this.tm.transactions) {
+            if (!tx.mesh || !tx.active) continue;
+            const m = tx.mesh.position;
+            if (tx.whale) {
+                if (!tx.sang && covers(m, tx.whale.height * 1.0, tx.whale.height * 0.5)) {
+                    tx.sang = true;                                   // the whale sings and nudges the manta gently aside
+                    this.audio()?.playWhaleSong();
+                    this.pilot.tx = THREE.MathUtils.clamp(this.pilot.tx + (Math.sign(P.x - m.x) || 1) * 4, -X_RANGE, X_RANGE);
+                    this.lc.swirlT = 0.5;
+                }
+                continue;
+            }
+            if (!tx.fish || tx.data?.tracked) continue;
+            if (tx.friend) {
+                const f = tx.friend;
+                f.t -= delta;
+                if (f.t <= 0) { tx.speed = f.speed * 1.6; tx.friend = null; tx.wasFriend = true; this.friends.splice(this.friends.indexOf(tx), 1); continue; }
+                const w = performance.now() * 0.002 + f.ph;
+                m.x += (P.x + f.x + Math.sin(w) * 0.6 - m.x) * Math.min(1, delta * 2.5);
+                m.y += (P.y + f.y + Math.cos(w * 1.3) * 0.4 - m.y) * Math.min(1, delta * 2.5);
+                m.z += (P.z - 3 - f.z - m.z) * Math.min(1, delta * 2.5);      // just ahead of the manta, where they stay visible
+                tx.baseY = m.y;
+            } else if (!tx.wasFriend && this.friends.length < 5 && this.calmCool <= 0 && m.z > P.z - 40 && covers(m, 3, 2.4)) {
+                this.calmCool = 0.8;                                   // one at a time
+                tx.friend = { t: 14 + Math.random() * 6, speed: tx.speed, ph: Math.random() * 6, x: (this.friends.length - 2) * 3.4, y: 2.4 + (this.friends.length % 2) * 1.6, z: 2 + this.friends.length * 1.5 };
+                tx.speed = 0;
+                this.friends.push(tx);
+                this.audio()?.playNote(this.friends.length + 1);
+            }
+        }
+        this.friends = this.friends.filter((tx) => tx.active && tx.mesh);
+
+        // Jellyfish are chimes: each one lights up and rings its own note
+        (this.ocean?.sealife?.jellies || []).forEach((j, i) => {
+            if (!(j.glow > 0.4) && covers(j.mesh.position, j.w * 0.8, j.w * 1.2)) { j.glow = 1; this.audio()?.playNote(i * 2); }
+        });
+        // The octopus and the turtle wiggle hello
+        for (const s of this.ocean?.sealife?.swimmers || []) {
+            if (s.active && !(s.react > 0) && covers(s.mesh.position, s.w * 0.45, s.w * 0.22)) { s.react = 1.6; this.audio()?.playNote(s.jet ? 0 : 3); }
+        }
     }
 
     toast(text, ms = 2600) {
@@ -276,7 +343,7 @@ export class Game {
 
     update(delta) {
         this.pilot.update(delta);
-        if (!this.wild) return;
+        if (!this.wild) { this.updateCalm(delta); return; }
         const bike = this.lc.bike;
         if (bike) this.P.set(bike.position.x, bike.position.y + 1.1, bike.position.z);
         const P = this.P, C = this.sceneManager.camera.position;

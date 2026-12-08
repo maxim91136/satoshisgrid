@@ -7,7 +7,7 @@
  */
 
 import * as THREE from 'three';
-import { rideSpeed } from './ride.js';
+import { rideSpeed, getRide } from './ride.js';
 
 const Z_FAR = -320, SPAN = 365;
 const GRID_SPEED = 2.5;
@@ -33,7 +33,7 @@ export class Landmarks {
         const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
         const order = ['ribs', 'coral', 'monolith', 'coral', 'monolith', 'ribs', 'coral', 'monolith', 'coral'];
-        const total = low ? 4 : (small ? 6 : order.length);
+        const total = getRide() !== 'wild' ? 5 : low ? 4 : (small ? 6 : order.length);
         const loader = new THREE.TextureLoader();
         const tex = {};
         for (const k of Object.keys(KINDS)) {

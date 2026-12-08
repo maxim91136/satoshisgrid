@@ -7,7 +7,7 @@
  */
 
 import * as THREE from 'three';
-import { rideSpeed } from './ride.js';
+import { rideSpeed, getRide } from './ride.js';
 
 // Plants live between Z_FAR (hidden in the fog) and Z_NEAR (behind the camera at z 30)
 const Z_FAR = -320, SPAN = 365;
@@ -21,8 +21,9 @@ export class Flora {
         this.drift = 0;
         this.reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-        const far = low ? 18 : (small ? 28 : 40);    // plants along the sides
-        const near = low ? 5 : 10;                    // big plants close to the path
+        const calm = getRide() !== 'wild';        // CHILLED: an airy garden, not a thicket
+        const far = calm ? (low ? 12 : 20) : low ? 18 : (small ? 28 : 40);    // plants along the sides
+        const near = calm ? 5 : low ? 5 : 10;                    // big plants close to the path
         const plants = [];
         let seed = 11;
         const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);

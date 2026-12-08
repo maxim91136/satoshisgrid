@@ -678,6 +678,19 @@ export class AudioManager {
         [1047, 1319, 1568, 2093].forEach((f, i) => this._tone('sine', f, f, 0.25, 0.035, 0.25 + i * 0.07));
     }
 
+    // CHILLED: one soft bell note (jellyfish chimes, fish friends); i picks the note of a gentle scale
+    playNote(i = 0) {
+        const scale = [392, 440, 523, 587, 659, 784, 880, 1047];
+        const f = scale[((i % scale.length) + scale.length) % scale.length];
+        this._tone('sine', f, f, 0.9, 0.05); this._tone('sine', f * 2, f * 2, 0.5, 0.015);
+    }
+
+    // CHILLED: a whale answers with a short, friendly song
+    playWhaleSong() { this._tone('sine', 170, 300, 0.7, 0.09); this._tone('sine', 300, 210, 0.9, 0.08, 0.65); }
+
+    // CHILLED: the manta's loop, a soft rising and falling "whee"
+    playLoopSound() { this._tone('triangle', 330, 660, 0.35, 0.05); this._tone('triangle', 660, 440, 0.4, 0.04, 0.35); }
+
     // Bumped a stone: a soft low "bonk"
     playBumpSound() { this._tone('sine', 220, 90, 0.25, 0.14); }
 

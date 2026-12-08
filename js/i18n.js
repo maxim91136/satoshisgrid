@@ -135,6 +135,7 @@ const DE = {
     'Eat fish. Space shoots them into the block. Dodge everything big.': 'Friss Fische. Die Leertaste schießt sie in den Block. Weiche allem Großen aus.',
     'CAUGHT YOU! CARGO SCATTERED': 'ERWISCHT! FRACHT VERSTREUT', 'WHIRL! CARGO SCATTERED': 'WIRBEL! FRACHT VERSTREUT',
     'OUCH! CARGO SCATTERED': 'AUTSCH! FRACHT VERSTREUT',
+    'Steer with mouse or finger. Touch the animals. Tap for a loop.': 'Steuern mit Maus oder Finger. Berühr die Tiere. Tippen macht einen Looping.',
     'CARGO': 'FRACHT', 'FIRE': 'FEUER', 'YOUR BLOCK': 'DEIN BLOCK', 'BEST': 'REKORD', 'BLOCK': 'BLOCK',
     'EAT FISH FIRST': 'ERST FISCHE FRESSEN', 'BUMP!': 'RUMMS!', 'CRASH! CARGO SCATTERED': 'RUMMS! FRACHT VERSTREUT',
     'MEGALODON! GET OUT OF THE WAY': 'MEGALODON! AUS DEM WEG', 'BLOCK FULL! KEEP GOING': 'BLOCK VOLL! WEITER SO',

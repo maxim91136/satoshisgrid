@@ -562,6 +562,13 @@ export class LightCycle {
                 b.rotation.y += (Math.PI - pl.vx * 0.012 - b.rotation.y) * pl.k;
                 b.rotation.z += (THREE.MathUtils.clamp(pl.vx * 0.03, -0.5, 0.5) - b.rotation.z) * pl.k;
             }
+            // A loop on tap (CHILLED): one slow roll with a little hop
+            if (this.loopT > 0) {
+                this.loopT -= delta;
+                const u = 1 - Math.max(0, this.loopT) / 1.1, e = u * u * (3 - 2 * u);
+                this.bike.rotation.z += e * Math.PI * 2;
+                this.bike.position.y += Math.sin(u * Math.PI) * 2.2;
+            }
             // Inside a current swirl the manta rolls with the water
             if (this.swirlT > 0) { this.swirlT -= delta; this.bike.rotation.z += Math.sin(time * 9) * 0.22; }
             // A bumped stone makes the manta wobble for a moment
