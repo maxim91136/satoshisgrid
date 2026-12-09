@@ -22,7 +22,7 @@
     --alert-red-glow: rgba(255, 0, 0, 0.3);
 
     --pure-white: #ffffff;
-    --text-dim: #666666;
+    --text-dim: #7c7c7c;   /* 4.6 : 1 on the deep-sea background (DL 07) */
 
     /* Typography */
     --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
@@ -2797,3 +2797,7 @@ body.story-open .steer-pad, .splash:not(.hidden) ~ .steer-pad { opacity: 0; }
 .book-btn.complete { border-color: rgba(247, 180, 60, 0.8); color: #ffd27a; box-shadow: 0 0 22px rgba(247, 160, 40, 0.45); }
 .game-value small { font-size: 0.6em; opacity: 0.75; margin-left: 2px; }
 .story-pay { margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(46, 242, 255, 0.35); background: rgba(46, 242, 255, 0.07); color: #bff8ff; font-size: 14px; line-height: 1.45; }
+/* Sender line on the start page: who makes this, imprint, privacy (DL 07, always visible) */
+.site-sender { margin: 10px 0 0; font-size: 11px; letter-spacing: 0.5px; color: var(--text-dim); }
+.site-sender a { color: #9fdde6; text-decoration: none; border-bottom: 1px solid rgba(159, 221, 230, 0.35); }
+.site-sender a:hover, .site-sender a:focus-visible { color: #2ef2ff; border-bottom-color: #2ef2ff; }

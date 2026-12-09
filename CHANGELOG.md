@@ -2,6 +2,13 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.40.1] - 2026-12-09 - Absender und Lesbarkeit auf der Startseite
+
+- Unten auf der Startseite steht jetzt immer sichtbar: „Ein Projekt von Dreier Labs™ · Impressum · Datenschutz · © 2026 Steve Dreier“ (vorher nur im Menü).
+- Die graue Schrift (Serien-Zeile, Untertitel) ist heller und besser lesbar: Kontrast 4,6 : 1 statt 3,4 : 1.
+- Die Browserleiste auf dem Handy hat jetzt die Farbe des Meeres.
+- Hinweise von DL 07 (Markenbild), umgesetzt nach Steves Go.
+
 ## [2.40.0] - 2026-12-09 - Deutsche Adresse mit deutschem Vorschaubild
 
 - Neu: https://satoshisgrid.com/de. Dieselbe Seite, immer auf Deutsch, mit deutschem Titel, deutschen Beschreibungen und eigenem Vorschaubild („DAS BITCOIN-LERNSPIEL · ECHTE ZAHLUNGEN, LIVE“). Wer den deutschen Link teilt, bekommt die deutsche Vorschau; satoshisgrid.com bleibt die englische.
