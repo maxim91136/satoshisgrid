@@ -2768,3 +2768,6 @@ body.story-open .floating-quote { opacity: 0 !important; visibility: hidden; }
     .story-facts { gap: 6px; }
     .story-text { font-size: 15.5px; line-height: 1.5; }
 }
+/* The start page scrolls when it is taller than the screen; nothing in it may be squeezed
+   (on phones with the "welcome back" line the CHILD / WILD switch was squashed to a sliver) */
+.splash-content > * { flex-shrink: 0; }

@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.36.3] - 2026-12-09 - CHILD und WILD, auch auf dem Handy
+
+- Auf dem Handy war die Wahl zwischen CHILD und WILD auf der Startseite zu einem schmalen Streifen zusammengedrückt, sobald die Seite höher war als der Bildschirm (etwa mit der Zeile „Willkommen zurück“). Jetzt wird nichts mehr gestaucht; die Startseite scrollt stattdessen.
+- Der ruhige Modus heißt auch auf Deutsch CHILD, passend zu WILD.
+
 ## [2.36.2] - 2026-12-09 - Karten auf dem Handy
 
 - Auf dem Handy lagen die Knopfleiste rechts und der Menü-Knopf über den Tier- und Zahlen-Karten und schnitten den Text ab. Die Karten liegen jetzt über allem; solange eine offen ist, treten Leiste, Menü-Knopf und Tierbuch zurück, und die Karte nutzt die ganze Breite.
