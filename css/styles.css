@@ -2753,3 +2753,18 @@ h1, h2, h3, .intro-lead, .guide-text h3, .feature-panel-title, .home-events-titl
 .splash-content > .enter-button { animation: door-in 1.1s cubic-bezier(.2, .7, .2, 1) .32s both, dive-glow 4.5s ease-in-out 1.5s infinite; }
 .splash-content > .enter-button:hover { animation-play-state: running, paused; }
 @media (prefers-reduced-motion: reduce) { .splash-content > .enter-button { animation: none; } }
+
+/* ---- Story cards on top of everything in the HUD (the HUD layer is z-index 100) ---- */
+.story-card { z-index: 160; }
+.book-panel { z-index: 155; }
+body.story-open .floating-quote { opacity: 0 !important; visibility: hidden; }
+/* Phones: the floating quote sat on top of the numbers; the card gets the full width while it is open */
+@media (max-width: 640px) {
+    .floating-quote { display: none !important; }
+    body.story-open .hud-dock, body.story-open .hud-bottom-left, body.story-open .book-btn { opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+    .story-card { bottom: max(16px, env(safe-area-inset-bottom)); width: calc(100vw - 20px); max-height: calc(100dvh - 150px); padding: 16px 16px 18px; gap: 10px; }
+    .story-pic img { max-height: 110px; }
+    .story-body h2 { font-size: 22px; padding-right: 0; margin-top: 4px; }
+    .story-facts { gap: 6px; }
+    .story-text { font-size: 15.5px; line-height: 1.5; }
+}

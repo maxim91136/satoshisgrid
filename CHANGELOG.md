@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.36.2] - 2026-12-09 - Karten auf dem Handy
+
+- Auf dem Handy lagen die Knopfleiste rechts und der Menü-Knopf über den Tier- und Zahlen-Karten und schnitten den Text ab. Die Karten liegen jetzt über allem; solange eine offen ist, treten Leiste, Menü-Knopf und Tierbuch zurück, und die Karte nutzt die ganze Breite.
+- Das schwebende Bitcoin-Sprichwort überlagerte auf dem Handy die Zahlen und die Mempool-Anzeige. Es erscheint dort nicht mehr, und auf größeren Bildschirmen blendet es sich aus, solange eine Karte offen ist.
+
 ## [2.36.1] - 2026-12-09 - Der Eintauchen-Knopf bleibt ruhig
 
 - Fährt man mit der Maus über „Eintauchen“ und wieder weg, verschwand der Knopf kurz und glitt von unten neu herein. Grund: Das Schweben schaltete die Einblend-Bewegung ab, und beim Verlassen begann sie von vorn. Jetzt läuft sie nur einmal beim Öffnen der Seite.

@@ -204,6 +204,7 @@ export function tell(id, { muted = false } = {}) {
             <p class="story-wow"><span>${labels.wow}</span> ${e.wow}</p>
         </div>`;
     document.body.appendChild(card);
+    document.body.classList.add('story-open');
     card.querySelector('.story-close').addEventListener('click', closeCard);
     // The round button reads the card again (or stops the reading)
     const playBtn = card.querySelector('.story-play');
@@ -213,7 +214,7 @@ export function tell(id, { muted = false } = {}) {
     if (!muted) start();
 }
 
-export function closeCard() { hush(); card?.remove(); card = null; }
+export function closeCard() { hush(); card?.remove(); card = null; document.body.classList.remove('story-open'); }
 export function cardOpen() { return !!card; }
 
 /** The animal book: a picture for everything met so far, a shadow for everything still to find. */
