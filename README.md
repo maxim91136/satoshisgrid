@@ -1,6 +1,6 @@
 # SatoshisGrid
 
-**The Bitcoin learning game. An ocean where every animal that swims by is a real payment.**
+**The Bitcoin learning game. An ocean where every fish that swims through the grid is a real payment.**
 
 Open [satoshisgrid.com](https://satoshisgrid.com) (German: [satoshisgrid.com/de](https://satoshisgrid.com/de)), dive in, and you are under water. You fly a manta ray. Around you swim fish, sharks, whales and an octopus. It looks like an aquarium, but everything you see is really happening, right now, in Bitcoin.
 
@@ -162,8 +162,9 @@ satoshisgrid/
 | Start page, tracking, difficulty, hash rate, Lightning | [mempool.space REST](https://mempool.space/docs/api/rest) | 20 s to 5 min |
 | BTC price | [Binance API](https://binance-docs.github.io/apidocs/), fallback [CoinGecko](https://www.coingecko.com/api/documentation) | 30 s |
 | Chain size | Estimated from block height | Per block |
+| Whale hours | Rule of thumb, not measured | Fixed |
 
-All data is public. There is no tracking in the page; the logbook stays in your browser.
+All data is public. Nothing is invented: without a connection to mempool.space the page keeps the last real values (dimmed), shows a notice and keeps reconnecting with a growing pause (up to 60 s). Payment animals, blocks and whale alarms only come with real data; the residents keep swimming. There is no tracking in the page; the logbook stays in your browser.
 
 ## Credits
 

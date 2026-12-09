@@ -3,7 +3,7 @@
  * Connection to mempool.space for live blockchain data
  */
 
-import { buildTxData, whaleTier, demoValueSats, randomTxid, specialBlock } from './logic.js';
+import { buildTxData, whaleTier, specialBlock, reconnectDelayMs, staleMinutes } from './logic.js';
 import { setLastBlock, blockNow } from './blockclock.js';
 
 export class WebSocketManager {
@@ -16,8 +16,9 @@ export class WebSocketManager {
 
         this.ws = null;
         this.reconnectAttempts = 0;
-        this.maxReconnectAttempts = 10;
-        this.reconnectDelay = 2000;
+        this.lastLiveAt = null;   // last message from the live stream
+        this.offline = false;
+        this.offlineTimer = null;
 
         this.reconnectTimeout = null;
         this._manualClose = false;
@@ -38,10 +39,6 @@ export class WebSocketManager {
         // Mempool stats polling (REST fallback)
         this.mempoolInterval = null;
 
-        // Demo mode (simulated data when WS unavailable)
-        this.demoMode = false;
-        this.demoInterval = null;
-        this.demoBlockInterval = null;
     }
 
     connect() {
@@ -50,7 +47,6 @@ export class WebSocketManager {
         console.log('🔌 Connecting to mempool.space...');
 
         // Prevent interval/timer leaks across reconnects
-        this.stopDemoMode();
         this.clearIntervals();
         this.clearReconnectTimeout();
 
@@ -81,7 +77,8 @@ export class WebSocketManager {
 
         } catch (error) {
             console.error('❌ WebSocket connection failed:', error);
-            this.startDemoMode();
+            this.setOffline(true);
+            this.scheduleReconnect();
         }
 
         // Start price polling
@@ -114,7 +111,7 @@ export class WebSocketManager {
         this.reconnectAttempts = 0;
 
         this.clearReconnectTimeout();
-        this.stopDemoMode();
+        this.setOffline(false);
 
         // Subscribe to data streams
         this.subscribe();
@@ -137,6 +134,7 @@ export class WebSocketManager {
     onMessage(event) {
         try {
             const data = JSON.parse(event.data);
+            this.lastLiveAt = Date.now();
 
             // Handle different message types
             if (data.block) {
@@ -186,12 +184,12 @@ export class WebSocketManager {
 
         this.lastBlockHeight = block.height;
         this.hud.updateBlockHeight(block.height);
-        if (!this.demoMode) blockNow();
+        blockNow();
 
         // Logbook, tracker and special blocks (round numbers, halving)
-        if (!this.demoMode) this.logbook?.recordBlock(block.height);
+        this.logbook?.recordBlock(block.height);
         this.tracker?.onNewBlock(block.height);
-        const special = this.demoMode ? null : specialBlock(block.height);
+        const special = specialBlock(block.height);
         if (special) {
             this.hud.showNotification(
                 special === 'halving' ? `HALVING · BLOCK ${block.height.toLocaleString('en-US')}` : `ROUND BLOCK · ${block.height.toLocaleString('en-US')}`,
@@ -262,7 +260,7 @@ export class WebSocketManager {
         if (tier !== null) {
             // 0 = whale, 1 = mega whale, 2 = leviathan
             this.audioManager.playWhaleSound(tier);
-            if (!this.demoMode) this.logbook?.recordWhale(tier, txData.value, txData.txid);
+            this.logbook?.recordWhale(tier, txData.value, txData.txid);
         }
     }
 
@@ -277,20 +275,49 @@ export class WebSocketManager {
         // If we closed intentionally (cleanup/restart), do nothing
         if (this._manualClose) return;
 
-        // Attempt reconnection
-        if (this.reconnectAttempts < this.maxReconnectAttempts) {
-            this.reconnectAttempts++;
-            console.log(`🔄 Reconnecting (${this.reconnectAttempts}/${this.maxReconnectAttempts})...`);
+        // Keep trying, with a growing pause. From the second failure on, say so on screen.
+        if (this.reconnectAttempts >= 1) this.setOffline(true);
+        this.scheduleReconnect();
+    }
 
-            this.clearReconnectTimeout();
-            this.reconnectTimeout = setTimeout(
-                () => this.connect(),
-                this.reconnectDelay * this.reconnectAttempts
-            );
-        } else {
-            console.log('⚠️ Max reconnection attempts reached. Starting demo mode.');
-            this.startDemoMode();
+    scheduleReconnect() {
+        this.reconnectAttempts++;
+        const wait = reconnectDelayMs(this.reconnectAttempts);
+        console.log(`🔄 Reconnecting in ${Math.round(wait / 1000)} s (attempt ${this.reconnectAttempts})...`);
+        this.clearReconnectTimeout();
+        this.reconnectTimeout = setTimeout(() => this.connect(), wait);
+    }
+
+    // No live data: no invented numbers. The HUD keeps the last real values (dimmed),
+    // only the residents swim, and a line says what is going on.
+    setOffline(on) {
+        if (this.offline === on) return;
+        this.offline = on;
+        document.documentElement.toggleAttribute('data-offline', on);
+        clearInterval(this.offlineTimer);
+        this.offlineTimer = null;
+        let bar = document.getElementById('offline-bar');
+        if (!on) { bar?.remove(); return; }
+        if (!bar) {
+            bar = document.createElement('div');
+            bar.id = 'offline-bar';
+            bar.className = 'offline-bar';
+            bar.setAttribute('role', 'status');
+            bar.setAttribute('aria-live', 'polite');
+            document.body.appendChild(bar);
         }
+        const paint = () => {
+            const de = document.documentElement.lang === 'de';
+            const min = staleMinutes(this.lastLiveAt);
+            const age = !this.lastLiveAt ? (de ? 'Noch keine echten Daten.' : 'No real data yet.')
+                : min < 1 ? (de ? 'Die Zahlen zeigen den letzten echten Stand.' : 'The numbers show the last real values.')
+                : (de ? `Die Zahlen zeigen den letzten echten Stand von vor ${min} Min.` : `The numbers show the last real values, from ${min} min ago.`);
+            bar.textContent = de
+                ? `Keine Verbindung zu mempool.space. ${age} Neuer Versuch läuft …`
+                : `No connection to mempool.space. ${age} Trying again …`;
+        };
+        paint();
+        this.offlineTimer = setInterval(paint, 30000);
     }
 
     // Price polling (Binance primary, CoinGecko fallback)
@@ -505,47 +532,6 @@ export class WebSocketManager {
         }, 300000);
     }
 
-    // Demo mode - simulated transactions when WS unavailable
-    startDemoMode() {
-        if (this.demoMode) return;
-
-        console.log('🎮 Starting demo mode...');
-        this.demoMode = true;
-
-        // Set initial values
-        this.hud.updateBlockHeight(878000);
-        this.hud.updateMempoolSize(50000);
-        this.hud.updateFeeRate(15);
-        this.hud.updateHashRate(700e18); // ~700 EH/s demo value
-
-        // Generate random transactions (slower rate for stability)
-        this.demoInterval = setInterval(() => {
-            this.generateDemoTransaction();
-        }, 800 + Math.random() * 1200);
-
-        // Occasional block (every 1-2 minutes in demo) - STORE THE INTERVAL!
-        this.demoBlockInterval = setInterval(() => {
-            if (Math.random() < 0.02) {
-                const newHeight = (this.lastBlockHeight || 878000) + 1;
-                this.handleNewBlock({ height: newHeight });
-            }
-        }, 1000);
-    }
-
-    stopDemoMode() {
-        if (!this.demoMode) return;
-
-        this.demoMode = false;
-        if (this.demoInterval) {
-            clearInterval(this.demoInterval);
-            this.demoInterval = null;
-        }
-        if (this.demoBlockInterval) {
-            clearInterval(this.demoBlockInterval);
-            this.demoBlockInterval = null;
-        }
-    }
-
     clearReconnectTimeout() {
         if (this.reconnectTimeout) {
             clearTimeout(this.reconnectTimeout);
@@ -576,29 +562,9 @@ export class WebSocketManager {
         }
     }
 
-    generateDemoTransaction() {
-        // Random transaction size distribution
-        const value = demoValueSats(Math.random());
-
-        const txData = {
-            txid: this.generateRandomTxid(),
-            value,
-            feeRate: 5 + Math.floor(Math.random() * 50),
-            fee: Math.floor(Math.random() * 50000),
-            vsize: 200 + Math.floor(Math.random() * 500),
-            timestamp: Date.now()
-        };
-
-        this.processTransaction(txData);
-    }
-
-    generateRandomTxid() {
-        return randomTxid();
-    }
-
     disconnect() {
         this.clearReconnectTimeout();
-        this.stopDemoMode();
+        this.setOffline(false);
         this.clearIntervals();
 
         if (this.ws) {

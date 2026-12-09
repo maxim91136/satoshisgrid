@@ -168,29 +168,16 @@ export function yPositionForType(type) {
     }
 }
 
-/** Demo mode: transaction value in sats for a random number in [0, 1). */
-export function demoValueSats(rand, random = Math.random) {
-    let value;
-    if (rand < 0.7) {
-        value = random() * 0.1 * SATS_PER_BTC;
-    } else if (rand < 0.95) {
-        value = (0.1 + random() * 9.9) * SATS_PER_BTC;
-    } else if (rand < 0.99) {
-        value = (10 + random() * 90) * SATS_PER_BTC;
-    } else {
-        value = (100 + random() * 900) * SATS_PER_BTC;
-    }
-    return Math.round(value);
+/** Wait before reconnect attempt n (1, 2, 3 …): 2 s, 4 s, 8 s … at most 60 s. Never gives up. */
+export function reconnectDelayMs(attempt, base = 2000, max = 60000) {
+    const n = Math.max(1, Math.floor(attempt) || 1);
+    return Math.min(max, base * 2 ** (n - 1));
 }
 
-/** Random 64-character hex string (demo transaction id). */
-export function randomTxid(random = Math.random) {
-    const chars = '0123456789abcdef';
-    let txid = '';
-    for (let i = 0; i < 64; i++) {
-        txid += chars[Math.floor(random() * chars.length)];
-    }
-    return txid;
+/** "4 min" / "4 Min." since the last live message, or '' under a minute or without one. */
+export function staleMinutes(lastLiveAt, now = Date.now()) {
+    if (!lastLiveAt) return 0;
+    return Math.max(0, Math.floor((now - lastLiveAt) / 60000));
 }
 
 // ---------- Home-Bildschirm-App: neue Fassung beim Zurückkehren ----------
@@ -301,7 +288,7 @@ export function buildEvents({ height, now = Date.now(), difficulty = null } = {}
 }
 
 /**
- * Whale hours (UTC): peak 16-17, extended 13-17, low-fee window 0-6.
+ * Whale hours (UTC): peak 16-17, extended 13-17, low-fee window 0-6. A rule of thumb, not measured.
  * state: 'peak' | 'extended' | 'waiting'; untilMs = time until the next extended window starts.
  */
 export function whaleWatch(now = Date.now()) {
@@ -423,7 +410,7 @@ export const ACHIEVEMENTS = [
 // ---------- Which animal is which payment ----------
 
 /**
- * Every animal that swims by is a real payment. The bigger the payment, the bigger the animal:
+ * Every animal that swims through the grid is a real payment (the residents simply live here). The bigger the payment, the bigger the animal:
  * below 0.1 BTC a little fish, 0.1 to 10 BTC the sea animals below (one band each), from 10 BTC the whales.
  * Bands in BTC: [from, to). A payment in a band whose animal is already swimming becomes a big fish instead.
  */

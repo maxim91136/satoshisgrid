@@ -2,9 +2,23 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.42.0] - 2026-12-09 - Nichts Erfundenes, auch ohne Verbindung
+
+Befunde der internen Revision, umgesetzt nach Steves Go:
+
+- Ohne Verbindung zu mempool.space zeigt die Seite keine erfundenen Zahlen mehr. Bisher sprang nach etwa zwei Minuten ein Ersatzmodus an: feste Werte wie Blockhöhe 878.000, Zufallszahlungen, Zufallsblöcke und Walalarme, ohne jeden Hinweis. Jetzt bleiben im HUD die letzten echten Werte stehen, abgedunkelt, oder „---“, wenn es noch keine gab. Unten steht: „Keine Verbindung zu mempool.space … Neuer Versuch läuft …“, mit dem Alter des letzten echten Stands.
+- Die Seite gibt nicht mehr nach zehn Versuchen auf. Sie verbindet weiter neu, mit wachsender Pause (2 s, 4 s, 8 s … höchstens 60 s).
+- Ohne echte Daten schwimmen nur die Bewohner. Zahlungstiere, Blöcke und Walalarme kommen nur mit echten Daten.
+- Neuer Test (`tests/offline.test.mjs`): Er lässt jede Verbindung scheitern und prüft zehn Minuten lang, dass keine Zahl ins HUD kommt, kein Tier und kein Walalarm erscheint, der Hinweis sichtbar ist und weiter neu verbunden wird.
+- Ehrlichere Sätze: Startseite „Tauch ein ins Bitcoin-Meer. Jeder Fisch, der durchs Grid zieht, ist eine echte Zahlung.“ Die Karte „Kleiner Fisch“ und das Menü sagen jetzt auch, dass ein paar Bewohner einfach hier leben und nicht jede Zahlung zu einem Tier wird. Gleiches in den Beschreibungen, der README und `llms.txt`.
+- Die Karte „Kleiner Fisch“ liest bis zur neuen Aufnahme nicht vor, damit die Stimme nicht den alten Satz sagt.
+- Walzeiten: als „Faustregel, keine Messung“ gekennzeichnet.
+- Größe der Blockchain: Die Karte sagt jetzt, dass die Zahl geschätzt ist (aus der Blockhöhe gerechnet), nicht gemessen.
+- Keine internen Rollennummern mehr im Changelog und im CSS.
+
 ## [2.41.1] - 2026-12-09 - Lektorat
 
-Alle Vorschläge des Lektorats (DL 06) sind umgesetzt, nach Steves Go:
+Alle Vorschläge des Lektorats sind umgesetzt, nach Steves Go:
 
 - Ein Name für jedes Ding: überall „Tierbuch“ (statt teils „Meeresbuch“), überall „Wartezimmer“ für den Mempool, „Pottwal“ statt „Mega-Wal“ (auch beim Erfolg), „Hauptzeit“ bei den Walzeiten, auf Englisch durchgehend „payment“ statt „transaction“.
 - Deutsche Wörter statt Englisch: „Schwierigkeit“ statt „Difficulty“, „Anleitung“ statt „Guide“, „PNG HERUNTERLADEN“. Die Seite duzt durchgehend („Steuere mit …“).
@@ -28,7 +42,7 @@ Alle Vorschläge des Lektorats (DL 06) sind umgesetzt, nach Steves Go:
 - Unten auf der Startseite steht jetzt immer sichtbar: „Ein Projekt von Dreier Labs™ · Impressum · Datenschutz · © 2026 Steve Dreier“ (vorher nur im Menü).
 - Die graue Schrift (Serien-Zeile, Untertitel) ist heller und besser lesbar: Kontrast 4,6 : 1 statt 3,4 : 1.
 - Die Browserleiste auf dem Handy hat jetzt die Farbe des Meeres.
-- Hinweise von DL 07 (Markenbild), umgesetzt nach Steves Go.
+- Hinweise zum Markenbild, umgesetzt nach Steves Go.
 
 ## [2.40.0] - 2026-12-09 - Deutsche Adresse mit deutschem Vorschaubild
 
@@ -38,7 +52,7 @@ Alle Vorschläge des Lektorats (DL 06) sind umgesetzt, nach Steves Go:
 
 ## [2.39.1] - 2026-12-09 - Vorschaubild mit Absender
 
-- Das Vorschaubild trägt jetzt unten „satoshisgrid.com · A project by Dreier Labs™“ (Hinweis von DL 07). Neue Kennung `?v=5`, damit Netzwerke neu laden.
+- Das Vorschaubild trägt jetzt unten „satoshisgrid.com · A project by Dreier Labs™“ (Hinweis aus dem Design). Neue Kennung `?v=5`, damit Netzwerke neu laden.
 
 ## [2.39.0] - 2026-12-09 - Jedes Tier ist eine echte Zahlung, auch in CHILD
 

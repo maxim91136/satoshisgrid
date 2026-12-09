@@ -6,9 +6,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const EN_DESC = 'The Bitcoin learning game. Dive into the Bitcoin ocean: every animal that swims by is a real payment, from little fish to sharks and whales, and about every ten minutes a new treasure chest (a block) is full. Fly a manta, meet sea animals, play and learn. For children and grown-ups.';
-const EN_DESC2 = 'Dive into the Bitcoin ocean. Every animal that swims by is a real payment, from little fish to sharks and whales, and about every ten minutes a new treasure chest (a block) is full. Fly a manta, meet sea animals, play and learn. For children and grown-ups.';
-const DE_DESC = 'Das Bitcoin-Lernspiel. Tauch ein ins Bitcoin-Meer: Jedes Tier, das vorbeischwimmt, ist eine echte Zahlung, vom kleinen Fisch bis zu Haien und Walen, und ungefähr alle zehn Minuten ist eine neue Schatzkiste (ein Block) voll. Flieg einen Manta, lerne Meerestiere kennen, spiel und lerne. Für Kinder und Erwachsene.';
+const EN_DESC = 'The Bitcoin learning game. Dive into the Bitcoin ocean: the fish, sharks and whales that swim through the grid are real payments, and about every ten minutes a new treasure chest (a block) is full. Fly a manta, meet sea animals, play and learn. For children and grown-ups.';
+const EN_DESC2 = 'Dive into the Bitcoin ocean. The fish, sharks and whales that swim through the grid are real payments, and about every ten minutes a new treasure chest (a block) is full. Fly a manta, meet sea animals, play and learn. For children and grown-ups.';
+const DE_DESC = 'Das Bitcoin-Lernspiel. Tauch ein ins Bitcoin-Meer: Die Fische, Haie und Wale, die durchs Grid ziehen, sind echte Zahlungen, und ungefähr alle zehn Minuten ist eine neue Schatzkiste (ein Block) voll. Flieg einen Manta, lerne Meerestiere kennen, spiel und lerne. Für Kinder und Erwachsene.';
 const EN_ALT = 'SatoshisGrid, the Bitcoin ocean: a manta ray, a glowing whale, an octopus, a hammerhead shark, a sea turtle and a jellyfish swim over a neon grid on the sea floor';
 const DE_ALT = 'SatoshisGrid, das Bitcoin-Meer: Ein Mantarochen, ein leuchtender Wal, ein Oktopus, ein Hammerhai, eine Meeresschildkröte und eine Qualle schwimmen über einem Neon-Gitter am Meeresboden';
 

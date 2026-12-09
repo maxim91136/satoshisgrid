@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
     SATS_PER_BTC, NEXT_HALVING_BLOCK, formatNumber, halvingStatus, difficultyDisplay, whaleWatch,
     hashRateEhps, chainSizeGB, feeRateColor, congestionLevel, lightningBtc, txValueSats,
-    txFeeRate, buildTxData, whaleTier, txType, txSpeed, yPositionForType, demoValueSats, randomTxid,
+    txFeeRate, buildTxData, whaleTier, txType, txSpeed, yPositionForType, reconnectDelayMs, staleMinutes,
     GAME_BLOCK_VB, fishCargo, packBlock, feesPerMinute, wildness, logGame, LOG_VERSION, SPECIES_BANDS, speciesFor, bandOf, jelliesFor
 } from '../js/logic.js';
 
@@ -140,24 +140,19 @@ test('txType, txSpeed, yPositionForType', () => {
     assert.equal(yPositionForType('unbekannt'), 1);
 });
 
-test('demoValueSats: Bereich je Zufallsklasse', () => {
-    const lo = () => 0;
-    const hi = () => 0.999999;
-    assert.equal(demoValueSats(0.5, lo), 0);
-    assert.ok(demoValueSats(0.5, hi) < 0.1 * SATS_PER_BTC);
-    assert.equal(demoValueSats(0.8, lo), 0.1 * SATS_PER_BTC);
-    assert.ok(demoValueSats(0.8, hi) < 10 * SATS_PER_BTC);
-    assert.equal(demoValueSats(0.96, lo), 10 * SATS_PER_BTC);
-    assert.ok(demoValueSats(0.96, hi) < 100 * SATS_PER_BTC);
-    assert.equal(demoValueSats(0.995, lo), 100 * SATS_PER_BTC);
-    assert.ok(demoValueSats(0.995, hi) < 1000 * SATS_PER_BTC);
-    assert.ok(Number.isInteger(demoValueSats(0.3)));
+test('reconnectDelayMs: wächst, bleibt bei 60 s, gibt nie auf', () => {
+    assert.equal(reconnectDelayMs(1), 2000);
+    assert.equal(reconnectDelayMs(2), 4000);
+    assert.equal(reconnectDelayMs(5), 32000);
+    assert.equal(reconnectDelayMs(6), 60000);
+    assert.equal(reconnectDelayMs(500), 60000);
+    assert.equal(reconnectDelayMs(0), 2000);
 });
 
-test('randomTxid: 64 Hex-Zeichen, deterministisch mit festem Zufall', () => {
-    assert.match(randomTxid(), /^[0-9a-f]{64}$/);
-    assert.equal(randomTxid(() => 0), '0'.repeat(64));
-    assert.equal(randomTxid(() => 0.999), 'f'.repeat(64));
+test('staleMinutes: volle Minuten seit der letzten Live-Nachricht', () => {
+    assert.equal(staleMinutes(null, 1e6), 0);
+    assert.equal(staleMinutes(1e6, 1e6 + 59000), 0);
+    assert.equal(staleMinutes(1e6, 1e6 + 4 * 60000 + 5), 4);
 });
 
 import { isStandalone, shouldRecheck, isNewVersion } from '../js/logic.js';

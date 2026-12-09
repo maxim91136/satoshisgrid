@@ -33,7 +33,7 @@ export function setLang(next) {
 const DE = {
     // Start page
     'The Bitcoin learning game': 'Das Bitcoin-Lernspiel', 'Show controls': 'Knöpfe zeigen',
-    'Dive into the Bitcoin ocean. Every animal that swims by is a real payment.': 'Tauch ein ins Bitcoin-Meer. Jedes Tier, das vorbeischwimmt, ist eine echte Zahlung.',
+    'Dive into the Bitcoin ocean. Every fish that swims through the grid is a real payment.': 'Tauch ein ins Bitcoin-Meer. Jeder Fisch, der durchs Grid zieht, ist eine echte Zahlung.',
     'DIVE IN': 'EINTAUCHEN', 'New here?': 'Neu hier?', 'Follow a payment': 'Zahlung verfolgen', 'Options': 'Optionen', 'More': 'Mehr',
     'Your payment swims in orange until it is in a block.': 'Deine Zahlung schwimmt orange, bis sie in einem Block steht.',
     'Upcoming on the network': 'Demnächst im Netzwerk',
@@ -70,7 +70,7 @@ const DE = {
     'Glitchy beats': 'Glitchige Beats', 'Lounge noir': 'Lounge Noir', 'Hacker beats': 'Hacker-Beats', 'Custom stream': 'Eigener Stream',
     'Stream not reachable': 'Stream nicht erreichbar', 'Connecting…': 'Verbinde …', 'Live': 'Live', 'Starts when you dive in': 'Startet beim Eintauchen',
     'https://… stream URL (MP3, AAC, OGG)': 'https://… Stream-Adresse (MP3, AAC, OGG)',
-    'Shown in your local time. Big payments are most likely when the US wakes up and Europe is still online.': 'In deiner Ortszeit. Große Zahlungen sind am wahrscheinlichsten, wenn die USA aufwachen und Europa noch online ist.',
+    'Shown in your local time. A rule of thumb, not a measurement: big payments are most likely when the US wakes up and Europe is still online.': 'In deiner Ortszeit. Eine Faustregel, keine Messung: Große Zahlungen sind am wahrscheinlichsten, wenn die USA aufwachen und Europa noch online ist.',
     'WHALE WATCHING HOURS (UTC)': 'WALBEOBACHTUNG (UTC)',
     'Peak: 16:00-17:00': 'Hauptzeit: 16:00–17:00', 'Extended: 13:00-17:00': 'Erweitert: 13:00–17:00',
     'Low-fee window: 00:00-06:00': 'Günstige Gebühren: 00:00–06:00',
@@ -110,8 +110,8 @@ const DE = {
     'Menu': 'Menü', 'Close menu': 'Menü schließen', 'Close': 'Schließen',
     'New here? The guide': 'Neu hier? Die Anleitung', 'Change ride': 'Modus wechseln', 'Source on GitHub': 'Quellcode auf GitHub',
     'What you see': 'Was du siehst', 'Keys': 'Tasten',
-    "This is the Bitcoin ocean. Bitcoin is money that lives on the internet. Every animal that swims by is a real payment that someone is sending right now. Small payments are little fish, bigger ones are dolphins, turtles, sharks, and the biggest are whales. The jellyfish show how many payments are waiting. The glowing cube is a treasure chest: about every ten minutes it is full, gets locked forever, and the next one begins.":
-        "Das ist das Bitcoin-Meer. Bitcoin ist Geld, das im Internet lebt. Jedes Tier, das vorbeischwimmt, ist eine echte Zahlung, die gerade jemand verschickt. Kleine Zahlungen sind kleine Fische, größere sind Delfine, Schildkröten und Haie, und die allergrößten sind Wale. Die Quallen zeigen, wie viele Zahlungen warten. Der leuchtende Würfel ist eine Schatzkiste: Ungefähr alle zehn Minuten ist sie voll, wird für immer verschlossen, und die nächste beginnt.",
+    "This is the Bitcoin ocean. Bitcoin is money that lives on the internet. Every fish that swims through the grid is a real payment that someone is sending right now. A few residents, like the seahorses and clownfish, simply live here, and not every payment becomes an animal. Small payments are little fish, bigger ones are dolphins, turtles, sharks, and the biggest are whales. The jellyfish show how many payments are waiting. The glowing cube is a treasure chest: about every ten minutes it is full, gets locked forever, and the next one begins.":
+        "Das ist das Bitcoin-Meer. Bitcoin ist Geld, das im Internet lebt. Jeder Fisch, der durchs Grid zieht, ist eine echte Zahlung, die gerade jemand verschickt. Ein paar Bewohner wie die Seepferdchen und Clownfische leben einfach hier, und nicht jede Zahlung wird zu einem Tier. Kleine Zahlungen sind kleine Fische, größere sind Delfine, Schildkröten und Haie, und die allergrößten sind Wale. Die Quallen zeigen, wie viele Zahlungen warten. Der leuchtende Würfel ist eine Schatzkiste: Ungefähr alle zehn Minuten ist sie voll, wird für immer verschlossen, und die nächste beginnt.",
     'Follow your payment': 'Zahlung verfolgen', 'Logbook': 'Logbuch', 'Music': 'Musik', 'Sound effects': 'Effekte',
     'Share moment': 'Moment teilen', 'Fullscreen': 'Vollbild',
     'Tap an animal or a plant for its story. In WILD, Shift and a click on a fish shows the payment.': 'Tippe ein Tier oder eine Pflanze an, dann hörst du die Geschichte. In WILD zeigt Shift und ein Klick auf einen Fisch die Zahlung.',
