@@ -11,7 +11,8 @@ function getCssVar(name, fallback) {
 
 function getTextById(id, fallback = '---') {
     const el = document.getElementById(id);
-    const text = el?.textContent?.trim();
+    // HUD values carry a short and a long form (.v-s / .v-l): the share card takes the short one
+    const text = (el?.querySelector('.v-s') || el)?.textContent?.trim();
     return text && text.length ? text : fallback;
 }
 

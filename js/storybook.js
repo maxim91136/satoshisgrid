@@ -193,6 +193,9 @@ function payNote(id, paid) {
     const loc = de ? 'de-DE' : 'en-US';
     const f = (btc) => Number(btc).toLocaleString(loc, { maximumFractionDigits: btc >= 1 ? 2 : btc >= 0.01 ? 3 : 5 });
     if (RESIDENTS.has(id)) return de ? 'Dieses Tier wohnt hier im Meer. Es ist keine Zahlung.' : 'This animal lives here in the sea. It is not a payment.';
+    if (id === 'hud-halving') return de ? 'Die Zeit ist geschätzt: ungefähr 10 Minuten pro Block. Wie viele Blöcke es noch sind, zeigt die Zahl, wenn du mit der Maus darauf zeigst.' : 'The time is an estimate: about 10 minutes per block. Point at the number with the mouse to see how many blocks are left.';
+    if (id === 'hud-difficulty') return de ? 'Die Prozentzahl ist die erwartete Änderung, die Zeit bis dahin ist geschätzt.' : 'The percentage is the expected change; the time until then is an estimate.';
+    if (id === 'hud-fee') return de ? 'Der Dollarbetrag gilt für eine typische Zahlung von etwa 140 vB, beim aktuellen Preis.' : 'The dollar amount is for a typical payment of about 140 vB, at the current price.';
     if (id === 'hud-chain') return de ? 'Diese Zahl ist geschätzt, nicht gemessen: Sie wird aus der Blockhöhe ausgerechnet.' : 'This number is an estimate, not a measurement: it is worked out from the block height.';
     if (id === 'jelly') return de ? 'Quallen zeigen, wie voll das Wartezimmer ist: Je mehr Zahlungen warten, desto mehr Quallen schweben hier.' : 'Jellyfish show how full the waiting room is: the more payments wait, the more jellyfish drift here.';
     const band = bandOf(id);

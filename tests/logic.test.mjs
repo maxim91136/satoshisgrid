@@ -396,3 +396,24 @@ test('speciesFor und bandOf: lückenlose Bänder von 0,1 bis 10 BTC', () => {
     assert.equal(bandOf('crab'), null);
     assert.equal(jelliesFor(0, 8), 2); assert.equal(jelliesFor(4, 8), 8); assert.equal(jelliesFor(0, 3), 1);
 });
+
+import { spanText, halvingText, difficultyText, paymentCostText, bigUsdText } from '../js/logic.js';
+
+test('HUD in Klartext: Halving in Zeit, kurz und lang', () => {
+    const now = Date.UTC(2026, 11, 9);
+    assert.deepEqual(halvingText(70564, 'de', now), { s: '≈16 Mon.', l: '≈ 16 Monate · Apr. 2028' });
+    assert.deepEqual(halvingText(70564, 'en', now), { s: '≈16 mo', l: '≈ 16 months · Apr 2028' });
+    assert.equal(halvingText(900, 'de', now).l, '≈ 6 Tage · 15. Dez.');
+    assert.equal(spanText(3600000 * 5, 'en').s, '≈5 h');
+});
+
+test('HUD in Klartext: Schwierigkeit, Gebühr pro Zahlung, große Dollarbeträge', () => {
+    assert.deepEqual(difficultyText({ difficultyChange: -6.04, remainingTime: 3.2 * 864e5 }, 'de'), { s: '−6,0 % · 3 T.', l: '−6,0 % in ≈ 3 Tagen' });
+    assert.equal(difficultyText({ difficultyChange: 2.5, remainingBlocks: 300 }, 'en').l, '+2.5% in ≈ 2 days');
+    assert.equal(paymentCostText(3, 50000, 'de'), '0,21 $');
+    assert.equal(paymentCostText(0.6, 50000, 'en'), '$0.04');
+    assert.equal(paymentCostText(0.1, 50000, 'en'), '< $0.01');
+    assert.equal(paymentCostText(3, null, 'en'), null);
+    assert.equal(bigUsdText(3754 * 49558, 'de'), '186 Mio. $');
+    assert.equal(bigUsdText(2.5e9, 'en'), '$2.5B');
+});

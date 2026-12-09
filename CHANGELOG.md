@@ -2,6 +2,18 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.44.0] - 2026-12-09 - HUD in Klartext
+
+Die Zahlen im HUD sagen jetzt, was sie im Alltag bedeuten. Am Handy und in kleinen Fenstern kurz, auf großen Bildschirmen etwas ausführlicher:
+
+- Halving: in Zeit statt nur in Blöcken, „≈16 Mon.“ bzw. „≈ 16 Monate · Apr. 2028“. Die Blöcke stehen im Tooltip.
+- Schwierigkeit: die erwartete Änderung und wann sie kommt, „−6,0 % · 3 T.“ bzw. „−6,0 % in ≈ 3 Tagen“. Der Fortschritt der Epoche steht im Tooltip.
+- Gebühr: auf großen Bildschirmen auch, was eine typische Zahlung (etwa 140 vB) kostet, „· 0,25 $/Zahlung“.
+- Mempool: auf großen Bildschirmen „84.531 TX warten“.
+- Lightning: auf großen Bildschirmen auch der Wert in Dollar, „≈ 186 Mio. $“.
+- Die Karten zu Halving, Schwierigkeit und Gebühr sagen, dass die Zeiten geschätzt sind und wofür der Dollarbetrag gilt.
+- Das Teilen-Bild nimmt die kurze Form.
+
 ## [2.43.2] - 2026-12-09 - WILD: Fische verpuffen nicht mehr
 
 - Ein gefangener Fisch blieb oft unsichtbar im Wasser hängen: Die Schwimmbewegung setzte ihn jedes Bild auf seine alte Höhe zurück, er kam nie beim Manta an und schrumpfte dabei, bis man ihn nicht mehr sah. Jetzt fliegt er in unter einer Sekunde zum Manta und landet im Laderaum. Im Test kamen in derselben Zeit mehr als doppelt so viele Fische an.

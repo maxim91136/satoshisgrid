@@ -514,3 +514,59 @@ export function sinceText(lastBlockAt, now) {
     if (min < 60) return `${min} min ago`;
     return `${Math.floor(min / 60)} h ${min % 60} min ago`;
 }
+
+// ---------- HUD in plain words: a short form for phones, a longer one for big screens ----------
+
+const MONTHS = {
+    de: ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'],
+    en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+};
+const dec = (n, d, lang) => { const s = Number(n).toFixed(d); return lang === 'de' ? s.replace('.', ',') : s; };
+const int = (n, lang) => Number(Math.round(n)).toLocaleString(lang === 'de' ? 'de-DE' : 'en-US');
+
+/** A time span in ms as { s: '≈16 Mon.', l: '≈ 16 Monate' } (months from 60 days, days from 2 days, else hours). */
+export function spanText(ms, lang = 'en') {
+    const de = lang === 'de', days = Math.max(0, ms) / 86400000;
+    if (days >= 60) { const m = Math.round(days / 30.44); return de ? { s: `≈${m} Mon.`, l: `≈ ${m} Monate` } : { s: `≈${m} mo`, l: `≈ ${m} months` }; }
+    if (days >= 2) { const d = Math.round(days); return de ? { s: `≈${d} T.`, l: `≈ ${d} Tage` } : { s: `≈${d} d`, l: `≈ ${d} days` }; }
+    const h = Math.max(1, Math.round(days * 24));
+    return de ? { s: `≈${h} Std.`, l: `≈ ${h} Std.` } : { s: `≈${h} h`, l: `≈ ${h} h` };
+}
+
+/** Next halving in time: short '≈16 Mon.', long '≈ 16 Monate · Apr. 2028' (10 minutes per block). */
+export function halvingText(blocksRemaining, lang = 'en', now = Date.now()) {
+    const ms = blocksRemaining * MINUTES_PER_BLOCK * 60000;
+    const span = spanText(ms, lang), d = new Date(now + ms), mon = MONTHS[lang === 'de' ? 'de' : 'en'][d.getUTCMonth()];
+    const when = ms / 86400000 >= 60 ? `${mon} ${d.getUTCFullYear()}` : lang === 'de' ? `${d.getUTCDate()}. ${mon}` : `${mon} ${d.getUTCDate()}`;
+    return { s: span.s, l: `${span.l} · ${when}` };
+}
+
+/** Next difficulty change: short '−6,0 % · 3 T.', long '−6,0 % in ≈ 3 Tagen'. */
+export function difficultyText(data, lang = 'en', now = Date.now()) {
+    const change = Number(data?.difficultyChange) || 0;
+    const sign = change > 0 ? '+' : change < 0 ? '−' : '±';
+    const pct = `${sign}${dec(Math.abs(change), 1, lang)}${lang === 'de' ? ' %' : '%'}`;
+    let ms = Number(data?.remainingTime);
+    if (!Number.isFinite(ms) || ms <= 0) ms = Number(data?.estimatedRetargetDate) - now;
+    if (!Number.isFinite(ms) || ms <= 0) ms = (Number(data?.remainingBlocks) || 0) * MINUTES_PER_BLOCK * 60000;
+    const span = spanText(ms, lang);
+    const long = lang === 'de' ? span.l.replace(/ Tage$/, ' Tagen').replace(/ Monate$/, ' Monaten') : span.l;
+    return { s: `${pct} · ${span.s.replace('≈', '')}`, l: `${pct} in ${long}` };
+}
+
+/** What a typical payment (about 140 vB) costs at this fee rate, in dollars: '0,02 $' / '$0.02', or null without a price. */
+export function paymentCostText(feeRate, priceUsd, lang = 'en', vbytes = 140) {
+    if (!(feeRate > 0) || !(priceUsd > 0)) return null;
+    const usd = feeRate * vbytes / SATS_PER_BTC * priceUsd;
+    const v = usd < 0.01 ? (lang === 'de' ? '< 0,01' : '< 0.01') : dec(usd, usd < 100 ? 2 : 0, lang);
+    return lang === 'de' ? `${v} $` : (usd < 0.01 ? '< $0.01' : `$${v}`);
+}
+
+/** A big dollar amount: '186 Mio. $' / '$186M', '1,2 Mrd. $' / '$1.2B'. */
+export function bigUsdText(usd, lang = 'en') {
+    if (!(usd > 0)) return null;
+    const de = lang === 'de';
+    if (usd >= 1e9) return de ? `${dec(usd / 1e9, 1, lang)} Mrd. $` : `$${dec(usd / 1e9, 1, lang)}B`;
+    if (usd >= 1e6) return de ? `${int(usd / 1e6, lang)} Mio. $` : `$${int(usd / 1e6, lang)}M`;
+    return de ? `${int(usd, lang)} $` : `$${int(usd, lang)}`;
+}

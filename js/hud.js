@@ -39,6 +39,7 @@ const AUTHORS_DE = { "Bitcoin Proverb": "Bitcoin-Sprichwort", "Bitcoiner Wisdom"
 
 import {
     formatNumber, halvingStatus, difficultyDisplay, hashRateEhps, chainSizeGB,
+    halvingText, difficultyText, paymentCostText, bigUsdText, SATS_PER_BTC,
     feeRateColor, congestionLevel, lightningBtc, sinceText
 } from './logic.js';
 import { lastBlockTime } from './blockclock.js';
@@ -253,8 +254,10 @@ export class HUD {
             if (status.halved) {
                 this.elements.halvingCountdown.textContent = 'HALVED!';
             } else {
-                const formatted = status.blocksRemaining.toLocaleString('en-US');
-                this.elements.halvingCountdown.textContent = `${formatted} blocks`;
+                // In time, not only in blocks: short on phones, with the month on big screens; the blocks in the tooltip
+                const tx = halvingText(status.blocksRemaining, getLang());
+                this.dual(this.elements.halvingCountdown, tx.s, tx.l);
+                this.elements.halvingCountdown.title = `${fmtInt(status.blocksRemaining)} ${getLang() === 'de' ? 'Blöcke' : 'blocks'}`;
             }
             // Color code based on proximity
             this.elements.halvingCountdown.style.color = status.color;
@@ -265,8 +268,11 @@ export class HUD {
     updateDifficultyAdjustment(data) {
         if (this.elements.difficultyAdj && data) {
             // Show progress and expected change, colour by difficulty change
+            // The next change and when it comes; the epoch progress stays in the tooltip
             const { text, color } = difficultyDisplay(data);
-            this.elements.difficultyAdj.textContent = num(text);
+            const tx = difficultyText(data, getLang());
+            this.dual(this.elements.difficultyAdj, tx.s, tx.l);
+            this.elements.difficultyAdj.title = `${getLang() === 'de' ? 'Epoche' : 'Epoch'} ${num(text)}`;
             this.elements.difficultyAdj.style.color = color;
         }
     }
@@ -317,6 +323,9 @@ export class HUD {
 
             this.elements.btcPrice.textContent = shown;
             this.elements.btcPrice.dataset.price = price;
+            this._price = price;
+            this.renderFee();
+            this.renderLightning();
         }
     }
 
@@ -324,7 +333,7 @@ export class HUD {
     updateMempoolSize(size) {
         if (this.elements.mempoolSize && size != null) {
             const formatted = fmtInt(size);
-            this.elements.mempoolSize.textContent = `${formatted} TX`;
+            this.dual(this.elements.mempoolSize, `${formatted} TX`, `${formatted} TX ${getLang() === 'de' ? 'warten' : 'waiting'}`);
         }
     }
 
@@ -332,11 +341,10 @@ export class HUD {
     updateFeeRate(feeRate) {
         // Only update if we have a valid positive fee rate
         if (this.elements.feeRate && feeRate != null && feeRate > 0) {
-            this.elements.feeRate.textContent = `≈${num(feeRate.toFixed(2))} sat/vB`;
-
             // Color code based on fee level
             this.elements.feeRate.style.color = feeRateColor(feeRate);
             this._feeRate = feeRate;
+            this.renderFee();
             this.updateCongestion();
         }
     }
@@ -344,9 +352,40 @@ export class HUD {
     // Update Lightning Network capacity display
     updateLightningCapacity(capacitySats) {
         if (this.elements.lightningCapacity && this.elements.lightningItem && capacitySats != null && capacitySats > 0) {
-            this.elements.lightningCapacity.textContent = `LN ${num(lightningBtc(capacitySats))} BTC`;
+            this._lnSats = capacitySats;
+            this.renderLightning();
             this.elements.lightningItem.style.display = 'block';
         }
+    }
+
+    // Short text for phones, longer for big screens (CSS shows one of them). Built here in the page language.
+    dual(el, short, long) {
+        el.classList.add('no-i18n');
+        el.innerHTML = '';
+        for (const [cls, text] of [['v-s', short], ['v-l', long]]) {
+            const span = document.createElement('span');
+            span.className = cls;
+            span.textContent = text;
+            el.appendChild(span);
+        }
+    }
+
+    // Fee: sat/vB, and on big screens what a typical payment costs in dollars
+    renderFee() {
+        const f = this._feeRate, el = this.elements.feeRate;
+        if (!el || !(f > 0)) return;
+        const rate = `≈${num(f.toFixed(2))} sat/vB`;
+        const cost = paymentCostText(f, this._price, getLang());
+        this.dual(el, rate, cost ? `${rate} · ${cost}${getLang() === 'de' ? '/Zahlung' : '/payment'}` : rate);
+    }
+
+    // Lightning: BTC, and on big screens its worth in dollars
+    renderLightning() {
+        const sats = this._lnSats, el = this.elements.lightningCapacity;
+        if (!el || !(sats > 0)) return;
+        const btc = `LN ${num(lightningBtc(sats))} BTC`;
+        const usd = bigUsdText(sats / SATS_PER_BTC * (this._price || 0), getLang());
+        this.dual(el, btc, usd ? `${btc} ≈ ${usd}` : btc);
     }
 
     // Hide Lightning display (on API error)

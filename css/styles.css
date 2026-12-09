@@ -2839,3 +2839,10 @@ html[data-offline] .hud-value { opacity: 0.45; }
 @media (max-width: 640px) {
     .offline-bar { font-size: 0.75rem; }
 }
+
+/* HUD values: a short form on phones and small windows, a longer one on big screens */
+.hud-value .v-l { display: none; }
+@media (min-width: 900px) and (min-height: 560px) {
+    .hud-value .v-s { display: none; }
+    .hud-value .v-l { display: inline; }
+}
