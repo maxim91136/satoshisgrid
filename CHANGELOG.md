@@ -2,6 +2,17 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.38.1] - 2026-12-09 - Faktenprüfung der Karten
+
+- Alle Tier-, Pflanzen- und Zahlen-Karten sind gegen Quellen geprüft (unter anderem Britannica, NOAA, Smithsonian, Te Papa, aktuelle Megalodon-Studien). Die meisten Angaben stimmten. Korrigiert:
+  - Manta: „so breit wie ein Lastwagen lang ist“ war zu viel; jetzt „breiter als ein Auto lang ist“ (bis 7 Meter).
+  - Narwal: Der Zahn wird bis zu drei Meter lang, nicht so lang wie ein Auto. Dass er damit Kälte und Salz fühlt, ist eine Vermutung der Forscher und steht jetzt so da. Futter: Fische, Tintenfische und Garnelen.
+  - Walskelett: Der Fachbegriff ist „Walfall“, nicht „Wal-Oase“.
+  - Pottwal: bis etwa 16 Meter, länger als ein Bus (nicht zwei Busse). Megalodon: vielleicht so lang wie zwei Busse.
+  - Preis: Die Pizzas waren eine der allerersten Käufe mit Bitcoin, nicht sicher die erste.
+  - Lightning: Eine Zahlung ist meistens in etwa einer Sekunde da, nicht schneller als ein Wimpernschlag.
+- Die fünf betroffenen Karten sind auf Deutsch und Englisch neu vorgelesen.
+
 ## [2.38.0] - 2026-12-09 - Das Bitcoin-Lernspiel: WILD wird zum Mining
 
 - In WILD spielt man jetzt einen echten Miner. Jeder Fisch bringt seine echte Größe in vB und seine echte Gebühr mit; schnelle Fische zahlen mehr. Der eigene Block fasst 30.000 vB. Ist er voll, kommen nur noch Zahlungen mit besserer Gebühr pro vB hinein, die billigsten fallen heraus, genau wie bei echten Minern. Beim Schießen fliegen die besten Zahler zuerst.
