@@ -1,19 +1,26 @@
 /**
- * SATOSHIS GRID - mempool.space REST access (read only, public data).
- * Only requests to https://mempool.space, which the CSP already allows.
+ * SATOSHIS GRID - mempool REST access (read only, public data).
+ * Main source is mempool.space. If it does not answer, the same request goes to mempool.emzy.de,
+ * a public instance of the same open-source software (same API, same data). Both are allowed by the CSP.
  */
 
-const BASE = 'https://mempool.space/api';
+export const HOSTS = ['mempool.space', 'mempool.emzy.de'];
 const TIMEOUT_MS = 10000;
+let current = 0;   // the host that answered last; tried first next time
 
-async function request(path) {
+/** Host to try first (also used for the live WebSocket). */
+export function preferredHost() { return HOSTS[current]; }
+/** Remember which host works (index into HOSTS). */
+export function useHost(i) { current = ((i % HOSTS.length) + HOSTS.length) % HOSTS.length; }
+
+async function once(host, path, json) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
     try {
-        const response = await fetch(BASE + path, { signal: controller.signal, cache: 'no-store' });
+        const response = await fetch(`https://${host}/api${path}`, { signal: controller.signal, cache: 'no-store' });
         let body = null;
         if (response.ok) {
-            try { body = await response.json(); } catch (e) { body = null; }
+            try { body = json ? await response.json() : await response.text(); } catch (e) { body = null; }
         }
         return { http: response.status, body };
     } catch (e) {
@@ -21,6 +28,29 @@ async function request(path) {
     } finally {
         clearTimeout(timer);
     }
+}
+
+/**
+ * GET https://<host>/api<path>, first on the preferred host, then on the other one if the first gave no answer
+ * or a server error (404 is an answer: the other host would say the same).
+ */
+export async function request(path, { json = true } = {}) {
+    let last = { http: 0, body: null };
+    for (let k = 0; k < HOSTS.length; k++) {
+        const i = (current + k) % HOSTS.length;
+        last = await once(HOSTS[i], path, json);
+        if (last.http && last.http < 500 && last.http !== 429) {
+            if (last.http < 400) current = i;
+            return last;
+        }
+    }
+    return last;
+}
+
+/** JSON of a successful request, or null. */
+export async function getJson(path) {
+    const { http, body } = await request(path);
+    return http >= 200 && http < 300 ? body : null;
 }
 
 /** Status einer Transaktion: { http, body: { confirmed, block_height, ... } }. txid muss geprüft sein (64 Hex). */

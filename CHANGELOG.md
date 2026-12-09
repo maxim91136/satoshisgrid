@@ -2,6 +2,14 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.43.0] - 2026-12-09 - Zweite Datenquelle
+
+- Antwortet mempool.space nicht, holt sich die Seite dieselben Daten von mempool.emzy.de. Das ist eine öffentliche Instanz derselben quelloffenen Software, mit derselben Schnittstelle und denselben Daten. Die Live-Verbindung wechselt nach einem gescheiterten Versuch zur anderen Quelle. Jede Abfrage (Startseite, HUD, Zahlung verfolgen, Pool eines Blocks) versucht bei einem Ausfall die zweite Quelle.
+- Der Hinweis „Keine Verbindung …“ kommt erst, wenn beide Quellen nicht antworten.
+- Die Sicherheitsregeln (CSP) erlauben jetzt auch mempool.emzy.de. README, `llms.txt`, KRYPTO.md, Anleitung und der Hinweis beim Verfolgen nennen die Ersatzquelle.
+- Neuer Test (`tests/mempool-api.test.mjs`): Fällt mempool.space aus, geht die Anfrage an mempool.emzy.de, und die Seite bleibt dort. Der Ersatzmodus-Test prüft jetzt auch, dass die beiden Quellen abwechselnd versucht werden.
+- Blockstream haben wir bewusst nicht eingebunden: Die kostenlose Stufe ist laut Blockstream für Einzelnutzung, Prototypen und Entwicklung gedacht, nicht für eine öffentliche Seite.
+
 ## [2.42.0] - 2026-12-09 - Nichts Erfundenes, auch ohne Verbindung
 
 Befunde der internen Revision, umgesetzt nach Steves Go:

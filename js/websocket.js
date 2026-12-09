@@ -1,10 +1,12 @@
 /**
  * SATOSHIS GRID - WebSocket Manager
- * Connection to mempool.space for live blockchain data
+ * Live blockchain data from mempool.space; if it does not answer, from mempool.emzy.de
+ * (a public instance of the same open-source software, same data)
  */
 
 import { buildTxData, whaleTier, specialBlock, reconnectDelayMs, staleMinutes } from './logic.js';
 import { setLastBlock, blockNow } from './blockclock.js';
+import { getJson, HOSTS, preferredHost, useHost } from './mempool-api.js';
 
 export class WebSocketManager {
     constructor(transactionManager, lightCycle, hud, audioManager, effects) {
@@ -42,9 +44,11 @@ export class WebSocketManager {
     }
 
     connect() {
-        const wsUrl = 'wss://mempool.space/api/v1/ws';
+        this.wsHost = preferredHost();
+        this.wsOpened = false;
+        const wsUrl = `wss://${this.wsHost}/api/v1/ws`;
 
-        console.log('🔌 Connecting to mempool.space...');
+        console.log(`🔌 Connecting to ${this.wsHost}...`);
 
         // Prevent interval/timer leaks across reconnects
         this.clearIntervals();
@@ -77,6 +81,7 @@ export class WebSocketManager {
 
         } catch (error) {
             console.error('❌ WebSocket connection failed:', error);
+            useHost(HOSTS.indexOf(this.wsHost) + 1);
             this.setOffline(true);
             this.scheduleReconnect();
         }
@@ -106,8 +111,10 @@ export class WebSocketManager {
     }
 
     onOpen() {
-        console.log('✅ Connected to mempool.space');
+        console.log(`✅ Connected to ${this.wsHost}`);
         this.isConnected = true;
+        this.wsOpened = true;
+        useHost(HOSTS.indexOf(this.wsHost));
         this.reconnectAttempts = 0;
 
         this.clearReconnectTimeout();
@@ -275,6 +282,9 @@ export class WebSocketManager {
         // If we closed intentionally (cleanup/restart), do nothing
         if (this._manualClose) return;
 
+        // Never opened: next time try the other source first.
+        if (!this.wsOpened) useHost(HOSTS.indexOf(this.wsHost) + 1);
+
         // Keep trying, with a growing pause. From the second failure on, say so on screen.
         if (this.reconnectAttempts >= 1) this.setOffline(true);
         this.scheduleReconnect();
@@ -313,8 +323,8 @@ export class WebSocketManager {
                 : min < 1 ? (de ? 'Die Zahlen zeigen den letzten echten Stand.' : 'The numbers show the last real values.')
                 : (de ? `Die Zahlen zeigen den letzten echten Stand von vor ${min} Min.` : `The numbers show the last real values, from ${min} min ago.`);
             bar.textContent = de
-                ? `Keine Verbindung zu mempool.space. ${age} Neuer Versuch läuft …`
-                : `No connection to mempool.space. ${age} Trying again …`;
+                ? `Keine Verbindung zu den Bitcoin-Daten (mempool.space, mempool.emzy.de). ${age} Neuer Versuch läuft …`
+                : `No connection to the Bitcoin data (mempool.space, mempool.emzy.de). ${age} Trying again …`;
         };
         paint();
         this.offlineTimer = setInterval(paint, 30000);
@@ -369,8 +379,7 @@ export class WebSocketManager {
     // Fetch current block height (REST fallback)
     async fetchBlockHeight() {
         try {
-            const response = await fetch('https://mempool.space/api/blocks/tip/height');
-            const height = await response.json();
+            const height = await getJson('/blocks/tip/height');
             if (height && height !== this.lastBlockHeight) {
                 // Only update if different and higher
                 if (!this.lastBlockHeight || height > this.lastBlockHeight) {
@@ -404,16 +413,14 @@ export class WebSocketManager {
     // Fetch hashrate from mempool.space API
     async fetchHashrate() {
         try {
-            const response = await fetch('https://mempool.space/api/v1/mining/hashrate/3d');
-            const data = await response.json();
+            const data = await getJson('/v1/mining/hashrate/3d');
             if (data.currentHashrate) {
                 this.hud.updateHashRate(data.currentHashrate);
             }
         } catch (error) {
             // Fallback: try difficulty endpoint
             try {
-                const response = await fetch('https://mempool.space/api/v1/difficulty-adjustment');
-                const data = await response.json();
+                const data = await getJson('/v1/difficulty-adjustment');
                 if (data.estimatedHashrate) {
                     this.hud.updateHashRate(data.estimatedHashrate);
                 }
@@ -426,8 +433,7 @@ export class WebSocketManager {
     // Fetch difficulty adjustment data
     async fetchDifficultyAdjustment() {
         try {
-            const response = await fetch('https://mempool.space/api/v1/difficulty-adjustment');
-            const data = await response.json();
+            const data = await getJson('/v1/difficulty-adjustment');
             if (data) {
                 this.hud.updateDifficultyAdjustment(data);
             }
@@ -454,8 +460,7 @@ export class WebSocketManager {
     async fetchFeeRate() {
         try {
             // Same meaning everywhere (HUD and share card): the median fee of the next projected block
-            const response = await fetch('https://mempool.space/api/v1/fees/mempool-blocks');
-            const data = await response.json();
+            const data = await getJson('/v1/fees/mempool-blocks');
             const fee = Number(data?.[0]?.medianFee);
             if (Number.isFinite(fee) && fee > 0) {
                 this.hud.updateFeeRate(fee);
@@ -469,8 +474,7 @@ export class WebSocketManager {
     async fetchMempoolStats() {
         try {
             // Fetch mempool size
-            const mempoolRes = await fetch('https://mempool.space/api/mempool');
-            const mempoolData = await mempoolRes.json();
+            const mempoolData = await getJson('/mempool');
             if (mempoolData.count) {
                 this.hud.updateMempoolSize(mempoolData.count);
                 // Update congestion display above horizon
@@ -478,8 +482,7 @@ export class WebSocketManager {
             }
 
             // Fetch fee rates from projected blocks
-            const blocksRes = await fetch('https://mempool.space/api/v1/fees/mempool-blocks');
-            const blocksData = await blocksRes.json();
+            const blocksData = await getJson('/v1/fees/mempool-blocks');
             if (blocksData.length > 0 && blocksData[0].medianFee) {
                 this.hud.updateFeeRate(blocksData[0].medianFee);
             }
@@ -505,8 +508,7 @@ export class WebSocketManager {
     // Fetch Lightning Network statistics
     async fetchLightningStats() {
         try {
-            const response = await fetch('https://mempool.space/api/v1/lightning/statistics/latest');
-            const data = await response.json();
+            const data = await getJson('/v1/lightning/statistics/latest');
             if (data.latest && data.latest.total_capacity) {
                 this.hud.updateLightningCapacity(data.latest.total_capacity);
             }

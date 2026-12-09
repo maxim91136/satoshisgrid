@@ -9,6 +9,7 @@ import { createWhale } from './whale.js';
 import { createFish } from './fish.js';
 import { rideSpeed, getRide } from './ride.js';
 import { fmtInt } from './i18n.js';
+import { getJson } from './mempool-api.js';
 import { isLow } from './quality.js';
 
 
@@ -360,8 +361,7 @@ export class TransactionManager {
 
     async fetchPoolInfo(blockHash, minerEl) {
         try {
-            const response = await fetch(`https://mempool.space/api/v1/block/${blockHash}`);
-            const blockData = await response.json();
+            const blockData = await getJson(`/v1/block/${encodeURIComponent(blockHash)}`);
             const poolName = blockData.extras?.pool?.name;
             const poolSlug = blockData.extras?.pool?.slug;
             if (poolName) {

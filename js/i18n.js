@@ -125,8 +125,8 @@ const DE = {
     'NOT FOUND: unknown or not broadcast yet': 'NICHT GEFUNDEN: unbekannt oder noch nicht gesendet',
     'NO CONNECTION: retrying': 'KEINE VERBINDUNG: neuer Versuch läuft',
     'VIEW ON MEMPOOL.SPACE ↗': 'AUF MEMPOOL.SPACE ANSEHEN ↗', 'STOP': 'STOPP',
-    'Your payment swims in orange. Only the TXID is sent, to mempool.space. Tip: share the link with #tx=<txid>.':
-        'Deine Zahlung schwimmt orange. Nur die TXID geht an mempool.space. Tipp: Teile den Link mit #tx=<txid>.',
+    'Your payment swims in orange. Only the TXID is sent, to mempool.space (if it does not answer, to mempool.emzy.de). Tip: share the link with #tx=<txid>.':
+        'Deine Zahlung schwimmt orange. Nur die TXID geht an mempool.space (wenn es nicht antwortet, an mempool.emzy.de). Tipp: Teile den Link mit #tx=<txid>.',
     'YOUR LOGBOOK': 'DEIN LOGBUCH',
     'BLOCKS SEEN LIVE': 'LIVE GESEHENE BLÖCKE', 'WHALES / MEGA / MEGALODON': 'WALE / MEGA / MEGALODON',
     'BIGGEST WHALE': 'GRÖSSTER WAL', 'PAYMENTS FOLLOWED': 'VERFOLGTE ZAHLUNGEN',

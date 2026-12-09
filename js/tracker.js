@@ -1,7 +1,7 @@
 /**
  * SATOSHIS GRID - Track my transaction
  * The visitor pastes a TXID (or a mempool.space link, or opens #tx=<txid>); the grid follows it until it is
- * confirmed. Only the TXID is sent, and only to mempool.space (already used by the grid).
+ * confirmed. Only the TXID is sent, to mempool.space, or to mempool.emzy.de if mempool.space does not answer.
  */
 
 import { parseTxInput, trackState, trackText, SATS_PER_BTC, txValueSats } from './logic.js';

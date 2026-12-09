@@ -130,8 +130,8 @@ satoshisgrid/
 │   ├── flora.js          # Kelp
 │   ├── musicbox.js       # Ocean World (sea sounds and music box)
 │   ├── radio.js          # Radio stations
-│   ├── websocket.js      # mempool.space live connection
-│   ├── mempool-api.js    # mempool.space REST (read only)
+│   ├── websocket.js      # live connection (mempool.space, fallback mempool.emzy.de)
+│   ├── mempool-api.js    # REST, read only (mempool.space, fallback mempool.emzy.de)
 │   ├── home.js           # Start page: live strip, track field, events
 │   ├── tracker.js        # Follow your transaction
 │   ├── logbook.js        # Logbook and achievements (local only)
@@ -158,13 +158,13 @@ satoshisgrid/
 
 | Data | Source | Update |
 |------|--------|--------|
-| Transactions, blocks, mempool, fees | [mempool.space WebSocket](https://mempool.space/docs/api/websocket) | Live |
-| Start page, tracking, difficulty, hash rate, Lightning | [mempool.space REST](https://mempool.space/docs/api/rest) | 20 s to 5 min |
+| Transactions, blocks, mempool, fees | [mempool.space WebSocket](https://mempool.space/docs/api/websocket), fallback [mempool.emzy.de](https://mempool.emzy.de/docs/api/websocket) | Live |
+| Start page, tracking, difficulty, hash rate, Lightning | [mempool.space REST](https://mempool.space/docs/api/rest), fallback [mempool.emzy.de](https://mempool.emzy.de/docs/api/rest) | 20 s to 5 min |
 | BTC price | [Binance API](https://binance-docs.github.io/apidocs/), fallback [CoinGecko](https://www.coingecko.com/api/documentation) | 30 s |
 | Chain size | Estimated from block height | Per block |
 | Whale hours | Rule of thumb, not measured | Fixed |
 
-All data is public. Nothing is invented: without a connection to mempool.space the page keeps the last real values (dimmed), shows a notice and keeps reconnecting with a growing pause (up to 60 s). Payment animals, blocks and whale alarms only come with real data; the residents keep swimming. There is no tracking in the page; the logbook stays in your browser.
+All data is public. If mempool.space does not answer, the page asks mempool.emzy.de, a public instance of the same open-source software (same API, same data). Nothing is invented: without a connection to either, the page keeps the last real values (dimmed), shows a notice and keeps reconnecting with a growing pause (up to 60 s). Payment animals, blocks and whale alarms only come with real data; the residents keep swimming. There is no tracking in the page; the logbook stays in your browser.
 
 ## Credits
 

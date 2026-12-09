@@ -14,9 +14,10 @@ globalThis.document = {
     body: { appendChild: (el) => nodes.set(el.id, el) },
 };
 let sockets = 0;
+const urls = [];
 globalThis.WebSocket = class {
     static CLOSED = 3;
-    constructor() { sockets++; this.readyState = 0; setTimeout(() => this.onclose?.(), 10); }
+    constructor(url) { sockets++; urls.push(url); this.readyState = 0; setTimeout(() => this.onclose?.(), 10); }
     close() {}
 };
 globalThis.fetch = () => Promise.reject(new Error('offline'));
@@ -45,10 +46,14 @@ test('Ersatzmodus: keine erfundenen Werte, Hinweis sichtbar, Neuverbindung geht 
         assert.ok(attrs.has('data-offline'), 'HUD ist nicht als offline markiert');
         const bar = nodes.get('offline-bar');
         assert.ok(bar, 'kein Hinweis auf der Seite');
-        assert.match(bar.textContent, /Keine Verbindung zu mempool\.space/);
+        assert.match(bar.textContent, /Keine Verbindung zu den Bitcoin-Daten/);
         assert.ok(sockets >= 13, `nur ${sockets} Verbindungsversuche, Neuverbindung bricht ab`);
         assert.ok(sockets < 20, `${sockets} Versuche in 10 Minuten, die Pause wächst nicht`);
         assert.equal(m.demoMode, undefined);
+        // Abwechselnd beide Quellen, die zweite schon beim zweiten Versuch
+        assert.equal(urls[0], 'wss://mempool.space/api/v1/ws');
+        assert.equal(urls[1], 'wss://mempool.emzy.de/api/v1/ws');
+        assert.equal(urls[2], 'wss://mempool.space/api/v1/ws');
     } finally {
         m.disconnect();
         console.log = log; console.error = err;
