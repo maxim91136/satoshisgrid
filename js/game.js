@@ -44,8 +44,16 @@ export class Pilot {
             const now = performance.now();
             this.hist.push({ t: now, x: this.tx, y: this.ty });
             while (this.hist.length && now - this.hist[0].t > 1600) this.hist.shift();
-            this.tx = (e.clientX / window.innerWidth * 2 - 1) * X_RANGE;
-            this.ty = THREE.MathUtils.clamp((0.62 - e.clientY / window.innerHeight) * 30, 0, Y_MAX);
+            // On touch screens the finger rests on the print below the manta, so the hand never covers it
+            const off = e.pointerType === 'mouse' ? 0 : padOffset();
+            const r = this.map?.(e.clientX, e.clientY - off);
+            if (r) {
+                this.tx = THREE.MathUtils.clamp(r.x, -X_RANGE, X_RANGE);
+                this.ty = THREE.MathUtils.clamp(r.y, 0, Y_MAX);
+            } else {
+                this.tx = (e.clientX / window.innerWidth * 2 - 1) * X_RANGE;
+                this.ty = THREE.MathUtils.clamp((0.62 - (e.clientY - off) / window.innerHeight) * 30, 0, Y_MAX);
+            }
             this.last = now;
         };
         this._down = (e) => { if (KEYMAP[e.key]) { this.keys.add(KEYMAP[e.key]); if (e.key.startsWith('Arrow')) e.preventDefault(); } };
@@ -84,6 +92,13 @@ export class Pilot {
         window.removeEventListener('keyup', this._up);
     }
 }
+// How far below the manta the finger print sits (screen pixels)
+export const padOffset = () => Math.round(THREE.MathUtils.clamp(window.innerHeight * 0.1, 58, 96));
+const COARSE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+const PRINT = '<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">'
+    + '<path d="M13 9.5a19 19 0 0 1 22 0"/><path d="M9.5 18a16 16 0 0 1 29 0"/><path d="M15 41c-2.6-4-3.6-8.6-3.6-14a12.6 12.6 0 0 1 25.2 0c0 2.6-.3 4.8-.9 6.8"/>'
+    + '<path d="M19.6 43c-2-4-3-8.6-3-15a7.4 7.4 0 0 1 14.8 0c0 6-1 10.4-3 14.6"/><path d="M24 27.5c0 6.2-1 11-3 15.5"/></g></svg>';
+
 const KEYMAP = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd', a: 'l', d: 'r', w: 'u', s: 'd' };
 
 function dotTexture() {
@@ -146,6 +161,25 @@ export class Game {
         this.ocean = ocean;
         this.pilot = new Pilot();
         lightCycle.pilot = this.pilot;
+        // Screen point -> where the manta has to be so that it shows exactly there
+        const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hit = new THREE.Vector3();
+        this.pilot.map = (sx, sy) => {
+            const bike = this.lc.bike;
+            if (!bike) return null;
+            ndc.set(sx / window.innerWidth * 2 - 1, 1 - sy / window.innerHeight * 2);
+            ray.setFromCamera(ndc, this.sceneManager.camera);
+            plane.constant = -bike.position.z;
+            if (!ray.ray.intersectPlane(plane, hit)) return null;
+            return { x: hit.x, y: hit.y - (bike.position.y - this.pilot.y * this.pilot.k) };
+        };
+        // The finger print below the manta: where small hands hold it (touch screens only)
+        if (COARSE) {
+            this.pad = document.createElement('div');
+            this.pad.className = 'steer-pad';
+            this.pad.innerHTML = PRINT;
+            document.body.appendChild(this.pad);
+            this.padV = new THREE.Vector3();
+        }
         this.wild = getRide() === 'wild';
         this.P = new THREE.Vector3(0, 1, -15);
         this.cargo = 0; this.delivered = 0; this.cool = 0; this.safeT = 0;
@@ -173,7 +207,7 @@ export class Game {
     buildHud() {
         const hint = document.createElement('div');
         hint.className = 'game-hint';
-        hint.textContent = t(this.wild ? 'Eat fish. Space shoots them into the block. Dodge everything big.' : 'Steer with mouse or finger. Tap an animal or a plant to learn about it.');
+        hint.textContent = t(this.wild ? 'Eat fish. Space shoots them into the block. Dodge everything big.' : COARSE ? 'Put your finger on the print below the manta and pull. Tap an animal or a plant to learn about it.' : 'Steer with mouse or finger. Tap an animal or a plant to learn about it.');
         document.body.appendChild(hint);
         this.hint = hint;
         setTimeout(() => hint.classList.add('gone'), 10000);
@@ -202,8 +236,7 @@ export class Game {
             if (e.code === 'Space') { e.preventDefault(); this.fire(); }
         };
         window.addEventListener('keydown', this._key);
-        this._tap = (e) => { if (e.target?.tagName === 'CANVAS') this.fire(); };
-        window.addEventListener('pointerdown', this._tap);
+        this.onTap(() => this.fire());
         this.$('fire').addEventListener('click', () => this.fire());
         this._block = (e) => this.endRound(e.detail);
         window.addEventListener('sg:block', this._block);
@@ -243,7 +276,6 @@ export class Game {
         this._key = (e) => { if (e.code === 'Space' && !e.target?.closest?.('input, textarea, select, button, a')) { e.preventDefault(); loop(); } };
         // Tap something: a voice says what it is, with one sentence about it. Tap the open water: a loop.
         this._tap = (e) => {
-            if (e.target?.tagName !== 'CANVAS') return;
             const id = this.pick(e.clientX, e.clientY);
             // A secret: tap Satoshi's stone three times and Satoshi himself tells his idea.
             // Every tap on the stone counts, also the ones that land while its own card is open.
@@ -255,11 +287,35 @@ export class Game {
                 if (cardOpen()) return;                            // keep the stone's card while the child keeps tapping
             }
             if (cardOpen()) { closeCard(); return; }               // a tap on the water puts the card away
-            if (id) this.say(id, true); else loop();
+            if (id && id !== 'manta') this.say(id, true); else loop();   // the manta is steered, not asked: tapping it rolls it
         };
         this.said = {}; this.quietUntil = 0;
         window.addEventListener('keydown', this._key);
-        window.addEventListener('pointerdown', this._tap);
+        this.onTap(this._tap);
+    }
+
+    // A tap is a short touch that stays where it landed. A finger that slides is steering and asks nothing.
+    onTap(fn) {
+        let s = null;
+        this._pd = (e) => { s = e.target?.tagName === 'CANVAS' ? { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId } : null; };
+        this._pu = (e) => {
+            if (!s || e.pointerId !== s.id) return;
+            const moved = Math.hypot(e.clientX - s.x, e.clientY - s.y), dt = performance.now() - s.t;
+            s = null;
+            if (moved < 14 && dt < 450) fn(e);
+        };
+        window.addEventListener('pointerdown', this._pd);
+        window.addEventListener('pointerup', this._pu);
+    }
+
+    // Keep the finger print under the manta; it rests a little lower than the manta, a bit behind it
+    updatePad() {
+        const bike = this.lc.bike;
+        if (!this.pad || !bike) return;
+        const v = this.padV.copy(bike.position).project(this.sceneManager.camera);
+        const x = (v.x + 1) / 2 * window.innerWidth, y = (1 - v.y) / 2 * window.innerHeight + padOffset();
+        this.pad.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;
+        this.pad.classList.toggle('flying', this.pilot.k > 0.6);
     }
 
     // Everything a child can ask about, with its place in the world
@@ -449,6 +505,7 @@ export class Game {
 
     update(delta) {
         this.pilot.update(delta);
+        this.updatePad();
         if (!this.wild) { this.updateCalm(delta); return; }
         const bike = this.lc.bike;
         if (bike) this.P.set(bike.position.x, bike.position.y + 1.1, bike.position.z);
@@ -631,7 +688,9 @@ export class Game {
         this.pilot.dispose();
         if (this._hud) document.removeEventListener('click', this._hud, true);
         if (this._key) window.removeEventListener('keydown', this._key);
-        if (this._tap) window.removeEventListener('pointerdown', this._tap);
+        if (this._pd) window.removeEventListener('pointerdown', this._pd);
+        if (this._pu) window.removeEventListener('pointerup', this._pu);
+        this.pad?.remove();
         if (this._block) window.removeEventListener('sg:block', this._block);
         if (this._whale) window.removeEventListener('sg:whale', this._whale);
         for (const o of [this.swarmPts, this.loosePts]) if (o) { this.sceneManager.remove(o); o.geometry.dispose(); o.material.dispose(); }

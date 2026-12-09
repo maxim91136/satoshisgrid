@@ -2771,3 +2771,25 @@ body.story-open .floating-quote { opacity: 0 !important; visibility: hidden; }
 /* The start page scrolls when it is taller than the screen; nothing in it may be squeezed
    (on phones with the "welcome back" line the CHILD / WILD switch was squashed to a sliver) */
 .splash-content > * { flex-shrink: 0; }
+
+/* ---- "Turn your phone" hint ---- */
+.turn-hint { position: fixed; left: 50%; top: 42%; z-index: 170; display: flex; align-items: center; gap: 14px; max-width: min(320px, 86vw);
+    padding: 14px 18px; border-radius: 18px; transform: translate(-50%, 10px); opacity: 0; transition: opacity .45s ease, transform .45s ease;
+    background: rgba(3, 20, 28, 0.92); border: 1px solid rgba(46, 242, 255, 0.45); box-shadow: 0 0 30px rgba(46, 242, 255, 0.2);
+    font: 500 15px/1.4 var(--font-text, system-ui, sans-serif); color: #e6fbff; cursor: pointer; }
+.turn-hint.show { opacity: 1; transform: translate(-50%, 0); }
+.turn-phone { flex: none; width: 22px; height: 36px; border: 2px solid #2ef2ff; border-radius: 5px; box-shadow: 0 0 10px rgba(46, 242, 255, 0.5); animation: turn-phone 2.4s ease-in-out infinite; }
+@keyframes turn-phone { 0%, 25% { transform: rotate(0); } 55%, 85% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .turn-phone { animation: none; transform: rotate(-90deg); } }
+
+/* ---- The finger print under the manta (touch screens) ---- */
+.steer-pad { position: fixed; left: 0; top: 0; z-index: 30; width: 54px; height: 54px; display: grid; place-items: center; pointer-events: none;
+    border-radius: 50%; color: #8ff7ff; background: radial-gradient(closest-side, rgba(46, 242, 255, 0.20), rgba(46, 242, 255, 0.05) 70%, transparent);
+    border: 1px solid rgba(46, 242, 255, 0.35); opacity: 0.85; transition: opacity .4s ease; will-change: transform; }
+.steer-pad svg { width: 30px; height: 30px; filter: drop-shadow(0 0 6px rgba(46, 242, 255, 0.7)); animation: pad-breathe 2.6s ease-in-out infinite; }
+.steer-pad.flying { opacity: 0.35; }
+.steer-pad.flying svg { animation: none; }
+@keyframes pad-breathe { 0%, 100% { transform: scale(1); opacity: .75; } 50% { transform: scale(1.12); opacity: 1; } }
+body.story-open .steer-pad, .splash:not(.hidden) ~ .steer-pad { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .steer-pad svg { animation: none; } }
+#canvas-container, #canvas-container canvas { touch-action: none; }   /* a sliding finger steers the manta; the browser must not take it for scrolling or zooming */

@@ -39,6 +39,7 @@ const DE = {
     'Animal book': 'Meeresbuch', 'Tap a picture to open its card. Shadows are still to find.': 'Tippe auf ein Bild, dann öffnet sich die Karte. Schatten musst du noch finden.',
     'Size': 'Größe', 'Food': 'Futter', 'Home': 'Zuhause', 'Did you know?': 'Wusstest du schon?',
     'Steer with mouse or finger. Tap an animal or a plant to learn about it.': 'Steuern mit Maus oder Finger. Tippe ein Tier oder eine Pflanze an und lerne sie kennen.',
+    'Put your finger on the print below the manta and pull. Tap an animal or a plant to learn about it.': 'Leg deinen Finger auf den Abdruck unter dem Manta und zieh. Tippe ein Tier oder eine Pflanze an und lerne sie kennen.',
     "CHILLED: slow and calm, in Bitcoin's 10-minute rhythm · WILD: faster": 'RUHIG: langsam und entspannt, im 10-Minuten-Takt von Bitcoin · WILD: schneller',
     'CHILD: a calm aquarium for children · WILD: a game for older ones': 'CHILD: ein ruhiges Aquarium für Kinder · WILD: ein Spiel für Ältere',
     'FOLLOW YOUR TRANSACTION': 'DEINE ZAHLUNG VERFOLGEN',

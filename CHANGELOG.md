@@ -2,6 +2,15 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.37.0] - 2026-12-09 - Ein Fingerabdruck zum Steuern
+
+- Auf Handy und Tablet liegt jetzt ein leuchtender Fingerabdruck knapp unter dem Manta. Wer den Finger darauf legt und zieht, steuert den Manta, ohne ihn mit der Hand zu verdecken. Der Hinweis unten sagt es auch.
+- Ziehen ist Steuern, nicht Fragen: Nur ein kurzer Tipp öffnet eine Tierkarte (oder schießt in WILD). Vorher löste schon das Aufsetzen des Fingers zum Steuern eine Karte aus.
+- Ein Tipp auf den Manta selbst macht einen Looping statt seine Karte zu öffnen. Seine Geschichte steht weiter im Meeresbuch.
+- Auf Touch-Bildschirmen nahm der Browser das Ziehen bisher oft als Scrollen und brach die Steuerung ab. Jetzt gehört das Ziehen im Meer ganz dem Manta.
+- Hält man das Handy hochkant, erscheint einmal der Hinweis, es zu drehen, weil das Meer quer größer wird.
+- Der Manta folgt Maus und Finger jetzt genau dorthin, wo man zeigt.
+
 ## [2.36.3] - 2026-12-09 - CHILD und WILD, auch auf dem Handy
 
 - Auf dem Handy war die Wahl zwischen CHILD und WILD auf der Startseite zu einem schmalen Streifen zusammengedrückt, sobald die Seite höher war als der Bildschirm (etwa mit der Zeile „Willkommen zurück“). Jetzt wird nichts mehr gestaucht; die Startseite scrollt stattdessen.
