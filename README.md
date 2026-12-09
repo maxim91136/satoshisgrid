@@ -46,7 +46,7 @@ Manta ray, octopus, hammerhead shark, thresher shark, whale shark, dolphin, orca
 - **Logbook and achievements:** blocks and whales you saw, kept only in your browser (press L).
 - **Share a moment:** a picture of what you see (press S).
 - **Music:** "Ocean World" (sea sounds, whale song and a music box) is the default in CHILD, the built-in soundtrack in WILD; radio stations or your own stream can be picked from the menu.
-- **Keys:** T (follow a payment), L (logbook), M (music), X (sound effects), S (share), F (full screen), Esc (close).
+- **Keys:** T (follow a payment), L (logbook), M (music), X (sound effects), P (share), F (full screen), Esc (close).
 - **German and English**, and it works on phones.
 
 ## For FMP
