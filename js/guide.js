@@ -8,18 +8,18 @@ import { getLang } from './i18n.js';
 const CARDS = [
     {
         img: 'img/guide/mempool.webp',
-        en: ['What is the mempool?', 'Every Bitcoin payment first lands in a waiting room, the mempool. Miners pick from it what goes into the next block. Each glowing trail in the grid is one of these waiting payments.'],
-        de: ['Was ist der Mempool?', 'Jede Bitcoin-Zahlung landet zuerst in einem Warteraum, dem Mempool. Miner wählen daraus aus, was in den nächsten Block kommt. Jeder leuchtende Fisch im Grid ist eine dieser Zahlungen.']
+        en: ['What is the mempool?', 'Every Bitcoin payment first lands in a waiting room, the mempool. Miners pick from it what goes into the next block. Each glowing fish in the grid is one of these waiting payments.'],
+        de: ['Was ist der Mempool?', 'Jede Bitcoin-Zahlung landet zuerst in einem Wartezimmer, dem Mempool. Miner wählen daraus aus, was in den nächsten Block kommt. Jeder leuchtende Fisch im Grid ist eine dieser Zahlungen.']
     },
     {
         img: 'img/guide/block.webp',
         en: ['What happens at a new block?', 'About every 10 minutes a miner seals a new block: a batch of payments is written into the blockchain for good. In the grid an orange circuit cube sinks onto the sea floor, rings of light spread out and bubbles rise.'],
-        de: ['Was passiert bei einem neuen Block?', 'Etwa alle 10 Minuten versiegelt ein Miner einen neuen Block: Ein Stapel Zahlungen wird dauerhaft in die Blockchain geschrieben. Im Grid sinkt ein oranger Schaltkreis-Würfel auf den Meeresboden, Lichtringe breiten sich aus und Blasen steigen auf.']
+        de: ['Was passiert bei einem neuen Block?', 'Etwa alle 10 Minuten versiegelt ein Miner einen neuen Block: Ein Stapel Zahlungen wird dauerhaft in die Blockchain geschrieben. Im Grid sinkt ein orangefarbener Schaltkreis-Würfel auf den Meeresboden, Lichtringe breiten sich aus und Blasen steigen auf.']
     },
     {
         img: 'img/guide/whale.webp',
-        en: ['What is a whale?', 'A whale is a single payment of 10 BTC or more. From 50 BTC it is a mega whale, from 500 BTC a megalodon, a giant prehistoric shark. Big payments swim through the grid as creatures made of light.'],
-        de: ['Was ist ein Wal?', 'Ein Wal ist eine einzelne Zahlung ab 10 BTC. Ab 50 BTC heißt sie Mega-Wal, ab 500 BTC Megalodon, ein riesiger Urzeithai. Große Zahlungen schwimmen als Tiere aus Licht durchs Grid.']
+        en: ['What is a whale?', 'A whale is a single payment of 10 BTC or more. From 50 BTC it is a sperm whale, from 500 BTC a megalodon, a giant prehistoric shark. Big payments swim through the grid as creatures made of light.'],
+        de: ['Was ist ein Wal?', 'Ein Wal ist eine einzelne Zahlung ab 10 BTC. Ab 50 BTC ist sie ein Pottwal, ab 500 BTC ein Megalodon, ein riesiger Urzeithai. Große Zahlungen schwimmen als Tiere aus Licht durchs Grid.']
     },
     {
         img: 'img/guide/track.webp',
@@ -28,7 +28,7 @@ const CARDS = [
     },
     {
         img: 'img/guide/halving.webp',
-        en: ['What is the halving?', 'Every 210,000 blocks, roughly every four years, the new bitcoins per block are cut in half. That is why there will never be more than 21 million. In the grid the block splits in two with a golden seam. The start page counts down to the next one.'],
+        en: ['What is the halving?', 'Every 210,000 blocks, roughly every four years, the new Bitcoin per block are cut in half. That is why there will never be more than 21 million. In the grid the block splits in two with a golden seam. The start page counts down to the next one.'],
         de: ['Was ist das Halving?', 'Alle 210.000 Blöcke, etwa alle vier Jahre, halbiert sich die Menge neuer Bitcoin pro Block. Deshalb wird es nie mehr als 21 Millionen geben. Im Grid teilt sich dann der Block mit einer goldenen Naht. Die Startseite zählt bis zum nächsten herunter.']
     }
 ];

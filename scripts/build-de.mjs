@@ -15,7 +15,7 @@ const DE_ALT = 'SatoshisGrid, das Bitcoin-Meer: Ein Mantarochen, ein leuchtender
 // [English, German, how often it must occur]
 const SWAPS = [
     ['<html lang="en">', '<html lang="de">', 1],
-    ['SatoshisGrid.com – The Bitcoin Learning Game', 'SatoshisGrid.com – Das Bitcoin-Lernspiel', 3],
+    ['SatoshisGrid – The Bitcoin Learning Game', 'SatoshisGrid – Das Bitcoin-Lernspiel', 3],
     [EN_DESC, DE_DESC, 2],
     [EN_DESC2, DE_DESC, 2],
     ['content="Bitcoin for children, Bitcoin explained, sea animals, learning game, Bitcoin live"', 'content="Bitcoin für Kinder, Bitcoin erklärt, Meerestiere, Lernspiel, Bitcoin live"', 1],

@@ -1,4 +1,4 @@
-# SatoshisGrid.com
+# SatoshisGrid
 
 **The Bitcoin learning game. An ocean where every animal that swims by is a real payment.**
 
@@ -26,7 +26,7 @@ It is made for everyone: for children who just want to play and meet sea animals
 - Only one big animal comes at a time, so it never gets too much.
 - The music is "Ocean World": sea sounds, whale song and a gentle music box. When the storyteller speaks, the music goes quiet.
 
-**WILD** is a game for older children and grown-ups. A small sum stands in front of it so little ones do not land there by accident.
+**WILD** is a game for older children and grown-ups. A small maths question stands in front of it so little ones do not land there by accident.
 
 You play a miner, and you learn how mining really works.
 
@@ -62,7 +62,7 @@ Manta ray, octopus, hammerhead shark, thresher shark, whale shark, dolphin, orca
 - **Live numbers** on the screen: block height, time since the last block, halving countdown, price, hash rate, waiting payments, fee, Lightning capacity.
 - **Follow your own payment:** paste a transaction ID on the start page or press T. Your payment swims in orange until it is confirmed.
 - **Logbook and achievements:** blocks and whales you saw, kept only in your browser (press L).
-- **Share a moment:** a picture of what you see (press S).
+- **Share a moment:** a picture of what you see (press P).
 - **Music:** "Ocean World" (sea sounds, whale song and a music box) is the default in CHILD, the built-in soundtrack in WILD; radio stations or your own stream can be picked from the menu.
 - **Keys:** T (follow a payment), L (logbook), M (music), X (sound effects), P (share), F (full screen), Esc (close).
 - **German and English**, and it works on phones.
