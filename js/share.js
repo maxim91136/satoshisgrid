@@ -93,7 +93,7 @@ export class ShareManager {
             }
 
             // Share shortcut
-            if (key === 's' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+            if (key === 'p' && !e.metaKey && !e.ctrlKey && !e.altKey) {
                 if (!this.elements.modal.classList.contains('hidden')) return;
                 await this.captureAndOpen();
             }

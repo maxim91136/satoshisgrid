@@ -328,7 +328,8 @@ class SatoshisGrid {
         if (this.isDestroyed) return;
         this._rafId = requestAnimationFrame(() => this.animate());
 
-        const delta = this.sceneManager.clock.getDelta();
+        // After a while in a background tab the first frame would be minutes long: cap it so nothing jumps
+        const delta = Math.min(this.sceneManager.clock.getDelta(), 0.1);
 
         // Update components
         this.grid.update(delta);

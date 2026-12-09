@@ -98,7 +98,7 @@ const DE = {
     'Logbook · L': 'Logbuch · L', 'Logbook (L)': 'Logbuch (L)',
     'Music · M': 'Musik · M', 'Radio · M': 'Radio · M', 'Toggle music (M)': 'Musik an/aus (M)', 'Toggle radio (M)': 'Radio an/aus (M)',
     'Sound effects · X': 'Effekte · X', 'Toggle sound effects (X)': 'Effekte an/aus (X)',
-    'Share moment · S': 'Moment teilen · S', 'Share moment (S)': 'Moment teilen (S)',
+    'Share moment · P': 'Moment teilen · P', 'Share moment (P)': 'Moment teilen (P)',
     'Fullscreen · F': 'Vollbild · F', 'Fullscreen (F)': 'Vollbild (F)',
     // Menu
     'Menu': 'Menü', 'Close menu': 'Menü schließen', 'Close': 'Schließen',
@@ -108,7 +108,7 @@ const DE = {
         "Das ist das Bitcoin-Meer. Bitcoin ist Geld, das im Internet lebt. Jeder Fisch ist eine echte Zahlung, die gerade jemand verschickt. Kleine Zahlungen sind kleine Fische, große Zahlungen sind Wale. Der leuchtende Würfel ist eine Schatzkiste: Ungefähr alle zehn Minuten ist sie voll, wird für immer verschlossen, und die nächste beginnt.",
     'Follow your payment': 'Zahlung verfolgen', 'Logbook': 'Logbuch', 'Music': 'Musik', 'Sound effects': 'Effekte',
     'Share moment': 'Moment teilen', 'Fullscreen': 'Vollbild',
-    'Tap a fish, a whale or the block for details.': 'Tippe auf einen Fisch, einen Wal oder den Block für Details.',
+    'Tap an animal or a plant for its story. In WILD, Shift and a click on a fish shows the payment.': 'Tippe ein Tier oder eine Pflanze an und hör seine Geschichte. In WILD zeigt Shift und ein Klick auf einen Fisch die Zahlung.',
     'Light Cycle:': 'Motorrad:', 'Licensed under': 'Lizenz:', 'Chilled Ride:': 'Ruhiger Modus:', 'Wild Ride:': 'Wilder Modus:',
     'Licensed from': 'Lizenziert über', 'A project by': 'Ein Projekt von',
     // Panels

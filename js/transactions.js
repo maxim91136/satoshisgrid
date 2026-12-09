@@ -236,6 +236,8 @@ export class TransactionManager {
         this._windowClickHandler = (event) => {
             // CHILD mode: a tap tells a story instead (js/game.js), no data panels for small children
             if (this.calm) return;
+            // WILD: a click on the water shoots (js/game.js). Payment details only with Shift held, never by accident.
+            if (!event.shiftKey) return;
             // Ignore clicks on UI elements
             if (event.target.closest('.tx-panel') ||
                 event.target.closest('.block-panel') ||
@@ -382,6 +384,8 @@ export class TransactionManager {
         }
         // Limit active transactions
         if (this.transactions.length >= this.maxTransactions) {
+            // In WILD the oldest fish is the one right in front of the manta: never pull it away. A full sea skips new small fish.
+            if (getRide() === 'wild' && !txData.tracked && txData.value / 100000000 < THRESHOLDS.WHALE) return null;
             this.cleanupOldest();
         }
 

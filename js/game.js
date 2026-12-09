@@ -27,7 +27,9 @@ export class Pilot {
         this.last = -1e9;
         this.keys = new Set();
         this.hist = [];
+        this.steerId = null;
         this._move = (e) => {
+            if (e.pointerType !== 'mouse' && this.steerId != null && e.pointerId !== this.steerId) return;   // the second finger does not steer
             // Only the open water steers. Heading for a button (camera, menu) must not drag the manta along:
             // on reaching any control, the manta returns to where it was aimed before the cursor set off.
             if (e.target?.tagName !== 'CANVAS') {
@@ -56,11 +58,26 @@ export class Pilot {
             }
             this.last = now;
         };
-        this._down = (e) => { if (KEYMAP[e.key]) { this.keys.add(KEYMAP[e.key]); if (e.key.startsWith('Arrow')) e.preventDefault(); } };
-        this._up = (e) => { if (KEYMAP[e.key]) this.keys.delete(KEYMAP[e.key]); };
+        this._down = (e) => {
+            if (e.target?.closest?.('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
+            const k = KEYMAP[e.code];
+            if (k) { this.keys.add(k); if (e.code.startsWith('Arrow')) e.preventDefault(); }
+        };
+        this._up = (e) => { const k = KEYMAP[e.code]; if (k) this.keys.delete(k); };
+        // A key held while switching windows never sends its release: let go of everything
+        this._drop = () => { this.keys.clear(); this.steerId = null; };
+        this._vis = () => { if (document.hidden) this._drop(); };
+        // Only one finger steers: the first one that touches the water. A second finger may tap (shoot) without pulling the manta.
+        this._pdown = (e) => { if (e.pointerType !== 'mouse' && e.target?.tagName === 'CANVAS' && this.steerId == null) this.steerId = e.pointerId; };
+        this._pend = (e) => { if (e.pointerId === this.steerId) this.steerId = null; };
         window.addEventListener('pointermove', this._move, { passive: true });
+        window.addEventListener('pointerdown', this._pdown, { passive: true });
+        window.addEventListener('pointerup', this._pend, { passive: true });
+        window.addEventListener('pointercancel', this._pend, { passive: true });
         window.addEventListener('keydown', this._down);
         window.addEventListener('keyup', this._up);
+        window.addEventListener('blur', this._drop);
+        document.addEventListener('visibilitychange', this._vis);
     }
 
     update(delta) {
@@ -88,8 +105,13 @@ export class Pilot {
 
     dispose() {
         window.removeEventListener('pointermove', this._move);
+        window.removeEventListener('pointerdown', this._pdown);
+        window.removeEventListener('pointerup', this._pend);
+        window.removeEventListener('pointercancel', this._pend);
         window.removeEventListener('keydown', this._down);
         window.removeEventListener('keyup', this._up);
+        window.removeEventListener('blur', this._drop);
+        document.removeEventListener('visibilitychange', this._vis);
     }
 }
 // How far below the manta the finger print sits (screen pixels)
@@ -99,7 +121,7 @@ const PRINT = '<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke
     + '<path d="M13 9.5a19 19 0 0 1 22 0"/><path d="M9.5 18a16 16 0 0 1 29 0"/><path d="M15 41c-2.6-4-3.6-8.6-3.6-14a12.6 12.6 0 0 1 25.2 0c0 2.6-.3 4.8-.9 6.8"/>'
     + '<path d="M19.6 43c-2-4-3-8.6-3-15a7.4 7.4 0 0 1 14.8 0c0 6-1 10.4-3 14.6"/><path d="M24 27.5c0 6.2-1 11-3 15.5"/></g></svg>';
 
-const KEYMAP = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd', a: 'l', d: 'r', w: 'u', s: 'd' };
+const KEYMAP = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd', KeyA: 'l', KeyD: 'r', KeyW: 'u', KeyS: 'd' };
 
 function dotTexture() {
     const c = document.createElement('canvas');
@@ -237,7 +259,7 @@ export class Game {
         };
         window.addEventListener('keydown', this._key);
         this.onTap(() => this.fire());
-        this.$('fire').addEventListener('click', () => this.fire());
+        this.$('fire').addEventListener('click', (e) => { e.currentTarget.blur(); this.fire(); });   // blur: Space must not press the button again
         this._block = (e) => this.endRound(e.detail);
         window.addEventListener('sg:block', this._block);
         this._whale = (e) => { if (e.detail?.tier === 2) this.toast(t('MEGALODON! GET OUT OF THE WAY'), 4000); };
@@ -296,12 +318,13 @@ export class Game {
 
     // A tap is a short touch that stays where it landed. A finger that slides is steering and asks nothing.
     onTap(fn) {
-        let s = null;
-        this._pd = (e) => { s = e.target?.tagName === 'CANVAS' ? { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId } : null; };
+        const downs = new Map();                                   // one entry per finger, so two fingers never mix up
+        this._pd = (e) => { if (e.target?.tagName === 'CANVAS') downs.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now() }); };
         this._pu = (e) => {
-            if (!s || e.pointerId !== s.id) return;
+            const s = downs.get(e.pointerId);
+            downs.delete(e.pointerId);
+            if (!s) return;
             const moved = Math.hypot(e.clientX - s.x, e.clientY - s.y), dt = performance.now() - s.t;
-            s = null;
             if (moved < 14 && dt < 450) fn(e);
         };
         window.addEventListener('pointerdown', this._pd);
@@ -501,6 +524,9 @@ export class Game {
             this.$('best').textContent = `${this.best} %`;
         }
         this.delivered = 0; this.full = false;
+        // Light still on its way belonged to the block that just closed
+        this.bolts.forEach((b) => { this.sceneManager.remove(b); b.material.dispose(); });
+        this.bolts.length = 0;
     }
 
     update(delta) {
@@ -511,6 +537,7 @@ export class Game {
         if (bike) this.P.set(bike.position.x, bike.position.y + 1.1, bike.position.z);
         const P = this.P, C = this.sceneManager.camera.position;
         this.cool -= delta; this.safeT -= delta;
+        if (bike) bike.visible = !(this.safeT > 0 && Math.floor(this.safeT * 10) % 2 === 0);   // blinks while protected
 
         // Fish: fly into them to eat them. Whales and the megalodon: stay clear.
         for (const tx of this.tm.transactions) {
@@ -686,6 +713,7 @@ export class Game {
 
     dispose() {
         this.pilot.dispose();
+        if (this.lc.bike) this.lc.bike.visible = true;   // never leave the manta hidden mid-blink
         if (this._hud) document.removeEventListener('click', this._hud, true);
         if (this._key) window.removeEventListener('keydown', this._key);
         if (this._pd) window.removeEventListener('pointerdown', this._pd);

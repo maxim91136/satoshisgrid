@@ -2793,3 +2793,5 @@ body.story-open .floating-quote { opacity: 0 !important; visibility: hidden; }
 body.story-open .steer-pad, .splash:not(.hidden) ~ .steer-pad { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .steer-pad svg { animation: none; } }
 #canvas-container, #canvas-container canvas { touch-action: none; }   /* a sliding finger steers the manta; the browser must not take it for scrolling or zooming */
+.book-item small { display: block; margin-top: 2px; font-size: 9.5px; line-height: 1.2; color: #f7b443; opacity: 0.85; }
+.book-btn.complete { border-color: rgba(247, 180, 60, 0.8); color: #ffd27a; box-shadow: 0 0 22px rgba(247, 160, 40, 0.45); }

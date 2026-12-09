@@ -220,6 +220,8 @@ export function cardOpen() { return !!card; }
 /** The animal book: a picture for everything met so far, a shadow for everything still to find. */
 export function setWords(words) { labels = words; }
 
+const RARE = new Set(['humpback', 'sperm', 'megalodon']);
+
 export function mountBook({ title, hint }) {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -236,10 +238,17 @@ export function mountBook({ title, hint }) {
             const e = ENTRIES[id], on = found.has(id);
             if (e.secret && !on) return '';                       // a surprise stays a surprise
             const pic = e.img ? `<img src="assets/${e.img}.webp" alt="" loading="lazy">` : `<span class="book-cube">${id.startsWith('hud-') ? '123' : '₿'}</span>`;
-            return `<button type="button" class="book-item${on ? ' on' : ''}" data-id="${id}">${pic}<span>${on ? label(id) : '?'}</span></button>`;
+            // The big whales only come with huge real payments: say so, or a child waits without knowing why
+            const rare = !on && RARE.has(id) ? `<small>${document.documentElement.lang === 'de' ? 'kommt nur bei riesigen Zahlungen' : 'only comes with huge payments'}</small>` : '';
+            return `<button type="button" class="book-item${on ? ' on' : ''}" data-id="${id}">${pic}<span>${on ? label(id) : '?'}</span>${rare}</button>`;
         }).join('');
         const open = Object.keys(ENTRIES).filter((id) => !ENTRIES[id].secret);
-        btn.querySelector('.book-count').textContent = `${open.filter((id) => found.has(id)).length}/${open.length}`;
+        const have = open.filter((id) => found.has(id)).length;
+        btn.querySelector('.book-count').textContent = `${have}/${open.length}`;
+        // A full book is a little party: gold button, a word of praise in the title
+        const done = have === open.length;
+        btn.classList.toggle('complete', done);
+        panel.querySelector('.book-title').textContent = done ? `${title} · ${document.documentElement.lang === 'de' ? 'alle gefunden!' : 'all found!'} ★` : title;
     };
     render();
     listeners.add(() => { render(); btn.classList.remove('new'); void btn.offsetWidth; btn.classList.add('new'); });

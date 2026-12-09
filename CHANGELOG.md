@@ -2,6 +2,18 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.37.1] - 2026-12-09 - Feinschliff an der Spielmechanik
+
+- Die Taste S steuert in WASD nach unten und öffnete zugleich „Moment teilen“. Teilen liegt jetzt auf P.
+- In WILD öffnet ein Klick ins Wasser nicht mehr nebenbei das Fenster einer Zahlung; er schießt nur. Zahlungen zeigt dort Shift und ein Klick auf einen Fisch.
+- War der Tab länger im Hintergrund, konnte der Manta beim Zurückkehren weit wegspringen. Der erste Schritt danach ist jetzt begrenzt.
+- Tasten bleiben nicht mehr hängen, wenn man beim Drücken das Fenster wechselt. WASD funktioniert auch mit Feststelltaste und anderen Tastaturbelegungen.
+- Auf Touch-Bildschirmen steuert nur der erste Finger; ein zweiter kann tippen (in WILD: schießen), ohne den Manta zu sich zu ziehen.
+- In WILD verschwinden Fische vor dem Manta nicht mehr plötzlich, wenn das Meer voll ist; neue kleine Fische warten stattdessen.
+- Nach einem Zusammenstoß blinkt der Manta, solange er geschützt ist.
+- Der FEUER-Knopf schießt nicht mehr doppelt, wenn man danach die Leertaste drückt. Licht, das beim Blockwechsel noch fliegt, zählt nicht mehr für den nächsten Block.
+- Im Meeresbuch steht bei den großen Walen, dass sie nur bei riesigen Zahlungen kommen. Wer alle Einträge gefunden hat, sieht einen goldenen Knopf und ein Lob im Buch.
+
 ## [2.37.0] - 2026-12-09 - Ein Fingerabdruck zum Steuern
 
 - Auf Handy und Tablet liegt jetzt ein leuchtender Fingerabdruck knapp unter dem Manta. Wer den Finger darauf legt und zieht, steuert den Manta, ohne ihn mit der Hand zu verdecken. Der Hinweis unten sagt es auch.
