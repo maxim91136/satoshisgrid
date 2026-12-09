@@ -7,7 +7,11 @@
 
 const KEY = 'satoshisgrid_lang';
 
+// satoshisgrid.com/de is the German page (German link previews, js and pages identical): always German
+const ON_DE = typeof location !== 'undefined' && /^\/de(\.html)?\/?$/.test(location.pathname);
+
 function detect() {
+    if (ON_DE) return 'de';
     try {
         const saved = localStorage.getItem(KEY);
         if (saved === 'de' || saved === 'en') return saved;
@@ -21,6 +25,7 @@ export function getLang() { return lang; }
 /** Switch language; the page reloads so every part starts in the new language. */
 export function setLang(next) {
     try { localStorage.setItem(KEY, next === 'de' ? 'de' : 'en'); } catch (e) { /* storage blocked */ }
+    if (ON_DE && next !== 'de') { location.href = '/' + location.search + location.hash; return; }   // English lives at /
     location.reload();
 }
 

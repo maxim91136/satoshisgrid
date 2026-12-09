@@ -2,7 +2,7 @@
 
 **The Bitcoin learning game. An ocean where every animal that swims by is a real payment.**
 
-Open [satoshisgrid.com](https://satoshisgrid.com), dive in, and you are under water. You fly a manta ray. Around you swim fish, sharks, whales and an octopus. It looks like an aquarium, but everything you see is really happening, right now, in Bitcoin.
+Open [satoshisgrid.com](https://satoshisgrid.com) (German: [satoshisgrid.com/de](https://satoshisgrid.com/de)), dive in, and you are under water. You fly a manta ray. Around you swim fish, sharks, whales and an octopus. It looks like an aquarium, but everything you see is really happening, right now, in Bitcoin.
 
 It is made for everyone: for children who just want to play and meet sea animals, and for grown-ups who want to watch Bitcoin live.
 
@@ -104,7 +104,8 @@ npm run coverage  # unit tests with line coverage
 
 ```
 satoshisgrid/
-├── index.html            # Page, start screen, HUD, panels
+├── index.html          # The page (English link previews)
+├── de.html             # Built from index.html by scripts/build-de.mjs: German link previews at /de            # Page, start screen, HUD, panels
 ├── css/styles.css        # Styles
 ├── js/
 │   ├── main.js           # Start-up and render loop

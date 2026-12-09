@@ -2,6 +2,12 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.40.0] - 2026-12-09 - Deutsche Adresse mit deutschem Vorschaubild
+
+- Neu: https://satoshisgrid.com/de. Dieselbe Seite, immer auf Deutsch, mit deutschem Titel, deutschen Beschreibungen und eigenem Vorschaubild („DAS BITCOIN-LERNSPIEL · ECHTE ZAHLUNGEN, LIVE“). Wer den deutschen Link teilt, bekommt die deutsche Vorschau; satoshisgrid.com bleibt die englische.
+- Auf /de führt der Wechsel zu EN auf die englische Seite. Beide Seiten verweisen per hreflang aufeinander; die Sitemap kennt beide.
+- de.html wird aus index.html erzeugt (scripts/build-de.mjs); `npm test` prüft, dass sie aktuell ist.
+
 ## [2.39.1] - 2026-12-09 - Vorschaubild mit Absender
 
 - Das Vorschaubild trägt jetzt unten „satoshisgrid.com · A project by Dreier Labs™“ (Hinweis von DL 07). Neue Kennung `?v=5`, damit Netzwerke neu laden.
