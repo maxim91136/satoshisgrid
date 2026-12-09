@@ -24,6 +24,7 @@ import { getRide, setRide } from './ride.js';
 import { Game } from './game.js';
 import './chest.js';
 import './turnhint.js';
+import './docktuck.js';
 import { t } from './i18n.js';
 
 class SatoshisGrid {

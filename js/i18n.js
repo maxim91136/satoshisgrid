@@ -32,6 +32,7 @@ export function setLang(next) {
 // Exact texts (English -> German)
 const DE = {
     // Start page
+    'The Bitcoin learning game': 'Das Bitcoin-Lernspiel', 'Show controls': 'Knöpfe zeigen',
     'Dive into the Bitcoin ocean. Every animal that swims by is a real payment.': 'Tauch ein ins Bitcoin-Meer. Jedes Tier, das vorbeischwimmt, ist eine echte Zahlung.',
     'DIVE IN': 'EINTAUCHEN', 'New here?': 'Neu hier?', 'Follow a payment': 'Zahlung verfolgen', 'Options': 'Optionen', 'More': 'Mehr',
     'Your payment swims in orange until it is in a block.': 'Deine Zahlung schwimmt orange, bis sie in einem Block steht.',

@@ -2,6 +2,12 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.41.0] - 2026-12-09 - „Das Bitcoin-Lernspiel“ unter dem Titel, Knopfleiste klappt ein
+
+- Unter „SATOSHIS GRID“ steht auf der Startseite jetzt „DAS BITCOIN-LERNSPIEL“. Eltern sehen sofort, dass Kinder hier etwas lernen.
+- Auf dem Handy klappt die Knopfleiste rechts beim Spielen zu einem einzelnen kleinen Knopf ein und verdeckt das Meer nicht mehr. Ein Tipp öffnet sie, nach sechs ruhigen Sekunden klappt sie wieder zu. Am Rechner bleibt sie offen.
+- Der Hinweis zum Steuern ist auf dem Handy ein breites, ruhiges Feld statt eines schmalen Ovals.
+
 ## [2.40.2] - 2026-12-09 - WILD: Fische verschwinden nicht mehr vor dem Manta
 
 - Die Fische blendeten sich schon aus, kurz bevor sie die Höhe des Mantas erreichten, damit sie vor der Kamera nicht das Bild verdecken. In CHILD ist das richtig, in WILD verschwanden dadurch genau die Fische, die man fangen wollte. In WILD blenden sie sich jetzt erst aus, wenn sie am Manta vorbei sind.
