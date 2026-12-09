@@ -11,6 +11,7 @@ import { rideSpeed, getRide } from './ride.js';
 import { fmtInt } from './i18n.js';
 import { isLow } from './quality.js';
 
+
 // Colors
 const COLORS = {
     CYAN: 0x00ffff,
@@ -80,6 +81,7 @@ class Transaction {
             this.mesh.position.y = 1.5 + Math.random() * 14;
             this.baseY = this.mesh.position.y;
             this.wave = Math.random() * 6;
+            this.wildRide = getRide() === 'wild';
         }
         this.mesh.userData.txData = this.data;
 
@@ -137,9 +139,11 @@ class Transaction {
             this.mesh.position.y = this.baseY + Math.sin(t * 0.9 + this.wave) * 0.8;
             this.mesh.position.x += Math.cos(t * 0.6 + this.wave) * delta * 1.2;
             const dist = Math.hypot(this.mesh.position.x, this.mesh.position.y - 15, this.mesh.position.z - 30);
-            // Fade out before the camera: no fish plate fills the screen or hides the manta
+            // Fade out before the camera: no fish plate fills the screen or hides the manta.
+            // WILD: only once the fish has passed the manta (z -15), never while it can still be caught.
             const z = this.mesh.position.z;
-            this.fish.update(t, Math.min(1, Math.max(0.25, (dist - 6) / 30)), 1 - Math.min(1, Math.max(0, (z + 22) / 16)));
+            const fade = this.wildRide ? (z + 10) / 12 : (z + 22) / 16;
+            this.fish.update(t, Math.min(1, Math.max(0.25, (dist - 6) / 30)), 1 - Math.min(1, Math.max(0, fade)));
         }
 
         // Whales: swim diagonally, rise and fall gently, animate tail and fins

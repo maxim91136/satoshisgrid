@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.40.2] - 2026-12-09 - WILD: Fische verschwinden nicht mehr vor dem Manta
+
+- Die Fische blendeten sich schon aus, kurz bevor sie die Höhe des Mantas erreichten, damit sie vor der Kamera nicht das Bild verdecken. In CHILD ist das richtig, in WILD verschwanden dadurch genau die Fische, die man fangen wollte. In WILD blenden sie sich jetzt erst aus, wenn sie am Manta vorbei sind.
+
 ## [2.40.1] - 2026-12-09 - Absender und Lesbarkeit auf der Startseite
 
 - Unten auf der Startseite steht jetzt immer sichtbar: „Ein Projekt von Dreier Labs™ · Impressum · Datenschutz · © 2026 Steve Dreier“ (vorher nur im Menü).
