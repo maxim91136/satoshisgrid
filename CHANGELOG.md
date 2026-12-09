@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.43.1] - 2026-12-09 - Kleiner Fisch neu vorgelesen
+
+- Die Karte „Kleiner Fisch“ ist mit dem neuen Text neu eingesprochen, auf Deutsch und Englisch, und liest wieder vor.
+
 ## [2.43.0] - 2026-12-09 - Zweite Datenquelle
 
 - Antwortet mempool.space nicht, holt sich die Seite dieselben Daten von mempool.emzy.de. Das ist eine öffentliche Instanz derselben quelloffenen Software, mit derselben Schnittstelle und denselben Daten. Die Live-Verbindung wechselt nach einem gescheiterten Versuch zur anderen Quelle. Jede Abfrage (Startseite, HUD, Zahlung verfolgen, Pool eines Blocks) versucht bei einem Ausfall die zweite Quelle.

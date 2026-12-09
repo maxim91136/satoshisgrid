@@ -140,7 +140,7 @@ export const ENTRIES = {
 };
 
 // Every entry is recorded in German and English by one warm storyteller voice (assets/voice/<id>-<lang>.mp3).
-const SILENT = new Set(['fish-small']);   // ids without a (current) recording yet: fish-small waits for its new text
+const SILENT = new Set();   // ids without a recording yet
 const RECORDED = { has: (key) => { const id = key.replace(/-(de|en)$/, ''); return !!ENTRIES[id] && !SILENT.has(id); } };
 
 const KEY = 'satoshisgrid_book';
