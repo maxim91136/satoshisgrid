@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.43.2] - 2026-12-09 - WILD: Fische verpuffen nicht mehr
+
+- Ein gefangener Fisch blieb oft unsichtbar im Wasser hängen: Die Schwimmbewegung setzte ihn jedes Bild auf seine alte Höhe zurück, er kam nie beim Manta an und schrumpfte dabei, bis man ihn nicht mehr sah. Jetzt fliegt er in unter einer Sekunde zum Manta und landet im Laderaum. Im Test kamen in derselben Zeit mehr als doppelt so viele Fische an.
+- In WILD schwimmen alle Fische dort, wo der Manta sie erreichen kann. Bisher zog gut die Hälfte seitlich außer Reichweite vorbei und verschwand neben einem.
+
 ## [2.43.1] - 2026-12-09 - Kleiner Fisch neu vorgelesen
 
 - Die Karte „Kleiner Fisch“ ist mit dem neuen Text neu eingesprochen, auf Deutsch und Englisch, und liest wieder vor.

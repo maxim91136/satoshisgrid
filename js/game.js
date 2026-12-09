@@ -589,10 +589,14 @@ export class Game {
             }
             if (!tx.fish || tx.data?.tracked) continue;
             if (tx.pull) {
+                // Caught: it flies to the manta and shrinks a little on the way (never below 60 %), then it is eaten.
+                // At the latest after 0.6 s, so a catch is never left hanging in the water.
                 tx.speed = 0;
-                m.lerp(P, Math.min(1, delta * 7));
-                tx.mesh.scale.multiplyScalar(Math.max(0.6, 1 - delta * 3));
-                if (m.distanceTo(P) < 1.5) this.eat(tx);
+                if (!tx.pullT) { tx.pullT = 0; tx.pullScale = tx.mesh.scale.x; }
+                tx.pullT += delta;
+                m.lerp(P, Math.min(1, delta * 9));
+                tx.mesh.scale.setScalar(tx.pullScale * Math.max(0.6, 1 - tx.pullT * 0.8));
+                if (m.distanceTo(P) < 1.5 || tx.pullT > 0.6) this.eat(tx);
             } else if (m.z < P.z + 3 && m.z > P.z - 42) {
                 // "Fly over what you see": a fish counts as caught when the manta covers it on screen,
                 // that is, when it sits on the line of sight from the camera through the manta.
