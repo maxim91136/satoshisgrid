@@ -2,6 +2,14 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.39.0] - 2026-12-09 - Jedes Tier ist eine echte Zahlung, auch in CHILD
+
+- Die Meerestiere schwammen bisher nach einem festen Takt vorbei und hatten mit Bitcoin nichts zu tun. Jetzt ist jedes Tier, das vorbeischwimmt, eine echte Zahlung, in CHILD und in WILD. CHILD zeigt nur weniger auf einmal.
+- Je größer die Zahlung, desto größer das Tier: unter 0,1 BTC ein kleiner Fisch, von 0,1 bis 10 BTC je ein Meerestier pro Bereich (Kugelfisch ab 0,1, Anglerfisch 0,15, Robbe 0,2, Delfin 0,3, Schildkröte 0,4, Oktopus 0,6, Schwertfisch 0,8, Hammerhai 1, Fuchshai 1,5, Narwal 2, Riesenkalmar 3, Orca 4,5, Walhai 7 bis 10 BTC), ab 10 BTC die Wale. Ist das passende Tier schon unterwegs, kommt die Zahlung als großer lila Fisch.
+- Die Quallen zeigen, wie voll der Warteraum (Mempool) ist: ruhig wenige, voll viele. Seepferdchen, Clownfische, Krabben und Seesterne wohnen einfach hier.
+- Jede Karte sagt jetzt, was das Tier mit Bitcoin zu tun hat. Antippen eines Tiers zeigt die echte Zahlung dahinter, etwa „Gerade eben hat jemand 0,34 Bitcoin verschickt“.
+- Neuer Satz auf der Startseite: „Tauch ein ins Bitcoin-Meer. Jedes Tier, das vorbeischwimmt, ist eine echte Zahlung.“ Auch im Menü, in den Beschreibungen, in der README (mit Tabelle) und auf dem Vorschaubild.
+
 ## [2.38.1] - 2026-12-09 - Faktenprüfung der Karten
 
 - Alle Tier-, Pflanzen- und Zahlen-Karten sind gegen Quellen geprüft (unter anderem Britannica, NOAA, Smithsonian, Te Papa, aktuelle Megalodon-Studien). Die meisten Angaben stimmten. Korrigiert:

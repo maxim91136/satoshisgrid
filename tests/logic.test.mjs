@@ -4,7 +4,7 @@ import {
     SATS_PER_BTC, NEXT_HALVING_BLOCK, formatNumber, halvingStatus, difficultyDisplay, whaleWatch,
     hashRateEhps, chainSizeGB, feeRateColor, congestionLevel, lightningBtc, txValueSats,
     txFeeRate, buildTxData, whaleTier, txType, txSpeed, yPositionForType, demoValueSats, randomTxid,
-    GAME_BLOCK_VB, fishCargo, packBlock, feesPerMinute, wildness, logGame, LOG_VERSION
+    GAME_BLOCK_VB, fishCargo, packBlock, feesPerMinute, wildness, logGame, LOG_VERSION, SPECIES_BANDS, speciesFor, bandOf, jelliesFor
 } from '../js/logic.js';
 
 test('formatNumber: Einheiten und Grenzen', () => {
@@ -386,4 +386,18 @@ test('logGame und neue Erfolge', () => {
     // an old logbook without game fields stays valid
     const old = sanitizeLog({ v: LOG_VERSION, days: [], blocks: 3, whales: [0, 0, 0] });
     assert.equal(old.blocks, 3); assert.equal(old.delivered, 0);
+});
+
+test('speciesFor und bandOf: lückenlose Bänder von 0,1 bis 10 BTC', () => {
+    for (let i = 1; i < SPECIES_BANDS.length; i++) assert.equal(SPECIES_BANDS[i][1], SPECIES_BANDS[i - 1][2]);
+    assert.equal(SPECIES_BANDS[0][1], 0.1); assert.equal(SPECIES_BANDS.at(-1)[2], 10);
+    assert.equal(speciesFor(5e6), null);                 // 0.05 BTC: little fish
+    assert.equal(speciesFor(1e7), 'puffer');             // 0.1 BTC
+    assert.equal(speciesFor(3.4e7), 'dolphin');
+    assert.equal(speciesFor(9.99e8), 'whaleshark');
+    assert.equal(speciesFor(1e9), null);                 // 10 BTC: a whale
+    assert.deepEqual(bandOf('dolphin'), [0.3, 0.4]);
+    assert.deepEqual(bandOf('megalodon'), [500, null]);
+    assert.equal(bandOf('crab'), null);
+    assert.equal(jelliesFor(0, 8), 2); assert.equal(jelliesFor(4, 8), 8); assert.equal(jelliesFor(0, 3), 1);
 });

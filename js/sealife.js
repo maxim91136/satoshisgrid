@@ -1,15 +1,17 @@
 /**
  * SATOSHIS GRID - Sea life
- * The ocean's own inhabitants, painted with Gemini. They are not transactions, they simply live here.
- * Swimmers (octopus, dolphin, sea turtle, orca, narwhal, thresher shark, hammerhead, whale shark, pufferfish) cross the path one after the other,
- * each in its own way. Drifters (jellyfish, seahorses, clownfish) bob in the water, crabs and starfish keep to the sea floor;
- * these drift toward the viewer with the grid floor and wrap around in the fog.
- * CHILLED: one swimmer at a time, close and unhurried. WILD: two at a time, further away.
+ * The ocean's inhabitants, painted with Gemini.
+ * Swimmers are real payments: each species stands for one payment range between 0.1 and 10 BTC (SPECIES_BANDS in
+ * js/logic.js). When such a payment arrives and its animal is free, it swims by. No payments, no animals.
+ * Jellyfish show how full the waiting room (mempool) is: the more payments wait, the more jellyfish.
+ * Seahorses, clownfish, crabs and starfish are residents: they live here and are no payment.
+ * CHILD: one swimmer at a time with a pause between, close and unhurried. WILD: two at a time, further away.
  */
 
 import * as THREE from 'three';
 import { createSprite } from './sprite.js';
 import { rideSpeed, getRide } from './ride.js';
+import { speciesFor, jelliesFor } from './logic.js';
 
 const Z_FAR = -260, SPAN = 280;
 const GRID_SPEED = 2.5;
@@ -40,8 +42,7 @@ export class SeaLife {
         this.calm = calm;
         this.maxActive = calm || low ? 1 : 2;
         this.zRange = calm ? [-36, -19] : [-46, -26];        // always behind the manta, never in front of it
-        this.nextIn = 5;
-        this.turn = 0;
+        this.nextIn = 0;
         let seed = 404;
         const rnd = this.rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
@@ -83,14 +84,33 @@ export class SeaLife {
         }
         this.drift = 0;
         sceneManager.add(this.group);
+        this._load = (e) => this.setLoad(e.detail?.level);
+        window.addEventListener('sg:load', this._load);
+        this.setLoad(Number(document.documentElement.dataset.load ?? 1));
     }
 
-    launch() {
-        // next animal in turn that is not already swimming
-        for (let n = 0; n < this.swimmers.length; n++) {
-            const s = this.swimmers[(this.turn + n) % this.swimmers.length];
-            if (s.active) continue;
-            this.turn = (this.turn + n + 1) % this.swimmers.length;
+    // A real payment arrives. If its animal is free (and the sea has room), it swims by and this returns true.
+    take(txData) {
+        const name = speciesFor(txData?.value);
+        if (!name || txData.tracked) return false;
+        if (this.nextIn > 0 || this.swimmers.filter((x) => x.active).length >= this.maxActive) return false;
+        const s = this.swimmers.find((x) => x.k.name === name);
+        if (!s || s.active) return false;
+        this.launch(s, txData);
+        this.nextIn = this.calm ? 6 + this.rnd() * 5 : 2 + this.rnd() * 3;      // CHILD: a calm pause before the next one
+        return true;
+    }
+
+    // The waiting room's load (0..4) decides how many jellyfish drift here
+    setLoad(level) {
+        const jellies = this.jellies.filter((j) => j.name === 'jelly');
+        const show = jelliesFor(level, jellies.length);
+        jellies.forEach((j, i) => { j.off = i >= show; });
+    }
+
+    launch(s, txData) {
+        {
+            s.tx = txData;
             s.active = true;
             s.dir = this.rnd() < 0.5 ? -1 : 1;
             s.x = -s.dir * 72;
@@ -98,7 +118,6 @@ export class SeaLife {
             s.z = this.zRange[0] + this.rnd() * (this.zRange[1] - this.zRange[0]);
             s.mesh.visible = true;
             s.mesh.scale.x = Math.abs(s.mesh.scale.x) * (s.dir > 0 ? -1 : 1);   // the artwork looks left
-            return;
         }
     }
 
@@ -106,11 +125,7 @@ export class SeaLife {
         this.time += delta;
         const t = this.time;
 
-        const active = this.swimmers.filter((s) => s.active).length;
-        if (active < this.maxActive) {
-            this.nextIn -= delta;
-            if (this.nextIn <= 0) { this.launch(); this.nextIn = this.calm ? 6 + this.rnd() * 5 : 6 + this.rnd() * 7; }
-        }
+        this.nextIn -= delta;
 
         for (const s of this.swimmers) {
             if (!s.active) continue;
@@ -133,7 +148,7 @@ export class SeaLife {
             if (s.react > 0) { s.react -= delta; m.rotation.z += Math.sin(t * 11) * 0.22 * Math.min(1, s.react); }
             s.material.uniforms.uTime.value = t + s.phase;
             s.material.uniforms.uFade.value = Math.min(1, (72 - Math.abs(s.x)) / 14);
-            if (Math.abs(s.x) > 73) { s.active = false; m.visible = false; }
+            if (Math.abs(s.x) > 73) { s.active = false; s.tx = null; m.visible = false; }
         }
 
         this.drift = (this.drift + real * GRID_SPEED * 0.6 * rideSpeed()) % SPAN;
@@ -158,12 +173,15 @@ export class SeaLife {
             // Touched by the manta: it lights up and slowly dims again
             if (j.glow > 0) j.glow = Math.max(0, j.glow - delta * 0.7);
             j.material.uniforms.uGain.value = 1.15 + (j.glow || 0) * 1.5;
-            // out of the fog far away, gone before the camera
-            j.material.uniforms.uFade.value = Math.min(1, Math.max(0, (z - Z_FAR) / 60)) * (1 - Math.min(1, Math.max(0, (z + 14) / 18)));
+            // out of the fog far away, gone before the camera; a jellyfish switched off by a quiet waiting room fades out
+            j.vis = (j.vis ?? 1) + ((j.off ? 0 : 1) - (j.vis ?? 1)) * Math.min(1, real * 0.5);
+            j.mesh.visible = j.vis > 0.02;
+            j.material.uniforms.uFade.value = Math.min(1, Math.max(0, (z - Z_FAR) / 60)) * (1 - Math.min(1, Math.max(0, (z + 14) / 18))) * j.vis;
         }
     }
 
     dispose() {
+        window.removeEventListener('sg:load', this._load);
         this.sceneManager.remove(this.group);
         this.group.traverse((o) => { o.material?.dispose?.(); });
     }

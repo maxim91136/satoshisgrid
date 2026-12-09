@@ -528,6 +528,9 @@ export class HUD {
         // Only update if level changed
         if (level === this.lastCongestionLevel) return;
         this.lastCongestionLevel = level;
+        // The sea shows it too: the fuller the waiting room, the more jellyfish (js/sealife.js)
+        document.documentElement.dataset.load = String(level);
+        window.dispatchEvent(new CustomEvent('sg:load', { detail: { level } }));
 
         this.congestionContainer.textContent = label;
         this.congestionContainer.style.color = color;

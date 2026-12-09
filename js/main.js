@@ -297,6 +297,7 @@ class SatoshisGrid {
                 logbook: this.logbook
             });
             this.wsManager.logbook = this.logbook;
+            this.wsManager.sealife = this.ocean?.sealife;
             this.wsManager.tracker = this.tracker;
 
             // Connect to mempool.space

@@ -27,7 +27,7 @@ export function setLang(next) {
 // Exact texts (English -> German)
 const DE = {
     // Start page
-    'Dive into the Bitcoin ocean. Every fish is a real payment.': 'Tauch ein ins Bitcoin-Meer. Jeder Fisch ist eine echte Zahlung.',
+    'Dive into the Bitcoin ocean. Every animal that swims by is a real payment.': 'Tauch ein ins Bitcoin-Meer. Jedes Tier, das vorbeischwimmt, ist eine echte Zahlung.',
     'DIVE IN': 'EINTAUCHEN', 'New here?': 'Neu hier?', 'Follow a payment': 'Zahlung verfolgen', 'Options': 'Optionen', 'More': 'Mehr',
     'Your payment swims in orange until it is in a block.': 'Deine Zahlung schwimmt orange, bis sie in einem Block steht.',
     'Upcoming on the network': 'Demnächst im Netzwerk',
@@ -104,8 +104,8 @@ const DE = {
     'Menu': 'Menü', 'Close menu': 'Menü schließen', 'Close': 'Schließen',
     'New here? The guide': 'Neu hier? Der Guide', 'Change ride': 'Modus wechseln', 'Source on GitHub': 'Quellcode auf GitHub',
     'What you see': 'Was du siehst', 'Keys': 'Tasten',
-    "This is the Bitcoin ocean. Bitcoin is money that lives on the internet. Every fish is a real payment that someone is sending right now. Small payments are little fish, big payments are whales. The glowing cube is a treasure chest: about every ten minutes it is full, gets locked forever, and the next one begins.":
-        "Das ist das Bitcoin-Meer. Bitcoin ist Geld, das im Internet lebt. Jeder Fisch ist eine echte Zahlung, die gerade jemand verschickt. Kleine Zahlungen sind kleine Fische, große Zahlungen sind Wale. Der leuchtende Würfel ist eine Schatzkiste: Ungefähr alle zehn Minuten ist sie voll, wird für immer verschlossen, und die nächste beginnt.",
+    "This is the Bitcoin ocean. Bitcoin is money that lives on the internet. Every animal that swims by is a real payment that someone is sending right now. Small payments are little fish, bigger ones are dolphins, turtles, sharks, and the biggest are whales. The jellyfish show how many payments are waiting. The glowing cube is a treasure chest: about every ten minutes it is full, gets locked forever, and the next one begins.":
+        "Das ist das Bitcoin-Meer. Bitcoin ist Geld, das im Internet lebt. Jedes Tier, das vorbeischwimmt, ist eine echte Zahlung, die gerade jemand verschickt. Kleine Zahlungen sind kleine Fische, größere sind Delfine, Schildkröten und Haie, und die allergrößten sind Wale. Die Quallen zeigen, wie viele Zahlungen warten. Der leuchtende Würfel ist eine Schatzkiste: Ungefähr alle zehn Minuten ist sie voll, wird für immer verschlossen, und die nächste beginnt.",
     'Follow your payment': 'Zahlung verfolgen', 'Logbook': 'Logbuch', 'Music': 'Musik', 'Sound effects': 'Effekte',
     'Share moment': 'Moment teilen', 'Fullscreen': 'Vollbild',
     'Tap an animal or a plant for its story. In WILD, Shift and a click on a fish shows the payment.': 'Tippe ein Tier oder eine Pflanze an und hör seine Geschichte. In WILD zeigt Shift und ein Klick auf einen Fisch die Zahlung.',

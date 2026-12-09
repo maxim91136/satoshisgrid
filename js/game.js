@@ -317,7 +317,7 @@ export class Game {
                 if (cardOpen()) return;                            // keep the stone's card while the child keeps tapping
             }
             if (cardOpen()) { closeCard(); return; }               // a tap on the water puts the card away
-            if (id && id !== 'manta') this.say(id, true); else loop();   // the manta is steered, not asked: tapping it rolls it
+            if (id && id !== 'manta') this.say(id, true, this.paid); else loop();   // the manta is steered, not asked: tapping it rolls it
         };
         this.said = {}; this.quietUntil = 0;
         window.addEventListener('keydown', this._key);
@@ -353,12 +353,12 @@ export class Game {
     things() {
         const list = [];
         const sl = this.ocean?.sealife;
-        for (const s of sl?.swimmers || []) if (s.active) list.push([s.k.name, s.mesh.position, s.w * 0.5]);
-        for (const j of sl?.jellies || []) list.push([j.name, j.mesh.position, Math.max(2.5, j.w * 0.8)]);
+        for (const s of sl?.swimmers || []) if (s.active) list.push([s.k.name, s.mesh.position, s.w * 0.5, s.tx?.value]);
+        for (const j of sl?.jellies || []) if (!j.off) list.push([j.name, j.mesh.position, Math.max(2.5, j.w * 0.8)]);
         for (const tx of this.tm.transactions) {
             if (!tx.mesh || !tx.active) continue;
-            if (tx.whale) list.push([tx.whale.kind, tx.mesh.position, tx.whale.height * 1.1]);
-            else if (tx.fish) list.push([tx.type === 'lightCycle' ? 'fish-small' : 'fish-medium', tx.mesh.position, 2.6]);
+            if (tx.whale) list.push([tx.whale.kind, tx.mesh.position, tx.whale.height * 1.1, tx.data?.value]);
+            else if (tx.fish) list.push([tx.type === 'lightCycle' ? 'fish-small' : 'fish-medium', tx.mesh.position, 2.6, tx.data?.value]);
         }
         if (this.lc.formingBlock) list.push(['block', this.lc.formingBlock.position, 12]);
         if (this.lc.pushingBlock) list.push(['block', this.lc.pushingBlock.position, 4]);
@@ -386,22 +386,24 @@ export class Game {
     pickFrom(things, cx, cy) {
         const cam = this.sceneManager.camera, v = new THREE.Vector3();
         let best = null, bestD = Infinity;
-        for (const [id, pos, r] of things) {
+        let paid = null;
+        for (const [id, pos, r, sats] of things) {
             v.copy(pos).project(cam);
             if (v.z > 1) continue;
             const sx = (v.x + 1) / 2 * window.innerWidth, sy = (1 - v.y) / 2 * window.innerHeight;
             const dist = cam.position.distanceTo(pos);
             const px = Math.max(34, r / dist * window.innerHeight * 1.1);     // its size on screen, never smaller than a fingertip
             const d = Math.hypot(sx - cx, sy - cy) / px;
-            if (d < 1 && d < bestD) { bestD = d; best = id; }
+            if (d < 1 && d < bestD) { bestD = d; best = id; paid = sats ?? null; }
         }
+        this.paid = paid;      // the real payment behind the animal, for its card
         return best;
     }
 
     // Tapped (full): its card opens, like the sign next to the tank. Met in passing: only the name, as a caption.
-    say(id, full) {
+    say(id, full, paid = null) {
         const now = performance.now();
-        if (full) { const a = this.audio(); tell(id, { muted: !!(a && (a.isMuted || a.isSfxMuted)) }); return; }
+        if (full) { const a = this.audio(); tell(id, { muted: !!(a && (a.isMuted || a.isSfxMuted)), paid }); return; }
         if (cardOpen() || now < this.quietUntil || now - (this.said[id] || -1e9) < 30000) return;
         this.said[id] = now;
         this.quietUntil = now + 2500;
@@ -457,6 +459,7 @@ export class Game {
 
         // Jellyfish are chimes: each one lights up and rings its own note
         (this.ocean?.sealife?.jellies || []).forEach((j, i) => {
+            if (j.off) return;
             if (!(j.glow > 0.4) && covers(j.mesh.position, j.w * 0.8, j.w * j.aspect * 0.6)) { j.glow = 1; this.audio()?.playNote(i * 2); this.say(j.name, false); }
         });
         // The octopus and the turtle wiggle hello
@@ -657,7 +660,7 @@ export class Game {
 
         // Jellyfish in the lane sting a little: same bump as a stone
         for (const j of this.ocean?.sealife?.jellies || []) {
-            if (!j.lane) continue;
+            if (!j.lane || j.off) continue;   // a jellyfish faded out with a quiet waiting room does not sting
             const m = j.mesh.position;
             if (m.z < P.z + 2 && m.z > P.z - 4) {
                 const k = (m.z - C.z) / (P.z - C.z);

@@ -250,8 +250,9 @@ export class WebSocketManager {
         // Normalise value and fee rate (never NaN)
         const txData = buildTxData(tx);
 
-        // Add to visualization
-        const transaction = this.transactionManager.addTransaction(txData);
+        // Add to visualization: a payment between 0.1 and 10 BTC swims by as its sea animal when that one is free,
+        // otherwise (and always below 0.1 or from 10 BTC) as a fish or a whale
+        const transaction = this.sealife?.take(txData) ? null : this.transactionManager.addTransaction(txData);
 
         // Add to mining cube
         this.lightCycle.addTransaction(txData);

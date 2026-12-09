@@ -1,6 +1,6 @@
 # SatoshisGrid.com
 
-**The Bitcoin learning game. An ocean where every fish is a real payment.**
+**The Bitcoin learning game. An ocean where every animal that swims by is a real payment.**
 
 Open [satoshisgrid.com](https://satoshisgrid.com), dive in, and you are under water. You fly a manta ray. Around you swim fish, sharks, whales and an octopus. It looks like an aquarium, but everything you see is really happening, right now, in Bitcoin.
 
@@ -37,6 +37,20 @@ You play a miner, and you learn how mining really works.
 - When the real Bitcoin block arrives, the round ends: how full your block was, the fees you collected, and fees per minute as your record (so short and long blocks count alike).
 - Achievements for the game: a full block, 1,000 payments delivered, a megalodon dodged, and the complete animal book in CHILD.
 - Nobody dies and nothing is destroyed.
+
+## Which animal is which payment
+
+Everything that swims by is real, in both rides. CHILD only shows less of it at once.
+
+| Payment | Animal |
+|---|---|
+| below 0.1 BTC | little fish |
+| 0.1 to 10 BTC | one sea animal per range: pufferfish (0.1), anglerfish (0.15), seal (0.2), dolphin (0.3), sea turtle (0.4), octopus (0.6), swordfish (0.8), hammerhead (1), thresher shark (1.5), narwhal (2), giant squid (3), orca (4.5), whale shark (7 to 10 BTC). When that animal is already swimming, the payment comes as a big purple fish. |
+| 10 to 50 BTC | humpback whale |
+| 50 to 500 BTC | sperm whale |
+| from 500 BTC | megalodon |
+
+The jellyfish show how full the waiting room (mempool) is. Seahorses, clownfish, crabs and starfish simply live here; their cards say so. Tap any animal and its card shows the real amount of its payment.
 
 ## Who lives here
 

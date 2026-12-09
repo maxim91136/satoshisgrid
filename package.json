@@ -2,7 +2,7 @@
   "name": "satoshisgrid",
   "private": true,
   "type": "module",
-  "description": "The Bitcoin ocean: every fish is a real payment. A live aquarium, picture book and game for children and grown-ups.",
+  "description": "The Bitcoin learning game: every animal that swims by is a real payment. A live aquarium, picture book and game for children and grown-ups.",
   "scripts": {
     "test": "node --test \"tests/*.test.mjs\" && node tests/smoke.mjs",
     "coverage": "node --test --experimental-test-coverage \"tests/*.test.mjs\""

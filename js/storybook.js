@@ -8,6 +8,7 @@
  */
 
 import { getLang } from './i18n.js';
+import { bandOf, SATS_PER_BTC } from './logic.js';
 
 export const ENTRIES = {
     "manta": { img: "manta",
@@ -184,7 +185,28 @@ function speak(id, muted) {
 export function meet(id) { mark(id); return label(id); }
 
 /** Tapped: open its card and, if recorded, read it aloud. */
-export function tell(id, { muted = false } = {}) {
+const RESIDENTS = new Set(['seahorse', 'crab', 'clownfish', 'starfish']);
+
+// What this animal has to do with Bitcoin: the real payment behind it, or that it lives here. Shown, not read aloud.
+function payNote(id, paid) {
+    const de = document.documentElement.lang === 'de';
+    const loc = de ? 'de-DE' : 'en-US';
+    const f = (btc) => Number(btc).toLocaleString(loc, { maximumFractionDigits: btc >= 1 ? 2 : btc >= 0.01 ? 3 : 5 });
+    if (RESIDENTS.has(id)) return de ? 'Dieses Tier wohnt hier im Meer. Es ist keine Zahlung.' : 'This animal lives here in the sea. It is not a payment.';
+    if (id === 'jelly') return de ? 'Quallen zeigen, wie voll der Warteraum ist: Je mehr Zahlungen warten, desto mehr Quallen schweben hier.' : 'Jellyfish show how full the waiting room is: the more payments wait, the more jellyfish drift here.';
+    const band = bandOf(id);
+    if (!band) return '';
+    const [lo, hi] = band;
+    const range = hi == null ? (de ? `ab ${f(lo)} Bitcoin` : `from ${f(lo)} Bitcoin`)
+        : lo === 0 ? (de ? `unter ${f(hi)} Bitcoin` : `below ${f(hi)} Bitcoin`)
+        : (de ? `von ${f(lo)} bis ${f(hi)} Bitcoin` : `from ${f(lo)} to ${f(hi)} Bitcoin`);
+    const kind = de ? `Dieses Tier steht bei uns für Zahlungen ${range}.` : `This animal stands for payments ${range}.`;
+    if (!(paid > 0)) return kind;
+    const live = de ? `Echte Zahlung: Gerade eben hat jemand ${f(paid / SATS_PER_BTC)} Bitcoin verschickt.` : `A real payment: someone just sent ${f(paid / SATS_PER_BTC)} Bitcoin.`;
+    return `${live} ${kind}`;
+}
+
+export function tell(id, { muted = false, paid = null } = {}) {
     const e = entry(id);
     if (!e) return;
     mark(id);
@@ -202,6 +224,7 @@ export function tell(id, { muted = false } = {}) {
             ${e.size || e.food || e.home ? `<div class="story-facts">${row('size')}${row('food')}${row('home')}</div>` : ''}
             <p class="story-text">${e.story}</p>
             <p class="story-wow"><span>${labels.wow}</span> ${e.wow}</p>
+            ${payNote(id, paid) ? `<p class="story-pay">${payNote(id, paid)}</p>` : ''}
         </div>`;
     document.body.appendChild(card);
     document.body.classList.add('story-open');

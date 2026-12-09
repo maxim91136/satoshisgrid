@@ -420,6 +420,40 @@ export const ACHIEVEMENTS = [
     { id: 'book-full', label: 'Animal Book Complete', desc: 'CHILD: find every entry in the animal book', test: (l) => (l.book || 0) >= 1 }
 ];
 
+// ---------- Which animal is which payment ----------
+
+/**
+ * Every animal that swims by is a real payment. The bigger the payment, the bigger the animal:
+ * below 0.1 BTC a little fish, 0.1 to 10 BTC the sea animals below (one band each), from 10 BTC the whales.
+ * Bands in BTC: [from, to). A payment in a band whose animal is already swimming becomes a big fish instead.
+ */
+export const SPECIES_BANDS = [
+    ['puffer', 0.1, 0.15], ['anglerfish', 0.15, 0.2], ['seal', 0.2, 0.3], ['dolphin', 0.3, 0.4],
+    ['turtle', 0.4, 0.6], ['octopus', 0.6, 0.8], ['swordfish', 0.8, 1], ['hammerhead', 1, 1.5],
+    ['thresher', 1.5, 2], ['narwhal', 2, 3], ['squid', 3, 4.5], ['orca', 4.5, 7], ['whaleshark', 7, 10]
+];
+
+/** The sea animal for a payment of this many sats, or null (little fish, whales). */
+export function speciesFor(valueSats) {
+    const btc = Number(valueSats) / SATS_PER_BTC;
+    const b = SPECIES_BANDS.find(([, lo, hi]) => btc >= lo && btc < hi);
+    return b ? b[0] : null;
+}
+
+/** The payment range an animal stands for, in BTC: [from, to] (to = null: no upper end), or null for residents. */
+export function bandOf(id) {
+    const b = SPECIES_BANDS.find(([n]) => n === id);
+    if (b) return [b[1], b[2]];
+    return { 'fish-small': [0, THRESHOLDS.SMALL], 'fish-medium': [THRESHOLDS.SMALL, THRESHOLDS.WHALE],
+        humpback: [THRESHOLDS.WHALE, THRESHOLDS.MEGA_WHALE], sperm: [THRESHOLDS.MEGA_WHALE, THRESHOLDS.LEVIATHAN], megalodon: [THRESHOLDS.LEVIATHAN, null] }[id] || null;
+}
+
+/** How many jellyfish show, from the waiting room's load (0 quiet .. 4 crowded) and how many there are. */
+export function jelliesFor(level, total) {
+    const l = Math.max(0, Math.min(4, Number(level) || 0));
+    return Math.max(1, Math.min(total, Math.round(total * (0.25 + l * 0.1875))));
+}
+
 // ---------- WILD: the block as a miner fills it ----------
 
 /** A game block holds this many vB. A real block holds 1,000,000; the game block is small enough to fill in a few minutes. */
