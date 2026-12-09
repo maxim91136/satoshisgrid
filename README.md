@@ -104,8 +104,8 @@ npm run coverage  # unit tests with line coverage
 
 ```
 satoshisgrid/
-├── index.html          # The page (English link previews)
-├── de.html             # Built from index.html by scripts/build-de.mjs: German link previews at /de            # Page, start screen, HUD, panels
+├── index.html            # Page, start screen, HUD, panels (English link previews)
+├── de.html               # Built from index.html by scripts/build-de.mjs: German link previews at /de
 ├── css/styles.css        # Styles
 ├── js/
 │   ├── main.js           # Start-up and render loop
