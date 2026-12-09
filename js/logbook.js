@@ -5,7 +5,7 @@
  */
 
 import {
-    sanitizeLog, logVisit, logBlock, logWhale, logTracked, newAchievements, unlockedAchievements,
+    sanitizeLog, logVisit, logBlock, logWhale, logTracked, logGame, newAchievements, unlockedAchievements,
     streakDays, ACHIEVEMENTS, SATS_PER_BTC
 } from './logic.js';
 
@@ -48,6 +48,9 @@ export class Logbook {
         this.toggle?.addEventListener('click', this._onToggle);
         this.closeBtn?.addEventListener('click', this._onClose);
         document.addEventListener('keydown', this._onKey);
+        // The game and the animal book report what happened (see js/game.js, js/storybook.js)
+        this._onGame = (e) => this.recordGame(e.detail || {});
+        window.addEventListener('sg:game', this._onGame);
     }
 
     commit(next) {
@@ -64,6 +67,7 @@ export class Logbook {
     recordBlock(height) { this.commit(logBlock(this.log, height)); }
     recordWhale(tier, valueSats, txid) { this.commit(logWhale(this.log, tier, valueSats, txid)); }
     recordTracked(confirmed) { this.commit(logTracked(this.log, confirmed)); }
+    recordGame(what) { this.commit(logGame(this.log, what)); }
 
     open() { this.render(); this.panel?.classList.remove('hidden'); }
     close() { this.panel?.classList.add('hidden'); }
@@ -124,5 +128,6 @@ export class Logbook {
         this.toggle?.removeEventListener('click', this._onToggle);
         this.closeBtn?.removeEventListener('click', this._onClose);
         document.removeEventListener('keydown', this._onKey);
+        window.removeEventListener('sg:game', this._onGame);
     }
 }

@@ -2,6 +2,15 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.38.0] - 2026-12-09 - Das Bitcoin-Lernspiel: WILD wird zum Mining
+
+- In WILD spielt man jetzt einen echten Miner. Jeder Fisch bringt seine echte Größe in vB und seine echte Gebühr mit; schnelle Fische zahlen mehr. Der eigene Block fasst 30.000 vB. Ist er voll, kommen nur noch Zahlungen mit besserer Gebühr pro vB hinein, die billigsten fallen heraus, genau wie bei echten Minern. Beim Schießen fliegen die besten Zahler zuerst.
+- Faires Ziel: Am Ende jedes echten Blocks zählen die gesammelten Gebühren, und der Rekord sind Gebühren pro Minute. Kurze und lange Blöcke zählen damit gleich, und auch ein voller Block lässt sich noch verbessern.
+- Das Meer wird wilder, je näher der nächste echte Block rückt: Steine, Krakenarme und Strudel kommen bis zu fast doppelt so oft.
+- Vier neue Erfolge: ein voller Block, 1.000 gelieferte Zahlungen, ein Megalodon, der ohne Berührung vorbeizieht, und das komplette Tierbuch in CHILD.
+- Neuer Titel: „SatoshisGrid.com – Das Bitcoin-Lernspiel“ („The Bitcoin Learning Game“), auch auf dem Vorschaubild, in der README und in llms.txt.
+- Die Rechenlogik für Block, Gebühren, Schwierigkeit und Erfolge liegt in js/logic.js und hat eigene Tests.
+
 ## [2.37.1] - 2026-12-09 - Feinschliff an der Spielmechanik
 
 - Die Taste S steuert in WASD nach unten und öffnete zugleich „Moment teilen“. Teilen liegt jetzt auf P.

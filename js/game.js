@@ -5,7 +5,10 @@
  * The manta is a miner. Fish it flies into follow it as a glowing swarm (the cargo). Space shoots cargo as bolts
  * of light into the tesseract on the horizon; only delivered fish fill the block. Whales, the megalodon and drift
  * stones cannot be eaten: a crash knocks the manta back and scatters its cargo, which can be gathered again.
- * Each real Bitcoin block ends a round: "you filled 63 % of this block". Nobody dies, there is no game over.
+ * Like a real miner the manta fills a block of limited size (30,000 vB): when it is full, only payments with a better
+ * fee per vB still get in and push the cheapest out. Each real Bitcoin block ends a round: fees collected, and fees per
+ * minute as the fair record (long and short blocks count alike). The sea grows wilder as the block nears.
+ * Nobody dies, there is no game over.
  */
 
 import * as THREE from 'three';
@@ -13,9 +16,11 @@ import { getRide } from './ride.js';
 import { t, fmtInt } from './i18n.js';
 import { createSprite } from './sprite.js';
 import { tell, meet, mountBook, cardOpen, closeCard, setNarrationHook, setWords } from './storybook.js';
+import { GAME_BLOCK_VB, fishCargo, packBlock, feesPerMinute, wildness, whaleTier } from './logic.js';
+import { progress as blockProgress } from './blockclock.js';
 
 const X_RANGE = 15, Y_MAX = 10;
-const BEST_KEY = 'satoshisgrid_best';
+const BEST_KEY = 'satoshisgrid_best_fpm';   // record: fees per minute (the old record in % no longer means anything)
 const ROCK_ASPECT = 2.250;
 
 export class Pilot {
@@ -137,7 +142,6 @@ function dotTexture() {
 }
 
 const MAX_SWARM = 60;        // cargo lights drawn behind the manta (the count itself has no limit)
-const BLOCK_TARGET = 120;    // delivered fish for a full block
 const PER_BOLT = 3;
 const ARM_ASPECT = 3.3129, ARM_W = 4.6;
 
@@ -205,6 +209,9 @@ export class Game {
         this.wild = getRide() === 'wild';
         this.P = new THREE.Vector3(0, 1, -15);
         this.cargo = 0; this.delivered = 0; this.cool = 0; this.safeT = 0;
+        this.hold = [];              // the fish the manta carries, as the miner sees them: { vsize, fee }, best fee per vB first
+        this.block = null;           // the block this round fills (see packBlock in js/logic.js)
+        this.roundT = 0; this.crashes = 0;
         this.swarm = [];             // positions of the cargo lights (a chain that follows the manta)
         this.loose = [];             // scattered cargo drifting in the water
         this.bolts = [];
@@ -229,7 +236,7 @@ export class Game {
     buildHud() {
         const hint = document.createElement('div');
         hint.className = 'game-hint';
-        hint.textContent = t(this.wild ? 'Eat fish. Space shoots them into the block. Dodge everything big.' : COARSE ? 'Put your finger on the print below the manta and pull. Tap an animal or a plant to learn about it.' : 'Steer with mouse or finger. Tap an animal or a plant to learn about it.');
+        hint.textContent = t(this.wild ? 'Eat fish, fast ones pay more. Space shoots them into your block. Dodge everything big.' : COARSE ? 'Put your finger on the print below the manta and pull. Tap an animal or a plant to learn about it.' : 'Steer with mouse or finger. Tap an animal or a plant to learn about it.');
         document.body.appendChild(hint);
         this.hint = hint;
         setTimeout(() => hint.classList.add('gone'), 10000);
@@ -246,7 +253,8 @@ export class Game {
             <button type="button" class="game-btn" data-g="fire">${t('FIRE')}</button>
             <div class="game-fill"><span class="game-label">${t('YOUR BLOCK')}</span>
                 <div class="game-bar"><span class="game-bar-fill" data-g="bar"></span><span class="game-bar-text" data-g="pct">0 %</span></div></div>
-            <div class="game-stat"><span class="game-label">${t('BEST')}</span><span class="game-value" data-g="best">${this.best} %</span></div>`;
+            <div class="game-stat"><span class="game-label">${t('FEES')}</span><span class="game-value" data-g="fees">0</span></div>
+            <div class="game-stat"><span class="game-label">${t('BEST')}</span><span class="game-value" data-g="best">${fmtInt(this.best)}<small> sats/min</small></span></div>`;
         document.body.appendChild(el);
         this.el = el;
         this.$ = (k) => el.querySelector(`[data-g="${k}"]`);
@@ -473,21 +481,29 @@ export class Game {
             return;
         }
         this.cool = 0.16;
-        const n = Math.min(PER_BOLT, this.cargo);
-        this.cargo -= n;
+        const fish = this.hold.splice(0, PER_BOLT);           // the best payers go first
+        const n = fish.length;
+        this.cargo = this.hold.length;
         this.audio()?.playPulseSound();
         const bolt = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.tex, color: 0xaefcff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
         bolt.scale.setScalar(2.6);
         bolt.position.copy(this.P);
-        bolt.userData = { t: 0, n, from: this.P.clone() };
+        bolt.userData = { t: 0, n, fish, from: this.P.clone() };
         this.sceneManager.add(bolt);
         this.bolts.push(bolt);
     }
 
     eat(tx) {
         tx.active = false;
-        this.cargo += tx.type !== 'lightCycle' ? 2 : 1;     // the big violet fish count double
+        this.stow([fishCargo(tx.data)]);
         this.audio()?.playCollectSound(this.cargo);
+    }
+
+    // Into the hold, sorted like a miner sorts: the most sats per vB first
+    stow(fish) {
+        this.hold.push(...fish);
+        this.hold.sort((a, b) => b.fee / b.vsize - a.fee / a.vsize);
+        this.cargo = this.hold.length;
     }
 
     // A crash: knocked back, and the cargo scatters into the water (fly through the lights to gather it again)
@@ -498,12 +514,14 @@ export class Game {
         this.pilot.tx = THREE.MathUtils.clamp(this.pilot.tx + awayX * 9, -X_RANGE, X_RANGE);
         this.pilot.last = performance.now();
         this.audio()?.playBumpSound();
+        this.crashes++;
         const lost = this.cargo;
+        const fish = this.hold.splice(0);
         this.cargo = 0;
         for (let i = 0; i < Math.min(lost, MAX_SWARM); i++) {
             const a = Math.random() * 6.283, r = 3 + Math.random() * 7;
             this.loose.push({
-                p: this.P.clone(), life: 9, n: i < MAX_SWARM - 1 ? 1 : lost - (MAX_SWARM - 1),
+                p: this.P.clone(), life: 9, fish: i < MAX_SWARM - 1 ? [fish[i]] : fish.slice(i),
                 v: new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r * 0.6 + 1, -14 - Math.random() * 16)
             });
         }
@@ -511,22 +529,27 @@ export class Game {
     }
 
     endRound(block) {
-        const pct = Math.min(100, Math.round(this.delivered / BLOCK_TARGET * 100));
-        if (this.delivered > 0) {
+        const b = this.block;
+        if (b && b.items.length) {
             const h = Number(block?.height);
             const head = Number.isFinite(h) && h > 0 ? `${t('BLOCK')} ${fmtInt(h)} · ` : '';
+            const pct = Math.min(100, Math.round(b.vb / GAME_BLOCK_VB * 100));
+            const fpm = feesPerMinute(b.fees, this.roundT);
+            const record = fpm > this.best;
             this.audio()?.playBonusSound();
-            this.toast(`${head}${t('you filled')} ${pct} % (${this.delivered} ${t('payments')})`, 7000);
+            this.toast(`${record ? t('NEW RECORD!') + ' ' : ''}${head}${t('Your block')}: ${pct} % ${t('full')} · ${fmtInt(b.fees)} ${t('sats in fees')} · ${fmtInt(fpm)} sats ${t('per minute')}`, 8000);
+            if (record) {
+                this.best = fpm;
+                try { localStorage.setItem(BEST_KEY, String(this.best)); } catch (e) { /* storage blocked */ }
+                this.$('best').innerHTML = `${fmtInt(this.best)}<small> sats/min</small>`;
+            }
         }
-        if (pct > this.best) {
-            this.best = pct;
-            try { localStorage.setItem(BEST_KEY, String(this.best)); } catch (e) { /* storage blocked */ }
-            this.$('best').textContent = `${this.best} %`;
-        }
-        this.delivered = 0; this.full = false;
+        if (this.delivered > 0) window.dispatchEvent(new CustomEvent('sg:game', { detail: { delivered: this.delivered } }));
+        this.delivered = 0; this.full = false; this.block = null; this.roundT = 0;
         // Light still on its way belonged to the block that just closed
-        this.bolts.forEach((b) => { this.sceneManager.remove(b); b.material.dispose(); });
+        this.bolts.forEach((x) => { this.sceneManager.remove(x); x.material.dispose(); });
         this.bolts.length = 0;
+        this._d = -1;
     }
 
     update(delta) {
@@ -536,7 +559,8 @@ export class Game {
         const bike = this.lc.bike;
         if (bike) this.P.set(bike.position.x, bike.position.y + 1.1, bike.position.z);
         const P = this.P, C = this.sceneManager.camera.position;
-        this.cool -= delta; this.safeT -= delta;
+        this.cool -= delta; this.safeT -= delta; this.roundT += delta;
+        const wild = wildness(blockProgress());   // obstacles come closer together as the block nears
         if (bike) bike.visible = !(this.safeT > 0 && Math.floor(this.safeT * 10) % 2 === 0);   // blinks while protected
 
         // Fish: fly into them to eat them. Whales and the megalodon: stay clear.
@@ -544,6 +568,14 @@ export class Game {
             if (!tx.mesh || !tx.active) continue;
             const m = tx.mesh.position;
             if (tx.whale) {
+                // A megalodon that passes the manta without a crash on the way counts as dodged
+                if (whaleTier(tx.data?.value) === 2) {
+                    if (tx._dodge === undefined && m.z > P.z - 30) tx._dodge = this.crashes;
+                    if (tx._dodge !== undefined && tx._dodge !== null && m.z > P.z + 12) {
+                        if (tx._dodge === this.crashes) { window.dispatchEvent(new CustomEvent('sg:game', { detail: { dodged: 1 } })); this.toast(t('Megalodon Dodged') + '!', 3000); }
+                        tx._dodge = null;
+                    }
+                }
                 // Same rule as for fish: what the manta covers on screen, it touches. A whale it touches wins.
                 if (m.z < P.z + 3 && m.z > P.z - 7) {
                     const h = tx.whale.height, k = (m.z - C.z) / (P.z - C.z);
@@ -592,7 +624,7 @@ export class Game {
             o.v.x *= 1 - delta * 1.5; o.v.y *= 1 - delta * 1.5;
             o.v.z += (12 - o.v.z) * delta * 1.2;                  // first flung ahead, then drifting back to you
             if (this.safeT < 1.2 && Math.abs(o.p.x - P.x) < 4.5 && Math.abs(o.p.y - P.y) < 2.6 && Math.abs(o.p.z - P.z) < 2.5) {
-                this.cargo += o.n; this.audio()?.playCollectSound(this.cargo);
+                this.stow(o.fish); this.audio()?.playCollectSound(this.cargo);
                 this.loose.splice(i, 1); continue;
             }
             if (o.life <= 0 || o.p.z > 30) { this.loose.splice(i, 1); continue; }
@@ -611,12 +643,14 @@ export class Game {
             b.scale.setScalar(2.6 + u * 5);
             if (u >= 1) {
                 this.delivered += b.userData.n;
+                this.block = packBlock(this.block, b.userData.fish || []).block;
                 this.lc.deliverFlash = 1;
                 this.sceneManager.remove(b); b.material.dispose(); this.bolts.splice(i, 1);
-                if (!this.full && this.delivered >= BLOCK_TARGET) {
+                if (!this.full && this.block.vb >= GAME_BLOCK_VB * 0.97) {
                     this.full = true;
                     this.audio()?.playBonusSound();
-                    this.toast(t('BLOCK FULL! KEEP GOING'), 3500);
+                    this.toast(t('BLOCK FULL! NOW ONLY BETTER FEES GET IN'), 4500);
+                    window.dispatchEvent(new CustomEvent('sg:game', { detail: { full: 1 } }));
                 }
             }
         }
@@ -634,7 +668,7 @@ export class Game {
         // Drift stones
         this.rockIn -= delta;
         if (this.rockIn <= 0) {
-            this.rockIn = 3.5 + Math.random() * 4;
+            this.rockIn = (3.5 + Math.random() * 4) * wild;
             const { mesh, material } = createSprite('rock', { width: 3.2, aspect: ROCK_ASPECT, amp: 0, gain: 1.25 });
             mesh.position.set((Math.random() * 2 - 1) * 13, 2.5 + Math.random() * 7, -210);
             mesh.userData.spin = (Math.random() - 0.5) * 0.8;
@@ -652,7 +686,7 @@ export class Game {
         // Kraken arm: rises out of the sea floor ahead and waves. Fly around it.
         this.armIn -= delta;
         if (this.armIn <= 0) {
-            this.armIn = 11 + Math.random() * 9;
+            this.armIn = (11 + Math.random() * 9) * wild;
             const { mesh, material } = createSprite('arm', { width: ARM_W, aspect: ARM_ASPECT, amp: 0, gain: 1.25 });
             mesh.position.set((Math.random() * 2 - 1) * 12, 0, -200);
             mesh.userData = { h: ARM_W * ARM_ASPECT * (0.75 + Math.random() * 0.3), phase: Math.random() * 6, flip: Math.random() < 0.5 ? -1 : 1 };
@@ -675,7 +709,7 @@ export class Game {
         // Current swirl: pulls the manta toward its middle. Steer against it; in the middle the cargo is whirled away.
         this.swirlIn -= delta;
         if (this.swirlIn <= 0) {
-            this.swirlIn = 16 + Math.random() * 12;
+            this.swirlIn = (16 + Math.random() * 12) * wild;
             const mat = swirlMaterial();
             const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
             mesh.scale.setScalar(15);
@@ -703,11 +737,13 @@ export class Game {
 
         // HUD
         if (this._c !== this.cargo) { this._c = this.cargo; this.$('cargo').textContent = this.cargo; this.$('fire').classList.toggle('armed', this.cargo > 0); }
-        if (this._d !== this.delivered) {
-            this._d = this.delivered;
-            const pct = Math.min(100, Math.round(this.delivered / BLOCK_TARGET * 100));
+        const fees = this.block?.fees || 0;
+        if (this._d !== fees) {
+            this._d = fees;
+            const pct = Math.min(100, Math.round((this.block?.vb || 0) / GAME_BLOCK_VB * 100));
             this.$('bar').style.width = pct + '%';
             this.$('pct').textContent = pct + ' %';
+            this.$('fees').innerHTML = `${fmtInt(fees)}<small> sats</small>`;
         }
     }
 

@@ -221,6 +221,7 @@ export function cardOpen() { return !!card; }
 export function setWords(words) { labels = words; }
 
 const RARE = new Set(['humpback', 'sperm', 'megalodon']);
+let bookDone = false;
 
 export function mountBook({ title, hint }) {
     const btn = document.createElement('button');
@@ -248,6 +249,7 @@ export function mountBook({ title, hint }) {
         // A full book is a little party: gold button, a word of praise in the title
         const done = have === open.length;
         btn.classList.toggle('complete', done);
+        if (done && !bookDone) { bookDone = true; window.dispatchEvent(new CustomEvent('sg:game', { detail: { book: 1 } })); }
         panel.querySelector('.book-title').textContent = done ? `${title} · ${document.documentElement.lang === 'de' ? 'alle gefunden!' : 'all found!'} ★` : title;
     };
     render();

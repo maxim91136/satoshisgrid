@@ -1,6 +1,6 @@
 # SatoshisGrid.com
 
-**The Bitcoin ocean. Every fish is a real payment.**
+**The Bitcoin learning game. An ocean where every fish is a real payment.**
 
 Open [satoshisgrid.com](https://satoshisgrid.com), dive in, and you are under water. You fly a manta ray. Around you swim fish, sharks, whales and an octopus. It looks like an aquarium, but everything you see is really happening, right now, in Bitcoin.
 
@@ -28,10 +28,14 @@ It is made for everyone: for children who just want to play and meet sea animals
 
 **WILD** is a game for older children and grown-ups. A small sum stands in front of it so little ones do not land there by accident.
 
-- Eat fish: fly into them and they follow you as glowing cargo.
-- Shoot your cargo into the treasure chest on the horizon (Space or tap).
-- Dodge everything big: whales, the megalodon, jellyfish, drift stones, a kraken arm and whirls. A crash scatters your cargo, but you can gather it again.
-- When the real Bitcoin block arrives, you see how much of it you filled.
+You play a miner, and you learn how mining really works.
+
+- Eat fish: fly into them and they follow you as glowing cargo. Every fish is a real payment with its real size and fee. Fast fish pay more.
+- Shoot your cargo into your block on the horizon (Space, click or tap). The block has room for 30,000 vB, like a real one in small.
+- When the block is full, only payments with a better fee per vB still get in, and the cheapest fall out. That is exactly how real miners choose.
+- Dodge everything big: whales, the megalodon, jellyfish, drift stones, a kraken arm and whirls. A crash scatters your cargo, but you can gather it again. The closer the next real block, the wilder the sea.
+- When the real Bitcoin block arrives, the round ends: how full your block was, the fees you collected, and fees per minute as your record (so short and long blocks count alike).
+- Achievements for the game: a full block, 1,000 payments delivered, a megalodon dodged, and the complete animal book in CHILD.
 - Nobody dies and nothing is destroyed.
 
 ## Who lives here

@@ -332,7 +332,7 @@ export const LOG_VERSION = 1;
 export const MAX_LOG_DAYS = 400;
 
 export function emptyLog() {
-    return { v: LOG_VERSION, firstSeen: null, days: [], blocks: 0, whales: [0, 0, 0], biggest: null, tracked: 0, trackedConfirmed: 0, roundBlocks: 0 };
+    return { v: LOG_VERSION, firstSeen: null, days: [], blocks: 0, whales: [0, 0, 0], biggest: null, tracked: 0, trackedConfirmed: 0, roundBlocks: 0, fullBlocks: 0, delivered: 0, dodged: 0, book: 0 };
 }
 
 const isCount = (n) => Number.isInteger(n) && n >= 0 && n < 1e9;
@@ -344,7 +344,7 @@ export function sanitizeLog(raw) {
     if (!raw || typeof raw !== 'object' || raw.v !== LOG_VERSION) return log;
     if (isDay(raw.firstSeen)) log.firstSeen = raw.firstSeen;
     if (Array.isArray(raw.days)) log.days = [...new Set(raw.days.filter(isDay))].sort().slice(-MAX_LOG_DAYS);
-    for (const k of ['blocks', 'tracked', 'trackedConfirmed', 'roundBlocks']) if (isCount(raw[k])) log[k] = raw[k];
+    for (const k of ['blocks', 'tracked', 'trackedConfirmed', 'roundBlocks', 'fullBlocks', 'delivered', 'dodged', 'book']) if (isCount(raw[k])) log[k] = raw[k];
     if (Array.isArray(raw.whales) && raw.whales.length === 3 && raw.whales.every(isCount)) log.whales = [...raw.whales];
     if (raw.biggest && Number.isFinite(raw.biggest.sats) && raw.biggest.sats > 0 && typeof raw.biggest.txid === 'string' && /^[0-9a-f]{64}$/.test(raw.biggest.txid)) {
         log.biggest = { sats: raw.biggest.sats, txid: raw.biggest.txid };
@@ -397,6 +397,12 @@ export function logTracked(log, confirmed) {
     return { ...log, whales: log.whales.slice(), tracked: log.tracked + (confirmed ? 0 : 1), trackedConfirmed: log.trackedConfirmed + (confirmed ? 1 : 0) };
 }
 
+/** Game counters (WILD and the animal book): add what happened, nothing else changes. */
+export function logGame(log, { full = 0, delivered = 0, dodged = 0, book = 0 } = {}) {
+    const add = (a, b) => Math.min(1e9 - 1, (a || 0) + Math.max(0, Math.round(b) || 0));
+    return { ...log, whales: log.whales.slice(), fullBlocks: add(log.fullBlocks, full), delivered: add(log.delivered, delivered), dodged: add(log.dodged, dodged), book: Math.max(log.book || 0, book ? 1 : 0) };
+}
+
 export const ACHIEVEMENTS = [
     { id: 'block-witness', label: 'Block Witness', desc: 'See a new block arrive live', test: (l) => l.blocks >= 1 },
     { id: 'block-ten', label: 'Block Regular', desc: 'See 10 new blocks live', test: (l) => l.blocks >= 10 },
@@ -407,8 +413,53 @@ export const ACHIEVEMENTS = [
     { id: 'tracker', label: 'My Transaction', desc: 'Follow your own transaction until it is confirmed', test: (l) => l.trackedConfirmed >= 1 },
     { id: 'round-block', label: 'Round Number', desc: 'Be there when a block ends in 10,000', test: (l) => l.roundBlocks >= 1 },
     { id: 'streak-3', label: 'Three Days', desc: 'Visit on 3 days in a row', test: (l) => streakDays(l.days) >= 3 },
-    { id: 'streak-7', label: 'Seven Days', desc: 'Visit on 7 days in a row', test: (l) => streakDays(l.days) >= 7 }
+    { id: 'streak-7', label: 'Seven Days', desc: 'Visit on 7 days in a row', test: (l) => streakDays(l.days) >= 7 },
+    { id: 'game-full', label: 'Full Block', desc: 'WILD: fill a whole block', test: (l) => (l.fullBlocks || 0) >= 1 },
+    { id: 'game-1000', label: 'Thousand Payments', desc: 'WILD: deliver 1,000 payments into blocks', test: (l) => (l.delivered || 0) >= 1000 },
+    { id: 'game-dodge', label: 'Megalodon Dodged', desc: 'WILD: let a megalodon pass without touching it', test: (l) => (l.dodged || 0) >= 1 },
+    { id: 'book-full', label: 'Animal Book Complete', desc: 'CHILD: find every entry in the animal book', test: (l) => (l.book || 0) >= 1 }
 ];
+
+// ---------- WILD: the block as a miner fills it ----------
+
+/** A game block holds this many vB. A real block holds 1,000,000; the game block is small enough to fill in a few minutes. */
+export const GAME_BLOCK_VB = 30000;
+
+/** One fish as the miner sees it: size in vB and fee in sats (fee rate times size when the fee is unknown). */
+export function fishCargo(data) {
+    const vsize = Number.isFinite(Number(data?.vsize)) && Number(data.vsize) > 0 ? Math.round(Number(data.vsize)) : 200;
+    const rate = Number.isFinite(Number(data?.feeRate)) && Number(data.feeRate) > 0 ? Number(data.feeRate) : 1;
+    const fee = Number.isFinite(Number(data?.fee)) && Number(data.fee) > 0 ? Math.round(Number(data.fee)) : Math.round(rate * vsize);
+    return { vsize, fee };
+}
+
+/**
+ * Puts fish into the block like a miner: while there is room, everything goes in. When it is full, the payments
+ * that pay the most per vB stay and the cheapest ones fall out. Returns the new block and how many fell out.
+ */
+export function packBlock(block, fish, cap = GAME_BLOCK_VB) {
+    let items = [...(block?.items || []), ...fish];
+    let vb = items.reduce((s, f) => s + f.vsize, 0);
+    let dropped = 0;
+    if (vb > cap) {
+        items.sort((a, b) => b.fee / b.vsize - a.fee / a.vsize);
+        const keep = [];
+        vb = 0;
+        for (const f of items) { if (vb + f.vsize <= cap) { keep.push(f); vb += f.vsize; } else dropped++; }
+        items = keep;
+    }
+    return { block: { items, vb, fees: items.reduce((s, f) => s + f.fee, 0) }, dropped };
+}
+
+/** Fees per minute of block time: fair across short and long blocks (very short blocks count as 90 s). */
+export function feesPerMinute(fees, seconds) {
+    return Math.round(fees / (Math.max(90, seconds) / 60));
+}
+
+/** The sea gets wilder as the block nears: obstacle gaps shrink from full length to 55 % at ten minutes. */
+export function wildness(progress) {
+    return 1 - 0.45 * Math.min(1, Math.max(0, progress || 0));
+}
 
 /** Ids der Erfolge, die zwischen before und after neu hinzugekommen sind. */
 export function newAchievements(before, after) {

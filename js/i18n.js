@@ -155,7 +155,16 @@ const DE = {
     'CARGO': 'FRACHT', 'FIRE': 'FEUER', 'YOUR BLOCK': 'DEIN BLOCK', 'BEST': 'REKORD', 'BLOCK': 'BLOCK',
     'EAT FISH FIRST': 'ERST FISCHE FRESSEN', 'BUMP!': 'RUMMS!', 'CRASH! CARGO SCATTERED': 'RUMMS! FRACHT VERSTREUT',
     'MEGALODON! GET OUT OF THE WAY': 'MEGALODON! AUS DEM WEG', 'BLOCK FULL! KEEP GOING': 'BLOCK VOLL! WEITER SO',
-    'you filled': 'du hast', 'payments': 'Zahlungen'
+    'you filled': 'du hast', 'payments': 'Zahlungen',
+    'Full Block': 'Voller Block', 'WILD: fill a whole block': 'WILD: einen ganzen Block füllen',
+    'Thousand Payments': 'Tausend Zahlungen', 'WILD: deliver 1,000 payments into blocks': 'WILD: 1.000 Zahlungen in Blöcke bringen',
+    'Megalodon Dodged': 'Megalodon ausgewichen', 'WILD: let a megalodon pass without touching it': 'WILD: einen Megalodon vorbeiziehen lassen, ohne ihn zu berühren',
+    'Animal Book Complete': 'Tierbuch komplett', 'CHILD: find every entry in the animal book': 'CHILD: jeden Eintrag im Tierbuch finden',
+    'Eat fish, fast ones pay more. Space shoots them into your block. Dodge everything big.': 'Friss Fische, schnelle zahlen mehr. Die Leertaste schießt sie in deinen Block. Weiche allem Großen aus.',
+    'FEES': 'GEBÜHREN', 'PER MIN.': 'PRO MIN.',
+    'Your block': 'Dein Block', 'full': 'voll', 'sats in fees': 'sats Gebühren', 'per minute': 'pro Minute', 'NEW RECORD!': 'NEUER REKORD!',
+    'BLOCK FULL! NOW ONLY BETTER FEES GET IN': 'BLOCK VOLL! JETZT KOMMEN NUR NOCH HÖHERE GEBÜHREN REIN',
+    'Fast fish pay more. When your block is full, only better fees get in.': 'Schnelle Fische zahlen mehr. Ist dein Block voll, kommen nur noch höhere Gebühren rein.'
 };
 
 // Texts with numbers (English pattern -> German)
@@ -231,7 +240,7 @@ function translateNode(node) {
 
 /** Translate the page now and keep translating whatever the scripts write later. */
 export function initI18n() {
-    if (lang === 'de') document.title = 'SatoshisGrid.com – Das Bitcoin-Meer';
+    if (lang === 'de') document.title = 'SatoshisGrid.com – Das Bitcoin-Lernspiel';
     document.documentElement.lang = lang;
     document.documentElement.classList.toggle('lang-de', lang === 'de');
     // Language switches (start page and menu)

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {
     SATS_PER_BTC, NEXT_HALVING_BLOCK, formatNumber, halvingStatus, difficultyDisplay, whaleWatch,
     hashRateEhps, chainSizeGB, feeRateColor, congestionLevel, lightningBtc, txValueSats,
-    txFeeRate, buildTxData, whaleTier, txType, txSpeed, yPositionForType, demoValueSats, randomTxid
+    txFeeRate, buildTxData, whaleTier, txType, txSpeed, yPositionForType, demoValueSats, randomTxid,
+    GAME_BLOCK_VB, fishCargo, packBlock, feesPerMinute, wildness, logGame, LOG_VERSION
 } from '../js/logic.js';
 
 test('formatNumber: Einheiten und Grenzen', () => {
@@ -349,4 +350,40 @@ test('whaleWatch: Spitze, erweitert, wartend, günstiges Fenster', () => {
     assert.equal(whaleWatch(at(10)).untilMs, 3 * 3600000);
     assert.equal(whaleWatch(at(3)).lowFee, true);
     assert.equal(whaleWatch(at(6)).lowFee, false);
+});
+
+test('fishCargo: Größe und Gebühr, Gebühr aus Rate wenn sie fehlt', () => {
+    assert.deepEqual(fishCargo({ vsize: 150, fee: 3000, feeRate: 20 }), { vsize: 150, fee: 3000 });
+    assert.deepEqual(fishCargo({ vsize: 100, feeRate: 7 }), { vsize: 100, fee: 700 });
+    assert.deepEqual(fishCargo({}), { vsize: 200, fee: 200 });
+});
+
+test('packBlock: füllt, und wenn voll, fallen die billigsten pro vB heraus', () => {
+    let { block, dropped } = packBlock(null, [{ vsize: 100, fee: 100 }, { vsize: 100, fee: 1000 }], 300);
+    assert.equal(block.vb, 200); assert.equal(block.fees, 1100); assert.equal(dropped, 0);
+    ({ block, dropped } = packBlock(block, [{ vsize: 200, fee: 4000 }], 300));
+    assert.equal(dropped, 1);                         // the 1 sat/vB fish falls out
+    assert.equal(block.vb, 300); assert.equal(block.fees, 5000);
+    ({ block, dropped } = packBlock(block, [{ vsize: 100, fee: 50 }], 300));
+    assert.equal(dropped, 1); assert.equal(block.fees, 5000);   // a cheaper fish does not get in
+    assert.equal(GAME_BLOCK_VB, 30000);
+});
+
+test('feesPerMinute und wildness', () => {
+    assert.equal(feesPerMinute(6000, 600), 600);
+    assert.equal(feesPerMinute(3000, 10), 2000);      // short blocks count as 90 s
+    assert.equal(wildness(0), 1);
+    assert.equal(wildness(1), 0.55);
+    assert.equal(wildness(3), 0.55);
+});
+
+test('logGame und neue Erfolge', () => {
+    const a = emptyLog();
+    const b = logGame(a, { full: 1, delivered: 600 });
+    assert.deepEqual(newAchievements(a, b), ['game-full']);
+    const c = logGame(b, { delivered: 400, dodged: 1, book: 1 });
+    assert.deepEqual(newAchievements(b, c), ['game-1000', 'game-dodge', 'book-full']);
+    // an old logbook without game fields stays valid
+    const old = sanitizeLog({ v: LOG_VERSION, days: [], blocks: 3, whales: [0, 0, 0] });
+    assert.equal(old.blocks, 3); assert.equal(old.delivered, 0);
 });
