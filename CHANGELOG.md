@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.39.1] - 2026-12-09 - Vorschaubild mit Absender
+
+- Das Vorschaubild trägt jetzt unten „satoshisgrid.com · A project by Dreier Labs™“ (Hinweis von DL 07). Neue Kennung `?v=5`, damit Netzwerke neu laden.
+
 ## [2.39.0] - 2026-12-09 - Jedes Tier ist eine echte Zahlung, auch in CHILD
 
 - Die Meerestiere schwammen bisher nach einem festen Takt vorbei und hatten mit Bitcoin nichts zu tun. Jetzt ist jedes Tier, das vorbeischwimmt, eine echte Zahlung, in CHILD und in WILD. CHILD zeigt nur weniger auf einmal.
