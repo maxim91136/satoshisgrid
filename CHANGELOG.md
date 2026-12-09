@@ -2,6 +2,17 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.41.1] - 2026-12-09 - Lektorat
+
+Alle Vorschläge des Lektorats (DL 06) sind umgesetzt, nach Steves Go:
+
+- Ein Name für jedes Ding: überall „Tierbuch“ (statt teils „Meeresbuch“), überall „Wartezimmer“ für den Mempool, „Pottwal“ statt „Mega-Wal“ (auch beim Erfolg), „Hauptzeit“ bei den Walzeiten, auf Englisch durchgehend „payment“ statt „transaction“.
+- Deutsche Wörter statt Englisch: „Schwierigkeit“ statt „Difficulty“, „Anleitung“ statt „Guide“, „PNG HERUNTERLADEN“. Die Seite duzt durchgehend („Steuere mit …“).
+- Klarere Sätze: Erfolg „Runde Zahl“ (Blocknummer endet auf 0000), Kartenhinweis „hier“ statt „bei uns“, Hinweis im Menü, Text ohne JavaScript.
+- Englisch einheitlich britisch (decentralisation, analyser, shellfish), „Whale Watcher“ statt „Whale Hunter“, Fußzeile „Legal notice · Privacy“.
+- Titel ohne Domain: „SatoshisGrid – Das Bitcoin-Lernspiel“. Quellenangabe in llms.txt vollständig (Preis von Binance, Ersatz CoinGecko).
+- Drei Karten neu vorgelesen: Clownfisch und Schwierigkeit (Deutsch), Satoshis Stein (Deutsch und Englisch, jetzt mit „im Jahr 2008“).
+
 ## [2.41.0] - 2026-12-09 - „Das Bitcoin-Lernspiel“ unter dem Titel, Knopfleiste klappt ein
 
 - Unter „SATOSHIS GRID“ steht auf der Startseite jetzt „DAS BITCOIN-LERNSPIEL“. Eltern sehen sofort, dass Kinder hier etwas lernen.
