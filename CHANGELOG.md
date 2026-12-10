@@ -2,6 +2,15 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.45.0] - 2026-12-10 - WILD erklärt sich selbst
+
+- Neue Anleitung „So spielst du WILD“ beim ersten Start, danach jederzeit über das „?“ in der Spielleiste. Sie nennt das Ziel („Du bist ein Miner. Sammle so viele Gebühren wie möglich, bevor der nächste echte Bitcoin-Block gefunden wird.“) und zeigt vier Schritte: fressen, abliefern, voller Block, ausweichen. Am Handy steht „Tipp ins Wasser“ statt „Leertaste“.
+- Die Spielleiste zeigt jetzt PUNKTE (die Gebühren in sats) und RUNDE: die Zeit seit dem letzten echten Block, also seit Beginn dieser Runde. Ab 10 Minuten wird sie orange.
+- Hinweise, die je einmal im richtigen Moment kommen: beim ersten Fisch „Gefangen! Jetzt Leertaste: ab in deinen Block“, beim ersten Treffer „Drin! Jeder Fisch bringt seine Gebühr als Punkte“.
+- Am Rundenende erscheint statt einer langen Textzeile eine Auswertung: Füllstand, Punkte, Punkte pro Minute und Rekord, dazu, was der echte Miner dieses Blocks an Gebühren bekam (mit Pool-Namen, echte Daten), und ein Satz zum Lernen. Wer nichts abgeliefert hat, erfährt trotzdem, dass ein echter Block die Runde beendet hat.
+- Am Handy sagt der Starthinweis „Tippen“ statt „Leertaste“.
+- In WILD rückt die rechte untere HUD-Ecke nach oben, damit sie die Spielleiste nicht überdeckt.
+
 ## [2.44.0] - 2026-12-09 - HUD in Klartext
 
 Die Zahlen im HUD sagen jetzt, was sie im Alltag bedeuten. Am Handy und in kleinen Fenstern kurz, auf großen Bildschirmen etwas ausführlicher:

@@ -17,9 +17,11 @@ import { t, fmtInt } from './i18n.js';
 import { createSprite } from './sprite.js';
 import { tell, meet, mountBook, cardOpen, closeCard, setNarrationHook, setWords } from './storybook.js';
 import { GAME_BLOCK_VB, fishCargo, packBlock, feesPerMinute, wildness, whaleTier } from './logic.js';
-import { progress as blockProgress } from './blockclock.js';
+import { progress as blockProgress, lastBlockTime } from './blockclock.js';
 
 const X_RANGE = 15, Y_MAX = 10;
+const HOWTO_KEY = 'satoshisgrid_howto';       // the WILD how-to was shown once on this device
+const TIPS_KEY = 'satoshisgrid_tips';         // one-time tips already given
 const BEST_KEY = 'satoshisgrid_best_fpm';   // record: fees per minute (the old record in % no longer means anything)
 const ROCK_ASPECT = 2.250;
 
@@ -225,6 +227,7 @@ export class Game {
         this.bindHud();
         if (!this.wild) this.bindCalm();
         if (this.wild) {
+            document.body.classList.add('wild-game');   // the bottom HUD corners make room for the game bar
             this.tex = dotTexture();
             this.swarmPts = pointCloud(this.tex, 0x7ff6ff, 1.5, MAX_SWARM);
             this.loosePts = pointCloud(this.tex, 0x7ff6ff, 1.9, MAX_SWARM);
@@ -236,7 +239,7 @@ export class Game {
     buildHud() {
         const hint = document.createElement('div');
         hint.className = 'game-hint';
-        hint.textContent = t(this.wild ? 'Eat fish, fast ones pay more. Space shoots them into your block. Dodge everything big.' : COARSE ? 'Put your finger on the print below the manta and pull. Tap an animal or a plant to learn about it.' : 'Steer with mouse or finger. Tap an animal or a plant to learn about it.');
+        hint.textContent = t(this.wild ? (COARSE ? 'Eat fish. Tap to shoot them into your block. Dodge everything big.' : 'Eat fish, fast ones pay more. Space shoots them into your block. Dodge everything big.') : COARSE ? 'Put your finger on the print below the manta and pull. Tap an animal or a plant to learn about it.' : 'Steer with mouse or finger. Tap an animal or a plant to learn about it.');
         document.body.appendChild(hint);
         this.hint = hint;
         setTimeout(() => hint.classList.add('gone'), 10000);
@@ -253,11 +256,56 @@ export class Game {
             <button type="button" class="game-btn" data-g="fire">${t('FIRE')}</button>
             <div class="game-fill"><span class="game-label">${t('YOUR BLOCK')}</span>
                 <div class="game-bar"><span class="game-bar-fill" data-g="bar"></span><span class="game-bar-text" data-g="pct">0 %</span></div></div>
-            <div class="game-stat"><span class="game-label">${t('FEES')}</span><span class="game-value" data-g="fees">0</span></div>
-            <div class="game-stat"><span class="game-label">${t('BEST')}</span><span class="game-value" data-g="best">${fmtInt(this.best)}<small> sats/min</small></span></div>`;
+            <div class="game-stat"><span class="game-label">${t('POINTS')}</span><span class="game-value" data-g="fees">0</span></div>
+            <div class="game-stat g-round"><span class="game-label">${t('ROUND')}</span><span class="game-value" data-g="round">0:00</span></div>
+            <div class="game-stat g-best"><span class="game-label">${t('BEST')}</span><span class="game-value" data-g="best">${fmtInt(this.best)}<small> sats/min</small></span></div>
+            <button type="button" class="game-help" data-g="help" aria-label="${t('How to play')}">?</button>`;
         document.body.appendChild(el);
         this.el = el;
         this.$ = (k) => el.querySelector(`[data-g="${k}"]`);
+        this.$('help').addEventListener('click', (e) => { e.currentTarget.blur(); this.howto(true); });
+        let seen = false;
+        try { seen = localStorage.getItem(HOWTO_KEY) === '1'; } catch (e) { /* storage blocked */ }
+        if (!seen) setTimeout(() => this.howto(true), 900);
+    }
+
+    // How WILD works, in four pictures and one goal. Once on the first start, then behind the "?".
+    howto(open) {
+        if (!open) { this.howtoEl?.remove(); this.howtoEl = null; return; }
+        if (this.howtoEl) return;
+        try { localStorage.setItem(HOWTO_KEY, '1'); } catch (e) { /* storage blocked */ }
+        const shoot = COARSE ? t('Tap the water') : t('Press Space');
+        const steps = [
+            ['🐟', t('Eat fish'), t('Every fish is a real payment that is still waiting. It swims along behind you.')],
+            ['✦', shoot, t('Your fish fly into your block on the horizon. Only delivered fish count.')],
+            ['▦', t('Block full?'), t('Then only fish that pay more per space get in. The cheapest flies out. Real miners do exactly this.')],
+            ['🐋', t('Dodge the big ones'), t('Whales, the megalodon and stones scatter your cargo. Fly through it to gather it again.')],
+        ];
+        const el = document.createElement('div');
+        el.className = 'game-howto';
+        el.innerHTML = `<div class="howto-card" role="dialog" aria-modal="true" aria-label="${t('How to play WILD')}">
+            <div class="howto-kicker">${t('How to play WILD')}</div>
+            <p class="howto-goal">${t('You are a miner. Collect as many fees as you can before the next real Bitcoin block is found.')}</p>
+            <ol class="howto-steps">${steps.map(([i, h, p]) => `<li><span class="howto-ico">${i}</span><div><b>${h}</b><span>${p}</span></div></li>`).join('')}</ol>
+            <p class="howto-foot">${t('The round ends when a real block is found, on average every 10 minutes. Your points are the fees in sats; the record is fees per minute, so short and long rounds are fair.')}</p>
+            <button type="button" class="howto-go">${t("Let's go!")}</button></div>`;
+        const close = () => { this.howto(false); window.removeEventListener('keydown', key, true); };
+        const key = (e) => { if (['Space', 'Enter', 'Escape'].includes(e.code)) { e.preventDefault(); e.stopPropagation(); close(); } };
+        el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('.howto-go')) close(); });
+        window.addEventListener('keydown', key, true);
+        document.body.appendChild(el);
+        this.howtoEl = el;
+        el.querySelector('.howto-go').focus({ preventScroll: true });
+    }
+
+    // A tip that comes once, at the moment it helps
+    tip(id, text, ms = 3600) {
+        let seen = [];
+        try { seen = JSON.parse(localStorage.getItem(TIPS_KEY) || '[]'); } catch (e) { seen = []; }
+        if (seen.includes(id)) return;
+        seen.push(id);
+        try { localStorage.setItem(TIPS_KEY, JSON.stringify(seen)); } catch (e) { /* storage blocked */ }
+        this.toast(text, ms);
     }
 
     bindActions() {
@@ -476,8 +524,40 @@ export class Game {
         this._toastT = setTimeout(() => this.toastEl.classList.remove('show'), ms);
     }
 
+    // The end of a round: what you did, what the real miner did, and one thing to learn
+    result({ hText, pct, fees, fpm, record, n, real }) {
+        this.resultEl?.remove();
+        const realFees = Number(real?.extras?.totalFees), pool = real?.extras?.pool?.name;
+        const lessons = [
+            t('Real miners also take the payments with the best fee per vB first.'),
+            t('A block has limited space. That is why fees rise when many people want to pay at once.'),
+            t('Nobody knows when the next block comes. On average it takes 10 minutes, sometimes 1, sometimes 40.'),
+            t('Besides the fees, the real miner also gets newly created bitcoin: the block reward.'),
+        ];
+        const lesson = lessons[(this._lesson = ((this._lesson ?? Math.floor(Math.random() * lessons.length)) + 1) % lessons.length)];
+        const el = document.createElement('div');
+        el.className = 'game-result' + (record ? ' record' : '');
+        el.innerHTML = `<div class="res-kicker">${record ? t('NEW RECORD!') : t('ROUND OVER')}</div>
+            <div class="res-sub">${hText ? `${t('Real block')} ${hText} ${t('was found.')}` : t('A real block was found.')}</div>
+            <div class="res-grid">
+                <div><span>${t('Your block')}</span><b>${pct} %</b><small>${fmtInt(n)} ${t('payments')}</small></div>
+                <div><span>${t('POINTS')}</span><b>${fmtInt(fees)}</b><small>sats ${t('in fees')}</small></div>
+                <div><span>${t('per minute')}</span><b>${fmtInt(fpm)}</b><small>${t('BEST')} ${fmtInt(Math.max(fpm, this.best))}</small></div>
+            </div>
+            ${realFees > 0 ? `<p class="res-real">${pool ? `${t('The real miner')} (${pool})` : t('The real miner')} ${t('collected')} ${fmtInt(realFees)} sats ${t('in fees')}.</p>` : ''}
+            <p class="res-lesson">${lesson}</p>
+            <div class="res-tap">${t('Tap to keep playing')}</div>`;
+        el.addEventListener('click', () => el.remove());
+        document.body.appendChild(el);
+        this.resultEl = el;
+        clearTimeout(this._resT);
+        this._resT = setTimeout(() => el.remove(), 14000);
+    }
+
     // Shoot cargo into the block on the horizon
     fire() {
+        if (this.howtoEl) return;
+        if (this.resultEl?.isConnected) { this.resultEl.remove(); return; }
         if (this.cool > 0) return;
         if (this.cargo <= 0) {
             if (!this._emptyT || performance.now() - this._emptyT > 4000) { this._emptyT = performance.now(); this.toast(t('EAT FISH FIRST'), 1500); }
@@ -500,6 +580,7 @@ export class Game {
         tx.active = false;
         this.stow([fishCargo(tx.data)]);
         this.audio()?.playCollectSound(this.cargo);
+        if (this.wild) this.tip('eat', t(COARSE ? 'GOT ONE! NOW TAP: INTO YOUR BLOCK' : 'GOT ONE! NOW PRESS SPACE: INTO YOUR BLOCK'));
     }
 
     // Into the hold, sorted like a miner sorts: the most sats per vB first
@@ -533,19 +614,21 @@ export class Game {
 
     endRound(block) {
         const b = this.block;
+        const h = Number(block?.height);
+        const hText = Number.isFinite(h) && h > 0 ? fmtInt(h) : '';
         if (b && b.items.length) {
-            const h = Number(block?.height);
-            const head = Number.isFinite(h) && h > 0 ? `${t('BLOCK')} ${fmtInt(h)} · ` : '';
             const pct = Math.min(100, Math.round(b.vb / GAME_BLOCK_VB * 100));
             const fpm = feesPerMinute(b.fees, this.roundT);
             const record = fpm > this.best;
             this.audio()?.playBonusSound();
-            this.toast(`${record ? t('NEW RECORD!') + ' ' : ''}${head}${t('Your block')}: ${pct} % ${t('full')} · ${fmtInt(b.fees)} ${t('sats in fees')} · ${fmtInt(fpm)} sats ${t('per minute')}`, 8000);
+            this.result({ hText, pct, fees: b.fees, fpm, record, n: b.items.length, real: block });
             if (record) {
                 this.best = fpm;
                 try { localStorage.setItem(BEST_KEY, String(this.best)); } catch (e) { /* storage blocked */ }
                 this.$('best').innerHTML = `${fmtInt(this.best)}<small> sats/min</small>`;
             }
+        } else {
+            this.toast(`${hText ? `${t('BLOCK')} ${hText} · ` : ''}${t('A REAL BLOCK WAS FOUND: NEW ROUND')}`, 3800);
         }
         if (this.delivered > 0) window.dispatchEvent(new CustomEvent('sg:game', { detail: { delivered: this.delivered } }));
         this.delivered = 0; this.full = false; this.block = null; this.roundT = 0;
@@ -653,6 +736,7 @@ export class Game {
                 this.block = packBlock(this.block, b.userData.fish || []).block;
                 this.lc.deliverFlash = 1;
                 this.sceneManager.remove(b); b.material.dispose(); this.bolts.splice(i, 1);
+                this.tip('deliver', t('IN! EVERY FISH BRINGS ITS FEE AS POINTS'));
                 if (!this.full && this.block.vb >= GAME_BLOCK_VB * 0.97) {
                     this.full = true;
                     this.audio()?.playBonusSound();
@@ -744,6 +828,15 @@ export class Game {
 
         // HUD
         if (this._c !== this.cargo) { this._c = this.cargo; this.$('cargo').textContent = this.cargo; this.$('fire').classList.toggle('armed', this.cargo > 0); }
+        // Round clock: time since the last real block (that is when this round began)
+        const since = lastBlockTime() ? (Date.now() - lastBlockTime()) / 1000 : this.roundT;
+        const sec = Math.max(0, Math.floor(since));
+        if (this._r !== sec) {
+            this._r = sec;
+            const m = Math.floor(sec / 60);
+            this.$('round').textContent = m >= 60 ? `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')} h` : `${m}:${String(sec % 60).padStart(2, '0')}`;
+            this.$('round').classList.toggle('hot', sec >= 600);
+        }
         const fees = this.block?.fees || 0;
         if (this._d !== fees) {
             this._d = fees;
@@ -770,5 +863,7 @@ export class Game {
         [...this.arms, ...this.swirls].forEach((r) => { this.sceneManager.remove(r.mesh); r.material.dispose(); });
         this.tex?.dispose();
         this.el?.remove(); this.hint?.remove(); this.toastEl?.remove(); this.book?.remove();
+        this.howtoEl?.remove(); this.resultEl?.remove(); clearTimeout(this._resT);
+        document.body.classList.remove('wild-game');
     }
 }
