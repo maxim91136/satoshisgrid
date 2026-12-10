@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.48.3] - 2026-12-10 - Neues Icon für den Home-Bildschirm
+
+- Neues Icon (Home-Bildschirm, Browser-Tab, Eltern-Seiten): ein freundlicher Manta über dem Neon-Gitter in der Tiefsee, Lichtstrahlen von oben, am Horizont der leuchtende Block. Es ersetzt die Synthwave-Sonne aus der Zeit vor der Unterwasserwelt. Das Vorschaubild (Social Card) zeigt schon die Unterwasserwelt und bleibt.
+- Die Icon-Links tragen `?v=2`, damit Browser das alte Icon nicht aus dem Zwischenspeicher nehmen. Wer die Seite schon auf dem Home-Bildschirm hat, bekommt das neue Icon erst, wenn er sie dort neu ablegt (so arbeiten iOS und Android).
+
 ## [2.48.2] - 2026-12-10 - Zitate kindgerecht
 
 - Vier Zitate im Hintergrund ersetzt, weil ihre Botschaft nicht zu einem Lernspiel für Kinder passt:

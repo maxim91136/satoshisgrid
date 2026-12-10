@@ -121,7 +121,7 @@ ${s.items.map((i) => `                    <li>${i}</li>`).join('\n')}
     <link rel="canonical" href="${url}">
     <link rel="alternate" hreflang="${l}" href="${url}">
     <link rel="alternate" hreflang="${l === 'en' ? 'de' : 'en'}" href="https://satoshisgrid.com${p.other}">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
     <link rel="stylesheet" href="/fonts/fonts.css">
     <link rel="stylesheet" href="/css/page.css">
     <script type="application/ld+json">

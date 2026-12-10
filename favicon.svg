@@ -1,4 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="36" fill="#000000"/><defs><clipPath id="c"><rect y="100" width="180" height="80"/></clipPath><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient></defs>
-<g clip-path="url(#c)" stroke="#00e5ff" stroke-width="3" opacity=".8" fill="none"><path d="M90 100L-110 190" /><path d="M90 100L-70 190" /><path d="M90 100L-30 190" /><path d="M90 100L10 190" /><path d="M90 100L50 190" /><path d="M90 100L90 190" /><path d="M90 100L130 190" /><path d="M90 100L170 190" /><path d="M90 100L210 190" /><path d="M90 100L250 190" /><path d="M90 100L290 190" /><path d="M0 112H180" /><path d="M0 128H180" /><path d="M0 150H180" /><path d="M0 180H180" /></g>
-<path d="M0 100H180" stroke="#00e5ff" stroke-width="4"/>
-<path d="M54 100a36 36 0 0 1 72 0z" fill="url(#s)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <defs>
+    <radialGradient id="sea" cx="50%" cy="22%" r="85%">
+      <stop offset="0" stop-color="#0b5466"/>
+      <stop offset="0.55" stop-color="#05212b"/>
+      <stop offset="1" stop-color="#010a0f"/>
+    </radialGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ff6ff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#8ff6ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffb347" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="manta" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9fdff"/>
+      <stop offset="1" stop-color="#5fe9f5"/>
+    </linearGradient>
+    <clipPath id="floor"><rect y="112" width="180" height="68"/></clipPath>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <rect width="180" height="180" rx="36" fill="url(#sea)"/>
+  <!-- light from above -->
+  <path d="M62 0L50 112H74L78 0Z M104 0L106 112H126L116 0Z" fill="url(#ray)"/>
+  <!-- the grid floor -->
+  <g clip-path="url(#floor)" stroke="#00e5ff" stroke-width="2.6" opacity=".75" fill="none">
+    <path d="M90 112L-110 190M90 112L-60 190M90 112L-10 190M90 112L40 190M90 112L90 190M90 112L140 190M90 112L190 190M90 112L240 190M90 112L290 190"/>
+    <path d="M0 122H180M0 138H180M0 160H180"/>
+  </g>
+  <path d="M0 112H180" stroke="#00e5ff" stroke-width="3"/>
+  <!-- the forming block on the horizon -->
+  <circle cx="90" cy="108" r="22" fill="url(#glow)"/>
+  <path d="M90 97L101 103V115L90 121L79 115V103Z" fill="#ff9a2e"/>
+  <path d="M90 97L101 103L90 109L79 103Z" fill="#ffd08a"/>
+  <path d="M90 109V121L79 115V103Z" fill="#e0701a"/>
+  <!-- the manta -->
+  <g transform="translate(90 64)">
+    <path d="M0 -20C-10 -20 -26 -10 -62 12C-38 10 -18 13 -7 21L0 25L7 21C18 13 38 10 62 12C26 -10 10 -20 0 -20Z" fill="#5fe9f5" opacity=".55" filter="url(#soft)"/>
+    <path d="M0 -20C-10 -20 -26 -10 -62 12C-38 10 -18 13 -7 21L0 25L7 21C18 13 38 10 62 12C26 -10 10 -20 0 -20Z" fill="url(#manta)"/>
+    <path d="M-5 -19C-8 -24 -12 -25 -13 -22C-13 -19 -10 -17 -7 -17Z M5 -19C8 -24 12 -25 13 -22C13 -19 10 -17 7 -17Z" fill="#e9fdff"/>
+    <path d="M0 24C1 29 2 32 5 35" stroke="#bff8ff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M-28 1C-18 4 -9 5 0 5C9 5 18 4 28 1" stroke="#0a6f80" stroke-width="1.6" fill="none" opacity=".6"/>
+  </g>
+</svg>
