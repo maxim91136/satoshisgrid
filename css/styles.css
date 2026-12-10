@@ -2969,3 +2969,7 @@ body.aquarium.aq-awake .aq-exit {
     transform: translateX(-50%); height: 38px; padding: 0 18px; border-radius: 19px; cursor: pointer; white-space: nowrap;
     border: 1px solid rgba(46, 242, 255, 0.5); background: rgba(2, 16, 24, 0.78); color: #cffaff; font: 600 12px 'JetBrains Mono', monospace; letter-spacing: 1px;
 }
+/* The start hint sits above the manta's growth bar (it overlapped it in 2.46.0) */
+.game-hint { bottom: 122px; }
+body.wild-game .game-hint { bottom: 142px; }
+@media (max-width: 480px) { .game-hint { bottom: 112px; } body.wild-game .game-hint { bottom: 172px; } }

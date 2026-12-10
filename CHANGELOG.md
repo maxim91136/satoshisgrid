@@ -13,6 +13,10 @@ All notable changes to SatoshisGrid will be documented in this file.
 - Strukturierte Daten (JSON-LD) als Graph: Website und Anwendung mit Zielgruppe und Funktionsliste. `llms.txt` um Kurzfakten, die deutsche Seite, beide Feeds und drei häufige Fragen mit kurzen Antworten erweitert.
 - Texte nachgeschliffen: Name SatoshisGrid.com in Seitentitel, Feeds, JSON-LD (Website) und llms.txt; deutsche Strukturdaten (Zielgruppe, Funktionsliste) auf Deutsch; der deutsche Feed verlinkt auf /de; deutsches Datum zweistellig (09.12.2026); Feed-Link „Neuigkeiten abonnieren“; llms.txt erklärt vB und die Bewohner.
 
+## [2.46.1] - 2026-12-10 - Hinweis über der Wachstumsleiste
+
+- Der Starthinweis im Spiel lag über der neuen Wachstumsleiste des Mantas. Er sitzt jetzt darüber, in CHILD und WILD, am Desktop und am Handy.
+
 ## [2.46.0] - 2026-12-10 - Der Manta wächst, Duell mit dem echten Miner
 
 Für beide Fahrten:
