@@ -1,0 +1,45 @@
+{
+  "site": "https://satoshisgrid.com/",
+  "entries": [
+    {
+      "id": "2.46.0", "date": "2026-12-10", "link": "https://satoshisgrid.com/",
+      "title": {"en": "The manta grows", "de": "Der Manta wächst"},
+      "text": {
+        "en": "Both rides now have a baby manta that grows with every fish, and WILD ends with a duel against the real miner of the block.",
+        "de": "In beiden Fahrten wächst ein Baby-Manta mit jedem Fisch, und WILD endet mit einem Duell gegen den echten Miner des Blocks."
+      }
+    },
+    {
+      "id": "2.45.0", "date": "2026-12-10", "link": "https://satoshisgrid.com/",
+      "title": {"en": "WILD explains itself", "de": "WILD erklärt sich selbst"},
+      "text": {
+        "en": "A short how-to opens on the first start, and a results screen shows how full your block was and what the real miner earned.",
+        "de": "Beim ersten Start öffnet sich eine kurze Anleitung, und eine Auswertung zeigt, wie voll dein Block war und was der echte Miner bekam."
+      }
+    },
+    {
+      "id": "2.44.0", "date": "2026-12-09", "link": "https://satoshisgrid.com/",
+      "title": {"en": "Numbers in plain words", "de": "Zahlen in Klartext"},
+      "text": {
+        "en": "Halving shows as time, difficulty with its date and the fee in dollars, so each number says what it means.",
+        "de": "Das Halving steht in Zeit, die Schwierigkeit mit Termin und die Gebühr in Dollar, damit jede Zahl sagt, was sie bedeutet."
+      }
+    },
+    {
+      "id": "2.43.2", "date": "2026-12-09", "link": "https://satoshisgrid.com/",
+      "title": {"en": "WILD: caught fish arrive", "de": "WILD: gefangene Fische kommen an"},
+      "text": {
+        "en": "Caught fish now reach the manta in under a second, and all fish swim where the manta can reach them.",
+        "de": "Gefangene Fische erreichen den Manta jetzt in unter einer Sekunde, und alle Fische schwimmen in Reichweite des Mantas."
+      }
+    },
+    {
+      "id": "2.43.0", "date": "2026-12-09", "link": "https://satoshisgrid.com/",
+      "title": {"en": "A second data source", "de": "Zweite Datenquelle"},
+      "text": {
+        "en": "If mempool.space does not answer, the page gets the same public data from mempool.emzy.de.",
+        "de": "Antwortet mempool.space nicht, holt sich die Seite dieselben öffentlichen Daten von mempool.emzy.de."
+      }
+    }
+  ]
+}

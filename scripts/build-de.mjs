@@ -25,7 +25,7 @@ const SWAPS = [
     ['https://satoshisgrid.com/social-card.png?', 'https://satoshisgrid.com/social-card-de.png?', 3],
     [EN_ALT, DE_ALT, 2],
     ['<link rel="canonical" href="https://satoshisgrid.com/">', '<link rel="canonical" href="https://satoshisgrid.com/de">', 1],
-    ['"url":"https://satoshisgrid.com/"', '"url":"https://satoshisgrid.com/de"', 1],
+    ['"@id":"https://satoshisgrid.com/#app","name":"SatoshisGrid","url":"https://satoshisgrid.com/"', '"@id":"https://satoshisgrid.com/#app","name":"SatoshisGrid","url":"https://satoshisgrid.com/de"', 1],
     ['"inLanguage":"en"', '"inLanguage":"de"', 1]
 ];
 

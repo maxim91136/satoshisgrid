@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <id>tag:satoshisgrid.com,2026:news-en</id>
+  <title>SatoshisGrid – What’s new</title>
+  <subtitle>What changed in SatoshisGrid, the Bitcoin learning game</subtitle>
+  <link rel="self" type="application/atom+xml" href="https://satoshisgrid.com/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://satoshisgrid.com/"/>
+  <updated>2026-12-10T00:00:00Z</updated>
+  <author><name>SatoshisGrid</name></author>
+  <entry>
+    <id>tag:satoshisgrid.com,2026-12-10:2.46.0</id>
+    <title>The manta grows</title>
+    <link rel="alternate" href="https://satoshisgrid.com/"/>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>Both rides now have a baby manta that grows with every fish, and WILD ends with a duel against the real miner of the block.</summary>
+  </entry>
+  <entry>
+    <id>tag:satoshisgrid.com,2026-12-10:2.45.0</id>
+    <title>WILD explains itself</title>
+    <link rel="alternate" href="https://satoshisgrid.com/"/>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>A short how-to opens on the first start, and a results screen shows how full your block was and what the real miner earned.</summary>
+  </entry>
+  <entry>
+    <id>tag:satoshisgrid.com,2026-12-09:2.44.0</id>
+    <title>Numbers in plain words</title>
+    <link rel="alternate" href="https://satoshisgrid.com/"/>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Halving shows as time, difficulty with its date and the fee in dollars, so each number says what it means.</summary>
+  </entry>
+  <entry>
+    <id>tag:satoshisgrid.com,2026-12-09:2.43.2</id>
+    <title>WILD: caught fish arrive</title>
+    <link rel="alternate" href="https://satoshisgrid.com/"/>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Caught fish now reach the manta in under a second, and all fish swim where the manta can reach them.</summary>
+  </entry>
+  <entry>
+    <id>tag:satoshisgrid.com,2026-12-09:2.43.0</id>
+    <title>A second data source</title>
+    <link rel="alternate" href="https://satoshisgrid.com/"/>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>If mempool.space does not answer, the page gets the same public data from mempool.emzy.de.</summary>
+  </entry>
+</feed>
