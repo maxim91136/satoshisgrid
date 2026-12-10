@@ -69,6 +69,7 @@ html, body {
     background: var(--void-black);
     display: flex;
     align-items: center;
+    align-items: safe center;   /* taller than the screen: start at the top instead of cutting it off */
     justify-content: center;
     z-index: 1000;
     transition: opacity 0.8s ease, visibility 0.8s ease;
@@ -85,7 +86,9 @@ html, body {
     z-index: 2;
     padding: 16px 20px;
     max-width: 100%;
+    /* The visible height: in a phone browser 100vh is taller than the screen (address bar), the top got cut off */
     max-height: 100vh;
+    max-height: 100dvh;
     min-height: 0;
     overflow-y: auto;
 }

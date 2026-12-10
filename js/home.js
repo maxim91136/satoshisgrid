@@ -65,7 +65,7 @@ function renderWelcome() {
     // Non-breaking spaces inside each part: the line may wrap between parts, never inside one ("5 days in / a row")
     const nb = (str) => str.replace(/ /g, '\u00a0');
     setText('home-welcome-text',
-        `${nb('Welcome back')} · ${nb(`${log.blocks} blocks`)} · ${nb(`${whales} whales`)} · ${nb(`${unlocked}/${ACHIEVEMENTS.length} achievements`)}` +
+        `${nb('Welcome back')} · ${nb(`${log.blocks} ${log.blocks === 1 ? 'block' : 'blocks'}`)} · ${nb(`${whales} ${whales === 1 ? 'whale' : 'whales'}`)} · ${nb(`${unlocked}/${ACHIEVEMENTS.length} achievements`)}` +
         (streak > 1 ? ` · ${nb(`${streak} days in a row`)}` : ''));
     const dots = weekDots(log.days);
     const week = $('home-week');

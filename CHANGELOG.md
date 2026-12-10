@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.48.6] - 2026-12-10 - Startseite im Handy-Browser nicht mehr oben abgeschnitten
+
+- Im Handy-Browser (Safari mit Adress- und Werkzeugleiste) war die Startseite oben abgeschnitten. Die Sprachauswahl DE/EN und der Rand des Bitcoin-Zeichens fehlten. Der Grund: Die Seite rechnete mit der vollen Bildschirmhöhe (100vh), sichtbar ist im Browser aber weniger. Jetzt zählt die sichtbare Höhe (100dvh). Ist der Inhalt höher, beginnt er oben statt mittig abgeschnitten zu werden. Als Web-App vom Home-Bildschirm war es schon richtig.
+- „1 Blöcke“ heißt jetzt „1 Block“ (und „1 Wal“).
+
 ## [2.48.5] - 2026-12-10 - Musik und WILD-Aufgabe passend zum Alter
 
 - Radio: Der Spionage-Sender „Secret Agent“ und der Hacker-Sender „DEF CON Radio“ sind entfernt, ihre Themen passen nicht zu einer Seite für Kinder.

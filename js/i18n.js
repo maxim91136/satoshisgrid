@@ -241,8 +241,8 @@ const PATTERNS = [
     [/^ACHIEVEMENT · (.+)$/, (m) => `ERFOLG · ${tr(m[1])}`],
     [/^ROUND BLOCK · (.+)$/, (m) => `RUNDER BLOCK · ${m[1]}`],
     [/^(WHALE|MEGA WHALE|MEGALODON): (.+)$/, (m) => `${tr(m[1])}: ${m[2]}`],
-    [/^Welcome\sback · (\d+)\sblocks · (\d+)\swhales · (\d+)\/(\d+)\sachievements( · (\d+)\sdays\sin\sa\srow)?$/,
-        (m) => `Willkommen\u00a0zurück · ${m[1]}\u00a0Blöcke · ${m[2]}\u00a0Wale · ${m[3]}/${m[4]}\u00a0Erfolge` + (m[6] ? ` · ${m[6]}\u00a0Tage\u00a0in\u00a0Folge` : '')],
+    [/^Welcome\sback · (\d+)\sblocks? · (\d+)\swhales? · (\d+)\/(\d+)\sachievements( · (\d+)\sdays\sin\sa\srow)?$/,
+        (m) => `Willkommen\u00a0zurück · ${m[1]}\u00a0${m[1] === '1' ? 'Block' : 'Blöcke'} · ${m[2]}\u00a0${m[2] === '1' ? 'Wal' : 'Wale'} · ${m[3]}/${m[4]}\u00a0Erfolge` + (m[6] ? ` · ${m[6]}\u00a0Tage\u00a0in\u00a0Folge` : '')],
     [/^(\d+)\. (.+)$/, (m) => `${m[1]}. ${tr(m[2])}`],
     [/^Block ([\d,]+)$/, (m) => `Block ${m[1]}`],
     [/^by (.+)$/, (m) => `von ${m[1]}`]
