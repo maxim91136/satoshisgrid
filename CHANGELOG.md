@@ -5,7 +5,7 @@ All notable changes to SatoshisGrid will be documented in this file.
 ## [Unreleased]
 
 - „Was ist neu“: Die Startseite zeigt die letzten fünf Neuigkeiten (Datum, Titel, ein Satz, Deutsch und Englisch) mit Link zum Atom-Feed. Die Feeds `/feed.xml` (Englisch) und `/feed-de.xml` (Deutsch) und der Block entstehen aus `data/news.json` mit `node scripts/news.mjs`. Nichts Externes, kein Tracking. Neuer Test `tests/news.test.mjs`; `npm test` prüft, dass Feeds und Block aktuell sind.
-- Strukturierte Daten (JSON-LD) als Graph: Herausgeber (Dreier Labs), Website und Anwendung mit Zielgruppe und Funktionsliste. `llms.txt` um Kurzfakten, die deutsche Seite, beide Feeds und drei häufige Fragen mit kurzen Antworten erweitert.
+- Strukturierte Daten (JSON-LD) als Graph: Website und Anwendung mit Zielgruppe und Funktionsliste. `llms.txt` um Kurzfakten, die deutsche Seite, beide Feeds und drei häufige Fragen mit kurzen Antworten erweitert.
 - Texte nachgeschliffen: Name SatoshisGrid.com in Seitentitel, Feeds, JSON-LD (Website) und llms.txt; deutsche Strukturdaten (Zielgruppe, Funktionsliste) auf Deutsch; der deutsche Feed verlinkt auf /de; deutsches Datum zweistellig (09.12.2026); Feed-Link „Neuigkeiten abonnieren“; llms.txt erklärt vB und die Bewohner.
 
 ## [2.46.0] - 2026-12-10 - Der Manta wächst, Duell mit dem echten Miner

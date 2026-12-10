@@ -56,8 +56,10 @@ test('JSON-LD in index.html und de.html ist gültiges JSON mit Seite, Anwendung 
         assert.ok(m, `${f}: kein JSON-LD`);
         const graph = JSON.parse(m[1])['@graph'];
         const types = graph.map((n) => n['@type']);
-        assert.deepEqual(types, ['Organization', 'WebSite', 'WebApplication']);
-        const app = graph[2];
+        assert.deepEqual(types, ['WebSite', 'WebApplication']);
+        const app = graph[1];
+        assert.equal(app.publisher['@id'], 'https://dreierlabs.com/#steve');
+        assert.ok(!JSON.stringify(graph).includes('™'), 'kein ™ in den Strukturdaten');
         assert.equal(app.inLanguage, f === 'de.html' ? 'de' : 'en');
         assert.equal(app.url, f === 'de.html' ? 'https://satoshisgrid.com/de' : 'https://satoshisgrid.com/');
     }
