@@ -613,3 +613,29 @@ export function duelWithMiner(block, real) {
 export function nextStreak(count, sinceLast, gap = 1.6) {
     return sinceLast <= gap ? count + 1 : 1;
 }
+
+/**
+ * The task in front of WILD, for about eight and up: a times-table task (3–9 × 3–9), a two-digit sum with carrying,
+ * or a subtraction with borrowing. Four answers: the right one and three typical slips (one off, ten off, carry forgotten).
+ */
+export function wildTask(rand = Math.random) {
+    const r = (lo, hi) => lo + Math.floor(rand() * (hi - lo + 1));
+    const kind = Math.floor(rand() * 3);
+    let text, right, slips;
+    if (kind === 0) {
+        const a = r(3, 9), b = r(3, 9);
+        text = `${a} × ${b}`; right = a * b; slips = [right + a, right - b, right + 1, right - 1];
+    } else if (kind === 1) {
+        let a, b;
+        do { a = r(14, 49); b = r(7, 19); } while ((a % 10) + (b % 10) < 10);
+        text = `${a} + ${b}`; right = a + b; slips = [right - 10, right + 10, right + 1, right - 1];
+    } else {
+        let a, b;
+        do { a = r(31, 69); b = r(7, 19); } while ((a % 10) >= (b % 10));
+        text = `${a} − ${b}`; right = a - b; slips = [right + 10, right - 10, right + 1, right - 1];
+    }
+    const opts = [right];
+    for (const v of slips) if (v > 0 && !opts.includes(v) && opts.length < 4) opts.push(v);
+    for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+    return { text, right, opts };
+}

@@ -15,12 +15,16 @@ try {
     const saved = sessionStorage.getItem(KEY);
     if (saved && RIDES[saved]) current = saved;
 } catch (e) { /* storage blocked */ }
+// On <html> for the styles: CALM shows fewer HUD numbers and only the calm radio stations
+const mark = () => { if (typeof document !== 'undefined') document.documentElement.dataset.ride = current === 'wild' ? 'wild' : 'calm'; };
+mark();
 
 export function getRide() { return current; }
 
 export function setRide(name) {
     current = RIDES[name] ? name : 'chilled';
     try { sessionStorage.setItem(KEY, current); } catch (e) { /* storage blocked */ }
+    mark();
     return current;
 }
 

@@ -6,19 +6,25 @@
  */
 
 import { musicBox } from './musicbox.js';
+import { getRide } from './ride.js';
 
 export const STATIONS = [
     // Played live by code (js/musicbox.js): the sound of the sea with whale song and a gentle music box, made for children; no stream needed
-    { id: 'musicbox', name: 'Ocean World', mood: 'Whale song, soft chimes', gen: true, url: '' },
-    { id: 'dronezone', name: 'Drone Zone', mood: 'Ambient drones', url: 'https://ice1.somafm.com/dronezone-128-mp3' },
-    { id: 'deepspaceone', name: 'Deep Space One', mood: 'Deep ambient', url: 'https://ice1.somafm.com/deepspaceone-128-mp3' },
+    // calm: also offered in CALM (quiet, instrumental). The others only in WILD. No hacker or spy themes: this is a place for children.
+    { id: 'musicbox', name: 'Ocean World', mood: 'Whale song, soft chimes', gen: true, url: '', calm: true },
+    { id: 'dronezone', name: 'Drone Zone', mood: 'Ambient drones', url: 'https://ice1.somafm.com/dronezone-128-mp3', calm: true },
+    { id: 'deepspaceone', name: 'Deep Space One', mood: 'Deep ambient', url: 'https://ice1.somafm.com/deepspaceone-128-mp3', calm: true },
+    { id: 'synphaera', name: 'Synphaera', mood: 'Synth atmospheres', url: 'https://ice1.somafm.com/synphaera-128-mp3', calm: true },
     { id: 'spacestation', name: 'Space Station', mood: 'Spacey electronica', url: 'https://ice1.somafm.com/spacestation-128-mp3' },
-    { id: 'synphaera', name: 'Synphaera', mood: 'Synth atmospheres', url: 'https://ice1.somafm.com/synphaera-128-mp3' },
     { id: 'groovesalad', name: 'Groove Salad', mood: 'Chilled downtempo', url: 'https://ice1.somafm.com/groovesalad-128-mp3' },
-    { id: 'cliqhop', name: 'cliqhop idm', mood: 'Glitchy beats', url: 'https://ice1.somafm.com/cliqhop-128-mp3' },
-    { id: 'secretagent', name: 'Secret Agent', mood: 'Lounge noir', url: 'https://ice1.somafm.com/secretagent-128-mp3' },
-    { id: 'defcon', name: 'DEF CON Radio', mood: 'Hacker beats', url: 'https://ice1.somafm.com/defcon-128-mp3' }
+    { id: 'cliqhop', name: 'cliqhop idm', mood: 'Glitchy beats', url: 'https://ice1.somafm.com/cliqhop-128-mp3' }
 ];
+
+/** In CALM only the quiet choices play: Ocean World, the built-in soundtrack and the calm stations (no own stream). */
+export function allowedIn(ride, choice) {
+    if (ride === 'wild') return true;
+    return choice === 'soundtrack' || !!STATIONS.find((s) => s.id === choice)?.calm;
+}
 
 const KEY_ON = 'satoshisgrid_radio_enabled';
 const KEY_URL = 'satoshisgrid_radio_url';
@@ -46,6 +52,11 @@ class Radio {
 
     /** 'soundtrack' (built-in music), a station id, or 'custom'. */
     get choice() {
+        const c = this.stored;
+        // A WILD choice is kept, but CALM plays Ocean World instead until WILD is chosen again
+        return allowedIn(getRide(), c) ? c : 'musicbox';
+    }
+    get stored() {
         const on = read(KEY_ON);
         // Nothing picked yet: both rides start with Ocean World (sea sounds, whale song, music box). Anyone can switch.
         if (on === null) return 'musicbox';
@@ -126,13 +137,14 @@ export function mountRadioPickers({ onPick }) {
     const roots = document.querySelectorAll('[data-radio-picker]');
     roots.forEach((root) => {
         const tile = (id, name, mood) =>
-            `<button type="button" class="station" data-choice="${id}" aria-pressed="false"><span class="station-name">${name}</span><span class="station-mood">${mood}</span>${EQ}</button>`;
+            `<button type="button" class="station${allowedIn('chilled', id) ? '' : ' wild-only'}" data-choice="${id}" aria-pressed="false"><span class="station-name">${name}</span><span class="station-mood">${mood}</span>${EQ}</button>`;
         root.innerHTML = `
             <div class="station-grid">
                 ${tile('soundtrack', 'Soundtrack', 'Built-in, calm')}
                 ${STATIONS.map((s) => tile(s.id, s.name, s.mood)).join('')}
                 ${tile('custom', 'Own stream', 'Paste a link')}
             </div>
+            <p class="station-note">More stations in WILD.</p>
             <div class="station-custom hidden">
                 <input type="url" class="station-url" placeholder="https://… stream URL (MP3, AAC, OGG)" autocomplete="off" spellcheck="false" inputmode="url">
                 <button type="button" class="station-go">PLAY</button>

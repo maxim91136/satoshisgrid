@@ -27,6 +27,7 @@ import './chest.js';
 import './turnhint.js';
 import './docktuck.js';
 import { t } from './i18n.js';
+import { wildTask } from './logic.js';
 
 class SatoshisGrid {
     constructor() {
@@ -429,13 +430,12 @@ class SatoshisGrid {
 }
 
 // Start application
-// A sum a four-year-old cannot do yet, a seven-year-old can: the gate in front of WILD
+// The gate in front of WILD: a task for about eight and up (times table, or two-digit sums with carrying), not for small children
 function wildGate(onPass) {
-    const a = 3 + Math.floor(Math.random() * 6), b = 3 + Math.floor(Math.random() * 6), right = a + b;
-    const opts = [right, right + 2, right - 1].sort(() => Math.random() - 0.5);
+    const { text: q, right, opts } = wildTask();
     const el = document.createElement('div');
     el.className = 'wild-gate';
-    el.innerHTML = `<div class="wild-gate-box"><p class="wild-gate-title">${t('WILD is for older children and grown-ups')}</p><p class="wild-gate-q">${a} + ${b} = ?</p><div class="wild-gate-opts">${opts.map((o) => `<button type="button" data-v="${o}">${o}</button>`).join('')}</div><button type="button" class="wild-gate-back">${t('Back')}</button></div>`;
+    el.innerHTML = `<div class="wild-gate-box"><p class="wild-gate-title">${t('WILD is for older children and grown-ups')}</p><p class="wild-gate-q">${q} = ?</p><div class="wild-gate-opts">${opts.map((o) => `<button type="button" data-v="${o}">${o}</button>`).join('')}</div><button type="button" class="wild-gate-back">${t('Back')}</button></div>`;
     document.body.appendChild(el);
     el.addEventListener('click', (e) => {
         const v = e.target.closest('[data-v]')?.dataset.v;

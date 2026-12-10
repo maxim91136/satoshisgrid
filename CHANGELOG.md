@@ -2,6 +2,15 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.48.5] - 2026-12-10 - Musik und WILD-Aufgabe passend zum Alter
+
+- Radio: Der Spionage-Sender „Secret Agent“ und der Hacker-Sender „DEF CON Radio“ sind entfernt, ihre Themen passen nicht zu einer Seite für Kinder.
+- In RUHIG gibt es nur noch ruhige, instrumentale Musik: Meereswelt, den eingebauten Soundtrack, Drone Zone, Deep Space One und Synphaera. In WILD kommen Space Station, Groove Salad, cliqhop idm und der eigene Stream dazu.
+- Wer in WILD einen anderen Sender gewählt hat, behält ihn dort. In RUHIG spielt dann die Meereswelt.
+- Die Aufgabe vor WILD ist schwerer, für etwa Achtjährige: eine Einmaleins-Aufgabe (3–9 × 3–9), eine Plus-Aufgabe mit Zehnerübergang (z. B. 46 + 17) oder eine Minus-Aufgabe mit Zehnerübergang. Bisher reichte 3 + 3, das können schon Fünfjährige.
+- Es gibt jetzt vier Antworten statt drei. Die falschen sind typische Rechenfehler: eins daneben, zehn daneben, Übertrag vergessen.
+- Neuer Test für die Aufgaben. README nachgezogen.
+
 ## [2.48.4] - 2026-12-10 - Meereswelt als Standard in beiden Fahrten
 
 - Wer noch keine Musik gewählt hat, hört jetzt in RUHIG und WILD die Meereswelt (Meeresrauschen, Walgesang, Spieluhr). Bisher lief in WILD der Soundtrack mit Beat. Auch ein Kind kann WILD öffnen, und dann soll es nicht ungefragt harte Beats hören. Soundtrack, Radio oder ein eigener Stream lassen sich weiter im Menü wählen, eine bestehende Wahl bleibt.

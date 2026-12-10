@@ -441,3 +441,24 @@ test('Serie: schnell hintereinander zählt weiter', () => {
     assert.equal(nextStreak(4, 0.5), 5);
     assert.equal(nextStreak(4, 3), 1);
 });
+
+import { wildTask } from '../js/logic.js';
+
+test('Aufgabe vor WILD: für etwa Achtjährige, vier Antworten, genau eine richtig', () => {
+    const seen = new Set();
+    for (let i = 0; i < 500; i++) {
+        const { text, right, opts } = wildTask();
+        assert.equal(opts.length, 4, text);
+        assert.equal(new Set(opts).size, 4, text);
+        assert.ok(opts.includes(right));
+        assert.ok(opts.every((v) => v > 0));
+        const [a, op, b] = text.split(' ');
+        const x = Number(a), y = Number(b);
+        assert.equal(op === '×' ? x * y : op === '+' ? x + y : x - y, right, text);
+        if (op === '+') assert.ok((x % 10) + (y % 10) >= 10, 'mit Übertrag: ' + text);
+        if (op === '−') assert.ok((x % 10) < (y % 10), 'mit Zehnerübergang: ' + text);
+        if (op === '×') assert.ok(x >= 3 && y >= 3, text);
+        seen.add(op);
+    }
+    assert.equal(seen.size, 3);
+});

@@ -67,7 +67,7 @@ const DE = {
     'Music & radio': 'Musik & Radio', 'RADIO': 'RADIO', 'Radio': 'Radio', 'Soundtrack': 'Soundtrack', 'Own stream': 'Eigener Stream',
     'Built-in, calm': 'Eingebaut, ruhig', 'Paste a link': 'Link einfügen', 'Ambient drones': 'Ambient-Drones', 'Deep ambient': 'Tiefes Ambient',
     'Spacey electronica': 'Weltraum-Elektronik', 'Synth atmospheres': 'Synth-Atmosphären', 'Chilled downtempo': 'Entspanntes Downtempo',
-    'Glitchy beats': 'Glitchige Beats', 'Lounge noir': 'Lounge Noir', 'Hacker beats': 'Hacker-Beats', 'Custom stream': 'Eigener Stream',
+    'Glitchy beats': 'Glitchige Beats', 'Custom stream': 'Eigener Stream', 'More stations in WILD.': 'Weitere Sender in WILD.',
     'Stream not reachable': 'Stream nicht erreichbar', 'Connecting…': 'Verbinde …', 'Live': 'Live', 'Starts when you dive in': 'Startet beim Eintauchen',
     'https://… stream URL (MP3, AAC, OGG)': 'https://… Stream-Adresse (MP3, AAC, OGG)',
     'Shown in your local time. A rule of thumb, not a measurement: big payments are most likely when the US wakes up and Europe is still online.': 'In deiner Ortszeit. Eine Faustregel, keine Messung: Große Zahlungen sind am wahrscheinlichsten, wenn die USA aufwachen und Europa noch online ist.',

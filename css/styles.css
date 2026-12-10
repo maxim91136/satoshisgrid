@@ -3002,3 +3002,7 @@ html[data-ride="calm"]:not(.hud-full) .hud-adv { display: none !important; }
 .promise b { color: #e8fdff; font-weight: 700; }
 .promise span { color: #9fdde6; }
 @media (max-width: 480px) { .promise { font-size: 12px; } .promise span { display: block; } }
+/* CALM: only the quiet stations (js/radio.js allowedIn) */
+html[data-ride="calm"] .station.wild-only, html[data-ride="calm"] .station-custom { display: none; }
+.station-note { display: none; margin: 6px 0 0; font-size: 11px; color: rgba(191, 248, 255, 0.6); }
+html[data-ride="calm"] .station-note { display: block; }
