@@ -2,6 +2,12 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.48.1] - 2026-12-10 - Keine Werbung. Kein Tracking. Niemals.
+
+- Auf der Startseite steht jetzt direkt unter „Eintauchen“: „Keine Werbung. Kein Tracking. Keine Anmeldung. Niemals. Ein Ort für Kinder.“ (Steves Versprechen.)
+- Geprüft, dass es stimmt: Die Seite lädt keine Werbe- oder Analysedienste und setzt keine Cookies. Sie verbindet sich nur mit den Datenquellen (mempool.space, mempool.emzy.de, Binance, CoinGecko), die CSP lässt nichts anderes zu. Der Spielstand bleibt im eigenen Browser.
+- Nachgezogen: neue Frage „Gibt es Werbung oder Tracking?“ im Eltern-Leitfaden (/eltern, /parents, auch in den FAQ-Strukturdaten), README und `llms.txt`.
+
 ## [2.48.0] - 2026-12-10 - RUHIG und WILD, ruhigere Startseite
 
 Nach dem Review vom 10.12., umgesetzt nach Steves Go:

@@ -76,6 +76,8 @@ Manta ray, octopus, hammerhead shark, thresher shark, whale shark, dolphin, orca
 
 The start page stays calm: title, the two rides and DIVE IN on top, then "New here?", the guide for parents and teachers, and "More" (aquarium mode, follow a payment, music and radio, graphics, big payments). "What's new" is folded into one line.
 
+**No ads, no tracking, no sign-up. Never.** SatoshisGrid is a place for children. There are no cookies and no analytics; what a player collects (animal book, manta, records) stays in their own browser. The page only talks to the public data sources listed below.
+
 At the bottom of the start page sits a small treasure chest with a number lock. The sea animals know the six numbers; whoever listens to their cards finds a letter inside.
 
 ## Good to know

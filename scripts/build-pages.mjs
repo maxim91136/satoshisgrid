@@ -37,6 +37,7 @@ export const PAGES = {
         faq: [
             ['What is SatoshisGrid.com?', 'A Bitcoin learning game in the browser: a live ocean, aquarium, picture book and game for children and grown-ups. Every fish that swims through the grid is a real Bitcoin payment.'],
             ['Is there anything to buy or sign up for?', 'No. It runs in the browser on phones and computers. What a child collects (animal book, manta, best score) stays in that browser.'],
+            ['Is there advertising or tracking?', 'No, and there never will be. No ads, no tracking, no cookies, no sign-up. The page only loads the public Bitcoin data (mempool.space, fallback mempool.emzy.de) and the price (Binance, fallback CoinGecko).'],
             ['Can a child lose or spend money here?', 'No. SatoshisGrid.com is not a wallet and cannot send or hold money. It only shows public Bitcoin data.'],
             ['Are the numbers real?', 'Yes. Payments, blocks and fees come live from the public service mempool.space (fallback: mempool.emzy.de), the price from Binance (fallback CoinGecko). Without a connection the page shows no invented numbers: the last real values stay, dimmed, with a notice.'],
             ['Is it investment advice?', 'No. It is a place to look, play and learn.'],
@@ -73,6 +74,7 @@ export const PAGES = {
         faq: [
             ['Was ist SatoshisGrid.com?', 'Ein Bitcoin-Lernspiel im Browser: ein lebendiges Meer, Aquarium, Bilderbuch und Spiel für Kinder und Erwachsene. Jeder Fisch, der durchs Grid zieht, ist eine echte Bitcoin-Zahlung.'],
             ['Muss man etwas kaufen oder sich anmelden?', 'Nein. Es läuft im Browser auf Handy und Computer. Was ein Kind sammelt (Tierbuch, Manta, Bestwert), bleibt in diesem Browser.'],
+            ['Gibt es Werbung oder Tracking?', 'Nein, und das wird auch nie so sein. Keine Werbung, kein Tracking, keine Cookies, keine Anmeldung. Die Seite lädt nur die öffentlichen Bitcoin-Daten (mempool.space, Ersatz mempool.emzy.de) und den Preis (Binance, Ersatz CoinGecko).'],
             ['Kann ein Kind hier Geld verlieren oder ausgeben?', 'Nein. SatoshisGrid.com ist keine Wallet und kann kein Geld senden oder halten. Es zeigt nur öffentliche Bitcoin-Daten.'],
             ['Sind die Zahlen echt?', 'Ja. Zahlungen, Blöcke und Gebühren kommen live vom öffentlichen Dienst mempool.space (Ersatz: mempool.emzy.de), der Preis von Binance (Ersatz CoinGecko). Ohne Verbindung zeigt die Seite keine erfundenen Zahlen: Die letzten echten Werte bleiben stehen, abgedunkelt, mit Hinweis.'],
             ['Ist das eine Anlageberatung?', 'Nein. Es ist ein Ort zum Schauen, Spielen und Lernen.'],

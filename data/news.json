@@ -2,6 +2,19 @@
   "site": "https://satoshisgrid.com/",
   "entries": [
     {
+      "id": "2.48.1",
+      "date": "2026-12-10",
+      "link": "https://satoshisgrid.com/",
+      "title": {
+        "en": "No ads. No tracking. Never.",
+        "de": "Keine Werbung. Kein Tracking. Niemals."
+      },
+      "text": {
+        "en": "Now on the start page in black and white: no ads, no tracking, no cookies, no sign-up. SatoshisGrid is a place for children, and it stays that way.",
+        "de": "Jetzt schwarz auf weiß auf der Startseite: keine Werbung, kein Tracking, keine Cookies, keine Anmeldung. SatoshisGrid ist ein Ort für Kinder, und das bleibt so."
+      }
+    },
+    {
       "id": "2.48.0",
       "date": "2026-12-10",
       "link": "https://satoshisgrid.com/",

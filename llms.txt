@@ -11,6 +11,7 @@
 
 ## Quick facts
 
+- No ads, no tracking, no cookies, no sign-up, and there never will be; progress stays in the player's own browser.
 - What it is: a free Bitcoin learning game in the browser (phone and desktop, German and English). Two rides: CALM, German RUHIG (a calm aquarium for small children) and WILD (a game for older children and grown-ups, behind a small maths question).
 - What is real: every payment that becomes an animal, every block and the fee numbers come from public Bitcoin data, live. What is not real: how the animals look, and a few residents (seahorses, clownfish, crabs, starfish) that simply live there and stand for no payment.
 - What it teaches: that payments wait in a waiting room (mempool), that miners pick the payments with the best fee per virtual byte (vB), that a block fills about every ten minutes, and what halving and difficulty mean.

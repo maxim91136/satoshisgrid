@@ -2996,3 +2996,9 @@ details.news:not([open]) { padding: 8px 14px; }
 .hud-more:hover { color: #2ef2ff; border-color: #2ef2ff; }
 html[data-ride="calm"] .hud-more { display: inline-block; }
 html[data-ride="calm"]:not(.hud-full) .hud-adv { display: none !important; }
+
+/* The promise on the start page: no ads, no tracking, no sign-up */
+.promise { margin: 2px auto 10px; font: 500 12.5px var(--font-text); color: #9fdde6; letter-spacing: 0.2px; }
+.promise b { color: #e8fdff; font-weight: 700; }
+.promise span { color: #9fdde6; }
+@media (max-width: 480px) { .promise { font-size: 12px; } .promise span { display: block; } }

@@ -62,7 +62,7 @@ const DE = {
     'Try:': 'Probier:', 'Click to paste': 'Zum Einfügen klicken', 'Test stream': 'Stream testen',
     'Pasted!': 'Eingefügt!', 'ENTER URL': 'URL EINGEBEN', 'CONNECTING...': 'VERBINDE …',
     'STREAM ACTIVE': 'STREAM LÄUFT', 'STREAM ERROR': 'STREAM-FEHLER', 'PLAYBACK FAILED': 'WIEDERGABE FEHLGESCHLAGEN',
-    'WHALE HOURS': 'WALZEITEN', 'BIG PAYMENTS (WHALES)': 'GROSSE ZAHLUNGEN (WALE)', '+ more numbers': '+ mehr Zahlen', '− fewer numbers': '− weniger Zahlen', 'Peak': 'Hauptzeit', 'Extended': 'Erweitert', 'Low-fee window': 'Günstige Gebühren',
+    'WHALE HOURS': 'WALZEITEN', 'BIG PAYMENTS (WHALES)': 'GROSSE ZAHLUNGEN (WALE)', 'No ads. No tracking. No sign-up.': 'Keine Werbung. Kein Tracking. Keine Anmeldung.', 'Never. A place for children.': 'Niemals. Ein Ort für Kinder.', '+ more numbers': '+ mehr Zahlen', '− fewer numbers': '− weniger Zahlen', 'Peak': 'Hauptzeit', 'Extended': 'Erweitert', 'Low-fee window': 'Günstige Gebühren',
     'Big payments: frequent now': 'Große Zahlungen: gerade häufig', 'Big payments: most frequent now': 'Große Zahlungen: jetzt am häufigsten', 'Big payments': 'Große Zahlungen', 'Less': 'Weniger',
     'Music & radio': 'Musik & Radio', 'RADIO': 'RADIO', 'Radio': 'Radio', 'Soundtrack': 'Soundtrack', 'Own stream': 'Eigener Stream',
     'Built-in, calm': 'Eingebaut, ruhig', 'Paste a link': 'Link einfügen', 'Ambient drones': 'Ambient-Drones', 'Deep ambient': 'Tiefes Ambient',
