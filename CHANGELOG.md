@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.45.1] - 2026-12-10 - Version auf der Startseite
+
+- Die Version steht jetzt auch in der Fußzeile der Startseite, als „v2.45.1-beta“. Im Menü steht sie genauso. Die Nummer zählt weiter wie bisher, „-beta“ zeigt den Status.
+
 ## [2.45.0] - 2026-12-10 - WILD erklärt sich selbst
 
 - Neue Anleitung „So spielst du WILD“ beim ersten Start, danach jederzeit über das „?“ in der Spielleiste. Sie nennt das Ziel („Du bist ein Miner. Sammle so viele Gebühren wie möglich, bevor der nächste echte Bitcoin-Block gefunden wird.“) und zeigt vier Schritte: fressen, abliefern, voller Block, ausweichen. Am Handy steht „Tipp ins Wasser“ statt „Leertaste“.
