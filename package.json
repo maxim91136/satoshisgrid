@@ -4,7 +4,7 @@
   "type": "module",
   "description": "The Bitcoin learning game: every animal that swims by is a real payment. A live aquarium, picture book and game for children and grown-ups.",
   "scripts": {
-    "test": "node --test \"tests/*.test.mjs\" && node tests/smoke.mjs && node scripts/build-de.mjs --check",
+    "test": "node --test \"tests/*.test.mjs\" && node tests/smoke.mjs && node scripts/news.mjs --check && node scripts/build-de.mjs --check",
     "coverage": "node --test --experimental-test-coverage \"tests/*.test.mjs\""
   }
 }
