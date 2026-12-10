@@ -37,13 +37,13 @@ All notable changes to SatoshisGrid will be documented in this file.
 
 ## [2.48.1] - 2026-12-10 - Keine Werbung. Kein Tracking. Niemals.
 
-- Auf der Startseite steht jetzt direkt unter „Eintauchen“: „Keine Werbung. Kein Tracking. Keine Anmeldung. Niemals. Ein Ort für Kinder.“ (Steves Versprechen.)
+- Auf der Startseite steht jetzt direkt unter „Eintauchen“: „Keine Werbung. Kein Tracking. Keine Anmeldung. Niemals. Ein Ort für Kinder.“ (Das Versprechen der Seite.)
 - Geprüft, dass es stimmt: Die Seite lädt keine Werbe- oder Analysedienste und setzt keine Cookies. Sie verbindet sich nur mit den Datenquellen (mempool.space, mempool.emzy.de, Binance, CoinGecko), die CSP lässt nichts anderes zu. Der Spielstand bleibt im eigenen Browser.
 - Nachgezogen: neue Frage „Gibt es Werbung oder Tracking?“ im Eltern-Leitfaden (/eltern, /parents, auch in den FAQ-Strukturdaten), README und `llms.txt`.
 
 ## [2.48.0] - 2026-12-10 - RUHIG und WILD, ruhigere Startseite
 
-Nach dem Review vom 10.12., umgesetzt nach Steves Go:
+Überarbeitung vom 10.12.:
 
 - CHILD heißt jetzt RUHIG (Englisch: CALM). Ältere Kinder klicken ungern auf „Child“, und auf der deutschen Seite stand ein englisches Wort. Intern bleibt der gespeicherte Wert gleich, keine Einstellung geht verloren. Nachgezogen: Moduswahl, Beschreibungen, Erfolge („jeden Eintrag im Tierbuch finden“ gilt jetzt für beide Fahrten), Musik-Nachweis, Strukturdaten (JSON-LD), Eltern-Leitfaden (/eltern, /parents), README, `llms.txt`, Code-Kommentare. Ältere Changelog-Einträge bleiben, wie sie waren.
 - Startseite ruhiger: Oben stehen nur Titel, Satz, „Eintauchen“ und die Moduswahl. Darunter „Neu hier?“, „Für Eltern & Lehrkräfte“ und „Mehr“. Hinter „Mehr“ liegen Aquarium-Modus, Zahlung verfolgen, Musik & Radio, Grafik und die Walzeiten. Mit einer TXID im Link öffnet sich „Mehr“ von selbst.
@@ -129,7 +129,7 @@ Die Zahlen im HUD sagen jetzt, was sie im Alltag bedeuten. Am Handy und in klein
 
 ## [2.42.0] - 2026-12-09 - Nichts Erfundenes, auch ohne Verbindung
 
-Befunde der internen Revision, umgesetzt nach Steves Go:
+Befunde einer Prüfung der Seite:
 
 - Ohne Verbindung zu mempool.space zeigt die Seite keine erfundenen Zahlen mehr. Bisher sprang nach etwa zwei Minuten ein Ersatzmodus an: feste Werte wie Blockhöhe 878.000, Zufallszahlungen, Zufallsblöcke und Walalarme, ohne jeden Hinweis. Jetzt bleiben im HUD die letzten echten Werte stehen, abgedunkelt, oder „---“, wenn es noch keine gab. Unten steht: „Keine Verbindung zu mempool.space … Neuer Versuch läuft …“, mit dem Alter des letzten echten Stands.
 - Die Seite gibt nicht mehr nach zehn Versuchen auf. Sie verbindet weiter neu, mit wachsender Pause (2 s, 4 s, 8 s … höchstens 60 s).
@@ -139,11 +139,10 @@ Befunde der internen Revision, umgesetzt nach Steves Go:
 - Die Karte „Kleiner Fisch“ liest bis zur neuen Aufnahme nicht vor, damit die Stimme nicht den alten Satz sagt.
 - Walzeiten: als „Faustregel, keine Messung“ gekennzeichnet.
 - Größe der Blockchain: Die Karte sagt jetzt, dass die Zahl geschätzt ist (aus der Blockhöhe gerechnet), nicht gemessen.
-- Keine internen Rollennummern mehr im Changelog und im CSS.
 
-## [2.41.1] - 2026-12-09 - Lektorat
+## [2.41.1] - 2026-12-09 - Texte nachgeschliffen
 
-Alle Vorschläge des Lektorats sind umgesetzt, nach Steves Go:
+Alle Vorschläge zur Textpflege sind umgesetzt:
 
 - Ein Name für jedes Ding: überall „Tierbuch“ (statt teils „Meeresbuch“), überall „Wartezimmer“ für den Mempool, „Pottwal“ statt „Mega-Wal“ (auch beim Erfolg), „Hauptzeit“ bei den Walzeiten, auf Englisch durchgehend „payment“ statt „transaction“.
 - Deutsche Wörter statt Englisch: „Schwierigkeit“ statt „Difficulty“, „Anleitung“ statt „Guide“, „PNG HERUNTERLADEN“. Die Seite duzt durchgehend („Steuere mit …“).
@@ -167,7 +166,7 @@ Alle Vorschläge des Lektorats sind umgesetzt, nach Steves Go:
 - Unten auf der Startseite steht jetzt immer sichtbar: „Ein Projekt von Dreier Labs™ · Impressum · Datenschutz · © 2026 Steve Dreier“ (vorher nur im Menü).
 - Die graue Schrift (Serien-Zeile, Untertitel) ist heller und besser lesbar: Kontrast 4,6 : 1 statt 3,4 : 1.
 - Die Browserleiste auf dem Handy hat jetzt die Farbe des Meeres.
-- Hinweise zum Markenbild, umgesetzt nach Steves Go.
+- Hinweise zum Markenbild umgesetzt.
 
 ## [2.40.0] - 2026-12-09 - Deutsche Adresse mit deutschem Vorschaubild
 
@@ -177,7 +176,7 @@ Alle Vorschläge des Lektorats sind umgesetzt, nach Steves Go:
 
 ## [2.39.1] - 2026-12-09 - Vorschaubild mit Absender
 
-- Das Vorschaubild trägt jetzt unten „satoshisgrid.com · A project by Dreier Labs™“ (Hinweis aus dem Design). Neue Kennung `?v=5`, damit Netzwerke neu laden.
+- Das Vorschaubild trägt jetzt unten „satoshisgrid.com · A project by Dreier Labs™“. Neue Kennung `?v=5`, damit Netzwerke neu laden.
 
 ## [2.39.0] - 2026-12-09 - Jedes Tier ist eine echte Zahlung, auch in CHILD
 
