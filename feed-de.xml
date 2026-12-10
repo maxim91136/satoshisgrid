@@ -1,44 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
   <id>tag:satoshisgrid.com,2026:news-de</id>
-  <title>SatoshisGrid – Was ist neu</title>
-  <subtitle>Neues am Bitcoin-Lernspiel SatoshisGrid</subtitle>
+  <title>SatoshisGrid.com – Was ist neu</title>
+  <subtitle>Neues am Bitcoin-Lernspiel SatoshisGrid.com</subtitle>
   <link rel="self" type="application/atom+xml" href="https://satoshisgrid.com/feed-de.xml"/>
-  <link rel="alternate" type="text/html" href="https://satoshisgrid.com/"/>
+  <link rel="alternate" type="text/html" href="https://satoshisgrid.com/de"/>
   <updated>2026-12-10T00:00:00Z</updated>
-  <author><name>SatoshisGrid</name></author>
+  <author><name>SatoshisGrid.com</name></author>
   <entry>
     <id>tag:satoshisgrid.com,2026-12-10:2.46.0</id>
     <title>Der Manta wächst</title>
-    <link rel="alternate" href="https://satoshisgrid.com/"/>
+    <link rel="alternate" href="https://satoshisgrid.com/de"/>
     <updated>2026-12-10T00:00:00Z</updated>
     <summary>In beiden Fahrten wächst ein Baby-Manta mit jedem Fisch, und WILD endet mit einem Duell gegen den echten Miner des Blocks.</summary>
   </entry>
   <entry>
     <id>tag:satoshisgrid.com,2026-12-10:2.45.0</id>
     <title>WILD erklärt sich selbst</title>
-    <link rel="alternate" href="https://satoshisgrid.com/"/>
+    <link rel="alternate" href="https://satoshisgrid.com/de"/>
     <updated>2026-12-10T00:00:00Z</updated>
-    <summary>Beim ersten Start öffnet sich eine kurze Anleitung, und eine Auswertung zeigt, wie voll dein Block war und was der echte Miner bekam.</summary>
+    <summary>Beim ersten Start öffnet sich eine kurze Anleitung, und eine Auswertung zeigt, wie voll dein Block war und was der echte Miner verdient hat.</summary>
   </entry>
   <entry>
     <id>tag:satoshisgrid.com,2026-12-09:2.44.0</id>
-    <title>Zahlen in Klartext</title>
-    <link rel="alternate" href="https://satoshisgrid.com/"/>
+    <title>Zahlen im Klartext</title>
+    <link rel="alternate" href="https://satoshisgrid.com/de"/>
     <updated>2026-12-09T00:00:00Z</updated>
-    <summary>Das Halving steht in Zeit, die Schwierigkeit mit Termin und die Gebühr in Dollar, damit jede Zahl sagt, was sie bedeutet.</summary>
+    <summary>Das Halving als Zeit, die Schwierigkeit mit Termin, die Gebühr in Dollar: Jede Zahl sagt jetzt, was sie bedeutet.</summary>
   </entry>
   <entry>
     <id>tag:satoshisgrid.com,2026-12-09:2.43.2</id>
     <title>WILD: gefangene Fische kommen an</title>
-    <link rel="alternate" href="https://satoshisgrid.com/"/>
+    <link rel="alternate" href="https://satoshisgrid.com/de"/>
     <updated>2026-12-09T00:00:00Z</updated>
     <summary>Gefangene Fische erreichen den Manta jetzt in unter einer Sekunde, und alle Fische schwimmen in Reichweite des Mantas.</summary>
   </entry>
   <entry>
     <id>tag:satoshisgrid.com,2026-12-09:2.43.0</id>
     <title>Zweite Datenquelle</title>
-    <link rel="alternate" href="https://satoshisgrid.com/"/>
+    <link rel="alternate" href="https://satoshisgrid.com/de"/>
     <updated>2026-12-09T00:00:00Z</updated>
     <summary>Antwortet mempool.space nicht, holt sich die Seite dieselben öffentlichen Daten von mempool.emzy.de.</summary>
   </entry>

@@ -13,16 +13,16 @@
       "id": "2.45.0", "date": "2026-12-10", "link": "https://satoshisgrid.com/",
       "title": {"en": "WILD explains itself", "de": "WILD erklärt sich selbst"},
       "text": {
-        "en": "A short how-to opens on the first start, and a results screen shows how full your block was and what the real miner earned.",
-        "de": "Beim ersten Start öffnet sich eine kurze Anleitung, und eine Auswertung zeigt, wie voll dein Block war und was der echte Miner bekam."
+        "en": "A short how-to opens on first launch, and a results screen shows how full your block was and what the real miner earned.",
+        "de": "Beim ersten Start öffnet sich eine kurze Anleitung, und eine Auswertung zeigt, wie voll dein Block war und was der echte Miner verdient hat."
       }
     },
     {
       "id": "2.44.0", "date": "2026-12-09", "link": "https://satoshisgrid.com/",
-      "title": {"en": "Numbers in plain words", "de": "Zahlen in Klartext"},
+      "title": {"en": "Numbers in plain words", "de": "Zahlen im Klartext"},
       "text": {
-        "en": "Halving shows as time, difficulty with its date and the fee in dollars, so each number says what it means.",
-        "de": "Das Halving steht in Zeit, die Schwierigkeit mit Termin und die Gebühr in Dollar, damit jede Zahl sagt, was sie bedeutet."
+        "en": "The halving as a time, difficulty with its date, the fee in dollars: every number now says what it means.",
+        "de": "Das Halving als Zeit, die Schwierigkeit mit Termin, die Gebühr in Dollar: Jede Zahl sagt jetzt, was sie bedeutet."
       }
     },
     {

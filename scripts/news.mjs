@@ -16,7 +16,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const dateText = (iso, l) => {
     const [y, m, d] = iso.split('-').map(Number);
-    return l === 'de' ? `${d}.${m}.${y}` : `${d} ${MONTHS[m - 1]} ${y}`;
+    return l === 'de' ? `${String(d).padStart(2, '0')}.${String(m).padStart(2, '0')}.${y}` : `${d} ${MONTHS[m - 1]} ${y}`;
 };
 
 export function loadNews() {
@@ -28,12 +28,14 @@ export function loadNews() {
 export function renderFeed(news, l) {
     const entries = news.entries.slice(0, IN_FEED);
     const updated = `${entries[0].date}T00:00:00Z`;
-    const title = l === 'de' ? 'SatoshisGrid – Was ist neu' : 'SatoshisGrid – What’s new';
-    const sub = l === 'de' ? 'Neues am Bitcoin-Lernspiel SatoshisGrid' : 'What changed in SatoshisGrid, the Bitcoin learning game';
+    const title = l === 'de' ? 'SatoshisGrid.com – Was ist neu' : 'SatoshisGrid.com – What’s new';
+    const sub = l === 'de' ? 'Neues am Bitcoin-Lernspiel SatoshisGrid.com' : 'What changed in SatoshisGrid.com, the Bitcoin learning game';
+    // the German feed links to the German page (/de), the English one to the start page
+    const page = (url) => (l === 'de' && url.replace(/\/$/, '') === news.site.replace(/\/$/, '') ? `${news.site.replace(/\/$/, '')}/de` : url);
     const items = entries.map((e) => `  <entry>
     <id>tag:satoshisgrid.com,${e.date}:${esc(e.id)}</id>
     <title>${esc(e.title[l])}</title>
-    <link rel="alternate" href="${esc(e.link)}"/>
+    <link rel="alternate" href="${esc(page(e.link))}"/>
     <updated>${e.date}T00:00:00Z</updated>
     <summary>${esc(e.text[l])}</summary>
   </entry>`).join('\n');
@@ -43,9 +45,9 @@ export function renderFeed(news, l) {
   <title>${esc(title)}</title>
   <subtitle>${esc(sub)}</subtitle>
   <link rel="self" type="application/atom+xml" href="${news.site.replace(/\/$/, '')}${FEED[l]}"/>
-  <link rel="alternate" type="text/html" href="${esc(news.site)}"/>
+  <link rel="alternate" type="text/html" href="${esc(page(news.site))}"/>
   <updated>${updated}</updated>
-  <author><name>SatoshisGrid</name></author>
+  <author><name>SatoshisGrid.com</name></author>
 ${items}
 </feed>
 `;
@@ -60,7 +62,7 @@ export function renderBlock(news) {
                 <ul class="news-list">
 ${items}
                 </ul>
-                <p class="news-feed"><a href="${FEED.en}" lang="en" type="application/atom+xml">Atom feed</a><a href="${FEED.de}" lang="de" type="application/atom+xml">Atom-Feed</a></p>
+                <p class="news-feed"><a href="${FEED.en}" lang="en" type="application/atom+xml">Subscribe to updates (Atom feed)</a><a href="${FEED.de}" lang="de" type="application/atom+xml">Neuigkeiten abonnieren (Atom-Feed)</a></p>
             </section>
             ${END}`;
 }

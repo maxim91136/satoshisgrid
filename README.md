@@ -1,4 +1,4 @@
-# SatoshisGrid
+# SatoshisGrid.com
 
 **The Bitcoin learning game. An ocean where every fish that swims through the grid is a real payment.**
 

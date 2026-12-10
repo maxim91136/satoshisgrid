@@ -15,7 +15,7 @@ const DE_ALT = 'SatoshisGrid, das Bitcoin-Meer: Ein Mantarochen, ein leuchtender
 // [English, German, how often it must occur]
 const SWAPS = [
     ['<html lang="en">', '<html lang="de">', 1],
-    ['SatoshisGrid – The Bitcoin Learning Game', 'SatoshisGrid – Das Bitcoin-Lernspiel', 3],
+    ['SatoshisGrid.com – The Bitcoin Learning Game', 'SatoshisGrid.com – Das Bitcoin-Lernspiel', 3],
     [EN_DESC, DE_DESC, 2],
     [EN_DESC2, DE_DESC, 2],
     ['content="Bitcoin for children, Bitcoin explained, sea animals, learning game, Bitcoin live"', 'content="Bitcoin für Kinder, Bitcoin erklärt, Meerestiere, Lernspiel, Bitcoin live"', 1],
@@ -26,7 +26,9 @@ const SWAPS = [
     [EN_ALT, DE_ALT, 2],
     ['<link rel="canonical" href="https://satoshisgrid.com/">', '<link rel="canonical" href="https://satoshisgrid.com/de">', 1],
     ['"@id":"https://satoshisgrid.com/#app","name":"SatoshisGrid","url":"https://satoshisgrid.com/"', '"@id":"https://satoshisgrid.com/#app","name":"SatoshisGrid","url":"https://satoshisgrid.com/de"', 1],
-    ['"inLanguage":"en"', '"inLanguage":"de"', 1]
+    ['"inLanguage":"en"', '"inLanguage":"de"', 1],
+    ['"audienceType":"Children and adults who want to learn what Bitcoin is"', '"audienceType":"Kinder und Erwachsene, die verstehen wollen, was Bitcoin ist"', 1],
+    ['"featureList":["Live Bitcoin ocean: every fish is a real payment, every treasure chest a real block","CHILD: a calm aquarium with an animal book and a growing manta","WILD: play a miner, fill a block, duel the real miner","Every number opens a card that explains it in simple words, read aloud","Follow your own transaction","German and English"]', '"featureList":["Live-Bitcoin-Meer: Jeder Fisch ist eine echte Zahlung, jede Schatzkiste ein echter Block","CHILD: ein ruhiges Aquarium mit Tierbuch und wachsendem Manta","WILD: Spiel einen Miner, füll einen Block, tritt gegen den echten Miner an","Jede Zahl öffnet eine Karte, die sie in einfachen Worten erklärt, vorgelesen","Folge deiner eigenen Zahlung","Deutsch und Englisch"]', 1]
 ];
 
 export function buildDe(html) {
