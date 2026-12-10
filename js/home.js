@@ -62,9 +62,11 @@ function renderWelcome() {
     const unlocked = unlockedAchievements(log).length;
     const streak = streakDays(log.days);
     const whales = log.whales[0] + log.whales[1] + log.whales[2];
+    // Non-breaking spaces inside each part: the line may wrap between parts, never inside one ("5 days in / a row")
+    const nb = (str) => str.replace(/ /g, '\u00a0');
     setText('home-welcome-text',
-        `Welcome back · ${log.blocks} blocks · ${whales} whales · ${unlocked}/${ACHIEVEMENTS.length} achievements` +
-        (streak > 1 ? ` · ${streak} days in a row` : ''));
+        `${nb('Welcome back')} · ${nb(`${log.blocks} blocks`)} · ${nb(`${whales} whales`)} · ${nb(`${unlocked}/${ACHIEVEMENTS.length} achievements`)}` +
+        (streak > 1 ? ` · ${nb(`${streak} days in a row`)}` : ''));
     const dots = weekDots(log.days);
     const week = $('home-week');
     if (week) {
@@ -117,17 +119,27 @@ function setupSplashPanels() {
             });
         });
     });
+    // The quieter links (aquarium, follow a payment, music, graphics, big payments) wait behind "More"
+    const nav = document.querySelector('.splash-links');
+    const more = $('splash-more');
+    const openMore = (open) => {
+        nav?.classList.toggle('open', open);
+        more?.setAttribute('aria-expanded', String(open));
+        if (more) more.querySelector('span').textContent = open ? 'Less' : 'More';
+    };
+    more?.addEventListener('click', () => openMore(!nav.classList.contains('open')));
     // Opened with a TXID in the address: show the field right away
-    if (parseTxInput(location.hash)) document.querySelector('[data-splash-panel="track"]')?.click();
+    if (parseTxInput(location.hash)) { openMore(true); document.querySelector('[data-splash-panel="track"]')?.click(); }
 }
 
 // Whale hours: live line on the start page and in the menu, times in the visitor's own time zone
 function renderWhaleHours() {
     const now = Date.now();
     const w = whaleWatch(now);
-    const text = w.state === 'peak' ? 'Whale hours right now · peak'
-        : w.state === 'extended' ? 'Whale hours right now'
-        : `Next whale hours ${formatCountdown(w.untilMs)}`;
+    // Whales are big payments: say it in plain words
+    const text = w.state === 'peak' ? 'Big payments: most frequent now'
+        : w.state === 'extended' ? 'Big payments: frequent now'
+        : `Big payments: more frequent ${formatCountdown(w.untilMs)}`;
     ['whale-pill-text', 'menu-whale-text'].forEach((id) => { const el = $(id); if (el) el.textContent = text; });
     $('whale-pill')?.classList.toggle('live', w.state !== 'waiting');
     const day = new Date(now);

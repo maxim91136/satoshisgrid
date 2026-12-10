@@ -2,6 +2,19 @@
   "site": "https://satoshisgrid.com/",
   "entries": [
     {
+      "id": "2.48.0",
+      "date": "2026-12-10",
+      "link": "https://satoshisgrid.com/",
+      "title": {
+        "en": "CALM and WILD, a calmer start",
+        "de": "RUHIG und WILD, ein ruhigerer Start"
+      },
+      "text": {
+        "en": "The children's ride is now called CALM, the start page shows only what matters first, and in CALM the HUD starts with four numbers.",
+        "de": "Die Fahrt für Kinder heißt jetzt RUHIG, die Startseite zeigt zuerst nur das Wichtigste, und in RUHIG zeigt das HUD anfangs vier Zahlen."
+      }
+    },
+    {
       "id": "2.47.0",
       "date": "2026-12-10",
       "link": "https://satoshisgrid.com/",

@@ -2,6 +2,19 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.48.0] - 2026-12-10 - RUHIG und WILD, ruhigere Startseite
+
+Nach dem Review vom 10.12., umgesetzt nach Steves Go:
+
+- CHILD heißt jetzt RUHIG (Englisch: CALM). Ältere Kinder klicken ungern auf „Child“, und auf der deutschen Seite stand ein englisches Wort. Intern bleibt der gespeicherte Wert gleich, keine Einstellung geht verloren. Nachgezogen: Moduswahl, Beschreibungen, Erfolge („jeden Eintrag im Tierbuch finden“ gilt jetzt für beide Fahrten), Musik-Nachweis, Strukturdaten (JSON-LD), Eltern-Leitfaden (/eltern, /parents), README, `llms.txt`, Code-Kommentare. Ältere Changelog-Einträge bleiben, wie sie waren.
+- Startseite ruhiger: Oben stehen nur Titel, Satz, „Eintauchen“ und die Moduswahl. Darunter „Neu hier?“, „Für Eltern & Lehrkräfte“ und „Mehr“. Hinter „Mehr“ liegen Aquarium-Modus, Zahlung verfolgen, Musik & Radio, Grafik und die Walzeiten. Mit einer TXID im Link öffnet sich „Mehr“ von selbst.
+- „Jetzt Walzeit“ heißt verständlich „Große Zahlungen: gerade häufig“ (bzw. „jetzt am häufigsten“, „häufiger in …“). Das Fenster dazu: „Große Zahlungen (Wale)“.
+- „Willkommen zurück …“ bricht nicht mehr mitten in einem Teil um („5 Tage in / Folge“).
+- „Was ist neu“ ist eingeklappt: eine Zeile mit dem neuesten Eintrag, ein Klick öffnet die Liste. Neue Besucher sehen keine Entwickler-Notizen mehr.
+- In RUHIG zeigt das HUD anfangs vier Zahlen: Block, letzter Block, Preis, Mempool. „+ mehr Zahlen“ blendet den Rest ein, die Wahl bleibt gespeichert. WILD zeigt weiter alles.
+- Mempool-Stufen in Alltagssprache: „wenig Gedränge“, „normal“, „viel los“, „Gedränge“, „Stau“ (bisher „frei“ … „übervoll“). „Frei“ neben „84.000 TX warten“ wirkte widersprüchlich.
+- Anleitung, `llms.txt` und Eltern-Leitfaden sagen jetzt, dass „Zahlung verfolgen“ und der Aquarium-Modus unter „Mehr“ liegen.
+
 ## [2.47.0] - 2026-12-10 - Aquarium-Modus, Ergebniskarte, Leitfaden für Eltern
 
 - Aquarium-Modus (Startseite): Das ruhige Meer im Vollbild, die Knöpfe blenden sich nach wenigen ruhigen Sekunden aus und kommen bei Berührung, Taste oder Mausbewegung zurück; der Bildschirm bleibt wach, wo der Browser es erlaubt. „Aquarium-Modus verlassen“ oder Esc beendet ihn. Gespeichert wird nur ein Merker für diesen Tab.

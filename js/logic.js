@@ -76,17 +76,17 @@ export function feeRateColor(feeRate) {
  */
 export function congestionLevel(txCount, feeRate = null) {
     if (Number.isFinite(feeRate) && feeRate > 0) {
-        if (feeRate < 3) return { level: 0, label: 'Mempool Load: Clear', color: '#00ff88' };
-        if (feeRate < 10) return { level: 1, label: 'Mempool Load: Normal', color: '#00ffff' };
-        if (feeRate < 30) return { level: 2, label: 'Mempool Load: Busy', color: '#ffff00' };
-        if (feeRate < 80) return { level: 3, label: 'Mempool Load: Congested', color: '#ff8800' };
-        return { level: 4, label: 'Mempool Load: Full', color: '#ff4444' };
+        if (feeRate < 3) return { level: 0, label: 'Mempool: quiet', color: '#00ff88' };
+        if (feeRate < 10) return { level: 1, label: 'Mempool: normal', color: '#00ffff' };
+        if (feeRate < 30) return { level: 2, label: 'Mempool: busy', color: '#ffff00' };
+        if (feeRate < 80) return { level: 3, label: 'Mempool: crowded', color: '#ff8800' };
+        return { level: 4, label: 'Mempool: jammed', color: '#ff4444' };
     }
-    if (txCount < 10000) return { level: 0, label: 'Mempool Load: Clear', color: '#00ff88' };
-    if (txCount < 50000) return { level: 1, label: 'Mempool Load: Normal', color: '#00ffff' };
-    if (txCount < 100000) return { level: 2, label: 'Mempool Load: Busy', color: '#ffff00' };
-    if (txCount < 150000) return { level: 3, label: 'Mempool Load: Congested', color: '#ff8800' };
-    return { level: 4, label: 'Mempool Load: Full', color: '#ff4444' };
+    if (txCount < 10000) return { level: 0, label: 'Mempool: quiet', color: '#00ff88' };
+    if (txCount < 50000) return { level: 1, label: 'Mempool: normal', color: '#00ffff' };
+    if (txCount < 100000) return { level: 2, label: 'Mempool: busy', color: '#ffff00' };
+    if (txCount < 150000) return { level: 3, label: 'Mempool: crowded', color: '#ff8800' };
+    return { level: 4, label: 'Mempool: jammed', color: '#ff4444' };
 }
 
 /** Lightning capacity (sats) as "N" BTC, rounded, en-US grouping. */
@@ -412,7 +412,7 @@ export const ACHIEVEMENTS = [
     { id: 'game-full', label: 'Full Block', desc: 'WILD: fill a whole block', test: (l) => (l.fullBlocks || 0) >= 1 },
     { id: 'game-1000', label: 'Thousand Payments', desc: 'WILD: deliver 1,000 payments into blocks', test: (l) => (l.delivered || 0) >= 1000 },
     { id: 'game-dodge', label: 'Megalodon Dodged', desc: 'WILD: let a megalodon pass without touching it', test: (l) => (l.dodged || 0) >= 1 },
-    { id: 'book-full', label: 'Animal Book Complete', desc: 'CHILD: find every entry in the animal book', test: (l) => (l.book || 0) >= 1 }
+    { id: 'book-full', label: 'Animal Book Complete', desc: 'find every entry in the animal book', test: (l) => (l.book || 0) >= 1 }
 ];
 
 // ---------- Which animal is which payment ----------
@@ -581,7 +581,7 @@ export function bigUsdText(usd, lang = 'en') {
 
 // ---------- The manta grows: one shared friend for both rides ----------
 
-/** Growth stages: how much food (eaten fish in CHILD, delivered fish in WILD) each needs, and the manta's size. */
+/** Growth stages: how much food (eaten fish in CALM, delivered fish in WILD) each needs, and the manta's size. */
 export const MANTA_STAGES = [
     { food: 0, size: 0.62, de: 'Baby-Manta', en: 'Baby manta' },
     { food: 25, size: 0.74, de: 'Kleiner Manta', en: 'Little manta' },

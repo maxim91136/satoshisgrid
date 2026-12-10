@@ -2,7 +2,7 @@
  * SATOSHIS GRID - Aquarium mode
  * The calm ocean as a screen for the desk, the living room or a meetup: full screen, the buttons fade away after a few
  * quiet seconds (a touch, a key or the mouse brings them back), and the screen stays awake where the browser allows it.
- * Nothing is stored except a flag for this tab (sessionStorage). It always uses the CHILD ride.
+ * Nothing is stored except a flag for this tab (sessionStorage). It always uses the CALM ride.
  */
 
 const KEY = 'satoshisgrid_aquarium';
@@ -44,7 +44,7 @@ export function leaveAquarium() {
     if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
 }
 
-/** onStart: the page's own "enter the ocean" (set the CHILD ride first, then click DIVE IN). */
+/** onStart: the page's own "enter the ocean" (set the CALM ride first, then click DIVE IN). */
 export function initAquarium({ onStart } = {}) {
     document.getElementById('aquarium-start')?.addEventListener('click', () => {
         try { sessionStorage.setItem(KEY, '1'); } catch (e) { /* storage blocked: lasts until reload */ }

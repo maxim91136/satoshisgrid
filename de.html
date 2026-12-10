@@ -42,7 +42,7 @@
 
     <!-- Structured data -->
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://satoshisgrid.com/#site","name":"SatoshisGrid.com","url":"https://satoshisgrid.com/","inLanguage":["en","de"],"publisher":{"@id":"https://dreierlabs.com/#steve"}},{"@type":"WebApplication","@id":"https://satoshisgrid.com/#app","name":"SatoshisGrid","url":"https://satoshisgrid.com/de","isPartOf":{"@id":"https://satoshisgrid.com/#site"},"description":"Das Bitcoin-Lernspiel. Tauch ein ins Bitcoin-Meer: Die Fische, Haie und Wale, die durchs Grid ziehen, sind echte Zahlungen, und ungefähr alle zehn Minuten ist eine neue Schatzkiste (ein Block) voll. Flieg einen Manta, lerne Meerestiere kennen, spiel und lerne. Für Kinder und Erwachsene.","applicationCategory":"EducationalApplication","operatingSystem":"Any (WebGL browser)","inLanguage":"de","isAccessibleForFree":true,"audience":{"@type":"Audience","audienceType":"Kinder und Erwachsene, die verstehen wollen, was Bitcoin ist"},"featureList":["Live-Bitcoin-Meer: Jeder Fisch, der durchs Grid zieht, ist eine echte Zahlung, jede Schatzkiste ein echter Block","CHILD: ein ruhiges Aquarium mit Tierbuch und wachsendem Manta","WILD: Spiel einen Miner, füll einen Block, tritt gegen den echten Miner an","Jede Zahl öffnet eine Karte, die sie in einfachen Worten erklärt, vorgelesen","Folge deiner eigenen Zahlung","Deutsch und Englisch"],"author":{"@type":"Person","@id":"https://dreierlabs.com/#steve","name":"Steve Dreier","url":"https://dreierlabs.com/"},"publisher":{"@id":"https://dreierlabs.com/#steve"},"sameAs":["https://github.com/maxim91136/satoshisgrid"]}]}
+    {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://satoshisgrid.com/#site","name":"SatoshisGrid.com","url":"https://satoshisgrid.com/","inLanguage":["en","de"],"publisher":{"@id":"https://dreierlabs.com/#steve"}},{"@type":"WebApplication","@id":"https://satoshisgrid.com/#app","name":"SatoshisGrid","url":"https://satoshisgrid.com/de","isPartOf":{"@id":"https://satoshisgrid.com/#site"},"description":"Das Bitcoin-Lernspiel. Tauch ein ins Bitcoin-Meer: Die Fische, Haie und Wale, die durchs Grid ziehen, sind echte Zahlungen, und ungefähr alle zehn Minuten ist eine neue Schatzkiste (ein Block) voll. Flieg einen Manta, lerne Meerestiere kennen, spiel und lerne. Für Kinder und Erwachsene.","applicationCategory":"EducationalApplication","operatingSystem":"Any (WebGL browser)","inLanguage":"de","isAccessibleForFree":true,"audience":{"@type":"Audience","audienceType":"Kinder und Erwachsene, die verstehen wollen, was Bitcoin ist"},"featureList":["Live-Bitcoin-Meer: Jeder Fisch, der durchs Grid zieht, ist eine echte Zahlung, jede Schatzkiste ein echter Block","RUHIG: ein Aquarium mit Tierbuch und wachsendem Manta","WILD: Spiel einen Miner, füll einen Block, tritt gegen den echten Miner an","Jede Zahl öffnet eine Karte, die sie in einfachen Worten erklärt, vorgelesen","Folge deiner eigenen Zahlung","Deutsch und Englisch"],"author":{"@type":"Person","@id":"https://dreierlabs.com/#steve","name":"Steve Dreier","url":"https://dreierlabs.com/"},"publisher":{"@id":"https://dreierlabs.com/#steve"},"sameAs":["https://github.com/maxim91136/satoshisgrid"]}]}
     </script>
 
     <!-- Favicon -->
@@ -84,6 +84,7 @@
         <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
         <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
         <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
         <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></symbol>
     </svg>
     <!-- Splash Screen -->
@@ -108,23 +109,24 @@
             <div class="ride-selector">
                 <button class="ride-option active" data-ride="chilled">
                     <span class="ride-icon"><svg class="ico"><use href="#i-wave"/></svg></span>
-                    <span class="ride-label">CHILD</span>
+                    <span class="ride-label">CALM</span>
                 </button>
                 <button class="ride-option" data-ride="wild">
                     <span class="ride-icon"><svg class="ico"><use href="#i-bolt"/></svg></span>
                     <span class="ride-label">WILD</span>
                 </button>
             </div>
-            <button type="button" id="whale-pill" class="whale-pill" data-splash-panel="whales" aria-expanded="false"><svg class="ico"><use href="#i-whale"/></svg><span id="whale-pill-text">Whale hours</span></button>
             <div id="home-welcome" class="home-welcome hidden"><span id="home-welcome-text"></span> <span id="home-week" class="home-week" role="img"></span></div>
             <nav class="splash-links" aria-label="More">
                 <a href="#guide" data-open-guide><svg class="ico"><use href="#i-compass"/></svg><span>New here?</span></a>
-                <button type="button" id="aquarium-start"><svg class="ico"><use href="#i-expand"/></svg><span>Aquarium mode</span></button>
+                <button type="button" id="aquarium-start" class="more-item"><svg class="ico"><use href="#i-expand"/></svg><span>Aquarium mode</span></button>
                 <a href="/parents" lang="en"><svg class="ico"><use href="#i-whale"/></svg><span>For parents &amp; teachers</span></a>
                 <a href="/eltern" lang="de"><svg class="ico"><use href="#i-whale"/></svg><span>Für Eltern &amp; Lehrkräfte</span></a>
-                <button type="button" data-splash-panel="track" aria-expanded="false"><svg class="ico"><use href="#i-target"/></svg><span>Follow a payment</span></button>
-                <button type="button" data-splash-panel="sound" aria-expanded="false"><svg class="ico"><use href="#i-music"/></svg><span>Music &amp; radio</span></button>
-                <button type="button" data-splash-panel="options" aria-expanded="false"><svg class="ico"><use href="#i-sliders"/></svg><span>Graphics</span></button>
+                <button type="button" class="more-item" data-splash-panel="track" aria-expanded="false"><svg class="ico"><use href="#i-target"/></svg><span>Follow a payment</span></button>
+                <button type="button" class="more-item" data-splash-panel="sound" aria-expanded="false"><svg class="ico"><use href="#i-music"/></svg><span>Music &amp; radio</span></button>
+                <button type="button" class="more-item" data-splash-panel="options" aria-expanded="false"><svg class="ico"><use href="#i-sliders"/></svg><span>Graphics</span></button>
+                <button type="button" id="whale-pill" class="more-item whale-link" data-splash-panel="whales" aria-expanded="false"><svg class="ico"><use href="#i-whale"/></svg><span id="whale-pill-text">Big payments</span></button>
+                <button type="button" id="splash-more" class="splash-more" aria-expanded="false"><svg class="ico"><use href="#i-plus"/></svg><span>More</span></button>
             </nav>
             <div id="splash-panel-track" class="splash-panel hidden">
                 <form id="home-track-form" class="home-track" autocomplete="off">
@@ -159,7 +161,7 @@
             </div>
             <div id="splash-panel-whales" class="splash-panel hidden">
                 <div class="whale-hours">
-                    <div class="whale-hours-title"><svg class="ico"><use href="#i-whale"/></svg>WHALE HOURS</div>
+                    <div class="whale-hours-title"><svg class="ico"><use href="#i-whale"/></svg>BIG PAYMENTS (WHALES)</div>
                     <div class="whale-hours-rows">
                         <span>Peak</span><b id="wh-peak">16:00–17:00</b>
                         <span>Extended</span><b id="wh-ext">13:00–17:00</b>
@@ -201,17 +203,17 @@
                 </div>
             </div>
             <!-- news:start (generated by scripts/news.mjs from data/news.json; do not edit) -->
-            <section class="news" aria-labelledby="news-title">
-                <h2 id="news-title" class="news-title"><span lang="en">What’s new</span><span lang="de">Was ist neu</span></h2>
+            <details class="news">
+                <summary class="news-title"><span lang="en">What’s new</span><span lang="de">Was ist neu</span> · <span lang="en">CALM and WILD, a calmer start</span><span lang="de">RUHIG und WILD, ein ruhigerer Start</span></summary>
                 <ul class="news-list">
+                    <li><time datetime="2026-12-10"><span lang="en">10 Dec 2026</span><span lang="de">10.12.2026</span></time> <b><span lang="en">CALM and WILD, a calmer start</span><span lang="de">RUHIG und WILD, ein ruhigerer Start</span></b> <span class="news-text"><span lang="en">The children's ride is now called CALM, the start page shows only what matters first, and in CALM the HUD starts with four numbers.</span><span lang="de">Die Fahrt für Kinder heißt jetzt RUHIG, die Startseite zeigt zuerst nur das Wichtigste, und in RUHIG zeigt das HUD anfangs vier Zahlen.</span></span></li>
                     <li><time datetime="2026-12-10"><span lang="en">10 Dec 2026</span><span lang="de">10.12.2026</span></time> <b><span lang="en">Aquarium mode, result card, guide for parents</span><span lang="de">Aquarium-Modus, Ergebniskarte, Leitfaden für Eltern</span></b> <span class="news-text"><span lang="en">The ocean can run full screen with the buttons fading away, a finished WILD round can be shared as a picture with its own numbers, and parents and teachers get a short guide.</span><span lang="de">Das Meer läuft im Vollbild und die Knöpfe blenden sich aus, eine fertige WILD-Runde lässt sich mit den eigenen Zahlen als Bild teilen, und Eltern und Lehrkräfte bekommen einen kurzen Leitfaden.</span></span></li>
                     <li><time datetime="2026-12-10"><span lang="en">10 Dec 2026</span><span lang="de">10.12.2026</span></time> <b><span lang="en">The manta grows</span><span lang="de">Der Manta wächst</span></b> <span class="news-text"><span lang="en">Both rides now have a baby manta that grows with every fish, and WILD ends with a duel against the real miner of the block.</span><span lang="de">In beiden Fahrten wächst ein Baby-Manta mit jedem Fisch, und WILD endet mit einem Duell gegen den echten Miner des Blocks.</span></span></li>
                     <li><time datetime="2026-12-10"><span lang="en">10 Dec 2026</span><span lang="de">10.12.2026</span></time> <b><span lang="en">WILD explains itself</span><span lang="de">WILD erklärt sich selbst</span></b> <span class="news-text"><span lang="en">A short how-to opens on first launch, and a results screen shows how full your block was and what the real miner earned.</span><span lang="de">Beim ersten Start öffnet sich eine kurze Anleitung, und eine Auswertung zeigt, wie voll dein Block war und was der echte Miner verdient hat.</span></span></li>
                     <li><time datetime="2026-12-09"><span lang="en">9 Dec 2026</span><span lang="de">09.12.2026</span></time> <b><span lang="en">Numbers in plain words</span><span lang="de">Zahlen im Klartext</span></b> <span class="news-text"><span lang="en">The halving as a time, difficulty with its date, the fee in dollars: every number now says what it means.</span><span lang="de">Das Halving als Zeit, die Schwierigkeit mit Termin, die Gebühr in Dollar: Jede Zahl sagt jetzt, was sie bedeutet.</span></span></li>
-                    <li><time datetime="2026-12-09"><span lang="en">9 Dec 2026</span><span lang="de">09.12.2026</span></time> <b><span lang="en">WILD: caught fish arrive</span><span lang="de">WILD: gefangene Fische kommen an</span></b> <span class="news-text"><span lang="en">Caught fish now reach the manta in under a second, and all fish swim where the manta can reach them.</span><span lang="de">Gefangene Fische erreichen den Manta jetzt in unter einer Sekunde, und alle Fische schwimmen in Reichweite des Mantas.</span></span></li>
                 </ul>
                 <p class="news-feed"><a href="/feed.xml" lang="en" type="application/atom+xml">Subscribe to updates (Atom feed)</a><a href="/feed-de.xml" lang="de" type="application/atom+xml">Neuigkeiten abonnieren (Atom-Feed)</a></p>
-            </section>
+            </details>
             <!-- news:end -->
             <div class="series-footer">
                 <p class="series-footer-label">PART OF A SERIES ON NETWORK DECENTRALISATION</p>
@@ -244,7 +246,7 @@
                 <span class="hud-label">BLOCK</span>
                 <a id="block-height" href="#" target="_blank" class="hud-value hud-link">---,---</a>
             </div>
-            <div class="hud-item">
+            <div class="hud-item hud-adv">
                 <span class="hud-label">HALVING</span>
                 <span id="halving-countdown" class="hud-value hud-value-small">--- blocks</span>
             </div>
@@ -252,10 +254,11 @@
                 <span class="hud-label">LAST BLOCK</span>
                 <span id="last-block" class="hud-value hud-value-small">---</span>
             </div>
-            <div class="hud-item">
+            <div class="hud-item hud-adv">
                 <span class="hud-label">DIFFICULTY EPOCH</span>
                 <span id="difficulty-adj" class="hud-value hud-value-small">---%</span>
             </div>
+            <button type="button" id="hud-more" class="hud-more" aria-expanded="false"><span>+ more numbers</span></button>
         </div>
 
         <!-- Top Right -->
@@ -264,11 +267,11 @@
                 <span class="hud-label">BTC/USD</span>
                 <span id="btc-price" class="hud-value">$---,---</span>
             </div>
-            <div class="hud-item">
+            <div class="hud-item hud-adv">
                 <span class="hud-label">HASH</span>
                 <span id="hash-rate" class="hud-value hud-value-small">--- EH/s</span>
             </div>
-            <div class="hud-item">
+            <div class="hud-item hud-adv">
                 <span class="hud-label">CHAIN</span>
                 <span id="chain-size" class="hud-value hud-value-small">--- GB</span>
             </div>
@@ -289,11 +292,11 @@
                 <span class="hud-label">MEMPOOL</span>
                 <span id="mempool-size" class="hud-value">--- TX</span>
             </div>
-            <div class="hud-item">
+            <div class="hud-item hud-adv">
                 <span class="hud-label">FEE</span>
                 <span id="fee-rate" class="hud-value">-- sat/vB</span>
             </div>
-            <div class="hud-item" id="lightning-item" style="display: none;">
+            <div class="hud-item hud-adv" id="lightning-item" style="display: none;">
                 <a id="lightning-capacity" href="https://mempool.space/lightning" target="_blank" class="hud-value hud-link hud-value-small">LN ---.--- BTC</a>
             </div>
         </div>
@@ -488,7 +491,7 @@
         <div class="menu-footer">
             <p class="menu-quote">Bitcoin is not just code. It is energy.</p>
             <p class="menu-credits">
-                CHILD: <a href="https://www.pond5.com/de/royalty-free-music/item/94791064-80s-synth-futuristic-cyberpunk-fashion-film-music-ads-youtub" target="_blank">"80's Synth Futuristic Cyberpunk"</a> by Roman Forster<br>
+                CALM: <a href="https://www.pond5.com/de/royalty-free-music/item/94791064-80s-synth-futuristic-cyberpunk-fashion-film-music-ads-youtub" target="_blank">"80's Synth Futuristic Cyberpunk"</a> by Roman Forster<br>
                 WILD: <a href="https://www.pond5.com/royalty-free-music/item/163053128-cyberpunk-energy-electro-main-version" target="_blank">"Cyberpunk Energy Electro"</a> by AleXZavesa<br>
                 <small>Licensed from <a href="https://www.pond5.com" target="_blank">Pond5</a></small>
             </p>

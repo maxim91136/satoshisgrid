@@ -244,7 +244,7 @@ export class TransactionManager {
 
         // Raycast click handler - ignore UI elements
         this._windowClickHandler = (event) => {
-            // CHILD mode: a tap tells a story instead (js/game.js), no data panels for small children
+            // CALM ride: a tap tells a story instead (js/game.js), no data panels for small children
             if (this.calm) return;
             // WILD: a click on the water shoots (js/game.js). Payment details only with Shift held, never by accident.
             if (!event.shiftKey) return;

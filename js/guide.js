@@ -23,8 +23,8 @@ const CARDS = [
     },
     {
         img: 'img/guide/track.webp',
-        en: ['Follow your own payment', 'Sent Bitcoin? Paste the transaction ID (TXID) on the start page or press T in the grid. Your payment swims in orange until it is in a block. Only the TXID goes to mempool.space (if it does not answer, to mempool.emzy.de).'],
-        de: ['Deine eigene Zahlung verfolgen', 'Bitcoin gesendet? Füge die Transaktions-ID (TXID) auf der Startseite ein oder drück T im Grid. Deine Zahlung schwimmt orange, bis sie in einem Block steht. Nur die TXID geht an mempool.space (wenn es nicht antwortet, an mempool.emzy.de).']
+        en: ['Follow your own payment', 'Sent Bitcoin? Paste the transaction ID (TXID) on the start page ("More" → "Follow a payment") or press T in the grid. Your payment swims in orange until it is in a block. Only the TXID goes to mempool.space (if it does not answer, to mempool.emzy.de).'],
+        de: ['Deine eigene Zahlung verfolgen', 'Bitcoin gesendet? Füge die Transaktions-ID (TXID) auf der Startseite ein („Mehr“ → „Zahlung verfolgen“) oder drück T im Grid. Deine Zahlung schwimmt orange, bis sie in einem Block steht. Nur die TXID geht an mempool.space (wenn es nicht antwortet, an mempool.emzy.de).']
     },
     {
         img: 'img/guide/halving.webp',

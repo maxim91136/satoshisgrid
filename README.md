@@ -16,7 +16,7 @@ It is made for everyone: for children who just want to play and meet sea animals
 
 ## Two ways to play
 
-**CHILD** is a calm aquarium for small children. Nothing to read, nothing to lose.
+**CALM** (German: RUHIG) is a peaceful aquarium for small children. Nothing to read, nothing to lose.
 
 - Steer the manta with your finger, the mouse or the arrow keys.
 - Tap the open water or press Space and the manta does a loop, turning the way you steer.
@@ -24,6 +24,7 @@ It is made for everyone: for children who just want to play and meet sea animals
 - Every animal you meet goes into your animal book. The ones you have not found yet are shadows.
 - The manta starts as a baby. Swim into fish and it eats them: a happy note that climbs with every fish in a row, and a little light carries the payment to the block. With every fish the manta grows, from baby manta to legendary manta (six stages, kept in this browser only).
 - Jellyfish light up and ring like bells. A whale sings.
+- The HUD shows four numbers here (block, last block, price, mempool); "+ more numbers" brings the rest, and the choice is remembered.
 - Only one big animal comes at a time, so it never gets too much.
 - The music is "Ocean World": sea sounds, whale song and a gentle music box. When the storyteller speaks, the music goes quiet.
 
@@ -39,12 +40,12 @@ You play a miner, and you learn how mining really works.
 - When the real Bitcoin block arrives, the round ends: how full your block was, the fees you collected, fees per minute as your record (so short and long blocks count alike), and a duel with the real miner: your average fee per vB against the real block's, from real data. One tap shares your result.
 - Streaks (5, 10, 15 fish in a row) only light up and sound; the points stay the real fees. Phones buzz softly on a catch.
 - The same manta grows here too, with every fish delivered. Animals you fly past go into the shared animal book.
-- Achievements for the game: a full block, 1,000 payments delivered, a megalodon dodged, and the complete animal book in CHILD.
+- Achievements for the game: a full block, 1,000 payments delivered, a megalodon dodged, and the complete animal book (both rides).
 - Nobody dies and nothing is destroyed.
 
 ## Which animal is which payment
 
-Everything that swims by is real, in both rides. CHILD only shows less of it at once.
+Everything that swims by is real, in both rides. CALM only shows less of it at once.
 
 | Payment | Animal |
 |---|---|
@@ -64,14 +65,16 @@ Manta ray, octopus, hammerhead shark, thresher shark, whale shark, dolphin, orca
 
 - **Every number explains itself:** tap any number on the screen and a card tells you in simple words what it means, read aloud like the animal cards. Treasure chests, a waiting room and tips instead of jargon, so children understand it too.
 - **Live numbers** on the screen: block height, time since the last block, halving countdown, price, hash rate, waiting payments, fee, Lightning capacity.
-- **Follow your own payment:** paste a transaction ID on the start page or press T. Your payment swims in orange until it is confirmed.
+- **Follow your own payment:** paste a transaction ID on the start page ("More" → "Follow a payment") or press T. Your payment swims in orange until it is confirmed.
 - **Logbook and achievements:** blocks and whales you saw, kept only in your browser (press L).
 - **Share a moment:** a picture of what you see (press P).
-- **Music:** "Ocean World" (sea sounds, whale song and a music box) is the default in CHILD, the built-in soundtrack in WILD; radio stations or your own stream can be picked from the menu.
+- **Music:** "Ocean World" (sea sounds, whale song and a music box) is the default in CALM, the built-in soundtrack in WILD; radio stations or your own stream can be picked from the menu.
 - **Keys:** T (follow a payment), L (logbook), M (music), X (sound effects), P (share), F (full screen), Esc (close).
 - **German and English**, and it works on phones.
 
 ## For FMP
+
+The start page stays calm: title, the two rides and DIVE IN on top, then "New here?", the guide for parents and teachers, and "More" (aquarium mode, follow a payment, music and radio, graphics, big payments). "What's new" is folded into one line.
 
 At the bottom of the start page sits a small treasure chest with a number lock. The sea animals know the six numbers; whoever listens to their cards finds a letter inside.
 
@@ -122,8 +125,8 @@ satoshisgrid/
 │   ├── light-cycle.js    # Manta, light trail, the block (tesseract)
 │   ├── effects.js        # Rings, bubbles, soft bloom
 │   ├── blockclock.js     # Time since the last block, breathing rhythm
-│   ├── ride.js           # CHILD / WILD
-│   ├── game.js           # Steering, CHILD play and the WILD game
+│   ├── ride.js           # CALM (RUHIG) / WILD
+│   ├── game.js           # Steering, CALM play and the WILD game
 │   ├── storybook.js      # Animal cards, number cards and animal book
 │   ├── chest.js          # The treasure chest on the start page
 │   ├── sprite.js         # Painted animals as swimming plates
@@ -166,7 +169,7 @@ satoshisgrid/
 | Start page, tracking, difficulty, hash rate, Lightning | [mempool.space REST](https://mempool.space/docs/api/rest), fallback [mempool.emzy.de](https://mempool.emzy.de/docs/api/rest) | 20 s to 5 min |
 | BTC price | [Binance API](https://binance-docs.github.io/apidocs/), fallback [CoinGecko](https://www.coingecko.com/api/documentation) | 30 s |
 | Chain size | Estimated from block height | Per block |
-| Whale hours | Rule of thumb, not measured | Fixed |
+| Big payments (whale hours) | Rule of thumb, not measured | Fixed |
 
 All data is public. If mempool.space does not answer, the page asks mempool.emzy.de, a public instance of the same open-source software (same API, same data). Nothing is invented: without a connection to either, the page keeps the last real values (dimmed), shows a notice and keeps reconnecting with a growing pause (up to 60 s). Payment animals, blocks and whale alarms only come with real data; the residents keep swimming. There is no tracking in the page; the logbook stays in your browser.
 

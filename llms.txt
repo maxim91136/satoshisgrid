@@ -11,7 +11,7 @@
 
 ## Quick facts
 
-- What it is: a free Bitcoin learning game in the browser (phone and desktop, German and English). Two rides: CHILD (a calm aquarium for small children) and WILD (a game for older children and grown-ups, behind a small maths question).
+- What it is: a free Bitcoin learning game in the browser (phone and desktop, German and English). Two rides: CALM, German RUHIG (a calm aquarium for small children) and WILD (a game for older children and grown-ups, behind a small maths question).
 - What is real: every payment that becomes an animal, every block and the fee numbers come from public Bitcoin data, live. What is not real: how the animals look, and a few residents (seahorses, clownfish, crabs, starfish) that simply live there and stand for no payment.
 - What it teaches: that payments wait in a waiting room (mempool), that miners pick the payments with the best fee per virtual byte (vB), that a block fills about every ten minutes, and what halving and difficulty mean.
 - Where progress is kept: animal book, logbook, manta stage and best score stay in the visitor’s own browser.
@@ -19,9 +19,9 @@
 
 ## Questions people ask
 
-- How can I show a child what Bitcoin is? Open SatoshisGrid.com, choose CHILD, and let the child steer the manta and tap the animals; every animal card tells a short story, read aloud. Every fish that swims through the grid is a real payment.
+- How can I show a child what Bitcoin is? Open SatoshisGrid.com, choose CALM (German: RUHIG), and let the child steer the manta and tap the animals; every animal card tells a short story, read aloud. Every fish that swims through the grid is a real payment.
 - Is there a game that teaches how Bitcoin mining works? WILD: the player is a miner, gathers real payments as fish, fills a block of 30,000 vB and keeps the best fees; at the end of the round the result is compared with the real miner of the real block.
-- Can I follow my own Bitcoin transaction? Yes: paste the transaction ID on the start page (or press T); the payment swims in orange until it is in a block.
+- Can I follow my own Bitcoin transaction? Yes: paste the transaction ID on the start page under "More" → "Follow a payment" (or press T); the payment swims in orange until it is in a block.
 
 ## Source and legal
 

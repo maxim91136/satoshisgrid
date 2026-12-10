@@ -1,7 +1,7 @@
 /**
  * SATOSHIS GRID - The manta grows
  * One manta for both rides: it starts as a baby and grows with every fish it brings into a block
- * (CHILD: every fish it eats, WILD: every fish it delivers). Kept in this browser only, nothing is sent.
+ * (CALM: every fish it eats, WILD: every fish it delivers). Kept in this browser only, nothing is sent.
  */
 
 import { mantaStage } from './logic.js';

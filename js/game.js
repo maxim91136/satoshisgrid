@@ -237,6 +237,7 @@ export class Game {
         setNarrationHook((on) => this.audio()?.duckMusic(on));
         setWords({ size: t('Size'), food: t('Food'), home: t('Home'), wow: t('Did you know?') });
         this.bindHud();
+        document.documentElement.dataset.ride = this.wild ? 'wild' : 'calm';   // CALM shows fewer HUD numbers (css)
         this.tex = dotTexture();                    // lights: the cargo (WILD) and the little light an eaten fish sends to the block
         if (!this.wild) this.bindCalm();
         if (this.wild) {
@@ -276,7 +277,7 @@ export class Game {
         this.el = el;
         this.$ = (k) => el.querySelector(`[data-g="${k}"]`);
         this.$('help').addEventListener('click', (e) => { e.currentTarget.blur(); this.howto(true); });
-        // The animal book is shared with CHILD: animals you fly past in WILD are found too
+        // The animal book is shared with CALM: animals you fly past in WILD are found too
         this.book = mountBook({ title: t('Animal book'), hint: t('Tap a picture to open its card. Shadows are still to find.') });
         const bookBtn = document.querySelector('.book-btn');
         if (bookBtn) el.insertBefore(bookBtn, this.$('help'));
@@ -528,7 +529,7 @@ export class Game {
         }
     }
 
-    // CHILD: a fish is eaten. A happy note that climbs with a streak, the manta grows, and the payment flies to the block.
+    // CALM: a fish is eaten. A happy note that climbs with a streak, the manta grows, and the payment flies to the block.
     eatCalm(tx) {
         tx.active = false;
         const now = performance.now() / 1000;

@@ -89,6 +89,7 @@ export class HUD {
         this.initQuoteSystem();
         this.initLoadingState();
         this.initCongestionDisplay();
+        this.initMoreNumbers();
 
         // Time since the last block (Bitcoin's rhythm), refreshed every 5 s
         this._lastBlockEl = document.getElementById('last-block');
@@ -530,6 +531,23 @@ export class HUD {
     }
 
     // Initialize mempool congestion display above horizon
+    // CALM shows four numbers (block, last block, price, mempool); "+ more numbers" brings the rest, remembered here
+    initMoreNumbers() {
+        const btn = document.getElementById('hud-more');
+        if (!btn) return;
+        const KEY = 'satoshisgrid_hud_full';
+        const set = (full) => {
+            document.documentElement.classList.toggle('hud-full', full);
+            btn.setAttribute('aria-expanded', String(full));
+            btn.querySelector('span').textContent = full ? '− fewer numbers' : '+ more numbers';
+            try { localStorage.setItem(KEY, full ? '1' : '0'); } catch (e) { /* storage blocked */ }
+        };
+        let full = false;
+        try { full = localStorage.getItem(KEY) === '1'; } catch (e) { /* storage blocked */ }
+        set(full);
+        btn.addEventListener('click', () => set(!document.documentElement.classList.contains('hud-full')));
+    }
+
     initCongestionDisplay() {
         this.congestionContainer = document.createElement('div');
         this.congestionContainer.className = 'congestion-display';

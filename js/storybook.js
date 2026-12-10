@@ -1,5 +1,5 @@
 /**
- * SATOSHIS GRID - Storybook (CHILD mode)
+ * SATOSHIS GRID - Storybook (CALM ride)
  * Built like the signs in a good aquarium and written like a picture book: tap an animal and its card opens
  * with a picture, a small fact file (how big, what it eats, where it lives), a short story to read aloud and
  * a "did you know?". The Bitcoin things (fish, whales, the block) are explained the same way.

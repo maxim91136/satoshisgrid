@@ -2607,7 +2607,7 @@ h1, h2, h3, .intro-lead, .guide-text h3, .feature-panel-title, .home-events-titl
 .game-btn.armed { background: rgba(46, 242, 255, 0.28); box-shadow: 0 0 16px rgba(46, 242, 255, 0.45); }
 @media (max-width: 768px) { .game-fill, .game-bar { min-width: 96px; width: 96px; } }
 
-/* ---- CHILD mode: animal book and the gate in front of WILD (js/storybook.js, js/main.js) ---- */
+/* ---- CALM ride: animal book and the gate in front of WILD (js/storybook.js, js/main.js) ---- */
 .book-btn { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 8px;
     height: 48px; padding: 0 18px; border-radius: 24px; cursor: pointer; border: 1px solid rgba(46, 242, 255, 0.45);
     background: rgba(2, 18, 24, 0.66); backdrop-filter: blur(8px); color: #dffcff; font: 700 13px 'JetBrains Mono', monospace; }
@@ -2769,7 +2769,7 @@ body.story-open .floating-quote { opacity: 0 !important; visibility: hidden; }
     .story-text { font-size: 15.5px; line-height: 1.5; }
 }
 /* The start page scrolls when it is taller than the screen; nothing in it may be squeezed
-   (on phones with the "welcome back" line the CHILD / WILD switch was squashed to a sliver) */
+   (on phones with the "welcome back" line the CALM / WILD switch was squashed to a sliver) */
 .splash-content > * { flex-shrink: 0; }
 
 /* ---- "Turn your phone" hint ---- */
@@ -2973,3 +2973,26 @@ body.aquarium.aq-awake .aq-exit {
 .game-hint { bottom: 122px; }
 body.wild-game .game-hint { bottom: 142px; }
 @media (max-width: 480px) { .game-hint { bottom: 112px; } body.wild-game .game-hint { bottom: 172px; } }
+
+/* ---- Start page, calmer: the quieter links wait behind "More", "What's new" is folded ---- */
+.splash-links .more-item { display: none; }
+.splash-links.open .more-item { display: inline-flex; }
+.splash-links .whale-link.live .ico { color: #f7931a; }
+.splash-links .whale-link.live { color: #ffe3b3; }
+.splash-more .ico { transition: transform .2s ease; }
+.splash-links.open .splash-more .ico { transform: rotate(45deg); }
+details.news > summary { cursor: pointer; list-style: none; margin: 0; }
+details.news > summary::-webkit-details-marker { display: none; }
+details.news > summary::after { content: ' ▾'; }
+details.news[open] > summary { margin-bottom: 8px; }
+details.news[open] > summary::after { content: ' ▴'; }
+details.news:not([open]) { padding: 8px 14px; }
+.home-welcome { text-wrap: balance; }
+
+/* ---- CALM: four numbers in the HUD, the rest behind "+ more numbers" (js/hud.js) ---- */
+.hud-more { display: none; margin-top: 4px; padding: 3px 9px; border-radius: 999px; cursor: pointer; pointer-events: auto;
+    border: 1px solid rgba(46, 242, 255, 0.3); background: rgba(2, 18, 24, 0.5); color: #9fdde6;
+    font: 600 10px 'JetBrains Mono', monospace; letter-spacing: 1px; align-self: flex-start; }
+.hud-more:hover { color: #2ef2ff; border-color: #2ef2ff; }
+html[data-ride="calm"] .hud-more { display: inline-block; }
+html[data-ride="calm"]:not(.hud-full) .hud-adv { display: none !important; }

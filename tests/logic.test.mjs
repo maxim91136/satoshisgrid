@@ -68,11 +68,11 @@ test('congestionLevel: mit Gebühr entscheidet die Gebühr, nicht die Anzahl', (
 test('congestionLevel: fünf Stufen an den Grenzen', () => {
     const cases = [[0, 0], [9999, 0], [10000, 1], [49999, 1], [50000, 2], [99999, 2], [100000, 3], [149999, 3], [150000, 4], [1e6, 4]];
     for (const [count, level] of cases) assert.equal(congestionLevel(count).level, level, `txCount ${count}`);
-    assert.equal(congestionLevel(5).label, 'Mempool Load: Clear');
-    assert.equal(congestionLevel(20000).label, 'Mempool Load: Normal');
-    assert.equal(congestionLevel(60000).label, 'Mempool Load: Busy');
-    assert.equal(congestionLevel(120000).label, 'Mempool Load: Congested');
-    assert.equal(congestionLevel(200000).label, 'Mempool Load: Full');
+    assert.equal(congestionLevel(5).label, 'Mempool: quiet');
+    assert.equal(congestionLevel(20000).label, 'Mempool: normal');
+    assert.equal(congestionLevel(60000).label, 'Mempool: busy');
+    assert.equal(congestionLevel(120000).label, 'Mempool: crowded');
+    assert.equal(congestionLevel(200000).label, 'Mempool: jammed');
     assert.match(congestionLevel(20000).color, /^#[0-9a-f]{6}$/);
 });
 

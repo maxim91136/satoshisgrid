@@ -55,15 +55,17 @@ ${items}
 
 /** Both languages sit in the markup; the page language (html[lang]) decides which one shows (see css/styles.css). */
 export function renderBlock(news) {
+    // Folded: first-time visitors see one line, not developer notes; a click opens the list
+    const latest = news.entries[0];
     const items = news.entries.slice(0, SHOWN).map((e) => `                    <li><time datetime="${e.date}"><span lang="en">${dateText(e.date, 'en')}</span><span lang="de">${dateText(e.date, 'de')}</span></time> <b><span lang="en">${esc(e.title.en)}</span><span lang="de">${esc(e.title.de)}</span></b> <span class="news-text"><span lang="en">${esc(e.text.en)}</span><span lang="de">${esc(e.text.de)}</span></span></li>`).join('\n');
     return `${START}
-            <section class="news" aria-labelledby="news-title">
-                <h2 id="news-title" class="news-title"><span lang="en">What’s new</span><span lang="de">Was ist neu</span></h2>
+            <details class="news">
+                <summary class="news-title"><span lang="en">What’s new</span><span lang="de">Was ist neu</span> · <span lang="en">${esc(latest.title.en)}</span><span lang="de">${esc(latest.title.de)}</span></summary>
                 <ul class="news-list">
 ${items}
                 </ul>
                 <p class="news-feed"><a href="${FEED.en}" lang="en" type="application/atom+xml">Subscribe to updates (Atom feed)</a><a href="${FEED.de}" lang="de" type="application/atom+xml">Neuigkeiten abonnieren (Atom-Feed)</a></p>
-            </section>
+            </details>
             ${END}`;
 }
 

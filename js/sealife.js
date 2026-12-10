@@ -5,7 +5,7 @@
  * js/logic.js). When such a payment arrives and its animal is free, it swims by. No payments, no animals.
  * Jellyfish show how full the waiting room (mempool) is: the more payments wait, the more jellyfish.
  * Seahorses, clownfish, crabs and starfish are residents: they live here and are no payment.
- * CHILD: one swimmer at a time with a pause between, close and unhurried. WILD: two at a time, further away.
+ * CALM: one swimmer at a time with a pause between, close and unhurried. WILD: two at a time, further away.
  */
 
 import * as THREE from 'three';
@@ -97,7 +97,7 @@ export class SeaLife {
         const s = this.swimmers.find((x) => x.k.name === name);
         if (!s || s.active) return false;
         this.launch(s, txData);
-        this.nextIn = this.calm ? 6 + this.rnd() * 5 : 2 + this.rnd() * 3;      // CHILD: a calm pause before the next one
+        this.nextIn = this.calm ? 6 + this.rnd() * 5 : 2 + this.rnd() * 3;      // CALM: a calm pause before the next one
         return true;
     }
 

@@ -1,6 +1,6 @@
 // Builds the guide for parents and teachers: parents.html (English) and eltern.html (German), static, no scripts.
 // Run after editing the texts below: `node scripts/build-pages.mjs`. `--check` fails if the files are stale.
-// Every statement here must also stand in the README or in the code (CHILD/WILD, animal cards, data sources).
+// Every statement here must also stand in the README or in the code (CALM/WILD, animal cards, data sources).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,7 +18,7 @@ export const PAGES = {
         cta: 'Dive in',
         sections: [
             { h: 'Two rides, for different ages', items: [
-                '<b>CHILD</b> is a calm aquarium. There is nothing to read and nothing to lose. A finger steers the manta ray, a tap on an animal opens its card with a picture, a short story and how big it is, and a storyteller reads it aloud (German and English). Every animal that is found goes into the animal book, and the manta grows as it eats fish.',
+                '<b>CALM</b> is a peaceful aquarium. There is nothing to read and nothing to lose. A finger steers the manta ray, a tap on an animal opens its card with a picture, a short story and how big it is, and a storyteller reads it aloud (German and English). Every animal that is found goes into the animal book, and the manta grows as it eats fish.',
                 '<b>WILD</b> is for older children and grown-ups, and a small maths question stands in front of it. The player is a miner: gather payments as fish, fill a block of limited size, keep the best fees and dodge the big animals. When the real block arrives, the round ends with a duel against the real miner of that block.'
             ] },
             { h: 'What children can pick up', items: [
@@ -30,7 +30,7 @@ export const PAGES = {
             { h: 'Ideas for talking about it', items: [
                 'Ask: which is the biggest animal you can find, and what does that say about its payment?',
                 'Watch for one block together: how long does the treasure chest take to fill? Nobody knows exactly when the next block comes.',
-                'In a class, show the aquarium on a big screen. Aquarium mode (on the start page) runs full screen and hides the buttons.'
+                'In a class, show the aquarium on a big screen. Aquarium mode (on the start page, under "More") runs full screen and hides the buttons.'
             ] }
         ],
         faqH: 'Questions and answers',
@@ -54,7 +54,7 @@ export const PAGES = {
         cta: 'Eintauchen',
         sections: [
             { h: 'Zwei Fahrten für verschiedene Alter', items: [
-                '<b>CHILD</b> ist ein ruhiges Aquarium. Nichts muss gelesen werden, nichts kann verloren gehen. Ein Finger steuert den Manta, ein Tipp auf ein Tier öffnet seine Karte mit Bild, kurzer Geschichte und Größe, und ein Erzähler liest sie vor (Deutsch und Englisch). Jedes gefundene Tier kommt ins Tierbuch, und der Manta wächst, wenn er Fische frisst.',
+                '<b>RUHIG</b> ist ein Aquarium zum Staunen. Nichts muss gelesen werden, nichts kann verloren gehen. Ein Finger steuert den Manta, ein Tipp auf ein Tier öffnet seine Karte mit Bild, kurzer Geschichte und Größe, und ein Erzähler liest sie vor (Deutsch und Englisch). Jedes gefundene Tier kommt ins Tierbuch, und der Manta wächst, wenn er Fische frisst.',
                 '<b>WILD</b> ist für ältere Kinder und Erwachsene, davor steht eine kleine Rechenaufgabe. Wer spielt, ist ein Miner: Zahlungen als Fische einsammeln, einen Block von begrenzter Größe füllen, die besten Gebühren behalten und den großen Tieren ausweichen. Kommt der echte Block, endet die Runde mit einem Duell gegen den echten Miner dieses Blocks.'
             ] },
             { h: 'Was Kinder mitnehmen können', items: [
@@ -66,7 +66,7 @@ export const PAGES = {
             { h: 'Ideen fürs Gespräch', items: [
                 'Frag: Welches ist das größte Tier, das du findest, und was sagt das über seine Zahlung?',
                 'Schaut zusammen auf einen Block: Wie lange braucht die Schatzkiste, bis sie voll ist? Niemand weiß genau, wann der nächste Block kommt.',
-                'In der Klasse: das Aquarium auf einem großen Bildschirm zeigen. Der Aquarium-Modus (auf der Startseite) läuft im Vollbild und blendet die Knöpfe aus.'
+                'In der Klasse: das Aquarium auf einem großen Bildschirm zeigen. Der Aquarium-Modus (auf der Startseite unter „Mehr“) läuft im Vollbild und blendet die Knöpfe aus.'
             ] }
         ],
         faqH: 'Fragen und Antworten',
