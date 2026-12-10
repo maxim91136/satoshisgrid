@@ -2,8 +2,13 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
-## [Unreleased]
+## [2.47.0] - 2026-12-10 - Aquarium-Modus, Ergebniskarte, Leitfaden für Eltern
 
+- Aquarium-Modus (Startseite): Das ruhige Meer im Vollbild, die Knöpfe blenden sich nach wenigen ruhigen Sekunden aus und kommen bei Berührung, Taste oder Mausbewegung zurück; der Bildschirm bleibt wach, wo der Browser es erlaubt. „Aquarium-Modus verlassen“ oder Esc beendet ihn. Gespeichert wird nur ein Merker für diesen Tab.
+- Wiederkehr-Serie: Im Willkommensgruß zeigt ein Streifen die letzten sieben Tage (●○), aus dem eigenen Logbuch im Browser. Kein Cookie, nichts wird gesendet.
+- Ergebniskarte: Am Rundenende lässt sich die Runde mit den eigenen Zahlen (Block, Punkte, Duell mit dem echten Miner) als Bild teilen oder speichern. Das Bild wird im Browser gezeichnet (`js/resultcard.js`), ohne WebGL und ohne Netz.
+- Leitfaden für Eltern und Lehrkräfte unter `/parents` (EN) und `/eltern` (DE), mit Fragen und Antworten, aus `scripts/build-pages.mjs`. In der Sitemap und in `llms.txt`.
+- Die Neuigkeiten und die Feeds sind nachgezogen.
 - „Was ist neu“: Die Startseite zeigt die letzten fünf Neuigkeiten (Datum, Titel, ein Satz, Deutsch und Englisch) mit Link zum Atom-Feed. Die Feeds `/feed.xml` (Englisch) und `/feed-de.xml` (Deutsch) und der Block entstehen aus `data/news.json` mit `node scripts/news.mjs`. Nichts Externes, kein Tracking. Neuer Test `tests/news.test.mjs`; `npm test` prüft, dass Feeds und Block aktuell sind.
 - Strukturierte Daten (JSON-LD) als Graph: Website und Anwendung mit Zielgruppe und Funktionsliste. `llms.txt` um Kurzfakten, die deutsche Seite, beide Feeds und drei häufige Fragen mit kurzen Antworten erweitert.
 - Texte nachgeschliffen: Name SatoshisGrid.com in Seitentitel, Feeds, JSON-LD (Website) und llms.txt; deutsche Strukturdaten (Zielgruppe, Funktionsliste) auf Deutsch; der deutsche Feed verlinkt auf /de; deutsches Datum zweistellig (09.12.2026); Feed-Link „Neuigkeiten abonnieren“; llms.txt erklärt vB und die Bewohner.

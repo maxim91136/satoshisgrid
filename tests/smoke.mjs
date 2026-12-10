@@ -77,7 +77,8 @@ if (importmap) {
 }
 
 // ---------- (2) lokale Dateien ----------
-const exists = (p) => existsSync(p);
+// Saubere Adressen wie /parents liefert Cloudflare aus parents.html aus
+const exists = (p) => existsSync(p) || existsSync(`${p}.html`);
 const localFromRoot = (u, baseDir) => {
   const clean = u.split(/[?#]/)[0];
   return clean.startsWith('/') ? join(ROOT, clean) : resolve(baseDir, clean);

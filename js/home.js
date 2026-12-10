@@ -4,7 +4,7 @@
  * Works on top of the static splash; without JavaScript the splash still explains the site.
  */
 
-import { parseTxInput, whaleWatch, buildEvents, formatCountdown, sanitizeLog, streakDays, unlockedAchievements, ACHIEVEMENTS } from './logic.js';
+import { weekDots, parseTxInput, whaleWatch, buildEvents, formatCountdown, sanitizeLog, streakDays, unlockedAchievements, ACHIEVEMENTS } from './logic.js';
 import { getTipHeight, getDifficulty, getLastBlockTime } from './mempool-api.js';
 import { setLastBlock } from './blockclock.js';
 import { TRACK_SESSION_KEY } from './tracker.js';
@@ -65,6 +65,14 @@ function renderWelcome() {
     setText('home-welcome-text',
         `Welcome back · ${log.blocks} blocks · ${whales} whales · ${unlocked}/${ACHIEVEMENTS.length} achievements` +
         (streak > 1 ? ` · ${streak} days in a row` : ''));
+    const dots = weekDots(log.days);
+    const week = $('home-week');
+    if (week) {
+        const n = dots.filter(Boolean).length;
+        week.textContent = dots.map((d) => (d ? '●' : '○')).join('');
+        week.setAttribute('aria-label', getLang() === 'de' ? `An ${n} von 7 Tagen hier` : `Here on ${n} of the last 7 days`);
+        week.title = week.getAttribute('aria-label');
+    }
     $('home-welcome')?.classList.remove('hidden');
 }
 

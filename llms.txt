@@ -6,6 +6,7 @@
 
 - [SatoshisGrid.com](https://satoshisgrid.com/): the Bitcoin learning game (English; single page, runs in the browser with WebGL)
 - [SatoshisGrid.com auf Deutsch](https://satoshisgrid.com/de): the same page in German
+- [Guide for parents and teachers](https://satoshisgrid.com/parents) and [Leitfaden für Eltern und Lehrkräfte](https://satoshisgrid.com/eltern): what children see and can learn, and answers to common questions
 - [What’s new (Atom feed, English)](https://satoshisgrid.com/feed.xml) and [Was ist neu (Atom-Feed, Deutsch)](https://satoshisgrid.com/feed-de.xml): the latest changes, one sentence each
 
 ## Quick facts
