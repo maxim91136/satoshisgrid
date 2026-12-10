@@ -570,3 +570,38 @@ export function bigUsdText(usd, lang = 'en') {
     if (usd >= 1e6) return de ? `${int(usd / 1e6, lang)} Mio. $` : `$${int(usd / 1e6, lang)}M`;
     return de ? `${int(usd, lang)} $` : `$${int(usd, lang)}`;
 }
+
+// ---------- The manta grows: one shared friend for both rides ----------
+
+/** Growth stages: how much food (eaten fish in CHILD, delivered fish in WILD) each needs, and the manta's size. */
+export const MANTA_STAGES = [
+    { food: 0, size: 0.62, de: 'Baby-Manta', en: 'Baby manta' },
+    { food: 25, size: 0.74, de: 'Kleiner Manta', en: 'Little manta' },
+    { food: 100, size: 0.86, de: 'Junger Manta', en: 'Young manta' },
+    { food: 300, size: 1.0, de: 'Großer Manta', en: 'Big manta' },
+    { food: 800, size: 1.1, de: 'Riesenmanta', en: 'Giant manta' },
+    { food: 2000, size: 1.18, de: 'Legendärer Manta', en: 'Legendary manta', glow: true },
+];
+
+/** Where the manta stands: { i, stage, next (or null), into (0..1 towards the next stage) }. */
+export function mantaStage(food) {
+    const f = Math.max(0, Number(food) || 0);
+    let i = 0;
+    while (i + 1 < MANTA_STAGES.length && f >= MANTA_STAGES[i + 1].food) i++;
+    const stage = MANTA_STAGES[i], next = MANTA_STAGES[i + 1] || null;
+    const into = next ? (f - stage.food) / (next.food - stage.food) : 1;
+    return { i, stage, next, into };
+}
+
+/** The player's block against the real one: average fee per vB of each, and how good the player was in % (null without data). */
+export function duelWithMiner(block, real) {
+    const mine = block && block.vb > 0 ? block.fees / block.vb : null;
+    const theirs = Number(real?.extras?.avgFeeRate) || Number(real?.extras?.medianFee) || null;
+    if (!(mine > 0) || !(theirs > 0)) return null;
+    return { mine, theirs, pct: Math.round(mine / theirs * 100) };
+}
+
+/** A streak: eats less than `gap` seconds apart. Returns the new count; a milestone is every 5. */
+export function nextStreak(count, sinceLast, gap = 1.6) {
+    return sinceLast <= gap ? count + 1 : 1;
+}

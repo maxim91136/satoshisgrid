@@ -2897,3 +2897,39 @@ html[data-offline] .hud-value { opacity: 0.45; }
 /* WILD: the game bar sits bottom centre, so the bottom-right HUD corner moves up out of its way */
 @media (min-width: 769px) and (max-width: 1599px) { body.wild-game .hud-bottom-right { bottom: 96px; } }
 @media (max-width: 768px) { body.wild-game .hud-bottom-right { bottom: 80px; } }
+
+/* ---- The manta grows (js/growth.js) ---- */
+.grow-pill { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); z-index: 59; display: flex; align-items: center; gap: 8px;
+    padding: 5px 12px; border-radius: 999px; background: rgba(2, 18, 24, 0.6); backdrop-filter: blur(6px);
+    border: 1px solid rgba(46, 242, 255, 0.22); color: #bff8ff; font: 600 11px 'JetBrains Mono', monospace; letter-spacing: 0.5px; pointer-events: auto; white-space: nowrap; }
+.grow-bar { position: relative; width: 70px; height: 6px; border-radius: 3px; background: rgba(46, 242, 255, 0.15); overflow: hidden; }
+.grow-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, #2ef2ff, #9dffb0); transition: width 0.4s ease; }
+.grow-num { color: rgba(191, 248, 255, 0.6); font-variant-numeric: tabular-nums; }
+.grow-pill.legend { border-color: #f7931a; color: #ffe2b0; box-shadow: 0 0 18px rgba(247, 147, 26, 0.4); }
+.grow-pill.legend .grow-bar i { background: linear-gradient(90deg, #f7931a, #ffd76a); }
+body.wild-game .grow-pill { bottom: 96px; }
+body.story-open .grow-pill { opacity: 0; pointer-events: none; }
+/* The animal book button also sits in the WILD game bar */
+.game-hud .book-btn { position: static; transform: none; height: 30px; padding: 0 10px; gap: 5px; border-radius: 15px; font-size: 11px; flex: 0 0 auto; }
+.game-hud .book-btn svg { width: 18px; height: 18px; }
+.game-hud .book-btn.new { animation: none; box-shadow: 0 0 18px rgba(46, 242, 255, 0.8); }
+/* Duel with the real miner, share */
+.res-duel { margin: 4px 0 8px; padding: 8px 10px; border-radius: 12px; background: rgba(46, 242, 255, 0.07); border: 1px solid rgba(46, 242, 255, 0.2); }
+.duel-row { display: flex; justify-content: space-between; color: #bff8ff; font-size: 12px; }
+.duel-row b { font: 700 13px 'JetBrains Mono', monospace; color: #fff; }
+.duel-verdict { margin-top: 4px; font-weight: 700; color: #2ef2ff; }
+.res-actions { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 4px; }
+.res-share { height: 32px; padding: 0 16px; border-radius: 16px; cursor: pointer; border: 1px solid #f7931a; background: rgba(247, 147, 26, 0.2);
+    color: #fff; font: 700 11px 'JetBrains Mono', monospace; letter-spacing: 1.5px; text-transform: uppercase; }
+@media (max-width: 480px) {
+    .game-hud .book-btn .book-count { display: none; }
+    .grow-pill { bottom: 74px; font-size: 10px; }
+    body.wild-game .grow-pill { bottom: 132px; }
+}
+.game-value { white-space: nowrap; }
+body.wild-game .grow-pill { bottom: 104px; }
+@media (max-width: 480px) {
+    .game-hud .g-round, .game-hud .game-value small { display: none; }
+    .game-btn { min-width: 56px; }
+    body.wild-game .grow-pill { bottom: 132px; }
+}

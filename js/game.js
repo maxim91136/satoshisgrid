@@ -15,8 +15,9 @@ import * as THREE from 'three';
 import { getRide } from './ride.js';
 import { t, fmtInt } from './i18n.js';
 import { createSprite } from './sprite.js';
-import { tell, meet, mountBook, cardOpen, closeCard, setNarrationHook, setWords } from './storybook.js';
-import { GAME_BLOCK_VB, fishCargo, packBlock, feesPerMinute, wildness, whaleTier } from './logic.js';
+import { tell, meet, mountBook, cardOpen, closeCard, setNarrationHook, setWords, discovered, label } from './storybook.js';
+import { GAME_BLOCK_VB, fishCargo, packBlock, feesPerMinute, wildness, whaleTier, duelWithMiner, nextStreak } from './logic.js';
+import { MantaGrowth } from './growth.js';
 import { progress as blockProgress, lastBlockTime } from './blockclock.js';
 
 const X_RANGE = 15, Y_MAX = 10;
@@ -124,6 +125,10 @@ export class Pilot {
 // How far below the manta the finger print sits (screen pixels)
 export const padOffset = () => Math.round(THREE.MathUtils.clamp(window.innerHeight * 0.1, 58, 96));
 const COARSE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+/** One decimal in the page language (4,2 / 4.2). */
+const num1 = (x) => { const v = Number(x).toFixed(1); return document.documentElement.lang === 'de' ? v.replace('.', ',') : v; };
+/** A short buzz on phones (where the browser allows it): you feel the catch. */
+const buzz = (ms) => { if (COARSE) { try { navigator.vibrate?.(ms); } catch (e) { /* not allowed */ } } };
 const PRINT = '<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">'
     + '<path d="M13 9.5a19 19 0 0 1 22 0"/><path d="M9.5 18a16 16 0 0 1 29 0"/><path d="M15 41c-2.6-4-3.6-8.6-3.6-14a12.6 12.6 0 0 1 25.2 0c0 2.6-.3 4.8-.9 6.8"/>'
     + '<path d="M19.6 43c-2-4-3-8.6-3-15a7.4 7.4 0 0 1 14.8 0c0 6-1 10.4-3 14.6"/><path d="M24 27.5c0 6.2-1 11-3 15.5"/></g></svg>';
@@ -221,14 +226,20 @@ export class Game {
         this.arms = []; this.armIn = 14;
         this.swirls = []; this.swirlIn = 22;
         try { this.best = Number(localStorage.getItem(BEST_KEY)) || 0; } catch (e) { this.best = 0; }
+        this.streak = 0; this.lastEat = -1e9;
         this.buildHud();
+        this.growth = new MantaGrowth({ onGrow: (name) => {
+            this.toast(`${t('YOUR MANTA GREW')}: ${name}!`, 4200);
+            this.audio()?.playBonusSound();
+            buzz([30, 40, 30]);
+        } });
         setNarrationHook((on) => this.audio()?.duckMusic(on));
         setWords({ size: t('Size'), food: t('Food'), home: t('Home'), wow: t('Did you know?') });
         this.bindHud();
+        this.tex = dotTexture();                    // lights: the cargo (WILD) and the little light an eaten fish sends to the block
         if (!this.wild) this.bindCalm();
         if (this.wild) {
             document.body.classList.add('wild-game');   // the bottom HUD corners make room for the game bar
-            this.tex = dotTexture();
             this.swarmPts = pointCloud(this.tex, 0x7ff6ff, 1.5, MAX_SWARM);
             this.loosePts = pointCloud(this.tex, 0x7ff6ff, 1.9, MAX_SWARM);
             sceneManager.add(this.swarmPts); sceneManager.add(this.loosePts);
@@ -239,7 +250,7 @@ export class Game {
     buildHud() {
         const hint = document.createElement('div');
         hint.className = 'game-hint';
-        hint.textContent = t(this.wild ? (COARSE ? 'Eat fish. Tap to shoot them into your block. Dodge everything big.' : 'Eat fish, fast ones pay more. Space shoots them into your block. Dodge everything big.') : COARSE ? 'Put your finger on the print below the manta and pull. Tap an animal or a plant to learn about it.' : 'Steer with mouse or finger. Tap an animal or a plant to learn about it.');
+        hint.textContent = t(this.wild ? (COARSE ? 'Eat fish. Tap to shoot them into your block. Dodge everything big.' : 'Eat fish, fast ones pay more. Space shoots them into your block. Dodge everything big.') : COARSE ? 'Put your finger on the print below the manta and pull. Swim into fish to feed your baby manta. Tap an animal to learn about it.' : 'Steer with mouse or finger. Swim into fish to feed your baby manta. Tap an animal to learn about it.');
         document.body.appendChild(hint);
         this.hint = hint;
         setTimeout(() => hint.classList.add('gone'), 10000);
@@ -264,6 +275,10 @@ export class Game {
         this.el = el;
         this.$ = (k) => el.querySelector(`[data-g="${k}"]`);
         this.$('help').addEventListener('click', (e) => { e.currentTarget.blur(); this.howto(true); });
+        // The animal book is shared with CHILD: animals you fly past in WILD are found too
+        this.book = mountBook({ title: t('Animal book'), hint: t('Tap a picture to open its card. Shadows are still to find.') });
+        const bookBtn = document.querySelector('.book-btn');
+        if (bookBtn) el.insertBefore(bookBtn, this.$('help'));
         let seen = false;
         try { seen = localStorage.getItem(HOWTO_KEY) === '1'; } catch (e) { /* storage blocked */ }
         if (!seen) setTimeout(() => this.howto(true), 900);
@@ -471,7 +486,7 @@ export class Game {
             return Math.abs(m.x - (C.x + (P.x - C.x) * k)) < rx * k && Math.abs(m.y - (C.y + (P.y - C.y) * k)) < ry * k;
         };
 
-        // Fish become friends: they swim along behind the manta for a while, then go their own way
+        // Fish: the manta eats them (whales only sing and nudge it aside)
         for (const tx of this.tm.transactions) {
             if (!tx.mesh || !tx.active) continue;
             const m = tx.mesh.position;
@@ -486,24 +501,20 @@ export class Game {
                 continue;
             }
             if (!tx.fish || tx.data?.tracked) continue;
-            if (tx.friend) {
-                const f = tx.friend;
-                f.t -= delta;
-                if (f.t <= 0) { tx.speed = f.speed * 1.6; tx.friend = null; tx.wasFriend = true; this.friends.splice(this.friends.indexOf(tx), 1); continue; }
-                const w = performance.now() * 0.002 + f.ph;
-                m.x += (P.x + f.x + Math.sin(w) * 0.6 - m.x) * Math.min(1, delta * 2.5);
-                m.y += (P.y + f.y + Math.cos(w * 1.3) * 0.4 - m.y) * Math.min(1, delta * 2.5);
-                m.z += (P.z - 3 - f.z - m.z) * Math.min(1, delta * 2.5);      // just ahead of the manta, where they stay visible
-                tx.baseY = m.y;
-            } else if (!tx.wasFriend && this.friends.length < 5 && this.calmCool <= 0 && m.z > P.z - 40 && covers(m, 3, 2.4)) {
-                this.calmCool = 0.8;                                   // one at a time
-                tx.friend = { t: 14 + Math.random() * 6, speed: tx.speed, ph: Math.random() * 6, x: (this.friends.length - 2) * 3.4, y: 2.4 + (this.friends.length % 2) * 1.6, z: 2 + this.friends.length * 1.5 };
+            // The manta eats fish: one swims into its mouth, and a little light carries the payment to the block
+            if (tx.pull) {
                 tx.speed = 0;
-                this.friends.push(tx);
-                this.audio()?.playNote(this.friends.length + 1);
+                tx.pullT += delta;
+                m.lerp(P, Math.min(1, delta * 6));
+                tx.mesh.scale.setScalar(tx.pullScale * Math.max(0.3, 1 - tx.pullT * 1.2));
+                if (m.distanceTo(P) < 1.5 || tx.pullT > 0.7) this.eatCalm(tx);
+            } else if (this.calmCool <= 0 && m.z > P.z - 40 && covers(m, 3, 2.4)) {
+                this.calmCool = 0.3;
+                tx.pull = true; tx.pullT = 0; tx.pullScale = tx.mesh.scale.x;
             }
         }
-        this.friends = this.friends.filter((tx) => tx.active && tx.mesh);
+        this.updateCalmLights(delta);
+
 
         // Jellyfish are chimes: each one lights up and rings its own note
         (this.ocean?.sealife?.jellies || []).forEach((j, i) => {
@@ -516,6 +527,38 @@ export class Game {
         }
     }
 
+    // CHILD: a fish is eaten. A happy note that climbs with a streak, the manta grows, and the payment flies to the block.
+    eatCalm(tx) {
+        tx.active = false;
+        const now = performance.now() / 1000;
+        this.streak = nextStreak(this.streak, now - this.lastEat, 2.5);
+        this.lastEat = now;
+        this.audio()?.playNote(Math.min(7, this.streak));
+        buzz(10);
+        this.say(tx.type === 'lightCycle' ? 'fish-small' : 'fish-medium', false);
+        this.growth?.feed(1);
+        if (this.streak > 1 && this.streak % 5 === 0) this.toast(`${this.streak} ${t('FISH IN A ROW!')}`, 1600);
+        const light = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.tex, color: 0xaefcff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+        light.scale.setScalar(1.8);
+        light.position.copy(this.P);
+        light.userData = { t: 0, from: this.P.clone() };
+        this.sceneManager.add(light);
+        (this.calmLights ||= []).push(light);
+    }
+
+    updateCalmLights(delta) {
+        const goal = this.lc.formingBlock?.position;
+        const lights = this.calmLights || [];
+        for (let i = lights.length - 1; i >= 0; i--) {
+            const b = lights[i];
+            b.userData.t += delta / 1.1;
+            const u = Math.min(1, b.userData.t);
+            if (goal) b.position.lerpVectors(b.userData.from, goal, u * u);
+            b.scale.setScalar(1.8 + u * 3);
+            if (u >= 1) { this.lc.deliverFlash = 0.5; this.sceneManager.remove(b); b.material.dispose(); lights.splice(i, 1); }
+        }
+    }
+
     toast(text, ms = 2600) {
         if (!this.toastEl) return;
         this.toastEl.textContent = text;
@@ -525,7 +568,7 @@ export class Game {
     }
 
     // The end of a round: what you did, what the real miner did, and one thing to learn
-    result({ hText, pct, fees, fpm, record, n, real }) {
+    result({ hText, pct, fees, fpm, record, n, real, duel }) {
         this.resultEl?.remove();
         const realFees = Number(real?.extras?.totalFees), pool = real?.extras?.pool?.name;
         const lessons = [
@@ -544,9 +587,21 @@ export class Game {
                 <div><span>${t('POINTS')}</span><b>${fmtInt(fees)}</b><small>sats ${t('in fees')}</small></div>
                 <div><span>${t('per minute')}</span><b>${fmtInt(fpm)}</b><small>${t('BEST')} ${fmtInt(Math.max(fpm, this.best))}</small></div>
             </div>
+            ${duel ? `<div class="res-duel"><div class="duel-row"><span>${t('You')}</span><b>Ø ${num1(duel.mine)} sat/vB</b></div><div class="duel-row"><span>${pool || t('The real miner')}</span><b>Ø ${num1(duel.theirs)} sat/vB</b></div>
+                <div class="duel-verdict">${duel.pct >= 100 ? `${t('You beat the real miner!')} ${duel.pct} %` : `${t('You were')} ${duel.pct} % ${t('as good as the real miner.')}`}</div></div>` : ''}
             ${realFees > 0 ? `<p class="res-real">${pool ? `${t('The real miner')} (${pool})` : t('The real miner')} ${t('collected')} ${fmtInt(realFees)} sats ${t('in fees')}.</p>` : ''}
             <p class="res-lesson">${lesson}</p>
-            <div class="res-tap">${t('Tap to keep playing')}</div>`;
+            <div class="res-actions"><button type="button" class="res-share">${t('Share')}</button><span class="res-tap">${t('Tap to keep playing')}</span></div>`;
+        const shareText = `${t('My block at SatoshisGrid')}${hText ? ` (${t('BLOCK')} ${hText})` : ''}: ${pct} % ${t('full')}, ${fmtInt(fees)} sats ${t('in fees')}${duel ? `, ${duel.pct} % ${t('as good as')} ${pool || t('the real miner')}` : ''}. ${t('Can you beat it?')}`;
+        el.querySelector('.res-share').addEventListener('click', async (e) => {
+            e.stopPropagation();
+            clearTimeout(this._resT);
+            const url = 'https://satoshisgrid.com' + (document.documentElement.lang === 'de' ? '/de' : '/');
+            try {
+                if (navigator.share) await navigator.share({ text: shareText, url });
+                else { await navigator.clipboard.writeText(`${shareText} ${url}`); e.target.textContent = t('Copied!'); }
+            } catch (err) { /* cancelled */ }
+        });
         el.addEventListener('click', () => el.remove());
         document.body.appendChild(el);
         this.resultEl = el;
@@ -580,7 +635,31 @@ export class Game {
         tx.active = false;
         this.stow([fishCargo(tx.data)]);
         this.audio()?.playCollectSound(this.cargo);
+        this.discover(tx.type === 'lightCycle' ? 'fish-small' : 'fish-medium');
         if (this.wild) this.tip('eat', t(COARSE ? 'GOT ONE! NOW TAP: INTO YOUR BLOCK' : 'GOT ONE! NOW PRESS SPACE: INTO YOUR BLOCK'));
+        this.countStreak();
+        buzz(12);
+    }
+
+    // Fast one after another: a streak. Only for fun, the points stay the real fees.
+    countStreak() {
+        const now = performance.now() / 1000;
+        this.streak = nextStreak(this.streak, now - this.lastEat);
+        this.lastEat = now;
+        if (this.streak >= 5 && this.streak % 5 === 0) {
+            this.toast(`${this.streak}${t('-STREAK!')}`, 1400);
+            this.audio()?.playNote(Math.min(7, this.streak / 5 + 2));
+            this.lc.deliverFlash = 0.6;
+            buzz(25);
+        }
+    }
+
+    // Seen for the first time: into the animal book, with a small cheer
+    discover(id) {
+        if (!id || discovered(id)) return;
+        meet(id);
+        this.toast(`${t('NEW IN THE ANIMAL BOOK')}: ${label(id)}`, 2600);
+        this.audio()?.playNote(5);
     }
 
     // Into the hold, sorted like a miner sorts: the most sats per vB first
@@ -593,6 +672,8 @@ export class Game {
     // A crash: knocked back, and the cargo scatters into the water (fly through the lights to gather it again)
     crash(awayX, textKey) {
         if (this.safeT > 0) return;
+        buzz(70);
+        this.streak = 0;
         this.safeT = 2.2;
         this.lc.bumpT = 0.7;
         this.pilot.tx = THREE.MathUtils.clamp(this.pilot.tx + awayX * 9, -X_RANGE, X_RANGE);
@@ -621,7 +702,7 @@ export class Game {
             const fpm = feesPerMinute(b.fees, this.roundT);
             const record = fpm > this.best;
             this.audio()?.playBonusSound();
-            this.result({ hText, pct, fees: b.fees, fpm, record, n: b.items.length, real: block });
+            this.result({ hText, pct, fees: b.fees, fpm, record, n: b.items.length, real: block, duel: duelWithMiner(b, block) });
             if (record) {
                 this.best = fpm;
                 try { localStorage.setItem(BEST_KEY, String(this.best)); } catch (e) { /* storage blocked */ }
@@ -641,6 +722,7 @@ export class Game {
     update(delta) {
         this.pilot.update(delta);
         this.updatePad();
+        this.growth?.update(this.lc.bike, delta);
         if (!this.wild) { this.updateCalm(delta); return; }
         const bike = this.lc.bike;
         if (bike) this.P.set(bike.position.x, bike.position.y + 1.1, bike.position.z);
@@ -648,6 +730,20 @@ export class Game {
         this.cool -= delta; this.safeT -= delta; this.roundT += delta;
         const wild = wildness(blockProgress());   // obstacles come closer together as the block nears
         if (bike) bike.visible = !(this.safeT > 0 && Math.floor(this.safeT * 10) % 2 === 0);   // blinks while protected
+
+        // Animals the manta passes close by go into the animal book (checked a few times a second, that is enough)
+        this.seeT = (this.seeT || 0) - delta;
+        if (this.seeT <= 0) {
+            this.seeT = 0.25;
+            const near = (m, rx, ry) => {
+                if (m.z > P.z + 4 || m.z < P.z - 50) return false;
+                const k = (m.z - C.z) / (P.z - C.z);
+                return Math.abs(m.x - (C.x + (P.x - C.x) * k)) < rx * k && Math.abs(m.y - (C.y + (P.y - C.y) * k)) < ry * k;
+            };
+            for (const sw of this.ocean?.sealife?.swimmers || []) if (sw.active && near(sw.mesh.position, sw.w * 0.6 + 3, sw.w * 0.3 + 3)) this.discover(sw.k.name);
+            for (const j of this.ocean?.sealife?.jellies || []) if (!j.off && near(j.mesh.position, j.w + 2, j.w + 2)) this.discover(j.name);
+            for (const tx of this.tm.transactions) if (tx.whale && tx.active && near(tx.mesh.position, tx.whale.height * 1.6, tx.whale.height)) this.discover(tx.whale.kind);
+        }
 
         // Fish: fly into them to eat them. Whales and the megalodon: stay clear.
         for (const tx of this.tm.transactions) {
@@ -737,6 +833,7 @@ export class Game {
                 this.lc.deliverFlash = 1;
                 this.sceneManager.remove(b); b.material.dispose(); this.bolts.splice(i, 1);
                 this.tip('deliver', t('IN! EVERY FISH BRINGS ITS FEE AS POINTS'));
+                this.growth?.feed(b.userData.n);
                 if (!this.full && this.block.vb >= GAME_BLOCK_VB * 0.97) {
                     this.full = true;
                     this.audio()?.playBonusSound();
@@ -864,6 +961,8 @@ export class Game {
         this.tex?.dispose();
         this.el?.remove(); this.hint?.remove(); this.toastEl?.remove(); this.book?.remove();
         this.howtoEl?.remove(); this.resultEl?.remove(); clearTimeout(this._resT);
+        (this.calmLights || []).forEach((b) => { this.sceneManager.remove(b); b.material.dispose(); });
+        this.growth?.dispose(this.lc.bike);
         document.body.classList.remove('wild-game');
     }
 }

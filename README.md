@@ -22,7 +22,8 @@ It is made for everyone: for children who just want to play and meet sea animals
 - Tap the open water or press Space and the manta does a loop, turning the way you steer.
 - Tap an animal and its card opens: a picture, how big it is, what it eats, where it lives, and a little story. A storyteller reads it aloud.
 - Every animal you meet goes into your animal book. The ones you have not found yet are shadows.
-- Fish you touch become friends and swim along. Jellyfish light up and ring like bells. A whale sings.
+- The manta starts as a baby. Swim into fish and it eats them: a happy note that climbs with every fish in a row, and a little light carries the payment to the block. With every fish the manta grows, from baby manta to legendary manta (six stages, kept in this browser only).
+- Jellyfish light up and ring like bells. A whale sings.
 - Only one big animal comes at a time, so it never gets too much.
 - The music is "Ocean World": sea sounds, whale song and a gentle music box. When the storyteller speaks, the music goes quiet.
 
@@ -34,7 +35,10 @@ You play a miner, and you learn how mining really works.
 - Shoot your cargo into your block on the horizon (Space, click or tap). The block has room for 30,000 vB, like a real one in small.
 - When the block is full, only payments with a better fee per vB still get in, and the cheapest fall out. That is exactly how real miners choose.
 - Dodge everything big: whales, the megalodon, jellyfish, drift stones, a kraken arm and whirls. A crash scatters your cargo, but you can gather it again. The closer the next real block, the wilder the sea.
-- When the real Bitcoin block arrives, the round ends: how full your block was, the fees you collected, and fees per minute as your record (so short and long blocks count alike).
+- A short how-to opens on the first start and behind the "?" in the game bar. The bar shows your points (the fees in sats) and the round time since the last real block.
+- When the real Bitcoin block arrives, the round ends: how full your block was, the fees you collected, fees per minute as your record (so short and long blocks count alike), and a duel with the real miner: your average fee per vB against the real block's, from real data. One tap shares your result.
+- Streaks (5, 10, 15 fish in a row) only light up and sound; the points stay the real fees. Phones buzz softly on a catch.
+- The same manta grows here too, with every fish delivered. Animals you fly past go into the shared animal book.
 - Achievements for the game: a full block, 1,000 payments delivered, a megalodon dodged, and the complete animal book in CHILD.
 - Nobody dies and nothing is destroyed.
 

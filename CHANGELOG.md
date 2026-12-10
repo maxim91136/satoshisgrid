@@ -2,6 +2,22 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.46.0] - 2026-12-10 - Der Manta wächst, Duell mit dem echten Miner
+
+Für beide Fahrten:
+- Ein Baby-Manta, der mitwächst: sechs Stufen vom Baby-Manta bis zum Legendären Manta. In CHILD zählt jeder gefressene Fisch, in WILD jeder abgelieferte. Eine kleine Leiste zeigt Stufe und Fortschritt, beim Wachsen gibt es eine Meldung und einen Klang. Gespeichert nur in diesem Browser.
+- Das Tierbuch gilt jetzt für beide Fahrten. In WILD kommen Tiere hinein, an denen man nah vorbeifliegt, mit der Meldung „Neu im Tierbuch“. Der Tierbuch-Knopf sitzt in der Spielleiste.
+- Am Handy vibriert es kurz beim Fangen und etwas länger bei einem Zusammenstoß (wo der Browser es erlaubt).
+
+CHILD:
+- Der Manta frisst jetzt Fische, statt dass sie nur mitschwimmen. Der Ton steigt mit jedem Fisch in Folge, und ein kleines Licht trägt die Zahlung in den Block. So lernt man nebenbei, wohin Zahlungen gehen. Ab fünf Fischen am Stück gibt es eine Meldung.
+
+WILD:
+- Duell mit dem echten Miner am Rundenende: deine durchschnittliche Gebühr pro vB gegen die des echten Blocks, mit Pool-Namen, aus echten Daten. „Du warst 83 % so gut wie der echte Miner“ oder „Du warst besser!“.
+- Teilen-Knopf in der Auswertung: „Mein Block bei SatoshisGrid: 64 % voll, 81.000 sats Gebühren, 83 % so gut wie Foundry USA. Schaffst du mehr?“
+- Serien: 5, 10, 15 … Fische schnell hintereinander leuchten und klingen. Die Punkte bleiben die echten Gebühren.
+- Am Handy ist die Spielleiste kompakter (Runde und Rekord stehen in der Auswertung).
+
 ## [2.45.1] - 2026-12-10 - Version auf der Startseite
 
 - Die Version steht jetzt auch in der Fußzeile der Startseite, als „v2.45.1-beta“. Im Menü steht sie genauso. Die Nummer zählt weiter wie bisher, „-beta“ zeigt den Status.

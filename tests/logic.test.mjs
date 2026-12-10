@@ -417,3 +417,27 @@ test('HUD in Klartext: Schwierigkeit, Gebühr pro Zahlung, große Dollarbeträge
     assert.equal(bigUsdText(3754 * 49558, 'de'), '186 Mio. $');
     assert.equal(bigUsdText(2.5e9, 'en'), '$2.5B');
 });
+
+import { mantaStage, duelWithMiner, nextStreak, MANTA_STAGES } from '../js/logic.js';
+
+test('Manta wächst in Stufen', () => {
+    assert.equal(mantaStage(0).stage.en, 'Baby manta');
+    assert.equal(mantaStage(24).i, 0);
+    assert.equal(mantaStage(25).stage.de, 'Kleiner Manta');
+    assert.ok(Math.abs(mantaStage(62.5).into - 0.5) < 1e-9);
+    assert.equal(mantaStage(1e6).next, null);
+    assert.equal(mantaStage(1e6).i, MANTA_STAGES.length - 1);
+});
+
+test('Duell mit dem echten Miner', () => {
+    const d = duelWithMiner({ fees: 42000, vb: 10000 }, { extras: { avgFeeRate: 5 } });
+    assert.equal(d.pct, 84);
+    assert.equal(duelWithMiner({ fees: 1, vb: 0 }, { extras: { avgFeeRate: 5 } }), null);
+    assert.equal(duelWithMiner({ fees: 100, vb: 10 }, {}), null);
+    assert.equal(duelWithMiner({ fees: 100, vb: 10 }, { extras: { medianFee: 5 } }).pct, 200);
+});
+
+test('Serie: schnell hintereinander zählt weiter', () => {
+    assert.equal(nextStreak(4, 0.5), 5);
+    assert.equal(nextStreak(4, 3), 1);
+});
