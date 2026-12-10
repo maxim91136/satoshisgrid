@@ -3009,3 +3009,14 @@ html[data-ride="calm"]:not(.hud-full) .hud-adv { display: none !important; }
 html[data-ride="calm"] .station.wild-only, html[data-ride="calm"] .station-custom { display: none; }
 .station-note { display: none; margin: 6px 0 0; font-size: 11px; color: rgba(191, 248, 255, 0.6); }
 html[data-ride="calm"] .station-note { display: block; }
+
+.splash .splash-benefit {
+    margin: -16px auto 20px;
+    max-width: 34rem;
+    font-family: var(--font-text);
+    color: #cfe6e8;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    opacity: 0.85;
+    text-align: center;
+}
