@@ -1,8 +1,7 @@
 # CLAUDE.md – SatoshisGrid
 
-Dieses Repo ist öffentlich. Keine Schlüssel, nichts Privates, keine internen Inhalte hier ablegen.
+Dieses Repo ist öffentlich. Keine Schlüssel, Tokens oder Zugangsdaten hier ablegen.
 
-## Zu Sitzungsbeginn
+Vor der Arbeit: `git fetch` und auf den neuesten Stand von `main` gehen. Nur `main` zählt.
 
-- `git fetch` und auf den neuesten Stand von `main` gehen. Nur `main` zählt; alte Branches nicht als aktuellen Stand lesen.
-- Zusätzliche Arbeitsregeln für dieses Projekt stehen in den Projektanweisungen der Sitzung. Vor jeder Änderung lesen; sie gelten zusätzlich.
+Tests: `npm test`
