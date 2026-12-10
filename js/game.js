@@ -16,6 +16,7 @@ import { getRide } from './ride.js';
 import { t, fmtInt } from './i18n.js';
 import { createSprite } from './sprite.js';
 import { tell, meet, mountBook, cardOpen, closeCard, setNarrationHook, setWords, discovered, label } from './storybook.js';
+import { resultCardBlob } from './resultcard.js';
 import { GAME_BLOCK_VB, fishCargo, packBlock, feesPerMinute, wildness, whaleTier, duelWithMiner, nextStreak } from './logic.js';
 import { MantaGrowth } from './growth.js';
 import { progress as blockProgress, lastBlockTime } from './blockclock.js';
@@ -591,16 +592,54 @@ export class Game {
                 <div class="duel-verdict">${duel.pct >= 100 ? `${t('You beat the real miner!')} ${duel.pct} %` : `${t('You were')} ${duel.pct} % ${t('as good as the real miner.')}`}</div></div>` : ''}
             ${realFees > 0 ? `<p class="res-real">${pool ? `${t('The real miner')} (${pool})` : t('The real miner')} ${t('collected')} ${fmtInt(realFees)} sats ${t('in fees')}.</p>` : ''}
             <p class="res-lesson">${lesson}</p>
-            <div class="res-actions"><button type="button" class="res-share">${t('Share')}</button><span class="res-tap">${t('Tap to keep playing')}</span></div>`;
+            <div class="res-actions"><button type="button" class="res-share">${t('Share')}</button><button type="button" class="res-save">${t('Save image')}</button><span class="res-tap">${t('Tap to keep playing')}</span></div>`;
         const shareText = `${t('My block at SatoshisGrid')}${hText ? ` (${t('BLOCK')} ${hText})` : ''}: ${pct} % ${t('full')}, ${fmtInt(fees)} sats ${t('in fees')}${duel ? `, ${duel.pct} % ${t('as good as')} ${pool || t('the real miner')}` : ''}. ${t('Can you beat it?')}`;
+        // The card that travels with the share: your own numbers as a picture (drawn here, nothing leaves the browser)
+        const model = {
+            site: 'SATOSHISGRID.COM',
+            kicker: record ? t('NEW RECORD!') : t('ROUND OVER'),
+            record: !!record,
+            sub: hText ? `${t('Real block')} ${hText} ${t('was found.')}` : t('A real block was found.'),
+            stats: [
+                { label: t('Your block'), value: `${pct} %`, small: `${fmtInt(n)} ${t('payments')}` },
+                { label: t('POINTS'), value: fmtInt(fees), small: `sats ${t('in fees')}` },
+                { label: t('per minute'), value: fmtInt(fpm), small: `${t('BEST')} ${fmtInt(Math.max(fpm, this.best))}` }
+            ],
+            duel: duel ? {
+                mineLabel: t('You'), mineValue: `Ø ${num1(duel.mine)} sat/vB`,
+                theirLabel: pool || t('The real miner'), theirValue: `Ø ${num1(duel.theirs)} sat/vB`,
+                mineRatio: duel.theirs > 0 ? duel.mine / duel.theirs : 1,
+                verdict: duel.pct >= 100 ? `${t('You beat the real miner!')} ${duel.pct} %` : `${t('You were')} ${duel.pct} % ${t('as good as the real miner.')}`
+            } : null,
+            footer: `${t('Can you beat it?')}  satoshisgrid.com`
+        };
+        const cardP = resultCardBlob(model).catch(() => null);   // ready by the time the button is pressed
         el.querySelector('.res-share').addEventListener('click', async (e) => {
             e.stopPropagation();
             clearTimeout(this._resT);
             const url = 'https://satoshisgrid.com' + (document.documentElement.lang === 'de' ? '/de' : '/');
             try {
-                if (navigator.share) await navigator.share({ text: shareText, url });
-                else { await navigator.clipboard.writeText(`${shareText} ${url}`); e.target.textContent = t('Copied!'); }
+                if (navigator.share) {
+                    const data = { text: shareText, url };
+                    const blob = await cardP;
+                    const file = blob ? new File([blob], 'satoshisgrid-block.png', { type: 'image/png' }) : null;
+                    if (file && navigator.canShare?.({ files: [file] })) data.files = [file];
+                    await navigator.share(data);
+                } else { await navigator.clipboard.writeText(`${shareText} ${url}`); e.target.textContent = t('Copied!'); }
             } catch (err) { /* cancelled */ }
+        });
+        el.querySelector('.res-save').addEventListener('click', async (e) => {
+            e.stopPropagation();
+            clearTimeout(this._resT);
+            const blob = await cardP;
+            if (!blob) return;
+            const href = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = href;
+            a.download = 'satoshisgrid-block.png';
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(href), 4000);
+            e.target.textContent = t('Saved!');
         });
         el.addEventListener('click', () => el.remove());
         document.body.appendChild(el);

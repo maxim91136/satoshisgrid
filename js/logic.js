@@ -356,6 +356,14 @@ export function streakDays(days) {
     return streak;
 }
 
+/** Die letzten sieben Tage (älteste zuerst): war der Besucher an diesem Tag da? Nur aus dem eigenen Logbuch. */
+export function weekDots(days, now = Date.now()) {
+    const seen = new Set(days);
+    const out = [];
+    for (let i = 6; i >= 0; i--) out.push(seen.has(dayKey(now - i * 86400000)));
+    return out;
+}
+
 export function logVisit(log, now = Date.now()) {
     const day = dayKey(now);
     const next = { ...log, days: log.days.slice(), whales: log.whales.slice() };

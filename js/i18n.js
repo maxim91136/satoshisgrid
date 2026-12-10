@@ -182,6 +182,8 @@ const DE = {
     "the real miner": "der echte Miner",
     "Can you beat it?": "Schaffst du mehr?",
     "Copied!": "Kopiert!",
+    "Save image": "Bild speichern", "Saved!": "Gespeichert!",
+    "Aquarium mode": "Aquarium-Modus", "Leave aquarium mode": "Aquarium-Modus verlassen",
     "Put your finger on the print below the manta and pull. Swim into fish to feed your baby manta. Tap an animal to learn about it.": "Leg den Finger auf den Abdruck unter dem Manta und zieh. Schwimm in Fische, um deinen Baby-Manta zu füttern. Tipp ein Tier an, um mehr zu erfahren.",
     "Steer with mouse or finger. Swim into fish to feed your baby manta. Tap an animal to learn about it.": "Steuere mit Maus oder Finger. Schwimm in Fische, um deinen Baby-Manta zu füttern. Tipp ein Tier an, um mehr zu erfahren.",
     "POINTS": "PUNKTE",

@@ -22,6 +22,7 @@ import { initI18n } from './i18n.js';
 import { initQualitySwitches } from './quality.js';
 import { getRide, setRide } from './ride.js';
 import { Game } from './game.js';
+import { initAquarium } from './aquarium.js';
 import './chest.js';
 import './turnhint.js';
 import './docktuck.js';
@@ -90,6 +91,8 @@ class SatoshisGrid {
 
         // Live strip, track field, upcoming events, options (js/home.js)
         initHome({ onEnter: () => enterBtn.click() });
+        // Aquarium mode: always the calm ride, then the usual way in
+        initAquarium({ onStart: () => { this.selectedRide = setRide('chilled'); enterBtn.click(); } });
 
         // Enter Button führt ins Grid (Audio startet erst hier durch User-Klick)
         enterBtn.addEventListener('click', async () => {

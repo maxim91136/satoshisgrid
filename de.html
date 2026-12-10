@@ -116,9 +116,12 @@
                 </button>
             </div>
             <button type="button" id="whale-pill" class="whale-pill" data-splash-panel="whales" aria-expanded="false"><svg class="ico"><use href="#i-whale"/></svg><span id="whale-pill-text">Whale hours</span></button>
-            <div id="home-welcome" class="home-welcome hidden"><span id="home-welcome-text"></span></div>
+            <div id="home-welcome" class="home-welcome hidden"><span id="home-welcome-text"></span> <span id="home-week" class="home-week" role="img"></span></div>
             <nav class="splash-links" aria-label="More">
                 <a href="#guide" data-open-guide><svg class="ico"><use href="#i-compass"/></svg><span>New here?</span></a>
+                <button type="button" id="aquarium-start"><svg class="ico"><use href="#i-expand"/></svg><span>Aquarium mode</span></button>
+                <a href="/parents" lang="en"><svg class="ico"><use href="#i-whale"/></svg><span>For parents &amp; teachers</span></a>
+                <a href="/eltern" lang="de"><svg class="ico"><use href="#i-whale"/></svg><span>Für Eltern &amp; Lehrkräfte</span></a>
                 <button type="button" data-splash-panel="track" aria-expanded="false"><svg class="ico"><use href="#i-target"/></svg><span>Follow a payment</span></button>
                 <button type="button" data-splash-panel="sound" aria-expanded="false"><svg class="ico"><use href="#i-music"/></svg><span>Music &amp; radio</span></button>
                 <button type="button" data-splash-panel="options" aria-expanded="false"><svg class="ico"><use href="#i-sliders"/></svg><span>Graphics</span></button>
@@ -201,11 +204,11 @@
             <section class="news" aria-labelledby="news-title">
                 <h2 id="news-title" class="news-title"><span lang="en">What’s new</span><span lang="de">Was ist neu</span></h2>
                 <ul class="news-list">
+                    <li><time datetime="2026-12-10"><span lang="en">10 Dec 2026</span><span lang="de">10.12.2026</span></time> <b><span lang="en">Aquarium mode, result card, guide for parents</span><span lang="de">Aquarium-Modus, Ergebniskarte, Leitfaden für Eltern</span></b> <span class="news-text"><span lang="en">The ocean can run full screen with the buttons fading away, a finished WILD round can be shared as a picture with its own numbers, and parents and teachers get a short guide.</span><span lang="de">Das Meer läuft im Vollbild und die Knöpfe blenden sich aus, eine fertige WILD-Runde lässt sich mit den eigenen Zahlen als Bild teilen, und Eltern und Lehrkräfte bekommen einen kurzen Leitfaden.</span></span></li>
                     <li><time datetime="2026-12-10"><span lang="en">10 Dec 2026</span><span lang="de">10.12.2026</span></time> <b><span lang="en">The manta grows</span><span lang="de">Der Manta wächst</span></b> <span class="news-text"><span lang="en">Both rides now have a baby manta that grows with every fish, and WILD ends with a duel against the real miner of the block.</span><span lang="de">In beiden Fahrten wächst ein Baby-Manta mit jedem Fisch, und WILD endet mit einem Duell gegen den echten Miner des Blocks.</span></span></li>
                     <li><time datetime="2026-12-10"><span lang="en">10 Dec 2026</span><span lang="de">10.12.2026</span></time> <b><span lang="en">WILD explains itself</span><span lang="de">WILD erklärt sich selbst</span></b> <span class="news-text"><span lang="en">A short how-to opens on first launch, and a results screen shows how full your block was and what the real miner earned.</span><span lang="de">Beim ersten Start öffnet sich eine kurze Anleitung, und eine Auswertung zeigt, wie voll dein Block war und was der echte Miner verdient hat.</span></span></li>
                     <li><time datetime="2026-12-09"><span lang="en">9 Dec 2026</span><span lang="de">09.12.2026</span></time> <b><span lang="en">Numbers in plain words</span><span lang="de">Zahlen im Klartext</span></b> <span class="news-text"><span lang="en">The halving as a time, difficulty with its date, the fee in dollars: every number now says what it means.</span><span lang="de">Das Halving als Zeit, die Schwierigkeit mit Termin, die Gebühr in Dollar: Jede Zahl sagt jetzt, was sie bedeutet.</span></span></li>
                     <li><time datetime="2026-12-09"><span lang="en">9 Dec 2026</span><span lang="de">09.12.2026</span></time> <b><span lang="en">WILD: caught fish arrive</span><span lang="de">WILD: gefangene Fische kommen an</span></b> <span class="news-text"><span lang="en">Caught fish now reach the manta in under a second, and all fish swim where the manta can reach them.</span><span lang="de">Gefangene Fische erreichen den Manta jetzt in unter einer Sekunde, und alle Fische schwimmen in Reichweite des Mantas.</span></span></li>
-                    <li><time datetime="2026-12-09"><span lang="en">9 Dec 2026</span><span lang="de">09.12.2026</span></time> <b><span lang="en">A second data source</span><span lang="de">Zweite Datenquelle</span></b> <span class="news-text"><span lang="en">If mempool.space does not answer, the page gets the same public data from mempool.emzy.de.</span><span lang="de">Antwortet mempool.space nicht, holt sich die Seite dieselben öffentlichen Daten von mempool.emzy.de.</span></span></li>
                 </ul>
                 <p class="news-feed"><a href="/feed.xml" lang="en" type="application/atom+xml">Subscribe to updates (Atom feed)</a><a href="/feed-de.xml" lang="de" type="application/atom+xml">Neuigkeiten abonnieren (Atom-Feed)</a></p>
             </section>
@@ -230,6 +233,8 @@
 
     <!-- Main Canvas Container -->
     <div id="canvas-container"></div>
+
+    <button type="button" id="aq-exit" class="aq-exit">Leave aquarium mode</button>
 
     <!-- HUD Overlay -->
     <div id="hud" class="hud hidden">

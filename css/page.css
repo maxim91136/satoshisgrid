@@ -1,0 +1,20 @@
+/* Guide pages (parents.html, eltern.html): plain, readable, same deep-sea look as the start page */
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 50% -10%, #06303a, #021018 70%) fixed; color: #d7e7ea; font: 17px/1.6 Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.page { max-width: 720px; margin: 0 auto; padding: max(24px, env(safe-area-inset-top)) 20px 56px; }
+.page-top { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin: 0 0 28px; }
+a { color: #9fdde6; text-underline-offset: 3px; }
+a:hover, a:focus-visible { color: #2ef2ff; }
+h1 { font: 700 clamp(26px, 6vw, 38px)/1.2 'JetBrains Mono', ui-monospace, Menlo, monospace; color: #fff; margin: 0 0 16px; letter-spacing: -0.5px; }
+h2 { font: 700 13px 'JetBrains Mono', ui-monospace, Menlo, monospace; letter-spacing: 2px; text-transform: uppercase; color: #2ef2ff; margin: 36px 0 10px; }
+.page-lead { font-size: 19px; color: #e8f6f8; }
+.page-cta { display: inline-block; margin: 6px 0 4px; padding: 12px 26px; border: 2px solid #2ef2ff; border-radius: 14px; color: #2ef2ff; text-decoration: none; font: 700 15px 'JetBrains Mono', ui-monospace, Menlo, monospace; letter-spacing: 3px; text-transform: uppercase; }
+.page-cta:hover, .page-cta:focus-visible { background: #2ef2ff; color: #021018; }
+ul { padding-left: 22px; margin: 0; }
+li { margin: 0 0 10px; }
+b { color: #fff; }
+.page-faq dt { font-weight: 700; color: #fff; margin-top: 18px; }
+.page-faq dd { margin: 4px 0 0; }
+.page-foot { margin-top: 48px; padding-top: 16px; border-top: 1px solid rgba(46, 242, 255, 0.18); font-size: 13px; color: #8fb0b5; }
+.page-foot p { margin: 0; }
