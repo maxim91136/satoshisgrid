@@ -33,6 +33,7 @@ export function setLang(next) {
 const DE = {
     // Start page
     'The Bitcoin learning game': 'Das Bitcoin-Lernspiel', 'Show controls': 'Knöpfe zeigen',
+    'Understand Bitcoin without prior knowledge, live from the network.': 'Bitcoin verstehen ohne Vorwissen, live aus dem Netzwerk.',
     'Dive into the Bitcoin ocean. Every fish that swims through the grid is a real payment.': 'Tauch ein ins Bitcoin-Meer. Jeder Fisch, der durchs Grid zieht, ist eine echte Zahlung.',
     'DIVE IN': 'EINTAUCHEN', 'New here?': 'Neu hier?', 'Follow a payment': 'Zahlung verfolgen', 'Options': 'Optionen', 'More': 'Mehr',
     'Your payment swims in orange until it is in a block.': 'Deine Zahlung schwimmt orange, bis sie in einem Block steht.',
