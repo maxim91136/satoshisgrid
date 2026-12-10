@@ -2,6 +2,15 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.48.2] - 2026-12-10 - Zitate kindgerecht
+
+- Vier Zitate im Hintergrund ersetzt, weil ihre Botschaft nicht zu einem Lernspiel für Kinder passt:
+  - Satoshis „Wer's nicht glaubt oder versteht, den überzeuge ich nicht“ ist das Gegenteil von Erklären.
+  - „Stay humble, stack sats“ ist eine Aufforderung zum Kaufen.
+  - „HODL“ ist Anleger-Slang.
+  - Ammous' „…nicht von einer Armee kontrolliert“ bringt Armeen ins Bild.
+- Neu, beide belegt aus der Anfangszeit: Satoshis erster Satz der Ankündigung 2008 („Ich arbeite an einem neuen elektronischen Bargeld, das ganz von Mensch zu Mensch funktioniert …“) und Hal Finneys Antwort auf der Kryptografie-Mailingliste („Bitcoin scheint eine sehr vielversprechende Idee zu sein.“). Beide auf Deutsch und Englisch.
+
 ## [2.48.1] - 2026-12-10 - Keine Werbung. Kein Tracking. Niemals.
 
 - Auf der Startseite steht jetzt direkt unter „Eintauchen“: „Keine Werbung. Kein Tracking. Keine Anmeldung. Niemals. Ein Ort für Kinder.“ (Steves Versprechen.)

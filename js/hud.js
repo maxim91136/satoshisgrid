@@ -4,17 +4,16 @@
  */
 
 // Famous Bitcoin Quotes
+// Quotes in the background. Chosen for children too: real, sourced, curious, no buying advice, no put-downs.
 const QUOTES = [
     { text: "The Times 03/Jan/2009 Chancellor on brink of second bailout for banks", author: "Genesis Block" },
     { text: "Running bitcoin", author: "Hal Finney, 2009" },
-    { text: "If you don't believe it or don't get it, I don't have the time to try to convince you, sorry.", author: "Satoshi Nakamoto" },
+    { text: "I've been working on a new electronic cash system that's fully peer-to-peer, with no trusted third party.", author: "Satoshi Nakamoto, 2008" },
+    { text: "Bitcoin seems to be a very promising idea.", author: "Hal Finney, 2008" },
     { text: "The root problem with conventional currency is all the trust that's required to make it work.", author: "Satoshi Nakamoto" },
     { text: "Bitcoin is a remarkable cryptographic achievement.", author: "Eric Schmidt" },
     { text: "In cryptography we trust.", author: "Bitcoiner Wisdom" },
     { text: "Not your keys, not your coins.", author: "Bitcoin Proverb" },
-    { text: "Stay humble, stack sats.", author: "Bitcoin Proverb" },
-    { text: "HODL", author: "GameKyuubi, 2013" },
-    { text: "Bitcoin is the first money that is not controlled by an army.", author: "Saifedean Ammous" },
     { text: "The blockchain is an incorruptible digital ledger.", author: "Don Tapscott" },
     { text: "21 million. Forever.", author: "The Protocol" },
     { text: "Tick Tock, Next Block.", author: "Bitcoin Proverb" },
@@ -23,13 +22,12 @@ const QUOTES = [
 
 // German wording per quote text (the Genesis block headline and the one-word quotes stay as they are)
 const QUOTES_DE = {
-    "If you don't believe it or don't get it, I don't have the time to try to convince you, sorry.": "Wenn du es nicht glaubst oder nicht verstehst, habe ich leider keine Zeit, dich zu überzeugen.",
+    "I've been working on a new electronic cash system that's fully peer-to-peer, with no trusted third party.": "Ich arbeite an einem neuen elektronischen Bargeld, das ganz von Mensch zu Mensch funktioniert, ohne eine vertrauenswürdige dritte Stelle.",
+    "Bitcoin seems to be a very promising idea.": "Bitcoin scheint eine sehr vielversprechende Idee zu sein.",
     "The root problem with conventional currency is all the trust that's required to make it work.": "Das Grundproblem herkömmlicher Währungen ist das ganze Vertrauen, das nötig ist, damit sie funktionieren.",
     "Bitcoin is a remarkable cryptographic achievement.": "Bitcoin ist eine bemerkenswerte kryptografische Leistung.",
     "In cryptography we trust.": "Wir vertrauen auf Kryptografie.",
     "Not your keys, not your coins.": "Nicht deine Schlüssel, nicht deine Coins.",
-    "Stay humble, stack sats.": "Bleib bescheiden, stapel Sats.",
-    "Bitcoin is the first money that is not controlled by an army.": "Bitcoin ist das erste Geld, das keine Armee kontrolliert.",
     "The blockchain is an incorruptible digital ledger.": "Die Blockchain ist ein unbestechliches digitales Kassenbuch.",
     "21 million. Forever.": "21 Millionen. Für immer.",
     "Tick Tock, Next Block.": "Tick Tack, nächster Block.",
