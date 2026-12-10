@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.48.4] - 2026-12-10 - Meereswelt als Standard in beiden Fahrten
+
+- Wer noch keine Musik gewählt hat, hört jetzt in RUHIG und WILD die Meereswelt (Meeresrauschen, Walgesang, Spieluhr). Bisher lief in WILD der Soundtrack mit Beat. Auch ein Kind kann WILD öffnen, und dann soll es nicht ungefragt harte Beats hören. Soundtrack, Radio oder ein eigener Stream lassen sich weiter im Menü wählen, eine bestehende Wahl bleibt.
+- README nachgezogen.
+
 ## [2.48.3] - 2026-12-10 - Neues Icon für den Home-Bildschirm
 
 - Neues Icon (Home-Bildschirm, Browser-Tab, Eltern-Seiten): ein freundlicher Manta über dem Neon-Gitter in der Tiefsee, Lichtstrahlen von oben, am Horizont der leuchtende Block. Es ersetzt die Synthwave-Sonne aus der Zeit vor der Unterwasserwelt. Das Vorschaubild (Social Card) zeigt schon die Unterwasserwelt und bleibt.

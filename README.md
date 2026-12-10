@@ -68,7 +68,7 @@ Manta ray, octopus, hammerhead shark, thresher shark, whale shark, dolphin, orca
 - **Follow your own payment:** paste a transaction ID on the start page ("More" → "Follow a payment") or press T. Your payment swims in orange until it is confirmed.
 - **Logbook and achievements:** blocks and whales you saw, kept only in your browser (press L).
 - **Share a moment:** a picture of what you see (press P).
-- **Music:** "Ocean World" (sea sounds, whale song and a music box) is the default in CALM, the built-in soundtrack in WILD; radio stations or your own stream can be picked from the menu.
+- **Music:** "Ocean World" (sea sounds, whale song and a music box) is the default in both rides, so no child gets hard beats unasked; the built-in soundtrack, radio stations or your own stream can be picked from the menu.
 - **Keys:** T (follow a payment), L (logbook), M (music), X (sound effects), P (share), F (full screen), Esc (close).
 - **German and English**, and it works on phones.
 

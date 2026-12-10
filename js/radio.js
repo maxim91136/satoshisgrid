@@ -1,12 +1,11 @@
 /**
  * SATOSHIS GRID - Radio
  * Pick a station with one tap (start page and menu), switch live inside the grid, or bring your own stream.
- * The built-in soundtrack stays the default. The music box is our own (played by code); all other curated
+ * Ocean World is the default in both rides (a child may open WILD too: no hard beats unasked). The music box is our own (played by code); all other curated
  * stations are SomaFM (listener-supported, CORS-open).
  */
 
 import { musicBox } from './musicbox.js';
-import { getRide } from './ride.js';
 
 export const STATIONS = [
     // Played live by code (js/musicbox.js): the sound of the sea with whale song and a gentle music box, made for children; no stream needed
@@ -48,8 +47,8 @@ class Radio {
     /** 'soundtrack' (built-in music), a station id, or 'custom'. */
     get choice() {
         const on = read(KEY_ON);
-        // Nothing picked yet: the calm ride is for children and starts with the sea sounds; WILD keeps the soundtrack
-        if (on === null) return getRide() === 'wild' ? 'soundtrack' : 'musicbox';
+        // Nothing picked yet: both rides start with Ocean World (sea sounds, whale song, music box). Anyone can switch.
+        if (on === null) return 'musicbox';
         if (on !== 'true') return 'soundtrack';
         const id = read(KEY_ID);
         if (id && STATIONS.some((s) => s.id === id)) return id;
