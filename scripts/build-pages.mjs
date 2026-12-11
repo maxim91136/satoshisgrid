@@ -14,7 +14,7 @@ export const PAGES = {
         title: 'Bitcoin for children: a guide for parents and teachers – SatoshisGrid.com',
         desc: 'How to show children what Bitcoin is: a calm sea of real payments, animal cards read aloud, and a game for older children. A short guide with answers to common questions.',
         back: '← Back to the ocean', h1: 'Bitcoin for children: a guide for parents and teachers',
-        lead: 'SatoshisGrid.com is a free Bitcoin learning game that runs in the browser. It looks like an aquarium. Every fish that swims through the grid is a real Bitcoin payment, so what children see is what is really happening, right now.',
+        lead: 'SatoshisGrid.com is a free Bitcoin learning game that runs in the browser. It looks like an aquarium. The fish, sharks, whales and other sea animals that swim through the grid are real Bitcoin payments, so what children see is what is really happening, right now.',
         cta: 'Dive in',
         sections: [
             { h: 'Two rides, for different ages', items: [
@@ -35,7 +35,7 @@ export const PAGES = {
         ],
         faqH: 'Questions and answers',
         faq: [
-            ['What is SatoshisGrid.com?', 'A Bitcoin learning game in the browser: a live ocean, aquarium, picture book and game for children and grown-ups. Every fish that swims through the grid is a real Bitcoin payment.'],
+            ['What is SatoshisGrid.com?', 'A Bitcoin learning game in the browser: a live ocean, aquarium, picture book and game for children and grown-ups. The fish, sharks, whales and other sea animals that swim through the grid are real Bitcoin payments.'],
             ['Is there anything to buy or sign up for?', 'No. It runs in the browser on phones and computers. What a child collects (animal book, manta, best score) stays in that browser.'],
             ['Is there advertising or tracking?', 'No, and there never will be. No ads, no tracking, no cookies, no sign-up. The page only loads the public Bitcoin data (mempool.space, fallback mempool.emzy.de) and the price (Binance, fallback CoinGecko).'],
             ['Can a child lose or spend money here?', 'No. SatoshisGrid.com is not a wallet and cannot send or hold money. It only shows public Bitcoin data.'],
@@ -51,7 +51,7 @@ export const PAGES = {
         title: 'Bitcoin für Kinder erklärt: ein Leitfaden für Eltern und Lehrkräfte – SatoshisGrid.com',
         desc: 'So zeigst du Kindern, was Bitcoin ist: ein ruhiges Meer aus echten Zahlungen, Tierkarten zum Vorlesen und ein Spiel für ältere Kinder. Ein kurzer Leitfaden mit Antworten auf häufige Fragen.',
         back: '← Zurück ins Meer', h1: 'Bitcoin für Kinder erklärt: ein Leitfaden für Eltern und Lehrkräfte',
-        lead: 'SatoshisGrid.com ist ein kostenloses Bitcoin-Lernspiel im Browser. Es sieht aus wie ein Aquarium. Jeder Fisch, der durchs Grid zieht, ist eine echte Bitcoin-Zahlung. Was Kinder sehen, passiert also wirklich, genau jetzt.',
+        lead: 'SatoshisGrid.com ist ein kostenloses Bitcoin-Lernspiel im Browser. Es sieht aus wie ein Aquarium. Die Fische, Haie, Wale und anderen Meerestiere, die durchs Grid ziehen, sind echte Bitcoin-Zahlungen. Was Kinder sehen, passiert also wirklich, genau jetzt.',
         cta: 'Eintauchen',
         sections: [
             { h: 'Zwei Fahrten für verschiedene Alter', items: [
@@ -72,7 +72,7 @@ export const PAGES = {
         ],
         faqH: 'Fragen und Antworten',
         faq: [
-            ['Was ist SatoshisGrid.com?', 'Ein Bitcoin-Lernspiel im Browser: ein lebendiges Meer, Aquarium, Bilderbuch und Spiel für Kinder und Erwachsene. Jeder Fisch, der durchs Grid zieht, ist eine echte Bitcoin-Zahlung.'],
+            ['Was ist SatoshisGrid.com?', 'Ein Bitcoin-Lernspiel im Browser: ein lebendiges Meer, Aquarium, Bilderbuch und Spiel für Kinder und Erwachsene. Die Fische, Haie, Wale und anderen Meerestiere, die durchs Grid ziehen, sind echte Bitcoin-Zahlungen.'],
             ['Muss man etwas kaufen oder sich anmelden?', 'Nein. Es läuft im Browser auf Handy und Computer. Was ein Kind sammelt (Tierbuch, Manta, Bestwert), bleibt in diesem Browser.'],
             ['Gibt es Werbung oder Tracking?', 'Nein, und das wird auch nie so sein. Keine Werbung, kein Tracking, keine Cookies, keine Anmeldung. Die Seite lädt nur die öffentlichen Bitcoin-Daten (mempool.space, Ersatz mempool.emzy.de) und den Preis (Binance, Ersatz CoinGecko).'],
             ['Kann ein Kind hier Geld verlieren oder ausgeben?', 'Nein. SatoshisGrid.com ist keine Wallet und kann kein Geld senden oder halten. Es zeigt nur öffentliche Bitcoin-Daten.'],

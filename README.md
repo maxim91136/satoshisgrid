@@ -1,6 +1,6 @@
 # SatoshisGrid.com
 
-**The Bitcoin learning game. An ocean where every fish that swims through the grid is a real payment.**
+**The Bitcoin learning game. An ocean where the fish, sharks, whales and other sea animals that swim through the grid are real payments.**
 
 Open [satoshisgrid.com](https://satoshisgrid.com) (German: [satoshisgrid.com/de](https://satoshisgrid.com/de)), dive in, and you are under water. You fly a manta ray. Around you swim fish, sharks, whales and an octopus. It looks like an aquarium, but everything you see is really happening, right now, in Bitcoin.
 
@@ -9,7 +9,7 @@ It is made for everyone: for children who just want to play and meet sea animals
 ## What is Bitcoin? (the short version)
 
 - **Bitcoin is money that lives on the internet.** You cannot touch it, but you can send it anywhere in the world.
-- **Every fish is a payment.** Each time a person sends Bitcoin, a new fish starts swimming here.
+- **Every swimming animal is a payment.** Each time a person sends Bitcoin, a new fish, shark or whale can start swimming here. A few residents (seahorses, clownfish, crabs, starfish) simply live here.
 - **Big payments are big animals.** Small payments are little fish. Very big payments are whales. The very biggest is the megalodon, a giant shark.
 - **The glowing cube is a treasure chest.** It is called a block. All the fish are packed into it. About every ten minutes a chest is full. Then it is locked forever and nobody can change it.
 - **All the chests hang together like a chain.** That chain is called the blockchain.
