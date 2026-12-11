@@ -2,6 +2,12 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.49.0] - 2026-12-11 - Neue Anfänge für 27 Tierkarten, neu eingesprochen
+
+- 27 Karten im Bilderbuch (Meerestiere, Algen, Korallen und Walskelett) fingen fast alle mit „Das ist …“ / "This is …" an. Jetzt beginnt jede Karte anders: mit einer Frage, einem Geräusch oder einer kleinen Überraschung, zum Beispiel „Huch, wer hat denn da im Dunkeln das Licht angemacht?“ beim Anglerfisch. Die Texte sind vom Lektorat abgenommen, Deutsch und Englisch.
+- Alle 54 Sprachaufnahmen dieser Karten sind neu, mit derselben Erzählerstimme wie bisher. Jede Aufnahme wurde mit einer Spracherkennung gegen den Kartentext geprüft.
+- `scripts/voice-split.py`: Bindestrich-Wörter werden richtig verglichen, das Erkennungsmodell ist über `VOICE_MODEL` wählbar.
+
 ## [2.48.7] - 2026-12-11 - Nicht nur Fische sind Zahlungen
 
 - Startseite, Elternseite, Vorschautexte und llms.txt sagten „Jeder Fisch ist eine echte Zahlung“. Durchs Grid ziehen aber auch Haie, Wale, Delfine, Schildkröten und andere Meerestiere, und jedes davon ist eine Zahlung. Jetzt heißt es überall: „Die Fische, Haie, Wale und anderen Meerestiere, die durchs Grid ziehen, sind echte Zahlungen.“

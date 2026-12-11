@@ -13,14 +13,14 @@ ids = json.load(open(os.path.join(ROOT, 'voice-scripts', 'groups.json')))[str(bl
 src = open(os.path.join(ROOT, 'js', 'storybook.js')).read()
 keys = [k.strip('"') for k in re.findall(r'^    ("?[\w-]+"?): \{ img:', src, re.M)]
 ent = {k: json.loads(r) for k, r in zip(keys, re.findall(r'^        %s: (\{.*?\})(?: \})?,$' % lang, src, re.M))}
-norm = lambda s: re.sub(r'[^a-zäöüß0-9 ]', '', s.lower())
+norm = lambda s: re.sub(r'[^a-zäöüß0-9 ]', '', s.lower().replace('-', ' '))
 w = wave.open(wav); sr = w.getframerate()
 a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
 dur = len(a) / sr
 a16 = np.interp(np.arange(0, len(a), sr / 16000), np.arange(len(a)), a).astype(np.float32)
-model = WhisperModel('small', device='cpu', compute_type='int8')
+model = WhisperModel(os.environ.get('VOICE_MODEL', 'small'), device='cpu', compute_type='int8')
 segs, _ = model.transcribe(a16, language=lang, word_timestamps=True)
-words = [(x.start, x.end, norm(x.word).strip()) for s in segs for x in s.words]
+words = [(x.start, x.end, t) for s in segs for x in s.words for t in norm(x.word).split()]
 win = int(sr * 0.02); n = len(a) // win
 rms = np.sqrt((a[:n*win].reshape(n, win) ** 2).mean(1))
 cuts = [0.0]; pos = 0
