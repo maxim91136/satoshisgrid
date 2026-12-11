@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.48.7] - 2026-12-11 - Nicht nur Fische sind Zahlungen
+
+- Startseite, Elternseite, Vorschautexte und llms.txt sagten „Jeder Fisch ist eine echte Zahlung“. Durchs Grid ziehen aber auch Haie, Wale, Delfine, Schildkröten und andere Meerestiere, und jedes davon ist eine Zahlung. Jetzt heißt es überall: „Die Fische, Haie, Wale und anderen Meerestiere, die durchs Grid ziehen, sind echte Zahlungen.“
+
 ## [2.48.6] - 2026-12-10 - Startseite im Handy-Browser nicht mehr oben abgeschnitten
 
 - Im Handy-Browser (Safari mit Adress- und Werkzeugleiste) war die Startseite oben abgeschnitten. Die Sprachauswahl DE/EN und der Rand des Bitcoin-Zeichens fehlten. Der Grund: Die Seite rechnete mit der vollen Bildschirmhöhe (100vh), sichtbar ist im Browser aber weniger. Jetzt zählt die sichtbare Höhe (100dvh). Ist der Inhalt höher, beginnt er oben statt mittig abgeschnitten zu werden. Als Web-App vom Home-Bildschirm war es schon richtig.
