@@ -1,0 +1,41 @@
+{
+ "15": [
+  "manta",
+  "octopus",
+  "hammerhead",
+  "thresher",
+  "whaleshark"
+ ],
+ "16": [
+  "dolphin",
+  "orca",
+  "narwhal",
+  "turtle",
+  "puffer"
+ ],
+ "17": [
+  "jelly",
+  "seahorse",
+  "crab",
+  "humpback",
+  "sperm"
+ ],
+ "18": [
+  "megalodon",
+  "seal",
+  "swordfish",
+  "squid",
+  "clownfish"
+ ],
+ "19": [
+  "anglerfish",
+  "starfish",
+  "ribs",
+  "kelp-giant",
+  "kelp-bladder"
+ ],
+ "20": [
+  "kelp-feather",
+  "coral"
+ ]
+}
