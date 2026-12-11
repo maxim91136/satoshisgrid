@@ -117,7 +117,6 @@ ${s.items.map((i) => `                    <li>${i}</li>`).join('\n')}
     <meta property="og:type" content="article">
     <meta property="og:url" content="${url}">
     <meta property="og:image" content="https://satoshisgrid.com/${l === 'de' ? 'social-card-de.png' : 'social-card.png'}?v=5">
-    <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="${url}">
     <link rel="alternate" hreflang="${l}" href="${url}">
     <link rel="alternate" hreflang="${l === 'en' ? 'de' : 'en'}" href="https://satoshisgrid.com${p.other}">
