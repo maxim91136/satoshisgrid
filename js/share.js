@@ -38,7 +38,7 @@ export class ShareManager {
             preview: document.getElementById('share-preview'),
             download: document.getElementById('share-download'),
             copy: document.getElementById('share-copy'),
-            postX: document.getElementById('share-x'),
+            share: document.getElementById('share-native'),
         };
 
         this._toggleClickHandler = null;
@@ -48,7 +48,7 @@ export class ShareManager {
         this._docKeydownHandler = null;
         this._downloadClickHandler = null;
         this._copyClickHandler = null;
-        this._postXClickHandler = null;
+        this._shareClickHandler = null;
 
         this._currentBlobUrl = null;
         this._currentShareText = '';
@@ -127,14 +127,14 @@ export class ShareManager {
 
         // Share: the device's own share sheet (the visitor picks the app). Image + text where supported,
         // otherwise text and link; without a share sheet the text is copied instead.
-        this._postXClickHandler = async () => {
+        this._shareClickHandler = async () => {
             const text = this._currentShareText || this.buildShareText();
-            const btn = this.elements.postX;
+            const btn = this.elements.share;
             const flash = (label) => {
                 if (!btn) return;
                 const old = btn.textContent;
                 btn.textContent = label;
-                setTimeout(() => { if (this.elements.postX) this.elements.postX.textContent = old; }, 1200);
+                setTimeout(() => { if (this.elements.share) this.elements.share.textContent = old; }, 1200);
             };
             try {
                 if (navigator.share) {
@@ -152,7 +152,7 @@ export class ShareManager {
             const ok = await this.copyToClipboard(text);
             flash(ok ? 'LINK COPIED' : 'COPY FAILED');
         };
-        this.elements.postX?.addEventListener('click', this._postXClickHandler);
+        this.elements.share?.addEventListener('click', this._shareClickHandler);
     }
 
     async captureAndOpen() {
@@ -348,8 +348,8 @@ export class ShareManager {
         if (this.elements.copy && this._copyClickHandler) {
             this.elements.copy.removeEventListener('click', this._copyClickHandler);
         }
-        if (this.elements.postX && this._postXClickHandler) {
-            this.elements.postX.removeEventListener('click', this._postXClickHandler);
+        if (this.elements.share && this._shareClickHandler) {
+            this.elements.share.removeEventListener('click', this._shareClickHandler);
         }
 
         if (this._currentBlobUrl) {
@@ -364,6 +364,6 @@ export class ShareManager {
         this._docKeydownHandler = null;
         this._downloadClickHandler = null;
         this._copyClickHandler = null;
-        this._postXClickHandler = null;
+        this._shareClickHandler = null;
     }
 }
