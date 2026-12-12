@@ -16,7 +16,7 @@ import { Ocean } from './ocean.js';
 import { Logbook } from './logbook.js';
 import { TxTracker } from './tracker.js';
 import { radio, mountRadioPickers } from './radio.js';
-import { initHome } from './home.js';
+import { initHome, startHomeLive } from './home.js';
 import { initGuide } from './guide.js';
 import { initI18n } from './i18n.js';
 import { initQualitySwitches } from './quality.js';
@@ -305,7 +305,8 @@ class SatoshisGrid {
             this.wsManager.sealife = this.ocean?.sealife;
             this.wsManager.tracker = this.tracker;
 
-            // Connect to mempool.space
+            // Connect to mempool.space (only now: the start page itself opens no outside connection)
+            startHomeLive();
             this.wsManager.connect();
 
             // Show HUD

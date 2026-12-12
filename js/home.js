@@ -151,18 +151,26 @@ function renderWhaleHours() {
     [['wh-peak', 16, 17], ['wh-ext', 13, 17], ['wh-low', 0, 6]].forEach(([id, a, b]) => { const el = $(id); if (el) el.textContent = local(a, b); });
 }
 
-// "Last block" is known before diving in, so the HUD never starts on a placeholder
+// "Last block" is asked for as the visitor dives in, so the HUD fills in quickly
 function primeBlockClock() {
     getLastBlockTime().then((ts) => { if (ts) setLastBlock(ts); });
 }
 
-export function initHome({ onEnter }) {
+// The start page opens no connection to anyone: block clock and menu events load only once the visitor
+// dives in (called from the grid's init, right before the live connection). Nothing goes out on mere opening.
+let liveStarted = false;
+export function startHomeLive() {
+    if (liveStarted) return;
+    liveStarted = true;
     primeBlockClock();
+    refreshLive();
+    setInterval(refreshLive, REFRESH_MS * 5); // events in the menu stay current (every 5 min)
+}
+
+export function initHome({ onEnter }) {
     setupSplashPanels();
     renderWhaleHours();
     setInterval(renderWhaleHours, 30000);
     setupTrackForm(onEnter);
     renderWelcome();
-    refreshLive();
-    setInterval(refreshLive, REFRESH_MS * 5); // events in the menu stay current (every 5 min)
 }

@@ -2,6 +2,19 @@
   "site": "https://satoshisgrid.com/",
   "entries": [
     {
+      "id": "2.49.1",
+      "date": "2026-12-12",
+      "link": "https://satoshisgrid.com/",
+      "title": {
+        "en": "Opening the page sends nothing",
+        "de": "Öffnen schickt nichts"
+      },
+      "text": {
+        "en": "The start page no longer contacts anyone, because the live Bitcoin data from mempool.space only loads once you dive into the ocean.",
+        "de": "Die Startseite meldet sich bei niemandem mehr, denn die Live-Daten von mempool.space laden erst, wenn du ins Meer eintauchst."
+      }
+    },
+    {
       "id": "2.48.1",
       "date": "2026-12-10",
       "link": "https://satoshisgrid.com/",

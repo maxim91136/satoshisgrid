@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.49.1] - 2026-12-12 - Startseite baut keine fremde Verbindung mehr auf
+
+- Die Startseite fragte schon beim bloßen Öffnen bei mempool.space nach Blockhöhe, Schwierigkeit und Zeit des letzten Blocks (für die Termine im Menü und die Blockuhr). Diese drei Abfragen laufen jetzt erst, wenn man ins Meer eintaucht, zusammen mit der Live-Verbindung. Wer die Seite nur öffnet, schickt niemandem etwas.
+- Nebenbei: Wer im selben Tab neu lädt und die Startseite überspringt, bekommt jetzt auch die Termine im Menü und die Blockuhr sofort.
+
 ## [2.49.0] - 2026-12-11 - Neue Anfänge für 27 Tierkarten, neu eingesprochen
 
 - 27 Karten im Bilderbuch (Meerestiere, Algen, Korallen und Walskelett) fingen fast alle mit „Das ist …“ / "This is …" an. Jetzt beginnt jede Karte anders: mit einer Frage, einem Geräusch oder einer kleinen Überraschung, zum Beispiel „Huch, wer hat denn da im Dunkeln das Licht angemacht?“ beim Anglerfisch. Die Texte sind vom Lektorat abgenommen, Deutsch und Englisch.
