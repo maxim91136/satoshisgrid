@@ -5,8 +5,15 @@
   <subtitle>What changed in SatoshisGrid.com, the Bitcoin learning game</subtitle>
   <link rel="self" type="application/atom+xml" href="https://satoshisgrid.com/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://satoshisgrid.com/"/>
-  <updated>2026-12-10T00:00:00Z</updated>
+  <updated>2026-12-12T00:00:00Z</updated>
   <author><name>SatoshisGrid.com</name></author>
+  <entry>
+    <id>tag:satoshisgrid.com,2026-12-12:2.49.1</id>
+    <title>Opening the page sends nothing</title>
+    <link rel="alternate" href="https://satoshisgrid.com/"/>
+    <updated>2026-12-12T00:00:00Z</updated>
+    <summary>The start page no longer contacts anyone, because the live Bitcoin data from mempool.space only loads once you dive into the ocean.</summary>
+  </entry>
   <entry>
     <id>tag:satoshisgrid.com,2026-12-10:2.48.1</id>
     <title>No ads. No tracking. Never.</title>

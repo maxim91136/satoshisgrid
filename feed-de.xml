@@ -5,8 +5,15 @@
   <subtitle>Neues am Bitcoin-Lernspiel SatoshisGrid.com</subtitle>
   <link rel="self" type="application/atom+xml" href="https://satoshisgrid.com/feed-de.xml"/>
   <link rel="alternate" type="text/html" href="https://satoshisgrid.com/de"/>
-  <updated>2026-12-10T00:00:00Z</updated>
+  <updated>2026-12-12T00:00:00Z</updated>
   <author><name>SatoshisGrid.com</name></author>
+  <entry>
+    <id>tag:satoshisgrid.com,2026-12-12:2.49.1</id>
+    <title>Öffnen schickt nichts</title>
+    <link rel="alternate" href="https://satoshisgrid.com/de"/>
+    <updated>2026-12-12T00:00:00Z</updated>
+    <summary>Die Startseite meldet sich bei niemandem mehr, denn die Live-Daten von mempool.space laden erst, wenn du ins Meer eintauchst.</summary>
+  </entry>
   <entry>
     <id>tag:satoshisgrid.com,2026-12-10:2.48.1</id>
     <title>Keine Werbung. Kein Tracking. Niemals.</title>
