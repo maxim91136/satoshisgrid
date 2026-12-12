@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.49.2] - 2026-12-12 - Reihe: NoSinglePoint ist jetzt Teil von NotSoDeFi
+
+- In der Reihe unten auf der Startseite steht nur noch NotSoDeFi (Analyse der Zentralisierung von DeFi und Netzen). NoSinglePoint ist dort als Bereich „Netze“ aufgegangen.
+
 ## [2.49.1] - 2026-12-12 - Startseite baut keine fremde Verbindung mehr auf
 
 - Die Startseite fragte schon beim bloßen Öffnen bei mempool.space nach Blockhöhe, Schwierigkeit und Zeit des letzten Blocks (für die Termine im Menü und die Blockuhr). Diese drei Abfragen laufen jetzt erst, wenn man ins Meer eintaucht, zusammen mit der Live-Verbindung. Wer die Seite nur öffnet, schickt niemandem etwas.
