@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ids = json.load(open(os.path.join(ROOT, 'voice-scripts', 'groups.json')))[str(block)]
 src = open(os.path.join(ROOT, 'js', 'storybook.js')).read()
 keys = [k.strip('"') for k in re.findall(r'^    ("?[\w-]+"?): \{ img:', src, re.M)]
-ent = {k: json.loads(r) for k, r in zip(keys, re.findall(r'^        %s: (\{.*?\})(?: \})?,$' % lang, src, re.M))}
+ent = {k: json.loads(r) for k, r in zip(keys, re.findall(r'^        %s: (\{.*?\})(?: \})?,$' % lang, src, re.M), strict=False)}
 norm = lambda s: re.sub(r'[^a-zäöüß0-9 ]', '', s.lower().replace('-', ' '))
 w = wave.open(wav); sr = w.getframerate()
 a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
