@@ -90,7 +90,7 @@ const DE = {
     'Number 5': 'Zahl 5',
     'Number 6': 'Zahl 6',
     'PART OF A SERIES ON NETWORK DECENTRALISATION': 'TEIL EINER SERIE ÜBER DEZENTRALE NETZWERKE',
-    'Network centralisation analyser': 'Analyse der Netzwerk-Zentralisierung',
+    'DeFi and network centralisation analyser': 'Analyse der Zentralisierung von DeFi und Netzen',
     'DeFi centralisation analyser': 'Analyse der DeFi-Zentralisierung',
     'Live network data': 'Live-Netzwerkdaten', 'Beginner guide': 'Anleitung für Einsteiger',
     // HUD
