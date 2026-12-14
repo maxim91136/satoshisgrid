@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.49.3] - 2026-12-14 - Umschalter RUHIG/WILD wieder ganz zu sehen
+
+- Auf dem Handy (390 px) war am rechten Rand des Umschalters RUHIG/WILD der Rahmen abgeschnitten: Die Rundung des Umschalters (12 px) schnitt die eckigen Rahmen der Knöpfe ab. Der Rahmen sitzt jetzt am Umschalter selbst, die Trennlinie zwischen den Knöpfen bleibt.
+
 ## [2.49.2] - 2026-12-12 - Reihe: NoSinglePoint ist jetzt Teil von NotSoDeFi
 
 - In der Reihe unten auf der Startseite steht nur noch NotSoDeFi (Analyse der Zentralisierung von DeFi und Netzen). NoSinglePoint ist dort als Bereich „Netze“ aufgegangen.
