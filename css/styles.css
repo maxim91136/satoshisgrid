@@ -2302,8 +2302,10 @@ html, body {
 .audio-resume-icon .ico { width: 22px; height: 22px; }
 .whale-hours-title .ico, .whale-hours-low .ico { width: 15px; height: 15px; }
 .enter-button, .ride-selector, .home-track-input, .home-track-btn, .track-input, .track-submit, .home-live { border-radius: 12px; }
-.ride-selector { overflow: hidden; }
-.ride-option { border-radius: 0; }
+.ride-selector { overflow: hidden; border: 2px solid var(--electric-cyan); }
+.ride-option { border-radius: 0; border: 0; }
+/* Rahmen sitzt am Umschalter selbst, sonst schneidet die 12-px-Rundung die Ecken der Knöpfe ab. */
+.ride-option + .ride-option { border-left: 2px solid var(--electric-cyan); }
 
 /* Phones: dock a little smaller; low screens (landscape): tighter */
 @media (max-width: 500px) {
