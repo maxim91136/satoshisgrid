@@ -77,12 +77,21 @@ export class Pilot {
         this._drop = () => { this.keys.clear(); this.steerId = null; };
         this._vis = () => { if (document.hidden) this._drop(); };
         // Only one finger steers: the first one that touches the water. A second finger may tap (shoot) without pulling the manta.
-        this._pdown = (e) => { if (e.pointerType !== 'mouse' && e.target?.tagName === 'CANVAS' && this.steerId == null) this.steerId = e.pointerId; };
+        // A finger that lands on an empty screen (isPrimary) always takes over: if the system swallowed the release of an
+        // earlier finger (long press, edge swipe, crash card), its stale id must never lock the manta.
+        this._pdown = (e) => {
+            if (e.pointerType === 'mouse' || e.target?.tagName !== 'CANVAS') return;
+            if (this.steerId == null || e.isPrimary) this.steerId = e.pointerId;
+        };
         this._pend = (e) => { if (e.pointerId === this.steerId) this.steerId = null; };
+        // No finger left on the glass: nobody steers, whatever the pointer events said
+        this._tend = (e) => { if (!e.touches || e.touches.length === 0) this.steerId = null; };
         window.addEventListener('pointermove', this._move, { passive: true });
         window.addEventListener('pointerdown', this._pdown, { passive: true });
         window.addEventListener('pointerup', this._pend, { passive: true });
         window.addEventListener('pointercancel', this._pend, { passive: true });
+        window.addEventListener('touchend', this._tend, { passive: true });
+        window.addEventListener('touchcancel', this._tend, { passive: true });
         window.addEventListener('keydown', this._down);
         window.addEventListener('keyup', this._up);
         window.addEventListener('blur', this._drop);
@@ -117,6 +126,8 @@ export class Pilot {
         window.removeEventListener('pointerdown', this._pdown);
         window.removeEventListener('pointerup', this._pend);
         window.removeEventListener('pointercancel', this._pend);
+        window.removeEventListener('touchend', this._tend);
+        window.removeEventListener('touchcancel', this._tend);
         window.removeEventListener('keydown', this._down);
         window.removeEventListener('keyup', this._up);
         window.removeEventListener('blur', this._drop);

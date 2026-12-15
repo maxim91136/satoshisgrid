@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.49.5] - 2026-12-15 - Manta bleibt steuerbar, Seite wird beim Spielen nicht markiert
+
+- Im WILD-Modus ließ sich der Manta auf dem Handy nach einer Weile nicht mehr steuern. Ursache: Ging das Loslassen eines Fingers verloren (langes Drücken, Wischen vom Rand, Karte nach einem Zusammenstoß), hielt das Spiel den alten Finger weiter für den Steuerfinger, und jeder neue Finger galt nur als zweiter Finger. Jetzt übernimmt jeder Finger, der auf leeres Glas trifft, sofort die Steuerung, und sobald kein Finger mehr auf dem Bildschirm liegt, ist der alte vergessen.
+- Auf Touch-Geräten markieren langes Drücken und schnelle Tipps nicht mehr die ganze Seite, und das Menü „Kopieren / Nachschlagen“ erscheint nicht mehr. Eingabefelder bleiben normal.
+
 ## [2.49.4] - 2026-12-15 - Testphase beendet
 
 - Das Testschild unter dem Logo ist weg, die Versionsnummer zeigt nur noch die Zahl (v2.49.4). SatoshisGrid gilt nicht mehr als Testversion.
