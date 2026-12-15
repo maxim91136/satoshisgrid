@@ -1,3 +1,5 @@
+/* Doppeltipp vergrößert nicht, Zwei-Finger-Zoom bleibt */
+*{touch-action:manipulation}
 /* Guide pages (parents.html, eltern.html): plain, readable, same deep-sea look as the start page */
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
