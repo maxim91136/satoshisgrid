@@ -116,26 +116,6 @@ html, body {
     text-shadow: 0 0 20px var(--electric-cyan-glow);
 }
 
-.beta-badge {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 400;
-    letter-spacing: 3px;
-    padding: 4px 12px;
-    margin-top: 8px;
-    border: 1px solid var(--electric-cyan);
-    color: var(--electric-cyan);
-    background: transparent;
-    text-shadow: 0 0 10px var(--electric-cyan-glow);
-    box-shadow: 0 0 10px var(--electric-cyan-glow);
-    animation: beta-pulse 2s ease-in-out infinite;
-}
-
-@keyframes beta-pulse {
-    0%, 100% { opacity: 1; box-shadow: 0 0 10px var(--electric-cyan-glow); }
-    50% { opacity: 0.7; box-shadow: 0 0 20px var(--electric-cyan-glow); }
-}
-
 .splash-tagline {
     font-size: 14px;
     letter-spacing: 6px;
@@ -1739,10 +1719,6 @@ html, body {
         font-size: 9px;
     }
 
-    .beta-badge {
-        font-size: 8px;
-        padding: 3px 8px;
-    }
 
     .floating-quote {
         font-size: 12px !important;
@@ -1782,12 +1758,6 @@ html, body {
         margin-bottom: 10px;
     }
 
-    .beta-badge {
-        font-size: 7px;
-        padding: 2px 6px;
-        letter-spacing: 2px;
-        margin-top: 6px;
-    }
 
     .ride-selector {
         margin-bottom: 10px;
@@ -2490,7 +2460,6 @@ h1, h2, h3, .intro-lead, .guide-text h3, .feature-panel-title, .home-events-titl
     -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 0 16px rgba(0, 230, 210, 0.35));
 }
-.splash .beta-badge { font-size: 9px; padding: 3px 10px; letter-spacing: 3px; opacity: 0.75; animation: none; box-shadow: none; }
 .splash .splash-tagline { font-size: 18px; margin-bottom: 30px; text-shadow: 0 2px 14px rgba(2, 14, 20, 0.9); }
 .splash .enter-button {
     padding: 16px 52px; font-size: 17px; border-radius: 14px; background: rgba(0, 230, 210, 0.07);
