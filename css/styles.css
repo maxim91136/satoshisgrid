@@ -1,5 +1,11 @@
 /* Doppeltipp vergrößert nicht, Zwei-Finger-Zoom bleibt */
 *{touch-action:manipulation}
+/* Das Meer ist ein Spiel, kein Text: Auf Touch-Geräten markieren langes Drücken und schnelle Tipps nicht die Seite,
+   kein Kopieren-/Nachschlagen-Menü, kein grauer Tipp-Schatten. Eingabefelder bleiben normal. */
+@media (pointer: coarse) {
+  html { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea, select { -webkit-user-select: auto; user-select: auto; }
+}
 /* ============================================
    SATOSHIS GRID - Tron Legacy Style Theme
    ============================================ */
