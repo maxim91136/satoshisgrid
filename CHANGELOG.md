@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.49.4] - 2026-12-15 - Testphase beendet
+
+- Das Testschild unter dem Logo ist weg, die Versionsnummer zeigt nur noch die Zahl (v2.49.4). SatoshisGrid gilt nicht mehr als Testversion.
+
 ## [2.49.3] - 2026-12-14 - Umschalter RUHIG/WILD wieder ganz zu sehen
 
 - Auf dem Handy (390 px) war am rechten Rand des Umschalters RUHIG/WILD der Rahmen abgeschnitten: Die Rundung des Umschalters (12 px) schnitt die eckigen Rahmen der Knöpfe ab. Der Rahmen sitzt jetzt am Umschalter selbst, die Trennlinie zwischen den Knöpfen bleibt.

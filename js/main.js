@@ -470,8 +470,7 @@ window.testLoadDemo = () => {
 fetch('/VERSION')
     .then(r => r.text())
     .then(v => {
-        // Shown as v2.45.0-beta: the product is still in beta, the number keeps counting as before
-        const shown = 'v' + v.trim() + '-beta';
+        const shown = 'v' + v.trim();
         for (const id of ['menu-version', 'start-version']) {
             const el = document.getElementById(id);
             if (el) el.textContent = shown;
