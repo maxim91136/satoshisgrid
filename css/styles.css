@@ -2821,6 +2821,19 @@ html[data-offline] .hud-value { opacity: 0.45; }
 @media (max-width: 640px) {
     .offline-bar { font-size: 0.75rem; }
 }
+/* Use the full width (left: 50% alone would squeeze it into half the screen) */
+.offline-bar { width: max-content; transition: opacity 0.6s ease; }
+/* In the game the line takes the slot of the how-to hint: hidden while the hint shows, then in its place above the baby manta.
+   Same heights as .game-hint below, so it never covers the hint, the manta pill or the game bar. */
+body:has(.grow-pill) .offline-bar { bottom: 122px; }
+body.wild-game:has(.grow-pill) .offline-bar { bottom: 142px; }
+@media (max-width: 480px) {
+    body:has(.grow-pill) .offline-bar { bottom: 112px; }
+    body.wild-game:has(.grow-pill) .offline-bar { bottom: 162px; } /* between the manta pill (132) and the fingerprint */
+}
+body:has(.game-hint:not(.gone)) .offline-bar,
+body.story-open .offline-bar,
+body.aquarium .offline-bar { opacity: 0; }
 
 /* HUD values: a short form on phones and small windows, a longer one on big screens */
 .hud-value .v-l { display: none; }
