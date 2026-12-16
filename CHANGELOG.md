@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.49.6] - 2026-12-16 - Offline-Hinweis verdeckt keine Spielanleitung mehr
+
+- Ohne Verbindung lag die Zeile „Keine Verbindung zu den Bitcoin-Daten …“ im Spiel genau über der Spielanleitung und dem Baby-Manta-Balken, Text über Text. Jetzt wartet sie, bis die Anleitung verschwunden ist, und steht dann an deren Platz über dem Balken. Sie nutzt die volle Breite statt der halben und ist dadurch kürzer.
+
 ## [2.49.5] - 2026-12-15 - Manta bleibt steuerbar, Seite wird beim Spielen nicht markiert
 
 - Im WILD-Modus ließ sich der Manta auf dem Handy nach einer Weile nicht mehr steuern. Ursache: Ging das Loslassen eines Fingers verloren (langes Drücken, Wischen vom Rand, Karte nach einem Zusammenstoß), hielt das Spiel den alten Finger weiter für den Steuerfinger, und jeder neue Finger galt nur als zweiter Finger. Jetzt übernimmt jeder Finger, der auf leeres Glas trifft, sofort die Steuerung, und sobald kein Finger mehr auf dem Bildschirm liegt, ist der alte vergessen.
