@@ -79,8 +79,6 @@ The start page stays calm: title, the two rides and DIVE IN on top, then "New he
 
 **No ads, no tracking, no sign-up. Never.** SatoshisGrid is a place for children. There are no cookies and no analytics; what a player collects (animal book, manta, records) stays in their own browser. The page only talks to the public data sources listed below.
 
-At the bottom of the start page sits a small treasure chest with a number lock. The sea animals know the six numbers; whoever listens to their cards finds a letter inside.
-
 ## Good to know
 
 - Everything shown is public Bitcoin data. The page does not track you.
@@ -131,7 +129,6 @@ satoshisgrid/
 │   ├── ride.js           # CALM (RUHIG) / WILD
 │   ├── game.js           # Steering, CALM play and the WILD game
 │   ├── storybook.js      # Animal cards, number cards and animal book
-│   ├── chest.js          # The treasure chest on the start page
 │   ├── sprite.js         # Painted animals as swimming plates
 │   ├── glider.js         # The manta
 │   ├── tesseract.js      # The block as a glowing cube
@@ -178,7 +175,7 @@ All data is public. If mempool.space does not answer, the page asks mempool.emzy
 
 ## Credits
 
-- **Pictures** (manta, animals, whale arch, coral cities, monoliths, kelp, the treasure chest): painted with Google Gemini for this project.
+- **Pictures** (manta, animals, whale arch, coral cities, monoliths, kelp): painted with Google Gemini for this project.
 - **Voices** (the storyteller and Satoshi): Gemini text to speech.
 - **Everything that moves** (water, grid, the block, the game, the sea sounds): code written for this project.
 - **Soundtracks:** "80's Synth Futuristic Cyberpunk" by Roman Forster ([Pond5](https://www.pond5.com/de/royalty-free-music/item/94791064-80s-synth-futuristic-cyberpunk-fashion-film-music-ads-youtub)) and "Cyberpunk Energy Electro" by AleXZavesa ([Pond5](https://www.pond5.com/royalty-free-music/item/163053128-cyberpunk-energy-electro-main-version)).
