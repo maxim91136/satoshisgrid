@@ -23,7 +23,6 @@ import { initQualitySwitches } from './quality.js';
 import { getRide, setRide } from './ride.js';
 import { Game } from './game.js';
 import { initAquarium } from './aquarium.js';
-import './chest.js';
 import './turnhint.js';
 import './docktuck.js';
 import { t } from './i18n.js';

@@ -554,15 +554,6 @@ html, body {
     opacity: 0.7;
 }
 
-.splash-dedication {
-    margin-top: 12px;
-    font-size: 11px;
-    color: var(--electric-cyan);
-    letter-spacing: 2px;
-    opacity: 0.6;
-    font-style: italic;
-}
-
 /* Series Footer */
 .series-footer {
     margin-top: 14px;
@@ -1818,10 +1809,6 @@ html, body {
         margin-top: 6px;
     }
 
-    .splash-dedication {
-        margin-top: 8px;
-    }
-
     .series-footer {
         margin-top: 10px;
         padding-top: 8px;
@@ -2405,7 +2392,7 @@ h1, h2, h3, .intro-lead, .guide-text h3, .feature-panel-title, .home-events-titl
 .splash-panel .audio-options, .splash-panel .radio-stream, .splash-panel .whale-hours { margin-left: 0; margin-right: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-.splash-dedication { margin-top: auto; padding-top: 28px; }
+.splash-content > .news { margin-top: auto; padding-top: 28px; }
 .series-footer { margin-top: 8px; opacity: 0.75; }
 .series-footer:hover { opacity: 1; }
 
@@ -2647,89 +2634,6 @@ h1, h2, h3, .intro-lead, .guide-text h3, .feature-panel-title, .home-events-titl
 .story-pic .book-cube { font-family: 'JetBrains Mono', monospace; }
 .book-item .book-cube { font: 700 26px/64px 'JetBrains Mono', monospace; }
 
-/* ---- Papa's chest for FMP (start page) ---- */
-.splash-dedication.flynn { font-size: inherit; font-style: normal; opacity: 1; letter-spacing: 0; display: flex; justify-content: center; }
-.chest-btn { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 14px 4px; border: 0; background: none; cursor: pointer; color: inherit; -webkit-tap-highlight-color: transparent; }
-.chest-btn::before { content: ''; position: absolute; left: 50%; top: 40%; width: 120px; height: 70px; transform: translate(-50%, -50%); border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(247, 180, 60, 0.32), rgba(46, 242, 255, 0.10) 60%, transparent); filter: blur(6px); animation: chest-glow 3.2s ease-in-out infinite; pointer-events: none; }
-.chest-img { width: 92px; height: auto; display: block; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 10px rgba(46, 242, 255, 0.25)); transition: transform 0.35s ease, opacity 0.3s ease; animation: chest-bob 4s ease-in-out infinite; }
-.chest-lit { position: absolute; top: 2px; width: 86px; opacity: 0; }
-.chest-btn:hover .chest-shut, .chest-btn:focus-visible .chest-shut { transform: translateY(-3px) rotate(-2deg) scale(1.04); }
-.chest-btn.open .chest-shut { opacity: 0; }
-.chest-btn.open .chest-lit { opacity: 1; transform: scale(1.06); }
-.chest-btn:focus-visible { outline: 2px solid rgba(247, 147, 26, 0.7); outline-offset: 4px; border-radius: 14px; }
-.chest-label { font: italic 400 15px/1.2 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; letter-spacing: 1px; color: #ffe3b0; text-shadow: 0 0 12px rgba(247, 147, 26, 0.55); }
-@keyframes chest-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
-@keyframes chest-glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
-
-.chest-note { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 20px;
-    background: rgba(1, 8, 12, 0.72); backdrop-filter: blur(6px); opacity: 0; transition: opacity 0.45s ease; }
-.chest-note.hidden { display: none; }
-.chest-note.show { opacity: 1; }
-.chest-note-card { position: relative; width: min(520px, 92vw); max-height: 88vh; overflow: auto; padding: 26px 34px 30px; border-radius: 24px; text-align: center;
-    background: radial-gradient(120% 80% at 50% 0%, rgba(247, 170, 50, 0.20), transparent 60%), rgba(4, 20, 28, 0.94);
-    border: 1px solid rgba(247, 180, 60, 0.45); box-shadow: 0 0 60px rgba(247, 147, 26, 0.22), 0 20px 70px rgba(0, 0, 0, 0.6);
-    transform: translateY(24px) scale(0.96); transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.15); }
-.chest-note.show .chest-note-card { transform: none; }
-.chest-note-img { width: 130px; height: auto; margin: 0 auto 6px; display: block; filter: drop-shadow(0 0 22px rgba(247, 180, 60, 0.55)); }
-.chest-note-text { margin: 6px 0 18px; font: italic 400 21px/1.6 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; color: #fff4dc; text-shadow: 0 0 18px rgba(247, 160, 40, 0.25); }
-.chest-note-sign { margin: 0; font: italic 400 19px/1.45 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; color: #ffd28a; }
-.chest-heart { color: #ff6b8a; font-style: normal; display: inline-block; animation: chest-heart 1.6s ease-in-out infinite; }
-@keyframes chest-heart { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
-.chest-note-close { position: absolute; right: 12px; top: 12px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
-    border: 1px solid rgba(247, 180, 60, 0.4); background: rgba(2, 18, 24, 0.6); color: #ffe3b0; }
-.chest-note-close .ico { width: 18px; height: 18px; }
-.chest-stars { position: absolute; left: 50%; top: 70px; width: 0; height: 0; pointer-events: none; }
-.chest-stars i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #ffe08a; box-shadow: 0 0 10px 3px rgba(255, 200, 80, 0.8); opacity: 0; }
-.chest-note.show .chest-stars i { animation: chest-star 3.6s ease-out infinite; }
-.chest-stars i:nth-child(1) { left: -40px; animation-delay: 0s !important; }
-.chest-stars i:nth-child(2) { left: 30px; animation-delay: 0.5s !important; }
-.chest-stars i:nth-child(3) { left: -10px; animation-delay: 1.1s !important; }
-.chest-stars i:nth-child(4) { left: 50px; animation-delay: 1.6s !important; width: 4px; height: 4px; }
-.chest-stars i:nth-child(5) { left: -55px; animation-delay: 2.1s !important; width: 4px; height: 4px; }
-.chest-stars i:nth-child(6) { left: 12px; animation-delay: 2.6s !important; }
-.chest-stars i:nth-child(7) { left: -25px; animation-delay: 3.0s !important; width: 5px; height: 5px; }
-.chest-stars i:nth-child(8) { left: 40px; animation-delay: 0.8s !important; width: 3px; height: 3px; }
-@keyframes chest-star { 0% { opacity: 0; transform: translate(0, 0) scale(0.6); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx, 0), -90px) scale(1.1); } }
-@media (max-width: 640px) { .chest-img { width: 74px; } .chest-lit { width: 70px; } .chest-note-card { padding: 22px 22px 26px; } .chest-note-text { font-size: 18px; } .chest-note-img { width: 104px; } }
-@media (prefers-reduced-motion: reduce) { .chest-img, .chest-btn::before, .chest-heart, .chest-note.show .chest-stars i { animation: none; } .chest-note-card { transition: none; } }
-/* The letter speaks the page's language */
-
-/* ---- The number lock on FMP's chest ---- */
-.chest-lock { display: flex; flex-direction: column; align-items: center; }
-.chest-lock-img { width: 120px; height: auto; margin: 2px auto 6px; filter: drop-shadow(0 0 18px rgba(46, 242, 255, 0.3)); transition: transform 0.5s ease, filter 0.5s ease; }
-.chest-note-card.unlocked .chest-lock-img { transform: scale(1.08); filter: drop-shadow(0 0 28px rgba(247, 180, 60, 0.85)); }
-.chest-lock-hint { margin: 0 0 16px; font: italic 400 19px/1.5 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; color: #fff4dc; }
-.chest-dials { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; }
-.chest-dial { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.chest-dial button { width: 52px; height: 34px; border-radius: 10px; border: 1px solid rgba(247, 180, 60, 0.35); background: rgba(247, 160, 40, 0.10); color: #ffd28a; font-size: 13px; cursor: pointer; }
-.chest-dial button:active { background: rgba(247, 160, 40, 0.3); }
-.dial-digit { width: 52px; height: 66px; display: grid; place-items: center; overflow: hidden; border-radius: 12px; cursor: ns-resize; user-select: none;
-    background: linear-gradient(180deg, #2a1d0c 0%, #4a3416 22%, #6b4c1f 50%, #4a3416 78%, #2a1d0c 100%);
-    border: 1px solid rgba(255, 210, 140, 0.55); box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.65), 0 0 14px rgba(247, 160, 40, 0.18);
-    font: 700 36px/1 'JetBrains Mono', monospace; color: #ffe8b8; text-shadow: 0 0 10px rgba(247, 170, 50, 0.7); }
-.dial-digit:focus-visible { outline: 2px solid #2ef2ff; outline-offset: 3px; }
-.dial-digit.roll-up { animation: dial-up 0.22s ease; }
-.dial-digit.roll-down { animation: dial-down 0.22s ease; }
-@keyframes dial-up { from { text-indent: 0; padding-top: 40px; } to { padding-top: 0; } }
-@keyframes dial-down { from { padding-bottom: 40px; } to { padding-bottom: 0; } }
-.chest-note-card.unlocked .dial-digit { border-color: #ffd27a; box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.5), 0 0 22px rgba(255, 200, 90, 0.8); }
-.chest-try { display: inline-flex; align-items: center; gap: 8px; padding: 10px 26px; border-radius: 999px; cursor: pointer;
-    border: 1px solid rgba(247, 180, 60, 0.7); background: rgba(247, 150, 30, 0.18); color: #ffe3b0; font: 700 14px 'JetBrains Mono', monospace; letter-spacing: 3px; text-transform: uppercase; }
-.chest-try .ico { width: 16px; height: 16px; }
-.chest-try:disabled { opacity: 0.6; cursor: progress; }
-.chest-lock-msg { min-height: 22px; margin: 12px 0 0; font: 400 14px 'Inter', system-ui, sans-serif; color: #ffcf9a; }
-.chest-note-card.shake { animation: chest-shake 0.45s ease; }
-@keyframes chest-shake { 0%, 100% { translate: 0 0; } 20% { translate: -10px 0; } 40% { translate: 9px 0; } 60% { translate: -6px 0; } 80% { translate: 4px 0; } }
-.chest-letter.hidden, .chest-lock.hidden { display: none; }
-@media (max-width: 640px) { .chest-dials { gap: 7px; } .dial-digit, .chest-dial button { width: 46px; } .dial-digit { height: 58px; font-size: 30px; } .chest-lock-hint { font-size: 17px; } }
-@media (prefers-reduced-motion: reduce) { .dial-digit.roll-up, .dial-digit.roll-down, .chest-note-card.shake { animation: none; } }
-.dial-clue { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-bottom: 4px; }
-.dial-clue img { width: 50px; height: 34px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(46, 242, 255, 0.35)); }
-.dial-clue b { font: 600 11px 'Inter', system-ui, sans-serif; letter-spacing: 0.5px; color: #bff8ff; }
-.splash-content > .chest-note { animation: none; }   /* the page's fade-in must not replay when the dialog opens */
-.dial-clue b { white-space: nowrap; font-size: 10.5px; }
-@media (max-width: 640px) { .chest-dials { gap: 5px; } .dial-digit, .chest-dial button { width: 42px; } .dial-digit { height: 54px; font-size: 28px; } .dial-clue img { width: 40px; height: 28px; } .dial-clue b { font-size: 9.5px; } .chest-note-card { padding-left: 16px; padding-right: 16px; } }
 /* DIVE IN: the entrance and the glow run as one list, so hovering never restarts the entrance
    (before, hover switched the animation off and leaving the button replayed the fade-in from below) */
 .splash-content > .enter-button { animation: door-in 1.1s cubic-bezier(.2, .7, .2, 1) .32s both, dive-glow 4.5s ease-in-out 1.5s infinite; }

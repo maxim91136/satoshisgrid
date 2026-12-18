@@ -2,6 +2,11 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.50.0] - 2026-12-18 - Die kleine Truhe unten auf der Startseite ist entfernt
+
+- Die gemalte Truhe mit der Aufschrift „for FMP“, das Zahlenschloss und der Brief dahinter sind von der Startseite verschwunden (so wie schon in der App). Mit ihnen gingen die zwei Truhen-Bilder, das Skript der Truhe und die Texte dafür.
+- Die Schatzkiste als Bild für einen Block in den Erklärtexten bleibt.
+
 ## [2.49.6] - 2026-12-16 - Offline-Hinweis verdeckt keine Spielanleitung mehr
 
 - Ohne Verbindung lag die Zeile „Keine Verbindung zu den Bitcoin-Daten …“ im Spiel genau über der Spielanleitung und dem Baby-Manta-Balken, Text über Text. Jetzt wartet sie, bis die Anleitung verschwunden ist, und steht dann an deren Platz über dem Balken. Sie nutzt die volle Breite statt der halben und ist dadurch kürzer.
