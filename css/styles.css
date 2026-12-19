@@ -2916,3 +2916,15 @@ html[data-ride="calm"] .station-note { display: block; }
     opacity: 0.85;
     text-align: center;
 }
+
+/* NEW: the app in the App Store. Official Apple badges, unchanged, same height side by side (Apple: min. 40 px).
+   Spacing in golden ratio (10 : 16). Hidden in the app itself (html.sg-app from satoshisgrid.app). */
+.store-neu { margin: 6px auto 16px; text-align: center; }
+.store-neu-zeile { margin: 0 0 10px; font: 500 12.5px var(--font-text); color: #9fdde6; letter-spacing: 0.2px; }
+.neu-marke { display: inline-block; margin-right: 8px; padding: 2px 8px; border-radius: 999px; background: var(--core-orange); color: #021018; font: 700 10.5px var(--font-mono); letter-spacing: 1.6px; text-transform: uppercase; vertical-align: 1px; }
+.store-badges { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
+.store-badges a { display: inline-flex; border-radius: 8px; }
+.store-badges a:focus-visible { outline: 2px solid var(--electric-cyan); outline-offset: 3px; }
+.store-badges img { display: block; height: 40px; width: auto; }
+html[lang="de"] .store-neu [lang="en"], html:not([lang="de"]) .store-neu [lang="de"] { display: none; }
+html.sg-app .store-neu { display: none; }
