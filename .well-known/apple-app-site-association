@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["7B2XW298Y6.com.dreierlabs.satoshisgrid"],
+        "components": [
+          { "/": "/", "comment": "Geteilter Block-Link (Englisch) und Zahlungs-Link #tx=… (Fragment wird nicht verglichen)" },
+          { "/": "/de", "comment": "Geteilter Block-Link (Deutsch)" }
+        ]
+      }
+    ]
+  }
+}
