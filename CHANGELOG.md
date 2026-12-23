@@ -2,9 +2,16 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.52.1] - 2026-12-23 - Kontrollrunde nach dem Umbau
+
+- **Neuer Block kommt sofort an:** Die Live-Verbindung meldet einen Block manchmal erst nach einer Minute. So lange stand oben schon die neue Nummer, daneben aber „vor 44 Min.“, und es wuchs keine Koralle. Jetzt zählt, was zuerst kommt: Nummer, Uhr, Koralle, Garten und Schätzrunde gehen gemeinsam weiter, jeder Block genau einmal.
+- **Riff ohne Warten:** Braucht die Live-Verbindung lange zum Aufbauen, kommen die Korallen schon vorher über die einfache Abfrage.
+- **Korallen passen zum Meer:** Dunkler Kern, leuchtender Rand und kleine Lichtpunkte wie bei den gemalten Pflanzen, durchgehende Äste statt sichtbarer Rohrstücke. Beim Wachsen setzt jeder Ast am vorigen an, vorher schwebten kurz einzelne Ringe im Wasser. Form, Farbe und Größe je Block bleiben gleich.
+- **Meldungen auf dem Handy:** Erfolge und Hinweise nutzen die Breite, statt schmal umzubrechen, und haben runde Ecken wie der Rest. Der Hash auf der Korallenkarte steht in zwei gleich langen Zeilen.
+
 ## [2.52.0] - 2026-12-23 - Korallenriff, Rätsel und Arbeitsblätter
 
-- **Korallenriff (RUHIG):** Zu jedem echten Block wächst auf dem Meeresboden eine Koralle. Form und Farbe kommen allein aus seinem Hash: derselbe Block ergibt immer dieselbe Koralle, eine geänderte Stelle eine andere. Je mehr Zahlungen, desto mehr Äste. Die letzten acht Blöcke stehen im Riff, ein Tipp zeigt Höhe, Zahlungen und Hash.
+- **Korallenriff (RUHIG):** Zu jedem echten Block wächst auf dem Meeresboden eine Koralle. Form und Farbe kommen allein aus seinem Hash: derselbe Block ergibt immer dieselbe Koralle, eine geänderte Stelle eine andere. Je mehr Zahlungen, desto größer. Die letzten acht Blöcke stehen im Riff, ein Tipp zeigt Höhe, Zahlungen und Hash.
 - **Korallengarten im Tierbuch:** Jede Koralle, deren Block man im Meer miterlebt hat, kommt in den Garten (höchstens 48, nur in diesem Browser). Jede Koralle lässt sich als Bild speichern.
 - **Rätsel im Tierbuch:** Ab vier gefundenen Tieren fünf Rätsel pro Runde, abwechselnd Schatten und Frage, immer mit drei Bildern zur Wahl. Falsch geraten kostet nichts, jeder Stern füttert den Manta.
 - **Zahlen-Karten mit Bildern:** Block, Halving, Mempool, Gebühr und die anderen Zahlen haben eigene Bilder statt Fragezeichen.

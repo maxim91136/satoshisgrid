@@ -41,7 +41,7 @@ const norm = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x / l
 
 /**
  * Grow the coral of a block. Returns { form, colours, size, twigs, tips }.
- * twigs: { a, b: [x, y, z] from the foot (0) to the top (1), ra, rb: radius, born: 0..1 when it starts to grow }
+ * twigs: { a, b: [x, y, z] from the foot (0) to the top (1), ra, rb: radius, born: 0..1 when it starts to grow, takes: how long until the next one starts }
  */
 export function growCoral(hash, payments = 2500) {
     if (!isHash(hash)) return null;
@@ -58,7 +58,7 @@ export function growCoral(hash, payments = 2500) {
             d = norm([d[0] + (r() - 0.5) * 0.22, d[1] + (r() - 0.5) * 0.12 + g.up, d[2] + (r() - 0.5) * 0.22 * g.flat]);
             const q = p.map((x, k) => x + d[k] * length / STEPS);
             const ra = radius * (1 - i / STEPS * 0.3), rb = radius * (1 - (i + 1) / STEPS * 0.3);
-            twigs.push({ a: p, b: q, ra, rb, born: (level + i / STEPS) / (g.deep + 1) });
+            twigs.push({ a: p, b: q, ra, rb, born: (level + i / STEPS) / (g.deep + 1), takes: 1 / STEPS / (g.deep + 1) });
             p = q;
         }
         if (level >= g.deep || length < 0.03) { tips.push(p); return; }
@@ -98,10 +98,18 @@ export function drawCoral(ctx, coral, { x = 0, y = 0, w, h, sizes = false }) {
     const px = (p) => [cx + p[0] * s, foot - p[1] * s];
     ctx.save();
     ctx.lineCap = 'round';
-    for (const t of [...coral.twigs].sort((p, q) => p.b[2] - q.b[2])) {
+    // a glowing edge around a darker inside, like the painted plants in the sea
+    const back = [...coral.twigs].sort((p, q) => p.b[2] - q.b[2]);
+    for (const inside of [false, true]) for (const t of back) {
         const [ax, ay] = px(t.a), [bx, by] = px(t.b), far = Math.min(1, Math.max(0, 0.5 - t.b[2]));
-        ctx.strokeStyle = mix(colourAt(coral.colours, t.b[1]), '#04222c', far * 0.45);
-        ctx.lineWidth = Math.max(0.8, (t.ra + t.rb) * s);
+        const wide = (t.ra + t.rb) * s, run = ctx.createLinearGradient(ax, ay, bx, by);
+        if (inside && wide < 2) continue;
+        [t.a, t.b].forEach((p, i) => {
+            const c = mix(colourAt(coral.colours, p[1]), '#04222c', far * 0.45);
+            run.addColorStop(i, inside ? mix(c, '#04222c', 0.45) : c);
+        });
+        ctx.strokeStyle = run;
+        ctx.lineWidth = inside ? wide * 0.6 : Math.max(0.8, wide);
         ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
     }
     ctx.fillStyle = coral.colours[2];

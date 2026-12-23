@@ -15,12 +15,26 @@ const GROW_S = 7, RISE_S = 1.6;
 const FOG = -220;             // further away nothing can be seen
 const BEHIND = 38;            // the camera stands at 30; a wide coral still shows at the edge just in front of it
 
-// A round twig, lit from above on the left: the light is painted into the shape, the sea has no real lamp for it
-const TWIG = new THREE.CylinderGeometry(0.8, 1, 1, 7, 1, true);
-{
-    const n = TWIG.attributes.normal, light = new Float32Array(n.count * 3);
-    for (let i = 0; i < n.count; i++) light.fill(0.34 + 0.26 * Math.max(-0.6, -n.getX(i) * 0.6 + n.getZ(i) * 0.8), i * 3, i * 3 + 3);
-    TWIG.setAttribute('color', new THREE.BufferAttribute(light, 3));
+// A round twig. Thickness and colour run on from one twig into the next, so that a branch has no joints
+const TWIG = new THREE.CylinderGeometry(1, 1, 1, 9, 1, true);
+// Like the painted plants around it: dark inside, a glowing edge, small points of light on the skin
+function paint(shader) {
+    shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nattribute vec3 footColour;\nattribute float taper;\nvarying vec3 vBody, vSide;\nvarying vec2 vSkin;')
+        .replace('#include <begin_vertex>', `#include <begin_vertex>
+            float up = position.y + 0.5;
+            transformed.xz *= mix(1.0, taper, up);
+            vBody = mix(footColour, instanceColor, up);
+            vSide = normalMatrix * mat3(instanceMatrix) * vec3(normal.x, 0.0, normal.z);
+            vSkin = vec2(uv.x * 7.0, up * 4.0 + float(gl_InstanceID) * 0.37);`);
+    shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vBody, vSide;\nvarying vec2 vSkin;')
+        .replace('#include <color_fragment>', `
+            vec3 side = normalize(vSide);
+            float edge = pow(1.0 - abs(side.z), 1.6), light = 0.5 + 0.5 * dot(side, normalize(vec3(-0.5, 0.7, 0.5)));
+            vec2 cell = floor(vSkin), at = fract(vSkin) - 0.5;
+            float dot1 = step(0.55, fract(sin(dot(cell, vec2(12.99, 78.23))) * 43758.5)) * smoothstep(0.26, 0.05, length(at)) * smoothstep(0.45, 0.15, fwidth(vSkin.y));   // too small to see: left out
+            diffuseColor.rgb = vBody * (0.08 + 0.2 * light + 0.7 * edge) + (vBody * 0.5 + 0.12) * dot1 * (1.0 - edge);`);
 }
 const UP = new THREE.Vector3(0, 1, 0);
 
@@ -32,7 +46,8 @@ export class Reef {
         this.items = [];
         this.time = 0;
         this.reducedMotion = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        this.twigMat = new THREE.MeshBasicMaterial({ vertexColors: true });
+        this.twigMat = new THREE.MeshBasicMaterial();
+        this.twigMat.onBeforeCompile = paint;
         this.tipMat = new THREE.MeshBasicMaterial({ color: 0xb0b0b0 });
         this.tipGeo = new THREE.SphereGeometry(1, 6, 5);
         sceneManager.add(this.group);
@@ -73,9 +88,16 @@ export class Reef {
     plant(block, z, side, grown, first = false) {
         const coral = growCoral(block.id, block.tx_count);
         const s = TALL * coral.size, n = coral.twigs.length;
-        const twigs = new THREE.InstancedMesh(TWIG, this.twigMat, n), tips = new THREE.InstancedMesh(this.tipGeo, this.tipMat, coral.tips.length);
+        const shape = TWIG.clone(), foot = new Float32Array(n * 3), taper = new Float32Array(n);
+        const twigs = new THREE.InstancedMesh(shape, this.twigMat, n), tips = new THREE.InstancedMesh(this.tipGeo, this.tipMat, coral.tips.length);
         const c = new THREE.Color();
-        coral.twigs.forEach((t, i) => twigs.setColorAt(i, c.set(colourAt(coral.colours, t.b[1]))));
+        coral.twigs.forEach((t, i) => {
+            c.set(colourAt(coral.colours, t.a[1])).toArray(foot, i * 3);
+            twigs.setColorAt(i, c.set(colourAt(coral.colours, t.b[1])));
+            taper[i] = t.rb / t.ra;
+        });
+        shape.setAttribute('footColour', new THREE.InstancedBufferAttribute(foot, 3));
+        shape.setAttribute('taper', new THREE.InstancedBufferAttribute(taper, 1));
         coral.tips.forEach((_, i) => tips.setColorAt(i, c.set(coral.colours[2])));
         twigs.frustumCulled = tips.frustumCulled = false;
         const mesh = new THREE.Group();
@@ -95,7 +117,7 @@ export class Reef {
         const m = new THREE.Matrix4(), q = new THREE.Quaternion(), dir = new THREE.Vector3(), mid = new THREE.Vector3(), sc = new THREE.Vector3();
         const g = it.grown * 1.25;
         it.coral.twigs.forEach((t, i) => {
-            const k = Math.min(1, Math.max(0, (g - t.born) * 4));
+            const k = Math.min(1, Math.max(0, (g - t.born) / t.takes));
             dir.set(t.b[0] - t.a[0], t.b[1] - t.a[1], t.b[2] - t.a[2]);
             const len = dir.length() || 1e-6;
             q.setFromUnitVectors(UP, dir.clone().divideScalar(len));
@@ -127,7 +149,7 @@ export class Reef {
             .map((it) => [it.name, it.top.copy(it.mesh.position).setY(it.s * 0.55), it.s * 0.5]);
     }
 
-    drop(it) { this.items.splice(this.items.indexOf(it), 1); this.group.remove(it.mesh); it.twigs.dispose(); it.tips.dispose(); }
+    drop(it) { this.items.splice(this.items.indexOf(it), 1); this.group.remove(it.mesh); it.twigs.geometry.dispose(); it.twigs.dispose(); it.tips.dispose(); }
 
     dispose() {
         [...this.items].forEach((it) => this.drop(it));

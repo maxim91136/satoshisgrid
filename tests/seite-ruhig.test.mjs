@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seite, HOEHE, Klang, Leitung } from './helper/umgebung.mjs';
 
-const s = seite({ sprache: 'de', handy: true, lokal: { satoshisgrid_logbook_v1: JSON.stringify({ v: 1, firstSeen: '2026-12-20', days: ['2026-12-21', '2026-12-22'], blocks: 3 }) } });
+const antworten = {};
+const s = seite({ sprache: 'de', handy: true, antworten, lokal: { satoshisgrid_logbook_v1: JSON.stringify({ v: 1, firstSeen: '2026-12-20', days: ['2026-12-21', '2026-12-22'], blocks: 3 }) } });
 const app = await s.start();
 
 test('Startseite: deutsch, begrüßt Wiederkehrende, ruft vor dem Eintauchen nichts Fremdes ab', async () => {
@@ -262,6 +263,23 @@ test('Riff: acht Korallen aus den letzten Blöcken, eine neue wächst und kommt 
   assert.ok(riff.items.some((it) => it.mesh.visible) && riff.items.some((it) => !it.mesh.visible), 'gezeichnet wird nur, was zu sehen ist');
 });
 
+test('Neuer Block: die einfache Abfrage ist schneller als die Live-Verbindung, gefeiert wird einmal', async () => {
+  const riff = app.ocean.reef, neu = { id: 'c'.padStart(64, '0'), height: HOEHE + 41, timestamp: Date.now() / 1000 - 5, tx_count: 2501 };
+  const garten = () => JSON.parse(localStorage.getItem('satoshisgrid_corals')).filter((b) => b.height === neu.height).length;
+  const gesehen = app.logbook.log.blocks;
+  antworten['/blocks/tip/height'] = neu.height; antworten['/api/blocks'] = [neu];
+  await s.lauf(31000, 200);
+  assert.equal(s.text('#block-height'), '979.164');
+  assert.match(s.text('#last-block'), /gerade eben/);
+  assert.equal(riff.items[0].block.id, neu.id);
+  Leitung.jetzt.empfange({ block: neu });
+  await s.lauf(200);
+  assert.equal(garten(), 1);
+  assert.equal(app.logbook.log.blocks, gesehen + 1);
+  assert.equal(riff.items.filter((it) => it.block.id === neu.id).length, 1);
+  delete antworten['/blocks/tip/height']; delete antworten['/api/blocks'];
+});
+
 test('Riff nach langer Pause: verpasste Blöcke ersetzen die ältesten, der Garten bleibt bei den miterlebten', async () => {
   const riff = app.ocean.reef, garten = localStorage.getItem('satoshisgrid_corals');
   const neu = [...Array(8)].map((_, i) => ({ id: String(i).padStart(64, '0'), height: 1100000 + i, timestamp: Date.now() / 1000 - (8 - i) * 600, tx_count: 3000 }));
@@ -290,7 +308,7 @@ test('Korallenkarte: Fingerabdruck, Bild sichern, auch aus dem Garten im Tierbuc
   s.taste('Escape');
   s.klick('.book-btn');
   s.klick('.garden [data-coral="0"]');
-  assert.equal(s.text('.story-card h2'), 'Koralle von Block 979.163');
+  assert.equal(s.text('.story-card h2'), 'Koralle von Block 979.164');
   s.klick('.story-close');
 });
 

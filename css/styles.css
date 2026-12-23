@@ -2551,7 +2551,7 @@ h1, h2, h3, .intro-lead, .guide-text h2, .feature-panel-title, .home-events-titl
 @keyframes emp-ready { 50% { box-shadow: 0 0 30px rgba(247, 147, 26, 0.95); } }
 .game-toast { position: fixed; left: 50%; top: 27%; transform: translate(-50%, 8px); z-index: 61; pointer-events: none; opacity: 0;
     padding: 10px 20px; border-radius: 14px; background: rgba(2, 18, 24, 0.7); backdrop-filter: blur(8px); border: 1px solid rgba(247, 147, 26, 0.4);
-    color: #ffe2b0; font: 700 14px 'JetBrains Mono', monospace; letter-spacing: 2px; text-align: center; max-width: 88vw;
+    color: #ffe2b0; font: 700 14px 'JetBrains Mono', monospace; letter-spacing: 2px; text-align: center; text-wrap: balance; width: max-content; max-width: 88vw;
     transition: opacity 0.35s ease, transform 0.35s ease; }
 .game-toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 768px) {
@@ -2638,7 +2638,7 @@ h1, h2, h3, .intro-lead, .guide-text h2, .feature-panel-title, .home-events-titl
 .guess-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
 .guess-choices button { min-height: 52px; padding: 6px; border-radius: 14px; cursor: pointer; border: 1px solid rgba(247, 147, 26, 0.55); background: rgba(247, 147, 26, 0.12); color: #ffe2b0; font: 600 13.5px/1.25 'Inter', system-ui, sans-serif; text-wrap: balance; }
 .coral-pic { width: 230px; height: 230px; max-width: 100%; }
-.coral-hash { margin: 10px 0 0; font: 500 12px/1.5 'JetBrains Mono', monospace; color: #ffbf6b; overflow-wrap: anywhere; max-width: 32ch; }
+.coral-hash { margin: 10px 0 0; font: 500 12px/1.5 'JetBrains Mono', monospace; color: #ffbf6b; overflow-wrap: anywhere; max-width: 32.5ch; }
 .coral-hash i { font-style: normal; color: #6fa9b2; }
 .coral-save { margin-top: 12px; height: 40px; padding: 0 18px; border-radius: 20px; border: 1px solid rgba(247, 147, 26, 0.6); background: rgba(247, 147, 26, 0.18); color: #ffe2b0; font: 600 14px 'Inter', system-ui, sans-serif; cursor: pointer; }
 @media (max-width: 640px) { .coral-pic { width: 150px; height: 150px; } }
@@ -2699,7 +2699,7 @@ body.story-open .floating-quote { opacity: 0 !important; visibility: hidden; }
 .splash-content > * { flex-shrink: 0; }
 
 /* ---- "Turn your phone" hint ---- */
-.turn-hint { position: fixed; left: 50%; top: 42%; z-index: 170; display: flex; align-items: center; gap: 14px; max-width: min(320px, 86vw);
+.turn-hint { position: fixed; left: 50%; top: 42%; z-index: 170; display: flex; align-items: center; gap: 14px; width: max-content; max-width: min(320px, 86vw);
     padding: 14px 18px; border-radius: 18px; transform: translate(-50%, 10px); opacity: 0; transition: opacity .45s ease, transform .45s ease;
     background: rgba(3, 20, 28, 0.92); border: 1px solid rgba(46, 242, 255, 0.45); box-shadow: 0 0 30px rgba(46, 242, 255, 0.2);
     font: 500 15px/1.4 var(--font-text, system-ui, sans-serif); color: #e6fbff; cursor: pointer; }
