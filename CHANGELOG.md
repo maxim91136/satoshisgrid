@@ -2,6 +2,19 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.52.0] - 2026-12-23 - Korallenriff, Rätsel und Arbeitsblätter
+
+- **Korallenriff (RUHIG):** Zu jedem echten Block wächst auf dem Meeresboden eine Koralle. Form und Farbe kommen allein aus seinem Hash: derselbe Block ergibt immer dieselbe Koralle, eine geänderte Stelle eine andere. Je mehr Zahlungen, desto mehr Äste. Die letzten acht Blöcke stehen im Riff, ein Tipp zeigt Höhe, Zahlungen und Hash.
+- **Korallengarten im Tierbuch:** Jede Koralle, deren Block man im Meer miterlebt hat, kommt in den Garten (höchstens 48, nur in diesem Browser). Jede Koralle lässt sich als Bild speichern.
+- **Rätsel im Tierbuch:** Ab vier gefundenen Tieren fünf Rätsel pro Runde, abwechselnd Schatten und Frage, immer mit drei Bildern zur Wahl. Falsch geraten kostet nichts, jeder Stern füttert den Manta.
+- **Zahlen-Karten mit Bildern:** Block, Halving, Mempool, Gebühr und die anderen Zahlen haben eigene Bilder statt Fragezeichen.
+- **Arbeitsblätter zum Ausdrucken:** `/arbeitsblatt` und `/worksheet`, vier Blätter ohne Computer mit Lösungen und eine fertige Stunde, verlinkt im Leitfaden für Eltern und Lehrkräfte.
+- **Robust:** Nach langer Pause ersetzen die verpassten Blöcke die ältesten Korallen im Meer. Ist die Live-Verbindung gesperrt (manche Schulnetze), kommen Block, Uhr und Korallen über die einfache Abfrage. Ohne jede Verbindung bleibt der Meeresboden leer, nichts wird erfunden.
+- **Wann kommt der nächste Block?** Im Tierbuch zeigen Balken, wie viele Minuten die letzten echten Blöcke dauerten, und man schätzt den nächsten: drei Antworten, ungefähr gleich wahrscheinlich. Der echte Block löst auf. Nichts wird gespeichert, nichts zu gewinnen.
+- **Eine fertige Schulstunde:** Zu den Arbeitsblättern gehört jetzt ein Ablauf für 45 Minuten (schauen, schätzen, würfeln, vergleichen, sprechen), auch für den Fall, dass das Schulnetz die Live-Verbindung sperrt.
+- **Drucken in Safari:** Die Schatten von Blatt 1 waren dort schwarze Kästen, und nach jeder Seite kam eine leere. Jetzt sind es eigene Bilder und sechs Seiten.
+- **Tierbuch in Kapiteln:** Tiere, Pflanzen und Orte, Bitcoin.
+
 ## [2.51.0] - 2026-12-23 - Karten stimmen, Bedienung aufgeräumt, die ganze Seite wird getestet
 
 - **Karten:** Sechs Zahlen- und Zahlungs-Karten sagten etwas Falsches oder Schiefes (mittlerer Fisch, Block-Nummer, letzter Block, Schwierigkeit, Hashrate, Lightning). Die Sätze sind aus Text und Aufnahme gemeinsam entfernt, auf Deutsch und Englisch; neue Sätze wurden nicht eingesprochen. Wo eine Zahl hilft, steht sie als geschriebener Hinweis darunter.

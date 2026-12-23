@@ -285,6 +285,7 @@ class SatoshisGrid {
             });
             this.wsManager.logbook = this.logbook;
             this.wsManager.sealife = this.ocean?.sealife;
+            this.wsManager.reef = this.ocean?.reef;
             this.wsManager.tracker = this.tracker;
 
             // Connect to mempool.space (only now: the start page itself opens no outside connection)

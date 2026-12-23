@@ -2,6 +2,7 @@
 // Netz und Live-Verbindung als Attrappen. Three.js selbst ist echt: Tiere schwimmen, Treffer werden gerechnet.
 // Die Uhr läuft nur, wenn der Test sie stellt (`lauf`), darum sind die Läufe schnell und immer gleich.
 import { registerHooks } from 'node:module';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -143,7 +144,7 @@ export class Leitung {
 }
 
 /* ---- Netz: eigene Dateien aus dem Repo, die Bitcoin-Daten fest ---- */
-const block = (h, zeit) => ({ id: `${'0'.repeat(20)}${String(h).padStart(44, 'a')}`, height: h, timestamp: Math.floor(zeit / 1000), tx_count: 3120, size: 1650000, extras: { totalFees: 2100000, avgFeeRate: 2.1, pool: { name: 'Testminer' } } });
+const block = (h, zeit) => ({ id: '0'.repeat(20) + createHash('sha256').update(String(h)).digest('hex').slice(20), height: h, timestamp: Math.floor(zeit / 1000), tx_count: 3120, size: 1650000, extras: { totalFees: 2100000, avgFeeRate: 2.1, pool: { name: 'Testminer' } } });
 function netz(aufrufe, antworten) {
   const antwort = (koerper, status = 200) => ({ ok: status < 400, status, headers: { get: () => null }, json: async () => koerper, text: async () => String(koerper) });
   return async (ziel) => {
@@ -231,6 +232,7 @@ export function seite({ sprache = 'de', handy = false, lokal = {}, sitzung = {},
     async tauche() { hilfen.klick('#enter-btn'); await zeit.lauf(400); return globalThis.SatoshisGrid; },
     zahlung(btc, rate = 3, vsize = 180) { return { txid: hexId(), value: Math.round(btc * 1e8), vsize, rate, fee: Math.round(rate * vsize) }; },
     sende(...zahlungen) { Leitung.jetzt.empfange({ 'projected-block-transactions': { added: zahlungen } }); },
+    letzte(n = 8) { Leitung.jetzt.empfange({ blocks: Array.from({ length: n }, (_, i) => block(HOEHE - n + 1 + i, Date.now() - 240000 - (n - 1 - i) * 6e5)) }); },   // wie mempool.space: ältester zuerst
     block(hoehe = HOEHE + 1) { Leitung.jetzt.empfange({ block: block(hoehe, Date.now()) }); },
   };
   let nr = 0; const hexId = () => (++nr).toString(16).padStart(64, 'a');

@@ -15,6 +15,9 @@ import * as THREE from 'three';
 import { getRide } from './ride.js';
 import { t, fmtInt, percent } from './i18n.js';
 import { createSprite } from './sprite.js';
+import { quizSection } from './quiz.js';
+import { guessSection, settle } from './guess.js';
+import { gardenSection, keepCoral, tellCoral } from './garden.js';
 import { tell, meet, mountBook, cardOpen, closeCard, setNarrationHook, setWords, discovered, label } from './storybook.js';
 import { resultCardBlob } from './resultcard.js';
 import { GAME_BLOCK_VB, fishCargo, packBlock, feesPerMinute, wildness, whaleTier, duelWithMiner, nextStreak } from './logic.js';
@@ -271,7 +274,7 @@ export class Game {
         toast.className = 'game-toast';
         document.body.appendChild(toast);
         this.toastEl = toast;
-        if (!this.wild) { this.book = mountBook({ title: t('Animal book'), hint: t('Tap a picture to open its card. Shadows are still to find.') }); return; }
+        if (!this.wild) { this.book = mountBook({ title: t('Animal book'), hint: t('Tap a picture to open its card. Shadows are still to find.'), sections: [quizSection({ onStar: () => this.growth?.feed(1), onSound: (right) => this.audio()?.playNote(right ? 5 : 1) }), guessSection, gardenSection] }); return; }
 
         const el = document.createElement('div');
         el.className = 'game-hud';
@@ -408,6 +411,15 @@ export class Game {
             if (id && id !== 'manta') this.say(id, true, this.paid); else loop();   // the manta is steered, not asked: tapping it rolls it
         };
         this.said = {}; this.quietUntil = 0;
+        // A real block was found: its coral grows on the sea floor and goes into the garden
+        this._block = (e) => {
+            const guessed = settle(e.detail);
+            if (guessed) setTimeout(() => this.toast(guessed, 5000), 8500);
+            if (!this.ocean?.reef?.grow(e.detail)) return;
+            keepCoral(e.detail);
+            setTimeout(() => this.toast(t('A new coral is growing'), 4000), 4000);
+        };
+        window.addEventListener('sg:block', this._block);
         window.addEventListener('keydown', this._key);
         this.onTap(this._tap);
     }
@@ -456,7 +468,7 @@ export class Game {
 
     // Plants, corals, the whale skeleton and Satoshi's stone: asked only when no animal is under the finger (they are big and stand behind everything)
     plants() {
-        const list = [], fl = this.ocean?.flora;
+        const list = this.ocean?.reef?.places() ?? [], fl = this.ocean?.flora;
         const names = ['kelp-giant', 'kelp-bladder', 'kelp-feather'];
         for (const p of fl?.plants || []) {
             const pos = fl.placeOf(p, new THREE.Vector3());
@@ -490,6 +502,7 @@ export class Game {
 
     // Tapped (full): its card opens, like the sign next to the tank. Met in passing: only the name, as a caption.
     say(id, full, paid = null) {
+        if (id.startsWith('reef:')) { tellCoral(this.ocean.reef.items.find((it) => it.name === id)?.block); return; }
         const now = performance.now();
         if (full) { const a = this.audio(); tell(id, { muted: !!(a && (a.isMuted || a.isSfxMuted)), paid }); return; }
         if (cardOpen() || now < this.quietUntil || now - (this.said[id] || -1e9) < 30000) return;

@@ -2588,8 +2588,60 @@ h1, h2, h3, .intro-lead, .guide-text h2, .feature-panel-title, .home-events-titl
 .book-item.on { cursor: pointer; color: #eaffff; border-color: rgba(46, 242, 255, 0.4); }
 .book-item.on img { filter: none; opacity: 1; }
 .book-item.on:active { transform: scale(0.96); }
-.book-cube { font-size: 40px; line-height: 64px; color: rgba(247, 147, 26, 0.35); }
-.book-item.on .book-cube { color: #f7931a; text-shadow: 0 0 18px rgba(247, 147, 26, 0.8); }
+/* Riddles (js/quiz.js) */
+.quiz-door button { display: block; width: 100%; padding: 12px 16px; border-radius: 14px; text-align: left; cursor: pointer; border: 1px solid rgba(247, 147, 26, 0.55); background: rgba(247, 147, 26, 0.12); color: #ffe2b0; font: 400 14px/1.4 'Inter', system-ui, sans-serif; }
+.quiz-door b { display: block; font-size: 16px; color: #ffbf6b; }
+.quiz-door button[disabled] { cursor: default; border-style: dashed; border-color: rgba(247, 147, 26, 0.35); background: transparent; color: #cfeff4; }
+.quiz { position: fixed; inset: 0; z-index: 170; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(1, 10, 14, 0.6); backdrop-filter: blur(5px); }
+.quiz-box { position: relative; width: min(560px, 100%); max-height: calc(100dvh - 24px); overflow: auto; padding: 20px; border-radius: 22px; text-align: center; background: rgba(2, 18, 24, 0.95); border: 1px solid rgba(46, 242, 255, 0.35); box-shadow: 0 12px 60px rgba(0, 0, 0, 0.55); font-family: 'Inter', system-ui, sans-serif; color: #f2ffff; }
+.quiz-kicker { margin: 10px 48px 14px; font: 700 12px 'JetBrains Mono', monospace; letter-spacing: 1.5px; text-transform: uppercase; color: #ffbf6b; }
+.quiz-box h2 { margin: 0 0 12px; font: 800 22px/1.3 'Inter', system-ui, sans-serif; color: #2ef2ff; text-wrap: balance; }
+.quiz-pic { height: 180px; display: flex; align-items: center; justify-content: center; }
+.quiz-pic img { max-width: 80%; max-height: 180px; object-fit: contain; filter: drop-shadow(0 0 18px rgba(46, 242, 255, 0.35)); }
+.quiz-pic.shadow img { filter: brightness(0) drop-shadow(0 0 1px #2ef2ff) drop-shadow(0 0 14px rgba(46, 242, 255, 0.75)); }
+.quiz-pic span { font: 700 96px 'JetBrains Mono', monospace; color: rgba(46, 242, 255, 0.35); }
+.quiz-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+.quiz-choice { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 60px; padding: 8px 4px; border-radius: 14px; cursor: pointer; border: 1px solid rgba(46, 242, 255, 0.45); background: rgba(46, 242, 255, 0.08); color: #eaffff; font: 600 14px/1.25 'Inter', system-ui, sans-serif; hyphens: manual; overflow-wrap: anywhere; }
+.quiz-choice img { max-width: 100%; height: 62px; object-fit: contain; }
+.quiz-choice[disabled] { opacity: 0.35; cursor: default; }
+.quiz-choice.right { border-color: #ffbf47; background: rgba(255, 191, 71, 0.2); }
+.quiz-box.solved .quiz-choice:not(.right) { opacity: 0.35; cursor: default; }
+.quiz-say { min-height: 3em; margin: 14px 4px 0; font-size: 15px; line-height: 1.5; color: #ffe9c7; }
+.quiz-say strong { color: #ffbf47; }
+.quiz-go { display: flex; gap: 10px; justify-content: center; margin-top: 12px; }
+.quiz-go button { height: 46px; padding: 0 clamp(12px, 4vw, 22px); white-space: nowrap; border-radius: 23px; cursor: pointer; border: 1px solid rgba(247, 147, 26, 0.7); font: 600 15px 'Inter', system-ui, sans-serif; }
+.quiz-next { background: #f7931a; color: #1a0e00; }
+.quiz-read { background: transparent; color: #ffe2b0; }
+.quiz-stars { display: block; font-size: 40px; letter-spacing: 6px; }
+.quiz-stars i { font-style: normal; color: rgba(191, 248, 255, 0.22); }
+.quiz-stars i.on { color: #ffbf47; text-shadow: 0 0 18px rgba(255, 191, 71, 0.7); }
+.quiz button:focus-visible { outline: 2px solid #f7a93a; outline-offset: 3px; }
+
+/* Chapters of the book; the coral garden (js/garden.js) */
+.book-section + .book-section, .book-section + .book-chapters { margin-top: 18px; }
+/* one row, newest coral first, the others behind a swipe */
+.garden-row { display: flex; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; scrollbar-color: rgba(46, 242, 255, 0.4) transparent; }
+.garden-row .book-item { flex: 0 0 118px; }
+.book-section h3 { margin: 0 2px 8px; font: 700 12px 'JetBrains Mono', monospace; letter-spacing: 1.5px; text-transform: uppercase; color: #bff8ff; }
+.book-section h3 span { margin-left: 6px; font-weight: 500; color: rgba(191, 248, 255, 0.65); }
+.book-item canvas { width: 96px; height: 68px; }
+.garden-empty { margin: 0; padding: 14px 16px; border-radius: 14px; border: 1px dashed rgba(46, 242, 255, 0.3); font: 400 14px/1.5 'Inter', system-ui, sans-serif; color: #cfeff4; }
+.guess-box { padding: 12px 16px 14px; border-radius: 14px; border: 1px solid rgba(46, 242, 255, 0.3); background: rgba(46, 242, 255, 0.04); font: 400 14px/1.5 'Inter', system-ui, sans-serif; color: #cfeff4; }
+.guess-box p { margin: 0; }
+.guess-box b { color: #ffbf6b; }
+.guess-box .guess-note { margin: 2px 0 10px; font-size: 12.5px; color: rgba(191, 248, 255, 0.75); }
+.waits { display: block; width: min(420px, 100%); height: auto; margin: 0 auto; }
+.waits rect { fill: #2ab9c6; }
+.waits line { stroke: #f7a93a; stroke-dasharray: 3 5; }
+.waits text { text-anchor: middle; font: 700 12px 'Inter', system-ui, sans-serif; fill: #eaffff; stroke: #05202a; stroke-width: 5px; paint-order: stroke; }
+.waits .nr { font-weight: 500; font-size: 9.5px; fill: rgba(191, 248, 255, 0.7); }
+.guess-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.guess-choices button { min-height: 52px; padding: 6px; border-radius: 14px; cursor: pointer; border: 1px solid rgba(247, 147, 26, 0.55); background: rgba(247, 147, 26, 0.12); color: #ffe2b0; font: 600 13.5px/1.25 'Inter', system-ui, sans-serif; text-wrap: balance; }
+.coral-pic { width: 230px; height: 230px; max-width: 100%; }
+.coral-hash { margin: 10px 0 0; font: 500 12px/1.5 'JetBrains Mono', monospace; color: #ffbf6b; overflow-wrap: anywhere; max-width: 32ch; }
+.coral-hash i { font-style: normal; color: #6fa9b2; }
+.coral-save { margin-top: 12px; height: 40px; padding: 0 18px; border-radius: 20px; border: 1px solid rgba(247, 147, 26, 0.6); background: rgba(247, 147, 26, 0.18); color: #ffe2b0; font: 600 14px 'Inter', system-ui, sans-serif; cursor: pointer; }
+@media (max-width: 640px) { .coral-pic { width: 150px; height: 150px; } }
 .book-hint { margin: 10px 2px 0; font: 400 12px 'Inter', system-ui, sans-serif; color: rgba(191, 248, 255, 0.6); }
 .wild-gate { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; background: rgba(1, 10, 14, 0.72); backdrop-filter: blur(6px); }
 .wild-gate-box { width: min(360px, 90vw); padding: 22px; border-radius: 20px; text-align: center; background: rgba(2, 18, 24, 0.95); border: 1px solid rgba(247, 147, 26, 0.4); }
@@ -2605,7 +2657,6 @@ h1, h2, h3, .intro-lead, .guide-text h2, .feature-panel-title, .home-events-titl
 @keyframes story-in { from { opacity: 0; transform: translate(-50%, 16px); } }
 .story-pic { flex: 0 0 34%; display: flex; align-items: center; justify-content: center; }
 .story-pic img { max-width: 100%; max-height: 200px; object-fit: contain; filter: drop-shadow(0 0 18px rgba(46, 242, 255, 0.35)); }
-.story-pic .book-cube { font-size: 90px; line-height: 1; color: #f7931a; text-shadow: 0 0 30px rgba(247, 147, 26, 0.8); }
 .story-body h2 { margin: 0 0 8px; padding-right: 96px; font: 800 24px 'Inter', system-ui, sans-serif; color: #2ef2ff; letter-spacing: 0.3px; }
 .story-facts { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 10px; }
 .story-fact { padding: 4px 10px; border-radius: 10px; background: rgba(46, 242, 255, 0.08); border: 1px solid rgba(46, 242, 255, 0.18); font: 400 12px 'Inter', system-ui, sans-serif; color: #dffcff; }
@@ -2615,15 +2666,13 @@ h1, h2, h3, .intro-lead, .guide-text h2, .feature-panel-title, .home-events-titl
 .story-wow { margin: 0; padding: 8px 12px; border-radius: 12px; background: rgba(247, 147, 26, 0.1); border: 1px solid rgba(247, 147, 26, 0.3); font: 400 14px/1.45 'Inter', system-ui, sans-serif; color: #ffe9c7; }
 .story-wow span { font-weight: 700; color: #f7931a; }
 .story-close { position: absolute; right: 10px; top: 10px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(46, 242, 255, 0.35); background: rgba(2, 18, 24, 0.6); color: #dffcff; font-size: 22px; cursor: pointer; }
-@media (max-width: 640px) { .story-card { flex-direction: column; bottom: 76px; max-height: 70vh; } .story-pic img { max-height: 120px; } .story-text { font-size: 15px; } }
+@media (max-width: 640px) { .story-card { flex-direction: column; bottom: 76px; max-height: 70vh; } .story-pic img { max-width: 58%; max-height: 120px; } .story-text { font-size: 15px; } }
 .story-play { position: absolute; right: 60px; top: 10px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(247, 147, 26, 0.6); background: rgba(247, 147, 26, 0.18); color: #ffe2b0; font-size: 14px; cursor: pointer; }
 
 .book-item img[src*='kelp-'], .book-item img[src*='coral'] { filter: grayscale(1) brightness(0.5); opacity: 0.4; }
 .book-item.on img[src*='kelp-'], .book-item.on img[src*='coral'] { filter: none; opacity: 1; }
 .hud .hud-item { pointer-events: auto; cursor: help; }
 .congestion-display { pointer-events: auto !important; cursor: help; }
-.story-pic .book-cube { font-family: 'JetBrains Mono', monospace; }
-.book-item .book-cube { font: 700 26px/64px 'JetBrains Mono', monospace; }
 
 /* DIVE IN: the entrance and the glow run as one list, so hovering never restarts the entrance
    (before, hover switched the animation off and leaving the button replayed the fade-in from below) */

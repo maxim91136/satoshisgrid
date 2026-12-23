@@ -7,10 +7,11 @@
 
 import * as THREE from 'three';
 import { breathe, progress } from './blockclock.js';
-import { rideLife } from './ride.js';
+import { rideLife, getRide } from './ride.js';
 import { Flora } from './flora.js';
 import { Landmarks } from './landmarks.js';
 import { SeaLife } from './sealife.js';
+import { Reef } from './reef.js';
 import { isLow } from './quality.js';
 
 export const OCEAN_FOG = 0x04222c;
@@ -34,6 +35,8 @@ export class Ocean {
         this.flora = new Flora(sceneManager, { low, small });
         this.landmarks = new Landmarks(sceneManager, { low, small });
         this.sealife = new SeaLife(sceneManager, { low, small });
+        // One coral per real block, only in the calm ride: in WILD nothing extra stands in the way
+        this.reef = getRide() === 'wild' ? null : new Reef(sceneManager, { low });
         sceneManager.add(this.group);
     }
 
@@ -180,6 +183,7 @@ export class Ocean {
         this.flora?.update(delta * rideLife(), delta);
         this.landmarks?.update(delta * rideLife(), delta);
         this.sealife?.update(delta * rideLife(), delta);
+        this.reef?.update(delta * rideLife(), delta);
         for (const s of this.shafts) s.rotation.z = -0.2 + Math.sin(t * 0.08 + s.userData.phase) * 0.06;
     }
 
@@ -187,6 +191,7 @@ export class Ocean {
         this.flora?.dispose();
         this.landmarks?.dispose();
         this.sealife?.dispose();
+        this.reef?.dispose();
         this.sceneManager.remove(this.group);
         this.group.traverse((o) => {
             o.geometry?.dispose();

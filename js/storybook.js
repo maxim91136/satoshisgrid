@@ -101,37 +101,37 @@ export const ENTRIES = {
     "coral": { img: "coral",
         de: {"name": "Korallen", "size": "die Tierchen meist winzig, das Riff riesengroß", "food": "winzige Tierchen und Sonnenlicht", "home": "warmes, flaches, klares Wasser", "story": "Jetzt ein kleines Rätsel: die Korallen. Sie sehen aus wie bunte Pflanzen oder Steine. Aber sie sind Tiere! Eine Koralle besteht aus Tausenden winziger Tierchen, die Polypen heißen. Jedes baut sich ein kleines Haus aus Kalk. Haus an Haus, viele hundert Jahre lang: So entsteht ein Riff, eine ganze Stadt unter Wasser. In so einer Stadt wohnen mehr verschiedene Tiere als fast überall sonst im Meer. In den Korallen leben winzige Algen. Sie machen aus Sonnenlicht Futter und teilen es mit der Koralle.", "wow": "Das größte Korallenriff der Welt ist so groß, dass man es aus dem Weltall sehen kann."},
         en: {"name": "Corals", "size": "the little animals mostly tiny, the reef enormous", "food": "tiny creatures and sunlight", "home": "warm, shallow, clear water", "story": "Time for a little riddle: the corals. They look like colourful plants or stones. But they are animals! A coral is made of thousands of tiny creatures called polyps. Each one builds itself a little house of chalk. House next to house, for many hundreds of years: that is how a reef grows, a whole city under water. More different animals live in such a city than almost anywhere else in the sea. Tiny algae live inside the corals. They make food from sunlight and share it with the coral.", "wow": "The biggest coral reef in the world is so big that you can see it from space."} },
-    "block": { img: null,
+    "block": { img: "card-block",
         de: {"name": "Der Block", "size": "eine Schatzkiste voller Zahlungen", "food": "", "home": "die Blockchain", "story": "Der leuchtende Würfel ist ein Bitcoin-Block. Stell ihn dir vor wie eine Schatzkiste. Alle Fische, also alle Zahlungen, werden dort hineingepackt. Ungefähr alle zehn Minuten ist eine Kiste voll. Dann wird sie für immer verschlossen, und niemand kann mehr etwas daran ändern. Danach kommt gleich die nächste Kiste. Alle Kisten hängen aneinander wie eine lange Kette. Diese Kette nennt man Blockchain.", "wow": "Bis heute sind schon fast eine Million Kisten voll geworden. Die erste war im Jahr 2009 fertig."},
         en: {"name": "The block", "size": "a treasure chest full of payments", "food": "", "home": "the blockchain", "story": "The glowing cube is a Bitcoin block. Think of it as a treasure chest. All the fish, that is all the payments, are packed into it. About every ten minutes a chest is full. Then it is locked forever, and nobody can change anything in it. Right after that the next chest comes. All the chests hang together like a long chain. That chain is called the blockchain.", "wow": "So far almost a million chests have been filled. The first one was finished in the year 2009."} },
-    "hud-block": { img: null,
+    "hud-block": { img: "card-height",
         de: {"name": "Block-Nummer", "size": "", "food": "", "home": "", "story": "Diese Zahl zeigt, wie viele Schatzkisten es schon gibt. Jede Schatzkiste ist ein Block voller Zahlungen. Die allererste Kiste hatte die Nummer null, das war im Januar 2009. Seitdem kommt ungefähr alle zehn Minuten eine neue dazu, Tag und Nacht, ohne Pause. Schau genau hin: Wenn die Zahl um eins größer wird, ist gerade eine neue Kiste fertig geworden.", "wow": ""},
         en: {"name": "Block number", "size": "", "food": "", "home": "", "story": "This number shows how many treasure chests there are already. Every treasure chest is a block full of payments. The very first chest had the number zero, that was in January 2009. Since then a new one has been added about every ten minutes, day and night, without a break. Watch closely: when the number goes up by one, a new chest has just been finished.", "wow": ""} },
-    "hud-halving": { img: null,
+    "hud-halving": { img: "card-halving",
         de: {"name": "Halving", "size": "", "food": "", "home": "", "story": "Wer eine Schatzkiste fertig macht, bekommt zur Belohnung neue Bitcoin. Diese Leute heißen Miner. Aber die Belohnung bleibt nicht immer gleich: Ungefähr alle vier Jahre wird sie halbiert. Das nennt man Halving. Am Anfang gab es 50 Bitcoin für jede Kiste, dann 25, dann immer weniger. Die Zahl hier zählt herunter, wie viele Kisten es noch bis zum nächsten Halbieren sind.", "wow": "Weil die Belohnung immer kleiner wird, kann es nie mehr als 21 Millionen Bitcoin geben."},
         en: {"name": "Halving", "size": "", "food": "", "home": "", "story": "Whoever finishes a treasure chest gets new Bitcoin as a reward. These people are called miners. But the reward does not stay the same: about every four years it is cut in half. That is called the halving. At the start there were 50 Bitcoin for every chest, then 25, then less and less. The number here counts down how many chests are left until the next halving.", "wow": "Because the reward keeps getting smaller, there can never be more than 21 million Bitcoin."} },
-    "hud-last": { img: null,
+    "hud-last": { img: "card-last",
         de: {"name": "Letzter Block", "size": "", "food": "", "home": "", "story": "Hier siehst du, wie lange die letzte Schatzkiste schon her ist. Meistens dauert es ungefähr zehn Minuten, bis die nächste fertig wird. Aber das ist wie beim Würfeln: Manchmal geht es ganz schnell, und manchmal dauert es viel länger. Niemand weiß vorher, wann es so weit ist. Das macht es so spannend. Wenn die Zeit wieder bei null anfängt, ist gerade ein neuer Block gekommen.", "wow": ""},
         en: {"name": "Last block", "size": "", "food": "", "home": "", "story": "Here you can see how long ago the last treasure chest was finished. Most of the time it takes about ten minutes until the next one is done. But it is like rolling dice: sometimes it goes very fast, and sometimes it takes much longer. Nobody knows beforehand when it will happen. That is what makes it exciting. When the time starts again at zero, a new block has just arrived.", "wow": ""} },
-    "hud-difficulty": { img: null,
+    "hud-difficulty": { img: "card-difficulty",
         de: {"name": "Schwierigkeit", "size": "", "food": "", "home": "", "story": "Um eine Schatzkiste zu verschließen, müssen die Computer der Miner ein Rätsel lösen. Sie raten so lange, bis einer die richtige Zahl findet. Wenn viele Computer mitraten, wäre das Rätsel zu schnell gelöst. Darum passt sich Bitcoin ganz von allein an: Ungefähr alle zwei Wochen wird das Rätsel schwerer oder leichter gemacht. So dauert es immer wieder ungefähr zehn Minuten.", "wow": "Niemand stellt die Schwierigkeit ein. Bitcoin rechnet sie selbst aus."},
         en: {"name": "Difficulty", "size": "", "food": "", "home": "", "story": "To lock a treasure chest, the miners' computers have to solve a puzzle. They keep guessing until one of them finds the right number. If many computers guess along, the puzzle would be solved too quickly. So Bitcoin adjusts itself all on its own: about every two weeks the puzzle is made harder or easier. That way it always takes about ten minutes again.", "wow": "Nobody sets the difficulty. Bitcoin works it out by itself."} },
-    "hud-price": { img: null,
+    "hud-price": { img: "card-price",
         de: {"name": "Preis", "size": "", "food": "", "home": "", "story": "Diese Zahl zeigt, wie viele Dollar ein einziger Bitcoin gerade kostet. Der Preis ändert sich die ganze Zeit, jede Sekunde ein bisschen. Wenn viele Menschen Bitcoin haben möchten, steigt er. Wenn viele ihre Bitcoin verkaufen, fällt er. Das ist wie auf einem Markt. Man muss aber keinen ganzen Bitcoin kaufen. Man kann auch ein winzig kleines Stück davon haben.", "wow": "Eine der allerersten Sachen, die jemand mit Bitcoin gekauft hat, waren zwei Pizzas. Sie kosteten 10.000 Bitcoin."},
         en: {"name": "Price", "size": "", "food": "", "home": "", "story": "This number shows how many dollars one single Bitcoin costs right now. The price changes all the time, a little bit every second. When many people want to have Bitcoin, it goes up. When many sell their Bitcoin, it goes down. It is like a market. But you do not have to buy a whole Bitcoin. You can also have a tiny little piece of one.", "wow": "One of the very first things anyone bought with Bitcoin was two pizzas. They cost 10,000 Bitcoin."} },
-    "hud-hash": { img: null,
+    "hud-hash": { img: "card-hash",
         de: {"name": "Hashrate", "size": "", "food": "", "home": "", "story": "Erinnerst du dich an das Rätsel, das die Computer lösen müssen? Die Hashrate zeigt, wie oft alle Computer auf der ganzen Welt zusammen in einer Sekunde raten. Diese Zahl ist riesig, viel größer als alle Sandkörner an einem Strand. Je mehr Computer mitraten, desto sicherer ist Bitcoin. Denn wer schummeln wollte, müsste schneller raten als alle anderen zusammen. Und das schafft niemand.", "wow": "Die Abkürzung EH bedeutet: eine Eins mit achtzehn Nullen."},
         en: {"name": "Hash rate", "size": "", "food": "", "home": "", "story": "Do you remember the puzzle the computers have to solve? The hash rate shows how many times all the computers in the whole world together guess in one second. This number is enormous, much bigger than all the grains of sand on a beach. The more computers guess along, the safer Bitcoin is. Because anyone who wanted to cheat would have to guess faster than all the others together. And nobody can do that.", "wow": "The letters EH mean: a one with eighteen zeros."} },
-    "hud-chain": { img: null,
+    "hud-chain": { img: "card-chain",
         de: {"name": "Größe der Blockchain", "size": "", "food": "", "home": "", "story": "Alle Schatzkisten zusammen bilden eine lange Kette, die Blockchain. Darin steht jede Zahlung, die es jemals gab, von der allerersten bis heute. Diese Zahl zeigt, wie viel Platz das ganze Buch auf einem Computer braucht. Es ist ungefähr so viel wie viele hundert Filme. Und jetzt kommt das Besondere: Jeder Mensch auf der Welt darf sich dieses Buch herunterladen und selbst nachprüfen, ob alles stimmt.", "wow": "Zehntausende Computer auf der ganzen Welt haben eine eigene Kopie von diesem Buch."},
         en: {"name": "Size of the blockchain", "size": "", "food": "", "home": "", "story": "All the treasure chests together make one long chain, the blockchain. In it is every payment there ever was, from the very first until today. This number shows how much space the whole book needs on a computer. It is about as much as many hundreds of films. And now the special part: every person in the world may download this book and check for themselves that everything is right.", "wow": "Tens of thousands of computers all over the world have their own copy of this book."} },
-    "hud-mempool": { img: null,
+    "hud-mempool": { img: "card-mempool",
         de: {"name": "Mempool", "size": "", "food": "", "home": "", "story": "Der Mempool ist das Wartezimmer von Bitcoin. Hier warten alle Zahlungen, die schon abgeschickt sind, aber noch in keiner Schatzkiste liegen. Die Zahl zeigt, wie viele gerade warten. Das sind die Fische, die du schwimmen siehst! In eine Kiste passen nur ein paar tausend Zahlungen. Wenn sehr viele warten, müssen manche etwas Geduld haben und auf die nächste Kiste warten.", "wow": "Oben in der Mitte steht, ob im Wartezimmer gerade viel los ist oder wenig."},
         en: {"name": "Mempool", "size": "", "food": "", "home": "", "story": "The mempool is Bitcoin's waiting room. Here wait all the payments that have been sent but are not yet in a treasure chest. The number shows how many are waiting right now. Those are the fish you see swimming! Only a few thousand payments fit into one chest. When very many are waiting, some need a little patience and have to wait for the next chest.", "wow": "At the top in the middle you can see whether the waiting room is busy or quiet."} },
-    "hud-fee": { img: null,
+    "hud-fee": { img: "card-fee",
         de: {"name": "Gebühr", "size": "", "food": "", "home": "", "story": "Wer eine Zahlung abschickt, legt eine kleine Gebühr dazu. Das ist wie ein Trinkgeld für die Miner, die die Schatzkisten packen. Wer mehr Trinkgeld gibt, kommt schneller in eine Kiste. Wer wenig gibt, muss vielleicht länger warten. Die Gebühr wird in Sats gezählt. Ein Sat ist das kleinste Stück von einem Bitcoin, so wie ein Cent beim Euro, nur noch viel kleiner.", "wow": "Ein Bitcoin besteht aus 100 Millionen Sats. Der Name kommt von Satoshi."},
         en: {"name": "Fee", "size": "", "food": "", "home": "", "story": "Whoever sends a payment adds a small fee. It is like a tip for the miners who pack the treasure chests. Whoever gives a bigger tip gets into a chest faster. Whoever gives little may have to wait longer. The fee is counted in sats. A sat is the smallest piece of a Bitcoin, like a cent for the dollar, only much smaller still.", "wow": "One Bitcoin is made of 100 million sats. The name comes from Satoshi."} },
-    "hud-ln": { img: null,
+    "hud-ln": { img: "card-ln",
         de: {"name": "Lightning", "size": "", "food": "", "home": "", "story": "Lightning heißt Blitz. Das ist ein zweiter, sehr schneller Weg für Bitcoin. Stell dir vor, du und dein Freund schreibt auf einen Zettel, wer wem wie viel gibt. Erst ganz am Ende tragt ihr das Ergebnis in das große Buch ein. So gehen kleine Zahlungen blitzschnell und kosten fast nichts, zum Beispiel für ein Eis.", "wow": "Eine Lightning-Zahlung ist meistens in einer Sekunde da."},
         en: {"name": "Lightning", "size": "", "food": "", "home": "", "story": "Lightning is a second, very fast way for Bitcoin. Imagine you and your friend write on a slip of paper who gives how much to whom. Only at the very end do you put the result into the big book. That way small payments go as fast as lightning and cost almost nothing, for an ice cream for example.", "wow": "A Lightning payment usually arrives in about a second."} },
     "satoshi": { img: 'monolith', secret: true,
@@ -158,6 +158,8 @@ const lang = () => (getLang() === 'de' ? 'de' : 'en');
 export function entry(id) { return ENTRIES[id]?.[lang()] || null; }
 export function label(id) { return entry(id)?.name || ''; }
 export function discovered(id) { return found.has(id); }
+/** The painted picture of an entry */
+export function picture(id) { return `assets/${ENTRIES[id].img}.webp`; }
 
 function mark(id) {
     if (found.has(id) || !ENTRIES[id]) return;
@@ -180,6 +182,9 @@ function speak(id, muted) {
     player.play().catch(() => { if (player === mine) { player = null; onNarration(false); } });
     return true;
 }
+
+/** Only the voice, without a card (the riddles, js/quiz.js) */
+export function readAloud(id) { return speak(id, false); }
 
 /** Met in passing: remember it and return its name (for a small caption). */
 export function meet(id) { mark(id); return label(id); }
@@ -226,34 +231,46 @@ export function tell(id, { muted = false, paid = null } = {}) {
     const e = entry(id);
     if (!e) return;
     mark(id);
-    card?.remove();
-    const img = ENTRIES[id].img;
-    card = document.createElement('div');
-    card.className = 'story-card';
-    card.setAttribute('role', 'dialog');
-    card.setAttribute('aria-label', e.name);
-    const row = (k) => (e[k] ? `<div class="story-fact"><span>${labels[k]}</span><b>${e[k]}</b></div>` : '');
-    card.innerHTML = `
-        <button type="button" class="story-close" aria-label="${t('Close')}">×</button>
-        <button type="button" class="story-play" aria-label="${t('Read aloud')}">▶</button>
-        <div class="story-pic">${img ? `<img src="assets/${img}.webp" alt="">` : `<span class="book-cube">${id.startsWith('hud-') ? '?' : '₿'}</span>`}</div>
-        <div class="story-body">
-            <h2>${e.name}</h2>
-            ${e.size || e.food || e.home ? `<div class="story-facts">${row('size')}${row('food')}${row('home')}</div>` : ''}
-            <p class="story-text">${e.story}</p>
-            ${e.wow ? `<p class="story-wow"><span>${labels.wow}</span> ${e.wow}</p>` : ''}
-            ${payNote(id, paid) ? `<p class="story-pay">${payNote(id, paid)}</p>` : ''}
-        </div>`;
-    document.body.appendChild(card);
-    document.body.classList.add('story-open');
-    takeFocus(card.querySelector('.story-close'));
-    card.querySelector('.story-close').addEventListener('click', closeCard);
+    showCard({
+        name: e.name, voice: true,
+        pic: `<img src="${picture(id)}" alt="">`,
+        facts: ['size', 'food', 'home'].map((k) => [labels[k], e[k]]),
+        story: e.story, wow: e.wow, pay: payNote(id, paid)
+    });
     // The round button reads the card again (or stops the reading)
     const playBtn = card.querySelector('.story-play');
     const sync = () => { playBtn.textContent = player && !player.paused ? '❚❚' : '▶'; };
     const start = () => { if (speak(id, false)) { player.addEventListener('ended', sync); player.addEventListener('pause', sync); player.addEventListener('playing', sync); } sync(); };
     playBtn.addEventListener('click', () => { if (player && !player.paused) { hush(); sync(); } else start(); });
     if (!muted) start();
+}
+
+/** One card on top of the sea. facts: [label, value], empty values are left out; extra: markup below the texts. */
+export function showCard({ name, pic, facts = [], story, wow = '', pay = '', extra = '', voice = false }) {
+    hush();
+    card?.remove();
+    const shown = facts.filter(([, v]) => v);
+    card = document.createElement('div');
+    card.className = 'story-card';
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-label', name);
+    card.innerHTML = `
+        <button type="button" class="story-close" aria-label="${t('Close')}">×</button>
+        ${voice ? `<button type="button" class="story-play" aria-label="${t('Read aloud')}">▶</button>` : ''}
+        <div class="story-pic">${pic}</div>
+        <div class="story-body">
+            <h2>${name}</h2>
+            ${shown.length ? `<div class="story-facts">${shown.map(([k, v]) => `<div class="story-fact"><span>${k}</span><b>${v}</b></div>`).join('')}</div>` : ''}
+            <p class="story-text">${story}</p>
+            ${wow ? `<p class="story-wow"><span>${labels.wow}</span> ${wow}</p>` : ''}
+            ${pay ? `<p class="story-pay">${pay}</p>` : ''}
+            ${extra}
+        </div>`;
+    document.body.appendChild(card);
+    document.body.classList.add('story-open');
+    takeFocus(card.querySelector('.story-close'));
+    card.querySelector('.story-close').addEventListener('click', closeCard);
+    return card;
 }
 
 export function closeCard() { hush(); if (!card) return; card.remove(); card = null; document.body.classList.remove('story-open'); giveFocusBack(); }
@@ -276,7 +293,16 @@ export function setWords(words) { labels = words; }
 const RARE = new Set(['humpback', 'sperm', 'megalodon']);
 let bookDone = false;
 
-export function mountBook({ title, hint }) {
+// The book in chapters: animals, plants and places, and what the numbers mean
+const PLACES = new Set(['ribs', 'monolith', 'kelp-giant', 'kelp-bladder', 'kelp-feather', 'satoshi']);
+const CHAPTERS = [
+    ['Animals', 'Tiere', (id) => !PLACES.has(id) && id !== 'block' && !id.startsWith('hud-')],
+    ['Plants and places', 'Pflanzen und Orte', (id) => PLACES.has(id)],
+    ['Bitcoin', 'Bitcoin', (id) => id === 'block' || id.startsWith('hud-')]
+];
+
+/** sections: more chapters below, each ({ onOpen, onFound }) => { el, remove } (js/quiz.js, js/garden.js) */
+export function mountBook({ title, hint, sections = [] }) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'book-btn';
@@ -284,17 +310,23 @@ export function mountBook({ title, hint }) {
     btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.3 9.5 4.3 12 6c2.500-1.700 5.500-1.700 8-.500V18c-2.500-1.200-5.500-1.200-8 .500-2.500-1.700-5.500-1.700-8-.500V5.500z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6v12.500" stroke="currentColor" stroke-width="1.600"/></svg><span class="book-count"></span>';
     const panel = document.createElement('div');
     panel.className = 'book-panel hidden';
-    panel.innerHTML = `<div class="book-head"><span class="book-title">${title}</span><button type="button" class="book-close" aria-label="${t('Close')}">×</button></div><div class="book-grid"></div><p class="book-hint">${hint}</p>`;
+    panel.innerHTML = `<div class="book-head"><span class="book-title">${title}</span><button type="button" class="book-close" aria-label="${t('Close')}">×</button></div><div class="book-chapters"></div><p class="book-hint">${hint}</p>`;
     document.body.append(btn, panel);
-    const grid = panel.querySelector('.book-grid');
+    const grid = panel.querySelector('.book-chapters');
+    const more = sections.map((make) => make({ onOpen: () => panel.classList.add('hidden'), onFound: (fn) => listeners.add(fn) }));
+    grid.before(...more.map((m) => m.el));
     const render = () => {
-        grid.innerHTML = Object.keys(ENTRIES).map((id) => {
+        const tile = (id) => {
             const e = ENTRIES[id], on = found.has(id);
             if (e.secret && !on) return '';                       // a surprise stays a surprise
-            const pic = e.img ? `<img src="assets/${e.img}.webp" alt="" loading="lazy">` : `<span class="book-cube">${id.startsWith('hud-') ? '123' : '₿'}</span>`;
+            const pic = `<img src="${picture(id)}" alt="" loading="lazy">`;
             // The big whales only come with huge real payments: say so, or a child waits without knowing why
             const rare = !on && RARE.has(id) ? `<small>${document.documentElement.lang === 'de' ? 'kommt nur bei riesigen Zahlungen' : 'only comes with huge payments'}</small>` : '';
             return `<button type="button" class="book-item${on ? ' on' : ''}" data-id="${id}">${pic}<span>${on ? label(id) : '?'}</span>${rare}</button>`;
+        };
+        grid.innerHTML = CHAPTERS.map(([en, de, belongs]) => {
+            const ids = Object.keys(ENTRIES).filter(belongs), all = ids.filter((id) => !ENTRIES[id].secret);
+            return `<section class="book-section"><h3>${lang() === 'de' ? de : en} <span>${all.filter((id) => found.has(id)).length}/${all.length}</span></h3><div class="book-grid">${ids.map(tile).join('')}</div></section>`;
         }).join('');
         const open = Object.keys(ENTRIES).filter((id) => !ENTRIES[id].secret);
         const have = open.filter((id) => found.has(id)).length;
@@ -323,5 +355,5 @@ export function mountBook({ title, hint }) {
         const item = ev.target.closest('.book-item.on');
         if (item) { panel.classList.add('hidden'); tell(item.dataset.id); }
     });
-    return { remove() { document.removeEventListener('keydown', onKey); btn.remove(); panel.remove(); closeCard(); } };
+    return { remove() { document.removeEventListener('keydown', onKey); more.forEach((m) => m.remove()); btn.remove(); panel.remove(); closeCard(); } };
 }
