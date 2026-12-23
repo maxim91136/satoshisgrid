@@ -2,6 +2,10 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.52.3] - 2026-12-23 - Dreh-Hinweis zwischen den Knöpfen
+
+- **Handy:** Der Hinweis „Dreh dein Handy“ verdeckt die beiden Knöpfe links und rechts nicht mehr.
+
 ## [2.52.2] - 2026-12-23 - Der erste Tipp zählt
 
 - **Eintauchen:** Wer auf der Startseite tippt, bevor alles geladen ist (langsame Leitung, erster Besuch), wurde überhört und musste noch einmal tippen. Der Tipp wird jetzt gemerkt und ausgeführt, sobald die Seite bereit ist. Das gilt auch für RUHIG, WILD und „Mehr“.
