@@ -34,9 +34,11 @@ test('Verbindung kommt wieder: der Hinweis geht, echte Zahlen erscheinen', async
   Leitung.tot = false;
   await s.lauf(70000, 200);
   assert.equal(s.$('#offline-bar') === null, true);
-  Leitung.jetzt.empfange({ blocks: [{ height: HOEHE, timestamp: Date.now() / 1000 - 60 }], mempoolInfo: { size: 30000 }, 'mempool-blocks': [{ medianFee: 4.2 }], da: { currentHashrate: 1.1e21 } });
+  Leitung.jetzt.empfange({ blocks: [2, 1, 0].map((n) => ({ height: HOEHE - n, timestamp: Date.now() / 1000 - 180 - n * 600 })), mempoolInfo: { size: 30000 }, 'mempool-blocks': [{ medianFee: 4.2 }], da: { currentHashrate: 1.1e21 } });
   assert.equal(s.text('#block-height'), '979,123');
   assert.match(s.text('#fee-rate'), /4/);
+  await s.lauf(6000);
+  assert.match(s.text('#last-block'), /^3 min/, 'die Liste beginnt mit dem ältesten Block, gezählt wird der neueste');
 });
 
 test('Abbruch danach: die letzten echten Zahlen bleiben, mit Alter', async () => {

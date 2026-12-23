@@ -149,10 +149,11 @@ export class WebSocketManager {
             }
 
             if (data.blocks) {
-                // Initial blocks data - only use if higher than what we have
+                // The last few blocks, oldest first: the newest one counts, and only if higher than what we have
                 if (data.blocks.length > 0) {
-                    setLastBlock(data.blocks[0].timestamp);
-                    const wsHeight = data.blocks[0].height;
+                    const newest = data.blocks.reduce((a, b) => (b.height > a.height ? b : a));
+                    setLastBlock(newest.timestamp);
+                    const wsHeight = newest.height;
                     if (!this.lastBlockHeight || wsHeight > this.lastBlockHeight) {
                         this.lastBlockHeight = wsHeight;
                         this.hud.updateBlockHeight(this.lastBlockHeight);
