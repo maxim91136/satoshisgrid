@@ -34,7 +34,7 @@ function paint(shader) {
             float edge = pow(1.0 - abs(side.z), 1.6), light = 0.5 + 0.5 * dot(side, normalize(vec3(-0.5, 0.7, 0.5)));
             vec2 cell = floor(vSkin), at = fract(vSkin) - 0.5;
             float dot1 = step(0.55, fract(sin(dot(cell, vec2(12.99, 78.23))) * 43758.5)) * smoothstep(0.26, 0.05, length(at)) * smoothstep(0.45, 0.15, fwidth(vSkin.y));   // too small to see: left out
-            diffuseColor.rgb = vBody * (0.08 + 0.2 * light + 0.7 * edge) + (vBody * 0.5 + 0.12) * dot1 * (1.0 - edge);`);
+            diffuseColor.rgb = vBody * (0.08 + 0.2 * light + 0.55 * edge) + (vBody * 0.5 + 0.12) * dot1 * (1.0 - edge);`);
 }
 const UP = new THREE.Vector3(0, 1, 0);
 

@@ -2987,3 +2987,6 @@ html.sg-app .store-neu { display: none; }
 /* ---- No WebGL: a card instead of a black screen (js/main.js) ---- */
 .no-sea-text { margin: 0 0 18px; font: 400 15px/1.5 'Inter', system-ui, sans-serif; color: #dff6f8; }
 .no-sea-again { display: block; margin: 0 auto 14px; padding: 12px 24px; border-radius: 999px; border: 1px solid rgba(247, 147, 26, 0.7); background: rgba(247, 147, 26, 0.18); color: #ffe2b0; font: 600 15px 'Inter', system-ui, sans-serif; cursor: pointer; }
+
+/* A tap from before the page was ready: kept, not lost (js/frueh.js) */
+.splash [aria-busy="true"] { opacity: 0.6; cursor: progress; }

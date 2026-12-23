@@ -132,6 +132,7 @@ class SatoshisGrid {
                 if (!this.isInitialized) enterBtn.click();
             }
         });
+        window.sgReady?.();                                        // a tap from before (js/frueh.js) is carried out now
     }
 
     // Skip splash for returning users (refresh)

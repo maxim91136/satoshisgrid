@@ -156,6 +156,7 @@ export class WebSocketManager {
                 if (data.blocks.length > 0) {
                     const newest = data.blocks.reduce((a, b) => (b.height > a.height ? b : a));
                     setLastBlock(newest.timestamp);
+                    this.hud.updateLastBlock();
                     this.reef?.setBlocks(data.blocks);
                     noteBlocks(data.blocks);
                     this.toldHeight = Math.max(this.toldHeight ?? 0, newest.height);
@@ -414,6 +415,7 @@ export class WebSocketManager {
                 this.listedHeight = blocks[0].height;
                 if (watching && blocks[0].height === this.toldHeight + 1) this.handleNewBlock(blocks[0]);
                 setLastBlock(blocks[0].timestamp);
+                this.hud.updateLastBlock();
                 this.reef?.setBlocks(blocks);
                 noteBlocks(blocks);
                 this.toldHeight = Math.max(this.toldHeight ?? 0, blocks[0].height);

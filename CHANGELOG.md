@@ -2,6 +2,12 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.52.2] - 2026-12-23 - Der erste Tipp zählt
+
+- **Eintauchen:** Wer auf der Startseite tippt, bevor alles geladen ist (langsame Leitung, erster Besuch), wurde überhört und musste noch einmal tippen. Der Tipp wird jetzt gemerkt und ausgeführt, sobald die Seite bereit ist. Das gilt auch für RUHIG, WILD und „Mehr“.
+- **Willkommen zurück:** „Tage in Folge“ steht nur noch da, wenn die Reihe bis heute oder gestern reicht. Vorher blieb eine längst beendete Reihe stehen.
+- **Letzter Block:** Die Uhr steht sofort neben der Blocknummer, vorher bis zu fünf Sekunden später. Korallen dicht vor der Kamera überstrahlen nicht mehr.
+
 ## [2.52.1] - 2026-12-23 - Kontrollrunde nach dem Umbau
 
 - **Neuer Block kommt sofort an:** Die Live-Verbindung meldet einen Block manchmal erst nach einer Minute. So lange stand oben schon die neue Nummer, daneben aber „vor 44 Min.“, und es wuchs keine Koralle. Jetzt zählt, was zuerst kommt: Nummer, Uhr, Koralle, Garten und Schätzrunde gehen gemeinsam weiter, jeder Block genau einmal.
