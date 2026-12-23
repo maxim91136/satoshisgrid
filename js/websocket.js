@@ -390,6 +390,13 @@ export class WebSocketManager {
                     this.hud.updateBlockHeight(height);
                 }
             }
+            // No live connection (some school networks block it): the reef and the block clock get their blocks here
+            if (height && this.reconnectAttempts > 0 && this.listedHeight !== height) {
+                const blocks = await getJson('/blocks');
+                this.listedHeight = height;
+                setLastBlock(blocks[0].timestamp);
+                this.reef?.setBlocks(blocks);
+            }
         } catch (error) {
             // Silent fail
         }

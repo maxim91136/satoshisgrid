@@ -19,7 +19,7 @@ test('Tierbuch: Jeder Eintrag hat ein eigenes Bild, auch die Zahlen-Karten', () 
 
 test('Jedes Rätsel gehört zu einer Karte mit Bild und „Wusstest du schon?“, in beiden Sprachen', () => {
   for (const [id, [de, en]] of Object.entries(RIDDLES)) {
-    assert.ok(ENTRIES[id]?.img && ENTRIES[id].de.wow && ENTRIES[id].en.wow, id);
+    assert.ok(ENTRIES[id]?.img && (ENTRIES[id].de.wow || id === 'seal') && ENTRIES[id].en.wow, id);
     assert.match(de, /\?$/); assert.match(en, /\?$/); assert.notEqual(de, en);
     assert.ok(!de.toLowerCase().includes(ENTRIES[id].de.name.toLowerCase()), `${id} verrät sich selbst`);
   }

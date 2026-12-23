@@ -9,11 +9,13 @@ All notable changes to SatoshisGrid will be documented in this file.
 - **Rätsel im Tierbuch:** Ab vier gefundenen Tieren fünf Rätsel pro Runde, abwechselnd Schatten und Frage, immer mit drei Bildern zur Wahl. Falsch geraten kostet nichts, jeder Stern füttert den Manta.
 - **Zahlen-Karten mit Bildern:** Block, Halving, Mempool, Gebühr und die anderen Zahlen haben eigene Bilder statt Fragezeichen.
 - **Arbeitsblätter zum Ausdrucken:** `/arbeitsblatt` und `/worksheet`, vier Blätter ohne Computer mit Lösungen, verlinkt im Leitfaden für Eltern und Lehrkräfte.
+- **Robust:** Nach langer Pause ersetzen die verpassten Blöcke die ältesten Korallen im Meer. Ist die Live-Verbindung gesperrt (manche Schulnetze), kommen Block, Uhr und Korallen über die einfache Abfrage. Ohne jede Verbindung bleibt der Meeresboden leer, nichts wird erfunden.
 - **Tierbuch in Kapiteln:** Tiere, Pflanzen und Orte, Bitcoin.
 
 ## [2.51.0] - 2026-12-23 - Karten stimmen, Bedienung aufgeräumt, die ganze Seite wird getestet
 
-- **Karten:** Sechs Karten sagten etwas Falsches oder Schiefes (mittlerer Fisch, Block-Nummer, letzter Block, Schwierigkeit, Hashrate, Lightning). Die Sätze sind aus Text und Aufnahme gemeinsam entfernt, auf Deutsch und Englisch; neue Sätze wurden nicht eingesprochen. Wo eine Zahl hilft, steht sie als geschriebener Hinweis darunter.
+- **Karten:** Sechs Zahlen- und Zahlungs-Karten sagten etwas Falsches oder Schiefes (mittlerer Fisch, Block-Nummer, letzter Block, Schwierigkeit, Hashrate, Lightning). Die Sätze sind aus Text und Aufnahme gemeinsam entfernt, auf Deutsch und Englisch; neue Sätze wurden nicht eingesprochen. Wo eine Zahl hilft, steht sie als geschriebener Hinweis darunter.
+- **Nachgeprüft:** Alle Karten gegen Quellen gelesen. Der Pottwal ist nicht der beste Taucher (das ist der Cuvier-Schnabelwal), und „Heuler“ heißen nur Robbenbabys, die ihre Mutter verloren haben: beide Sätze sind aus Text und Aufnahme raus. Riesenkalmar, Block-Nummer und letzter Block haben einen genaueren Hinweis, Krabbe und Koralle eine richtige Größe.
 - **Anzeige:** Das Halving zählt in Blöcken wie auf der Karte. Zahlen, Daten und Prozente folgen der Sprache der Seite. Auf dem Handy sind die Beschriftungen größer, und Mempool-Schild, Zitat und Zahlen überdecken sich nicht mehr. Der Dreh-Hinweis wartet, bis nichts anderes offen ist, und macht Platz, sobald sich eine Karte öffnet.
 - **Bedienung:** Esc schließt Karte und Tierbuch, die Zahlen sind mit der Tastatur erreichbar, der Fokus geht in Fenster hinein und wieder zurück, Knöpfe haben übersetzte Vorlesenamen.
 - **Behoben:** Ohne WebGL blieb das Bild nach dem Eintauchen einfach schwarz; jetzt erklärt eine Karte, was los ist, und führt zur Eltern-Seite. Der Aquarium-Modus ging beim Neuladen verloren. Das Teilen-Bild verdeckte den Manta mit der unteren Leiste und war auf Deutsch halb englisch.

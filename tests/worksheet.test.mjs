@@ -26,6 +26,7 @@ test('Koralle: Die Ziffern stammen aus dem Hash von Block 0, jede Reihe hat so v
     let tips = 1;
     for (const r of rows) { assert.equal(r.length, tips); tips = r.reduce((s, d) => s + (d % 2 ? 1 : 2), 0); }
     assert.equal(tips, ends);
+    assert.ok(renderSheet('en').includes('there are 5 tips instead of 2'));     // counted by hand: 2 | 9 6 | 6 8 9
 });
 
 test('Deutsch und Englisch: gleiche Aufgaben, eigene Adresse, kein eingebettetes Skript', () => {

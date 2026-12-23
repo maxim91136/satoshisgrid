@@ -3,9 +3,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seite, HOEHE, Leitung } from './helper/umgebung.mjs';
 
+const antworten = { 'https://': new Error('offline') };
 const s = seite({ sprache: 'en', handy: true, hash: '#halving', lokal: { satoshisgrid_quality: 'low' },
   sitzung: { satoshisgrid_entered: 'true', satoshisgrid_aquarium: '1', satoshisgrid_music: 'off', satoshisgrid_sfx: 'off' },
-  antworten: { 'https://': new Error('offline') } });
+  antworten });
 s.doc.visibilityState = 'visible';
 let sperren = 0; navigator.wakeLock = { request: async () => { sperren++; return { addEventListener() {}, release() {} }; } };
 Leitung.tot = true;
@@ -28,6 +29,15 @@ test('Ohne Verbindung: Hinweis und keine erfundene Zahl', async () => {
   assert.doesNotMatch(s.text('#block-height'), /\d/);
   assert.ok(Leitung.alle.some((l) => l.url.includes('emzy')), 'die zweite Quelle wird versucht');
   assert.ok(Leitung.alle.length >= 3);
+});
+
+test('Nur die Live-Verbindung ist gesperrt (Schulnetz): Höhe und Korallen kommen über die einfache Abfrage', async () => {
+  assert.equal(app.ocean.reef.items.length, 0, 'ohne echte Blöcke keine Korallen');
+  delete antworten['https://'];
+  await s.lauf(65000, 200);
+  assert.equal(s.text('#block-height'), '979,123');
+  assert.ok(app.ocean.reef.items.length >= 1);
+  antworten['https://'] = new Error('offline');
 });
 
 test('Verbindung kommt wieder: der Hinweis geht, echte Zahlen erscheinen', async () => {

@@ -29,11 +29,13 @@ export const RIDDLES = {
     'megalodon':  ['Wen gibt es schon seit Millionen Jahren nicht mehr?', 'Who has been gone for millions of years?'],
     'seal':       ['Wer spürt mit langen Barthaaren, wo ein Fisch geschwommen ist?', 'Who feels with long whiskers where a fish has been?'],
     'swordfish':  ['Wer sammelt Fische ein, indem er mit der Nase hin und her schlägt?', 'Who catches fish by swinging its nose from side to side?'],
-    'squid':      ['Wer hat die größten Augen von allen Tieren?', 'Who has the biggest eyes of all animals?'],
+    'squid':      ['Wer hat Augen so groß wie Fußbälle?', 'Who has eyes as big as footballs?'],
     'clownfish':  ['Wer wohnt in einer Seeanemone?', 'Who lives inside a sea anemone?'],
     'anglerfish': ['Wer hat seine eigene Lampe dabei?', 'Who carries its own lamp?'],
     'starfish':   ['Wer hat an der Spitze von jedem Arm ein kleines Auge?', 'Who has a little eye at the tip of each arm?']
 };
+// A card without "Did you know?" (German only) says this after a right answer
+const WOW_DE = { seal: 'Ein Robbenbaby, das seine Mama verloren hat und laut nach ihr ruft, nennt man Heuler.' };
 export const NEEDED = 4, ROUND = 5, CHOICES = 3;
 
 const shuffle = (list, rnd) => {
@@ -100,7 +102,7 @@ export function startQuiz({ onStar = () => {}, onSound = () => {} } = {}) {
             box.querySelector('.quiz-pic').className = 'quiz-pic';
             box.querySelector('.quiz-pic').innerHTML = `<img src="${picture(id)}" alt="">`;
             const last = at === round.length - 1;
-            said.innerHTML = `<strong>${say('Richtig!', 'Right!')}</strong> ${entry(id).wow}`;
+            said.innerHTML = `<strong>${say('Richtig!', 'Right!')}</strong> ${entry(id).wow || WOW_DE[id] || ''}`;
             const go = document.createElement('div');
             go.className = 'quiz-go';
             go.innerHTML = `<button type="button" class="quiz-read">▶ ${say('Vorlesen', 'Read aloud')}</button><button type="button" class="quiz-next">${last ? say('Sterne zählen', 'Count the stars') : say('Weiter', 'Next')}</button>`;

@@ -25,10 +25,10 @@ export function bestFilling() {
 
 /** Page 4: the digits of the hash without letters and leading zeros; odd = one twig, even = two, row by row from the left. */
 export const DIGITS = GENESIS.replace(/^0+/, '').replace(/\D/g, '').split('').map(Number);
-export function coralRows(levels = 6) {
+export function coralRows(levels = 6, digits = DIGITS) {
     const rows = [];
     let ends = 1, at = 0;
-    for (let l = 0; l < levels; l++) { const row = DIGITS.slice(at, at + ends); at += ends; rows.push(row); ends = row.reduce((s, d) => s + (d % 2 ? 1 : 2), 0); }
+    for (let l = 0; l < levels; l++) { const row = digits.slice(at, at + ends); at += ends; rows.push(row); ends = row.reduce((s, d) => s + (d % 2 ? 1 : 2), 0); }
     return { rows, ends };
 }
 
@@ -47,11 +47,11 @@ const T = {
             ask: ['How many sats did you collect?', 'Payment A brings the biggest tip. Is it in your block? Why, or why not?', 'Find a rule for choosing quickly.'] },
         coral: { h: 'Grow a coral from a fingerprint', age: 8, p: 'Every block has a fingerprint of digits and letters. These digits come from the very first Bitcoin block, from January 2009. Draw a coral with them:',
             rules: ['Start at the top of the stem and take the first digit.', '<b>Odd</b> (1, 3, 5, 7, 9): one twig grows on.', '<b>Even</b> (0, 2, 4, 6, 8): the twig splits into two.', 'One row after the other, always from left to right. Every tip takes the next digit.'], row: 'Row',
-            ask: ['Compare with your neighbour: do your corals have the same number of twigs?', 'Change one single digit at the beginning. What happens to the coral?'] },
+            ask: ['Compare with your neighbour: do your corals have the same number of twigs?', 'Turn the first digit, the 1, into a 2 and draw the first three rows again. What is different?'] },
         answers: { h: 'Answers for grown-ups', shadow: 'Shadows from top to bottom', order: 'From small to big: little fish (1), dolphin (2), humpback whale (3). In the sea a little fish stands for less than 0.1 Bitcoin, the dolphin for 0.3 to 0.4 and the humpback whale for 10 to 50.',
             dice: ['On average it takes six throws, which is ten minutes. A single result is often far away from that: one time in six the six comes at once, and about one time in six it takes more than ten throws.', 'No. The die does not remember. That is why nobody can say when the next block comes, no matter how long everybody has been waiting.', 'With ten blocks the average may still be quite different. The more blocks are added up, the closer it gets to six.', 'What is different in reality: the computers guess an enormous number of times per second. Bitcoin adjusts the difficulty about every two weeks so that it stays at about ten minutes.'],
             pack: (n, f) => `The best filling is ${n} with ${f} sats, and all ten boxes are full. Payment A has the biggest tip but needs five boxes: that is only 3 sats per box. The rule: first take the payments with the most tip <b>per box</b>. Real miners sort in the same way, by fee per vB. If the best ones do not fit exactly, it takes some trying.`,
-            coral: (n, k) => `The coral uses ${k} digits and has ${n} tips at the end. The angles may differ, the number of twigs in every row does not. That is the idea of a fingerprint: the same digits always give the same result, and one changed digit changes everything that follows.`, coralNote: 'In the sea on SatoshisGrid.com a coral grows like this for every real block.' },
+            coral: (n, k, a, b) => `The coral uses ${k} digits and has ${n} tips at the end. The angles may differ, the number of twigs in every row does not. That is the idea of a fingerprint: the same digits always give the same result. With a 2 at the beginning the coral splits at once, and every following digit lands on a different twig: after three rows there are ${b} tips instead of ${a}. Real blocks go even further: change a single letter in the block and the whole fingerprint is a different one.`, coralNote: 'In the sea on SatoshisGrid.com a coral grows like this for every real block.' },
         animals: { octopus: 'octopus', narwhal: 'narwhal', seahorse: 'seahorse', crab: 'crab', whaleshark: 'whale shark', starfish: 'starfish' }
     },
     de: {
@@ -68,11 +68,11 @@ const T = {
             ask: ['Wie viele Sats hast du gesammelt?', 'Zahlung A bringt das größte Trinkgeld. Ist sie in deinem Block? Warum oder warum nicht?', 'Finde eine Regel, mit der du schnell auswählen kannst.'] },
         coral: { h: 'Eine Koralle aus einem Fingerabdruck', age: '8 Jahren', p: 'Jeder Block hat einen Fingerabdruck aus Ziffern und Buchstaben. Diese Ziffern stammen vom allerersten Bitcoin-Block, vom Januar 2009. Zeichne damit eine Koralle:',
             rules: ['Fang oben am Stamm an und nimm die erste Ziffer.', '<b>Ungerade</b> (1, 3, 5, 7, 9): Ein Ast wächst weiter.', '<b>Gerade</b> (0, 2, 4, 6, 8): Der Ast teilt sich in zwei.', 'Reihe für Reihe, immer von links nach rechts. Jede Spitze bekommt die nächste Ziffer.'], row: 'Reihe',
-            ask: ['Vergleiche mit deinem Nachbarkind: Haben eure Korallen gleich viele Äste?', 'Ändere eine einzige Ziffer ganz am Anfang. Was passiert mit der Koralle?'] },
+            ask: ['Vergleiche mit deinem Nachbarkind: Haben eure Korallen gleich viele Äste?', 'Mach aus der ersten Ziffer, der 1, eine 2 und zeichne die ersten drei Reihen noch einmal. Was ist anders?'] },
         answers: { h: 'Lösungen für Erwachsene', shadow: 'Die Schatten von oben nach unten', order: 'Von klein nach groß: kleiner Fisch (1), Delfin (2), Buckelwal (3). Im Meer steht der kleine Fisch für weniger als 0,1 Bitcoin, der Delfin für 0,3 bis 0,4 und der Buckelwal für 10 bis 50.',
             dice: ['Im Durchschnitt sind es sechs Würfe, also zehn Minuten. Ein einzelnes Ergebnis liegt oft weit daneben: In einem von sechs Fällen kommt die Sechs sofort, und etwa in einem von sechs Fällen dauert es länger als zehn Würfe.', 'Nein. Der Würfel merkt sich nichts. Darum kann niemand sagen, wann der nächste Block kommt, egal wie lange schon alle warten.', 'Bei zehn Blöcken kann der Durchschnitt noch deutlich abweichen. Je mehr Blöcke zusammenkommen, desto näher liegt er bei sechs.', 'Was in Wirklichkeit anders ist: Die Computer raten unvorstellbar oft pro Sekunde. Etwa alle zwei Wochen passt Bitcoin die Schwierigkeit an, damit es bei ungefähr zehn Minuten bleibt.'],
             pack: (n, f) => `Die beste Füllung ist ${n} mit ${f} Sats, und alle zehn Kästchen sind voll. Zahlung A hat das größte Trinkgeld, braucht aber fünf Kästchen: Das sind nur 3 Sats pro Kästchen. Die Regel: Zuerst kommen die Zahlungen mit dem meisten Trinkgeld <b>pro Kästchen</b>. Echte Miner sortieren genauso, nach Gebühr pro vB. Wenn die besten nicht genau hineinpassen, muss man ein bisschen probieren.`,
-            coral: (n, k) => `Die Koralle verbraucht ${k} Ziffern und hat am Ende ${n} Spitzen. Die Winkel dürfen verschieden sein, die Zahl der Äste in jeder Reihe nicht. Das ist die Idee eines Fingerabdrucks: Dieselben Ziffern ergeben immer dasselbe, und eine geänderte Ziffer ändert alles, was danach kommt.`, coralNote: 'Im Meer auf SatoshisGrid.com wächst so zu jedem echten Block eine Koralle.' },
+            coral: (n, k, a, b) => `Die Koralle verbraucht ${k} Ziffern und hat am Ende ${n} Spitzen. Die Winkel dürfen verschieden sein, die Zahl der Äste in jeder Reihe nicht. Das ist die Idee eines Fingerabdrucks: Dieselben Ziffern ergeben immer dasselbe. Mit der 2 am Anfang teilt sich die Koralle sofort, und jede folgende Ziffer landet auf einem anderen Ast: Nach drei Reihen sind es ${b} statt ${a} Spitzen. Bei echten Blöcken geht das noch weiter: Ändert jemand nur einen Buchstaben im Block, ist der ganze Fingerabdruck ein anderer.`, coralNote: 'Im Meer auf SatoshisGrid.com wächst so zu jedem echten Block eine Koralle.' },
         animals: { octopus: 'Oktopus', narwhal: 'Narwal', seahorse: 'Seepferdchen', crab: 'Krabbe', whaleshark: 'Walhai', starfish: 'Seestern' }
     }
 };
@@ -140,7 +140,7 @@ ${body}
             <h3>3</h3>
             <p>${p.answers.pack(best.names.join(' + '), best.fee)}</p>
             <h3>4</h3>
-            <p>${p.answers.coral(ends, used)} ${p.answers.coralNote}</p>
+            <p>${p.answers.coral(ends, used, coralRows(3).ends, coralRows(3, [2, ...DIGITS.slice(1)]).ends)} ${p.answers.coralNote}</p>
             ${coralField(p.coral.row, true)}`;
     return `<!DOCTYPE html>
 <html lang="${l}">

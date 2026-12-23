@@ -259,13 +259,25 @@ test('Riff: acht Korallen aus den letzten Blöcken, eine neue wächst und kommt 
   assert.equal(JSON.parse(localStorage.getItem('satoshisgrid_corals'))[0].height, HOEHE + 40);
   await s.lauf(130000, 100);
   assert.ok(riff.items.every((it) => it.mesh.position.z <= 45), 'sie ziehen im Kreis');
+  assert.ok(riff.items.some((it) => it.mesh.visible) && riff.items.some((it) => !it.mesh.visible), 'gezeichnet wird nur, was zu sehen ist');
+});
+
+test('Riff nach langer Pause: verpasste Blöcke ersetzen die ältesten, der Garten bleibt bei den miterlebten', async () => {
+  const riff = app.ocean.reef, garten = localStorage.getItem('satoshisgrid_corals');
+  const neu = [...Array(8)].map((_, i) => ({ id: String(i).padStart(64, '0'), height: 1100000 + i, timestamp: Date.now() / 1000 - (8 - i) * 600, tx_count: 3000 }));
+  app.wsManager.reef.setBlocks(neu);
+  assert.deepEqual(riff.items.map((it) => it.block.height).sort((a, b) => a - b), neu.map((b) => b.height));
+  riff.setBlocks([{ ...neu[7], id: 'a'.padStart(64, '0') }, { ...neu[0], id: 'b'.padStart(64, '0'), height: HOEHE }]);
+  assert.equal(riff.items.length, 8, 'ältere Blöcke verdrängen nichts');
+  assert.ok(riff.items.some((it) => it.block.id.endsWith('a')), 'eine längere Kette ersetzt den Block gleicher Höhe');
+  assert.equal(localStorage.getItem('satoshisgrid_corals'), garten);
 });
 
 test('Korallenkarte: Fingerabdruck, Bild sichern, auch aus dem Garten im Tierbuch', async () => {
   const [name, ort] = app.ocean.reef.places()[0];
   assert.ok(ort.y > 0);
   app.game.say(name, true);
-  assert.match(s.text('.story-card h2'), /^Koralle von Block 979\.\d{3}$/);
+  assert.match(s.text('.story-card h2'), /^Koralle von Block [\d.]+$/);
   assert.match(s.text('.coral-hash'), /^0{20}[0-9a-f]{44}$/);
   assert.ok(!s.$('.story-play'), 'ohne Aufnahme kein Vorlese-Knopf');
   s.klick('.coral-save'); await s.lauf(4100);

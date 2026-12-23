@@ -11,7 +11,8 @@ import { rideSpeed } from './ride.js';
 
 const Z_NEAR = 45, SPAN = 320, GRID_SPEED = 2.5;
 const TALL = 11;              // the tallest coral, in world units
-const GROW_S = 7;
+const GROW_S = 7, RISE_S = 1.6;
+const FOG = -220;             // further away nothing can be seen
 
 // A round twig, lit from above on the left: the light is painted into the shape, the sea has no real lamp for it
 const TWIG = new THREE.CylinderGeometry(0.8, 1, 1, 7, 1, true);
@@ -36,20 +37,34 @@ export class Reef {
         sceneManager.add(this.group);
     }
 
-    /** The last blocks, in any order: fill the free places (a list also arrives after every lost connection). */
+    /**
+     * The last blocks, in any order. Fills the free places; a list also arrives after every lost connection, and then the
+     * blocks that were missed take the places of the oldest ones.
+     */
     setBlocks(blocks) {
         const list = blocks.filter((b) => isHash(b.id) && !this.items.some((it) => it.block.id === b.id)).sort((a, b) => b.height - a.height);
-        while (list.length && this.items.length < this.max) {
+        for (const block of list) {
+            const old = this.items.find((it) => it.block.height === block.height) ?? (this.items.length < this.max ? null : this.oldest());
+            if (old) {
+                if (old.block.height > block.height) return;
+                const { side } = old, { z } = old.mesh.position;
+                this.drop(old);
+                this.plant(block, z, side, 1);
+                continue;
+            }
             const last = this.items.at(-1), z = last ? last.mesh.position.z - SPAN / this.max : -34;
-            this.plant(list.shift(), z < Z_NEAR - SPAN ? z + SPAN : z, last ? -last.side : -1, 1);
+            this.plant(block, z < Z_NEAR - SPAN ? z + SPAN : z, last ? -last.side : -1, 1);
         }
     }
+
+    oldest() { return this.items.reduce((a, b) => (b.block.height < a.block.height ? b : a)); }
 
     /** A new block was found: its coral grows up in view. Returns true if one was planted. */
     grow(block) {
         if (!isHash(block?.id) || this.items.some((it) => it.block.id === block.id)) return false;
         const side = this.items[0] ? -this.items[0].side : 1;
-        while (this.items.length >= this.max) this.drop(this.items.pop());
+        this.items.filter((it) => it.block.height === block.height).forEach((it) => this.drop(it));    // replaced by a longer chain
+        while (this.items.length >= this.max) this.drop(this.oldest());
         this.plant(block, -46, side, this.reducedMotion ? 1 : 0, true);
         return true;
     }
@@ -69,6 +84,7 @@ export class Reef {
         mesh.rotation.y = side * -0.25;
         const item = { block, coral, mesh, twigs, tips, side, s, grown, name: `reef:${block.height}`, top: new THREE.Vector3() };
         this.shape(item);
+        if (grown && !this.reducedMotion) mesh.scale.setScalar(1e-3);     // a coral that arrives late rises, it does not pop up
         this.group.add(mesh);
         if (first) this.items.unshift(item); else this.items.push(item);
     }
@@ -97,6 +113,8 @@ export class Reef {
         for (const it of this.items) {
             it.mesh.position.z += real * GRID_SPEED * rideSpeed();
             if (it.mesh.position.z > Z_NEAR) it.mesh.position.z -= SPAN;
+            it.mesh.visible = it.mesh.position.z < 20 && it.mesh.position.z > FOG;                          // behind the visitor or lost in the dark: not drawn
+            if (it.mesh.scale.x < 1) it.mesh.scale.setScalar(Math.min(1, it.mesh.scale.x + real / RISE_S));
             it.mesh.rotation.z = Math.sin(this.time * 0.4 + it.block.height) * 0.018;      // a breath of current
             if (it.grown < 1) { it.grown = Math.min(1, it.grown + real / GROW_S); this.shape(it); }
         }
@@ -108,11 +126,10 @@ export class Reef {
             .map((it) => [it.name, it.top.copy(it.mesh.position).setY(it.s * 0.55), it.s * 0.5]);
     }
 
-    drop(it) { this.group.remove(it.mesh); it.twigs.dispose(); it.tips.dispose(); }
+    drop(it) { this.items.splice(this.items.indexOf(it), 1); this.group.remove(it.mesh); it.twigs.dispose(); it.tips.dispose(); }
 
     dispose() {
-        this.items.forEach((it) => this.drop(it));
-        this.items = [];
+        [...this.items].forEach((it) => this.drop(it));
         this.sceneManager.remove(this.group);
         this.twigMat.dispose(); this.tipMat.dispose(); this.tipGeo.dispose();
     }
