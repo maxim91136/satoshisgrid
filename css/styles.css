@@ -2699,7 +2699,7 @@ body.story-open .floating-quote { opacity: 0 !important; visibility: hidden; }
 .splash-content > * { flex-shrink: 0; }
 
 /* ---- "Turn your phone" hint ---- */
-.turn-hint { position: fixed; left: 50%; top: 42%; z-index: 170; display: flex; align-items: center; gap: 14px; width: max-content; max-width: min(320px, 86vw);
+.turn-hint { position: fixed; left: 50%; top: 42%; z-index: 170; display: flex; align-items: center; gap: 14px; width: max-content; max-width: min(320px, calc(100vw - 148px));
     padding: 14px 18px; border-radius: 18px; transform: translate(-50%, 10px); opacity: 0; transition: opacity .45s ease, transform .45s ease;
     background: rgba(3, 20, 28, 0.92); border: 1px solid rgba(46, 242, 255, 0.45); box-shadow: 0 0 30px rgba(46, 242, 255, 0.2);
     font: 500 15px/1.4 var(--font-text, system-ui, sans-serif); color: #e6fbff; cursor: pointer; }
