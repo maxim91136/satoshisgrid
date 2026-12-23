@@ -23,10 +23,12 @@ function show() {
     let gone = false;
     const hide = () => {
         if (gone) return; gone = true;
+        clearInterval(look);
         el.classList.remove('show');
         setTimeout(() => el.remove(), 500);
         upright.removeEventListener('change', hide);
     };
+    const look = setInterval(() => { if (document.querySelector(BUSY)) hide(); }, 200); // makes room for a card that opens
     el.addEventListener('click', hide);
     upright.addEventListener('change', hide);
     setTimeout(hide, 7000);
