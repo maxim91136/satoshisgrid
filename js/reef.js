@@ -13,6 +13,7 @@ const Z_NEAR = 45, SPAN = 320, GRID_SPEED = 2.5;
 const TALL = 11;              // the tallest coral, in world units
 const GROW_S = 7, RISE_S = 1.6;
 const FOG = -220;             // further away nothing can be seen
+const BEHIND = 38;            // the camera stands at 30; a wide coral still shows at the edge just in front of it
 
 // A round twig, lit from above on the left: the light is painted into the shape, the sea has no real lamp for it
 const TWIG = new THREE.CylinderGeometry(0.8, 1, 1, 7, 1, true);
@@ -113,7 +114,7 @@ export class Reef {
         for (const it of this.items) {
             it.mesh.position.z += real * GRID_SPEED * rideSpeed();
             if (it.mesh.position.z > Z_NEAR) it.mesh.position.z -= SPAN;
-            it.mesh.visible = it.mesh.position.z < 20 && it.mesh.position.z > FOG;                          // behind the visitor or lost in the dark: not drawn
+            it.mesh.visible = it.mesh.position.z < BEHIND && it.mesh.position.z > FOG;                        // behind the visitor or lost in the dark: not drawn
             if (it.mesh.scale.x < 1) it.mesh.scale.setScalar(Math.min(1, it.mesh.scale.x + real / RISE_S));
             it.mesh.rotation.z = Math.sin(this.time * 0.4 + it.block.height) * 0.018;      // a breath of current
             if (it.grown < 1) { it.grown = Math.min(1, it.grown + real / GROW_S); this.shape(it); }
