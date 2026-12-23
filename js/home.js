@@ -60,14 +60,14 @@ function renderWelcome() {
     }
     if (!log.firstSeen) return;
     const unlocked = unlockedAchievements(log).length;
-    const streak = streakDays(log.days);
+    const dots = weekDots(log.days);
+    const streak = dots[5] || dots[6] ? streakDays(log.days) : 0;      // a row that ended long ago is no row any more
     const whales = log.whales[0] + log.whales[1] + log.whales[2];
     // Non-breaking spaces inside each part: the line may wrap between parts, never inside one ("5 days in / a row")
     const nb = (str) => str.replace(/ /g, '\u00a0');
     setText('home-welcome-text',
         `${nb('Welcome back')} · ${nb(`${log.blocks} ${log.blocks === 1 ? 'block' : 'blocks'}`)} · ${nb(`${whales} ${whales === 1 ? 'whale' : 'whales'}`)} · ${nb(`${unlocked}/${ACHIEVEMENTS.length} achievements`)}` +
         (streak > 1 ? ` · ${nb(`${streak} days in a row`)}` : ''));
-    const dots = weekDots(log.days);
     const week = $('home-week');
     if (week) {
         const n = dots.filter(Boolean).length;
