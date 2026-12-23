@@ -103,7 +103,7 @@ export function gardenSection({ onOpen }) {
         const n = kept.length;
         el.innerHTML = `<h3>${de() ? 'Dein Korallengarten' : 'Your coral garden'}${n ? ` <span>${n}</span>` : ''}</h3>` + (n
             ? `<div class="book-grid garden-row">${kept.map((b, i) => `<button type="button" class="book-item on" data-coral="${i}"><canvas aria-hidden="true"></canvas><span>${fmtInt(b.height)}</span></button>`).join('')}</div>`
-            : `<p class="garden-empty">${de() ? 'Bleib im Meer, bis der nächste Block gefunden wird. Das dauert im Durchschnitt zehn Minuten, manchmal eine, manchmal vierzig. Dann wächst hier deine erste Koralle.' : 'Stay in the sea until the next block is found. That takes ten minutes on average, sometimes one, sometimes forty. Then your first coral grows here.'}</p>`);
+            : `<p class="garden-empty">${de() ? 'Bleib im Meer, bis der nächste Block gefunden wird. Dann wächst hier deine erste Koralle.' : 'Stay in the sea until the next block is found. Then your first coral grows here.'}</p>`);
         el.querySelectorAll('canvas').forEach((c, i) => paint(c, kept[i], 96, 68));
     };
     el.addEventListener('click', (e) => {

@@ -6,6 +6,7 @@
 
 import { buildTxData, whaleTier, specialBlock, reconnectDelayMs, staleMinutes } from './logic.js';
 import { setLastBlock, blockNow } from './blockclock.js';
+import { noteBlocks } from './guess.js';
 import { getJson, HOSTS, preferredHost, useHost } from './mempool-api.js';
 
 export class WebSocketManager {
@@ -154,6 +155,7 @@ export class WebSocketManager {
                     const newest = data.blocks.reduce((a, b) => (b.height > a.height ? b : a));
                     setLastBlock(newest.timestamp);
                     this.reef?.setBlocks(data.blocks);
+                    noteBlocks(data.blocks);
                     const wsHeight = newest.height;
                     if (!this.lastBlockHeight || wsHeight > this.lastBlockHeight) {
                         this.lastBlockHeight = wsHeight;
@@ -320,6 +322,12 @@ export class WebSocketManager {
         }
         const paint = () => {
             const de = document.documentElement.lang === 'de';
+            if (Date.now() - this.listedAt < 90000) {              // only the live line is blocked, simple requests get through
+                bar.textContent = de
+                    ? 'Die Live-Verbindung kommt nicht durch. Block, Gebühr und Korallen sind echt, nur neue Zahlungen fehlen. Neuer Versuch läuft …'
+                    : 'The live connection does not get through. Block, fee and corals are real, only new payments are missing. Trying again …';
+                return;
+            }
             const min = staleMinutes(this.lastLiveAt);
             const age = !this.lastLiveAt ? (de ? 'Noch keine echten Daten.' : 'No real data yet.')
                 : min < 1 ? (de ? 'Die Zahlen zeigen den letzten echten Stand.' : 'The numbers show the last real values.')
@@ -329,6 +337,7 @@ export class WebSocketManager {
                 : `No connection to the Bitcoin data (mempool.space, mempool.emzy.de). ${age} Trying again …`;
         };
         paint();
+        this.paintOffline = paint;
         this.offlineTimer = setInterval(paint, 30000);
     }
 
@@ -391,11 +400,16 @@ export class WebSocketManager {
                 }
             }
             // No live connection (some school networks block it): the reef and the block clock get their blocks here
-            if (height && this.reconnectAttempts > 0 && this.listedHeight !== height) {
-                const blocks = await getJson('/blocks');
-                this.listedHeight = height;
-                setLastBlock(blocks[0].timestamp);
-                this.reef?.setBlocks(blocks);
+            if (height && this.reconnectAttempts > 0) {
+                if (this.listedHeight !== height) {
+                    const blocks = await getJson('/blocks');
+                    this.listedHeight = height;
+                    setLastBlock(blocks[0].timestamp);
+                    this.reef?.setBlocks(blocks);
+                    noteBlocks(blocks);
+                }
+                this.listedAt = Date.now();
+                if (this.offline) this.paintOffline();
             }
         } catch (error) {
             // Silent fail

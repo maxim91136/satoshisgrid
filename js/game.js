@@ -16,6 +16,7 @@ import { getRide } from './ride.js';
 import { t, fmtInt, percent } from './i18n.js';
 import { createSprite } from './sprite.js';
 import { quizSection } from './quiz.js';
+import { guessSection, settle } from './guess.js';
 import { gardenSection, keepCoral, tellCoral } from './garden.js';
 import { tell, meet, mountBook, cardOpen, closeCard, setNarrationHook, setWords, discovered, label } from './storybook.js';
 import { resultCardBlob } from './resultcard.js';
@@ -273,7 +274,7 @@ export class Game {
         toast.className = 'game-toast';
         document.body.appendChild(toast);
         this.toastEl = toast;
-        if (!this.wild) { this.book = mountBook({ title: t('Animal book'), hint: t('Tap a picture to open its card. Shadows are still to find.'), sections: [quizSection({ onStar: () => this.growth?.feed(1), onSound: (right) => this.audio()?.playNote(right ? 5 : 1) }), gardenSection] }); return; }
+        if (!this.wild) { this.book = mountBook({ title: t('Animal book'), hint: t('Tap a picture to open its card. Shadows are still to find.'), sections: [quizSection({ onStar: () => this.growth?.feed(1), onSound: (right) => this.audio()?.playNote(right ? 5 : 1) }), guessSection, gardenSection] }); return; }
 
         const el = document.createElement('div');
         el.className = 'game-hud';
@@ -412,6 +413,8 @@ export class Game {
         this.said = {}; this.quietUntil = 0;
         // A real block was found: its coral grows on the sea floor and goes into the garden
         this._block = (e) => {
+            const guessed = settle(e.detail);
+            if (guessed) setTimeout(() => this.toast(guessed, 5000), 8500);
             if (!this.ocean?.reef?.grow(e.detail)) return;
             keepCoral(e.detail);
             setTimeout(() => this.toast(t('A new coral is growing'), 4000), 4000);

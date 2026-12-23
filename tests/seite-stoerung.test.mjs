@@ -37,6 +37,7 @@ test('Nur die Live-Verbindung ist gesperrt (Schulnetz): Höhe und Korallen komme
   await s.lauf(65000, 200);
   assert.equal(s.text('#block-height'), '979,123');
   assert.ok(app.ocean.reef.items.length >= 1);
+  assert.match(s.text('#offline-bar'), /Block, fee and corals are real/);
   antworten['https://'] = new Error('offline');
 });
 

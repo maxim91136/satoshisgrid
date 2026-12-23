@@ -2626,6 +2626,17 @@ h1, h2, h3, .intro-lead, .guide-text h2, .feature-panel-title, .home-events-titl
 .book-section h3 span { margin-left: 6px; font-weight: 500; color: rgba(191, 248, 255, 0.65); }
 .book-item canvas { width: 96px; height: 68px; }
 .garden-empty { margin: 0; padding: 14px 16px; border-radius: 14px; border: 1px dashed rgba(46, 242, 255, 0.3); font: 400 14px/1.5 'Inter', system-ui, sans-serif; color: #cfeff4; }
+.guess-box { padding: 12px 16px 14px; border-radius: 14px; border: 1px solid rgba(46, 242, 255, 0.3); background: rgba(46, 242, 255, 0.04); font: 400 14px/1.5 'Inter', system-ui, sans-serif; color: #cfeff4; }
+.guess-box p { margin: 0; }
+.guess-box b { color: #ffbf6b; }
+.guess-box .guess-note { margin: 2px 0 10px; font-size: 12.5px; color: rgba(191, 248, 255, 0.75); }
+.waits { display: block; width: min(420px, 100%); height: auto; margin: 0 auto; }
+.waits rect { fill: #2ab9c6; }
+.waits line { stroke: #f7a93a; stroke-dasharray: 3 5; }
+.waits text { text-anchor: middle; font: 700 12px 'Inter', system-ui, sans-serif; fill: #eaffff; stroke: #05202a; stroke-width: 5px; paint-order: stroke; }
+.waits .nr { font-weight: 500; font-size: 9.5px; fill: rgba(191, 248, 255, 0.7); }
+.guess-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.guess-choices button { min-height: 52px; padding: 6px; border-radius: 14px; cursor: pointer; border: 1px solid rgba(247, 147, 26, 0.55); background: rgba(247, 147, 26, 0.12); color: #ffe2b0; font: 600 13.5px/1.25 'Inter', system-ui, sans-serif; text-wrap: balance; }
 .coral-pic { width: 230px; height: 230px; max-width: 100%; }
 .coral-hash { margin: 10px 0 0; font: 500 12px/1.5 'JetBrains Mono', monospace; color: #ffbf6b; overflow-wrap: anywhere; max-width: 32ch; }
 .coral-hash i { font-style: normal; color: #6fa9b2; }

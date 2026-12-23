@@ -23,6 +23,7 @@ It is made for everyone: for children who just want to play and meet sea animals
 - Tap an animal and its card opens: a picture, how big it is, what it eats, where it lives, and a little story. A storyteller reads it aloud.
 - Every animal you meet goes into your animal book. The ones you have not found yet are shadows.
 - The animal book has riddles: once four animals are found, five riddles per round, a shadow or a question with three pictures to choose from. A wrong guess costs nothing, every star feeds the manta.
+- "When does the next block come?" in the animal book: bars show how many minutes the last real blocks took, and visitors guess the next one. The three answers are about equally likely; the real block settles it. Nothing is stored.
 - On the sea floor stands a coral reef: one coral for each of the last eight real blocks, and a new one grows when a block is found. Shape and colour come from the block's hash alone, so the same block always gives the same coral. Tap one to see its block and save it as a picture. Every coral that grows while you are in the sea joins the coral garden in your book.
 - The manta starts as a baby. Swim into fish and it eats them: a happy note that climbs with every fish in a row, and a little light carries the payment to the block. With every fish the manta grows, from baby manta to legendary manta (six stages, kept in this browser only).
 - Jellyfish light up and ring like bells. A whale sings.
@@ -71,7 +72,7 @@ Manta ray, octopus, hammerhead shark, thresher shark, whale shark, dolphin, orca
 - **Logbook and achievements:** blocks and whales you saw, kept only in your browser (press L).
 - **Share a moment:** a picture of what you see (press P).
 - **Music:** "Ocean World" (sea sounds, whale song and a music box) is the default in both rides, so no child gets hard beats unasked. In CALM only quiet, instrumental choices are offered (Ocean World, the built-in soundtrack, Drone Zone, Deep Space One, Synphaera); WILD adds Space Station, Groove Salad, cliqhop idm and your own stream. No hacker or spy channels.
-- **Worksheets to print:** four sheets with answers for school and home, no computer needed ([English](https://satoshisgrid.com/worksheet), [German](https://satoshisgrid.com/arbeitsblatt)). Match shadows, roll dice until a block is found, pack a block, grow a coral from the hash of the first block.
+- **Worksheets to print:** four sheets with answers and a ready-made lesson for school and home, no computer needed ([English](https://satoshisgrid.com/worksheet), [German](https://satoshisgrid.com/arbeitsblatt)). Match shadows, roll dice until a block is found, pack a block, grow a coral from the hash of the first block.
 - **WILD is for about eight and up:** before switching to it, a small task appears (a times-table task or a two-digit sum or difference with carrying), four answers to pick from.
 - **Keys:** T (follow a payment), L (logbook), M (music), X (sound effects), P (share), F (full screen), Esc (close).
 - **German and English**, and it works on phones.
@@ -136,6 +137,7 @@ satoshisgrid/
 │   ├── game.js           # Steering, CALM play and the WILD game
 │   ├── storybook.js      # Animal cards, number cards and animal book
 │   ├── quiz.js           # Riddles from the animal book
+│   ├── guess.js          # When does the next block come? Waiting times and a guess
 │   ├── coral.js          # A coral from a block hash (pure: shape, colour, drawing)
 │   ├── reef.js           # The corals of the last blocks on the sea floor
 │   ├── garden.js         # Coral card and coral garden in the book
