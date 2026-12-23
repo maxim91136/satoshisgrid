@@ -28,6 +28,8 @@ export class WebSocketManager {
 
         this.isConnected = false;
         this.lastBlockHeight = null;
+        this.toldHeight = null;   // newest block the sea knows about (coral, clock, garden)
+        this.foundId = null;      // the block celebrated last: it may be reported twice
 
         // Price polling
         this.priceInterval = null;
@@ -156,6 +158,7 @@ export class WebSocketManager {
                     setLastBlock(newest.timestamp);
                     this.reef?.setBlocks(data.blocks);
                     noteBlocks(data.blocks);
+                    this.toldHeight = Math.max(this.toldHeight ?? 0, newest.height);
                     const wsHeight = newest.height;
                     if (!this.lastBlockHeight || wsHeight > this.lastBlockHeight) {
                         this.lastBlockHeight = wsHeight;
@@ -191,11 +194,16 @@ export class WebSocketManager {
     }
 
     handleNewBlock(block) {
+        // Re-subscribe to track next block
+        this.send({ 'track-mempool-block': 0 });
+        if (block.id && block.id === this.foundId) return;      // the simple request was faster (fetchBlockHeight)
         console.log('🔶 NEW BLOCK:', block.height);
 
-        this.lastBlockHeight = block.height;
+        this.foundId = block.id;
+        this.lastBlockHeight = this.toldHeight = block.height;
         this.hud.updateBlockHeight(block.height);
         blockNow();
+        this.hud.updateLastBlock();
 
         // Logbook, tracker and special blocks (round numbers, halving)
         this.logbook?.recordBlock(block.height);
@@ -214,9 +222,6 @@ export class WebSocketManager {
 
         // Play block sound
         this.audioManager.playBlockSound();
-
-        // Re-subscribe to track next block
-        this.send({ 'track-mempool-block': 0 });
     }
 
     handleMempoolInfo(info) {
@@ -400,18 +405,21 @@ export class WebSocketManager {
                     this.hud.updateBlockHeight(height);
                 }
             }
-            // No live connection (some school networks block it): the reef and the block clock get their blocks here
-            if (height && this.reconnectAttempts > 0) {
-                if (this.listedHeight !== height) {
-                    const blocks = await getJson('/blocks');
-                    this.listedHeight = height;
-                    setLastBlock(blocks[0].timestamp);
-                    this.reef?.setBlocks(blocks);
-                    noteBlocks(blocks);
-                }
-                this.listedAt = Date.now();
-                if (this.offline) this.paintOffline();
+            if (!height) return;
+            const watching = Date.now() - this.askedAt < 90000;
+            this.askedAt = Date.now();
+            // The live line is blocked (some school networks), still opening, or slower than this request: the blocks come from here
+            if ((!this.isConnected || height > (this.toldHeight ?? 0)) && this.listedHeight !== height) {
+                const blocks = await getJson('/blocks');
+                this.listedHeight = blocks[0].height;
+                if (watching && blocks[0].height === this.toldHeight + 1) this.handleNewBlock(blocks[0]);
+                setLastBlock(blocks[0].timestamp);
+                this.reef?.setBlocks(blocks);
+                noteBlocks(blocks);
+                this.toldHeight = Math.max(this.toldHeight ?? 0, blocks[0].height);
             }
+            if (this.reconnectAttempts > 0) this.listedAt = Date.now();
+            if (this.offline) this.paintOffline();
         } catch (error) {
             // Silent fail
         }

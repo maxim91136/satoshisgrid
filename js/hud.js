@@ -91,10 +91,11 @@ export class HUD {
 
         // Time since the last block (Bitcoin's rhythm), refreshed every 5 s
         this._lastBlockEl = document.getElementById('last-block');
-        const tick = () => { if (this._lastBlockEl) this._lastBlockEl.textContent = sinceText(lastBlockTime(), Date.now()); };
-        tick();
-        this._lastBlockTimer = setInterval(tick, 5000);
+        this.updateLastBlock();
+        this._lastBlockTimer = setInterval(() => this.updateLastBlock(), 5000);
     }
+
+    updateLastBlock() { if (this._lastBlockEl) this._lastBlockEl.textContent = sinceText(lastBlockTime(), Date.now()); }
 
     // Set audio manager reference for keyboard shortcuts
     setAudioManager(audioManager) {
@@ -642,8 +643,14 @@ export class HUD {
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            padding: 16px 32px;
-            background: rgba(0, 0, 0, 0.9);
+            width: max-content;
+            max-width: calc(100vw - 32px);
+            box-sizing: border-box;
+            text-align: center;
+            text-wrap: balance;
+            padding: 14px 24px;
+            border-radius: 14px;
+            background: rgba(2, 18, 24, 0.88);
             border: 1px solid ${color};
             color: ${color};
             font-family: var(--font-mono);

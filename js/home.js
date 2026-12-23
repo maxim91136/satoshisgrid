@@ -164,7 +164,8 @@ export function startHomeLive() {
     liveStarted = true;
     primeBlockClock();
     refreshLive();
-    setInterval(refreshLive, REFRESH_MS * 5); // events in the menu stay current (every 5 min)
+    const timer = setInterval(refreshLive, REFRESH_MS * 5); // events in the menu stay current (every 5 min)
+    window.addEventListener('pagehide', (e) => { if (!e.persisted) clearInterval(timer); });
 }
 
 export function initHome({ onEnter }) {
