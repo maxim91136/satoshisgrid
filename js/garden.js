@@ -82,8 +82,14 @@ function savePicture(block, btn) {
     drawPicture(canvas, block);
     canvas.toBlob((blob) => {
         if (!blob) return;
+        const name = `satoshisgrid-coral-${block.height}.png`;
+        // On a phone the share sheet puts it into the photos; inside an app a download link does nothing
+        if (navigator.canShare && matchMedia('(pointer: coarse)').matches) {
+            const files = [new File([blob], name, { type: 'image/png' })];
+            if (navigator.canShare({ files })) { navigator.share({ files }).catch(() => { /* closed without sharing */ }); return; }
+        }
         const a = document.createElement('a'), href = URL.createObjectURL(blob);
-        a.href = href; a.download = `satoshisgrid-coral-${block.height}.png`; a.click();
+        a.href = href; a.download = name; a.click();
         setTimeout(() => URL.revokeObjectURL(href), 4000);
         btn.textContent = de() ? 'Gesichert!' : 'Saved!';
     }, 'image/png');

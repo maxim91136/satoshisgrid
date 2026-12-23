@@ -270,6 +270,11 @@ test('Korallenkarte: Fingerabdruck, Bild sichern, auch aus dem Garten im Tierbuc
   assert.ok(!s.$('.story-play'), 'ohne Aufnahme kein Vorlese-Knopf');
   s.klick('.coral-save'); await s.lauf(4100);
   assert.equal(s.text('.coral-save'), 'Gesichert!');
+  const geteilt = [];                                     // mit Teilen-Menü (Handy, App): dorthin statt in die Downloads
+  Object.assign(navigator, { canShare: (d) => d.files.length === 1, share: async (d) => { geteilt.push(d.files[0].name); throw new Error('abgebrochen'); } });
+  s.klick('.coral-save'); await s.lauf(50);
+  assert.match(geteilt[0], /^satoshisgrid-coral-\d+\.png$/);
+  delete navigator.canShare; delete navigator.share;
   s.taste('Escape');
   s.klick('.book-btn');
   s.klick('.garden [data-coral="0"]');
