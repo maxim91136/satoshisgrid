@@ -2,6 +2,15 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.52.0] - 2026-12-23 - Korallenriff, Rätsel und Arbeitsblätter
+
+- **Korallenriff (RUHIG):** Zu jedem echten Block wächst auf dem Meeresboden eine Koralle. Form und Farbe kommen allein aus seinem Hash: derselbe Block ergibt immer dieselbe Koralle, eine geänderte Stelle eine andere. Je mehr Zahlungen, desto mehr Äste. Die letzten acht Blöcke stehen im Riff, ein Tipp zeigt Höhe, Zahlungen und Hash.
+- **Korallengarten im Tierbuch:** Jede angetippte und jede miterlebte Koralle kommt in den Garten (höchstens 48, nur in diesem Browser) und lässt sich als Bild speichern.
+- **Rätsel im Tierbuch:** Ab vier gefundenen Tieren fünf Rätsel pro Runde, abwechselnd Schatten und Frage, immer mit drei Bildern zur Wahl. Falsch geraten kostet nichts, jeder Stern füttert den Manta.
+- **Zahlen-Karten mit Bildern:** Block, Halving, Mempool, Gebühr und die anderen Zahlen haben eigene Bilder statt Fragezeichen.
+- **Arbeitsblätter zum Ausdrucken:** `/arbeitsblatt` und `/worksheet`, vier Blätter ohne Computer mit Lösungen, verlinkt im Leitfaden für Eltern und Lehrkräfte.
+- **Tierbuch in Kapiteln:** Tiere, Pflanzen und Orte, Bitcoin.
+
 ## [2.51.0] - 2026-12-23 - Karten stimmen, Bedienung aufgeräumt, die ganze Seite wird getestet
 
 - **Karten:** Sechs Karten sagten etwas Falsches oder Schiefes (mittlerer Fisch, Block-Nummer, letzter Block, Schwierigkeit, Hashrate, Lightning). Die Sätze sind aus Text und Aufnahme gemeinsam entfernt, auf Deutsch und Englisch; neue Sätze wurden nicht eingesprochen. Wo eine Zahl hilft, steht sie als geschriebener Hinweis darunter.

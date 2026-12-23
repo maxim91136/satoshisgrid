@@ -2,6 +2,19 @@
   "site": "https://satoshisgrid.com/",
   "entries": [
     {
+      "id": "2.52.0",
+      "date": "2026-12-23",
+      "link": "https://satoshisgrid.com/",
+      "title": {
+        "en": "Every block grows a coral",
+        "de": "Jeder Block lässt eine Koralle wachsen"
+      },
+      "text": {
+        "en": "A coral now grows on the sea floor for every real Bitcoin block, the animal book has riddles, and there are worksheets to print for school and home.",
+        "de": "Auf dem Meeresboden wächst jetzt zu jedem echten Bitcoin-Block eine Koralle, das Tierbuch hat Rätsel, und für Schule und Zuhause gibt es Arbeitsblätter zum Ausdrucken."
+      }
+    },
+    {
       "id": "2.49.1",
       "date": "2026-12-12",
       "link": "https://satoshisgrid.com/",
