@@ -2,6 +2,12 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.53.0] - 2026-12-23 - Der Erzähler liest auch Rätsel und Korallen
+
+- **Rätsel:** Der Erzähler stellt jedes Rätsel laut, auf Deutsch und Englisch. So können auch Kinder mitraten, die noch nicht lesen. Der runde Knopf oben links liest noch einmal vor. Sind Musik oder Effekte aus, schweigt er, bis man den Knopf drückt.
+- **Korallenkarte:** Auch die Koralle eines Blocks wird vorgelesen.
+- **Genauere Sätze, Text und Stimme zusammen:** „Letzter Block“ (zehn Minuten sind der Durchschnitt), Megalodon (gefunden wurden Zähne und ein paar Wirbel), Robbe (Heuler als „Wusstest du schon?“). Auf Englisch auch Buckelwal (Krill) und Korallen (Kalkstein).
+
 ## [2.52.3] - 2026-12-23 - Dreh-Hinweis zwischen den Knöpfen
 
 - **Handy:** Der Hinweis „Dreh dein Handy“ verdeckt die beiden Knöpfe links und rechts nicht mehr.

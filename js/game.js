@@ -274,7 +274,7 @@ export class Game {
         toast.className = 'game-toast';
         document.body.appendChild(toast);
         this.toastEl = toast;
-        if (!this.wild) { this.book = mountBook({ title: t('Animal book'), hint: t('Tap a picture to open its card. Shadows are still to find.'), sections: [quizSection({ onStar: () => this.growth?.feed(1), onSound: (right) => this.audio()?.playNote(right ? 5 : 1) }), guessSection, gardenSection] }); return; }
+        if (!this.wild) { this.book = mountBook({ title: t('Animal book'), hint: t('Tap a picture to open its card. Shadows are still to find.'), sections: [quizSection({ onStar: () => this.growth?.feed(1), onSound: (right) => this.audio()?.playNote(right ? 5 : 1), muted: () => this.silent() }), guessSection, gardenSection] }); return; }
 
         const el = document.createElement('div');
         el.className = 'game-hud';
@@ -363,8 +363,7 @@ export class Game {
             const id = item.classList.contains('congestion-display') ? 'hud-mempool' : MAP[item.querySelector('[id]')?.id];
             if (!id) return;
             e.preventDefault(); e.stopPropagation();
-            const a = this.audio();
-            tell(id, { muted: !!(a && (a.isMuted || a.isSfxMuted)) });
+            tell(id, { muted: this.silent() });
         };
         document.addEventListener('click', this._hud, true);
         // The same with the keyboard: Tab to a number, Enter or Space opens its card (numbers that are links have both already)
@@ -500,11 +499,14 @@ export class Game {
         return best;
     }
 
+    /** Sounds are switched off: the storyteller only speaks when asked. */
+    silent() { const a = this.audio(); return !!(a && (a.isMuted || a.isSfxMuted)); }
+
     // Tapped (full): its card opens, like the sign next to the tank. Met in passing: only the name, as a caption.
     say(id, full, paid = null) {
-        if (id.startsWith('reef:')) { tellCoral(this.ocean.reef.items.find((it) => it.name === id)?.block); return; }
+        if (id.startsWith('reef:')) { tellCoral(this.ocean.reef.items.find((it) => it.name === id)?.block, { muted: this.silent() }); return; }
         const now = performance.now();
-        if (full) { const a = this.audio(); tell(id, { muted: !!(a && (a.isMuted || a.isSfxMuted)), paid }); return; }
+        if (full) { tell(id, { muted: this.silent(), paid }); return; }
         if (cardOpen() || now < this.quietUntil || now - (this.said[id] || -1e9) < 30000) return;
         this.said[id] = now;
         this.quietUntil = now + 2500;
