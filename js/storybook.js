@@ -292,6 +292,7 @@ export function mountBook({ title, hint }) {
         const open = Object.keys(ENTRIES).filter((id) => !ENTRIES[id].secret);
         const have = open.filter((id) => found.has(id)).length;
         btn.querySelector('.book-count').textContent = `${have}/${open.length}`;
+        btn.setAttribute('aria-label', `${title} ${have}/${open.length}`);
         // A full book is a little party: gold button, a word of praise in the title
         const done = have === open.length;
         btn.classList.toggle('complete', done);

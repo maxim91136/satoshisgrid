@@ -96,7 +96,7 @@ const DE = {
     'Share moment · P': 'Moment teilen · P', 'Share moment (P)': 'Moment teilen (P)',
     'Fullscreen · F': 'Vollbild · F', 'Fullscreen (F)': 'Vollbild (F)',
     // Menu
-    'Menu': 'Menü', 'Close menu': 'Menü schließen', 'Close': 'Schließen', 'Read aloud': 'Vorlesen',
+    'Menu': 'Menü', 'SATOSHIS GRID, open menu': 'SATOSHIS GRID, Menü öffnen', 'Close menu': 'Menü schließen', 'Close': 'Schließen', 'Read aloud': 'Vorlesen',
     'New here? The guide': 'Neu hier? Die Anleitung', 'Change ride': 'Modus wechseln', 'Source on GitHub': 'Quellcode auf GitHub',
     'What you see': 'Was du siehst', 'Keys': 'Tasten',
     "This is the Bitcoin ocean. Bitcoin is money that lives on the internet. The fish, sharks, whales and other sea animals that swim through the grid are real payments that someone is sending right now. A few residents, like the seahorses and clownfish, simply live here, and not every payment becomes an animal. Small payments are little fish, bigger ones are dolphins, turtles, sharks, and the biggest are whales. The jellyfish show how many payments are waiting. The glowing cube is a treasure chest: about every ten minutes it is full, gets locked forever, and the next one begins.":

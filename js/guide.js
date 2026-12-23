@@ -49,7 +49,7 @@ export function initGuide() {
         img.src = c.img; img.alt = ''; img.width = 480; img.height = 480; img.loading = 'lazy'; img.decoding = 'async';
         const text = document.createElement('div');
         text.className = 'guide-text';
-        const h = document.createElement('h3');
+        const h = document.createElement('h2');
         h.textContent = `${i + 1}. ${c[lang][0]}`;
         const p = document.createElement('p');
         p.textContent = c[lang][1];
