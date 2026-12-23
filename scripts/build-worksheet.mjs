@@ -85,7 +85,7 @@ const lines = (items) => `<ol class="ask">${items.map((i) => `<li>${i}<span clas
 
 // The field of page 4 (empty) and its answer: 7 rows, the stem stands at the bottom in the middle
 function coralField(row, solved) {
-    const W = 680, H = solved ? 330 : 520, top = 24, step = (H - top - 16) / 7, y = (l) => H - 16 - step * l;
+    const W = 680, H = solved ? 330 : 470, top = 24, step = (H - top - 16) / 7, y = (l) => H - 16 - step * l;
     let out = '';
     for (let l = 1; l <= 6; l++) out += `<line x1="70" x2="${W - 10}" y1="${y(l + 1)}" y2="${y(l + 1)}" class="guide"/><text x="0" y="${y(l + 1) + 5}">${row} ${l}</text>`;
     out += `<line x1="${W / 2 + 20}" x2="${W / 2 + 20}" y1="${y(0)}" y2="${y(1)}" class="stem"/>`;
