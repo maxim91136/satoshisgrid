@@ -30,7 +30,8 @@ export const PAGES = {
             { h: 'Ideas for talking about it', items: [
                 'Ask: which is the biggest animal you can find, and what does that say about its payment?',
                 'Watch for one block together: how long does the treasure chest take to fill? Nobody knows exactly when the next block comes.',
-                'In a class, show the aquarium on a big screen. Aquarium mode (on the start page, under "More") runs full screen and hides the buttons.'
+                'In a class, show the aquarium on a big screen. Aquarium mode (on the start page, under "More") runs full screen and hides the buttons.',
+                'Without a computer: <a href="/worksheet">four worksheets to print</a>, with answers. Match shadows, roll dice until a block is found, pack a block, grow a coral from a fingerprint.'
             ] }
         ],
         faqH: 'Questions and answers',
@@ -67,7 +68,8 @@ export const PAGES = {
             { h: 'Ideen fürs Gespräch', items: [
                 'Frag: Welches ist das größte Tier, das du findest, und was sagt das über seine Zahlung?',
                 'Schaut zusammen auf einen Block: Wie lange braucht die Schatzkiste, bis sie voll ist? Niemand weiß genau, wann der nächste Block kommt.',
-                'In der Klasse: das Aquarium auf einem großen Bildschirm zeigen. Der Aquarium-Modus (auf der Startseite unter „Mehr“) läuft im Vollbild und blendet die Knöpfe aus.'
+                'In der Klasse: das Aquarium auf einem großen Bildschirm zeigen. Der Aquarium-Modus (auf der Startseite unter „Mehr“) läuft im Vollbild und blendet die Knöpfe aus.',
+                'Ohne Computer: <a href="/arbeitsblatt">vier Arbeitsblätter zum Ausdrucken</a>, mit Lösungen. Schatten zuordnen, würfeln, bis ein Block gefunden ist, einen Block packen, eine Koralle aus einem Fingerabdruck wachsen lassen.'
             ] }
         ],
         faqH: 'Fragen und Antworten',

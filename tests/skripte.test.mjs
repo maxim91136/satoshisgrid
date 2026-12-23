@@ -10,11 +10,11 @@ import { fileURLToPath } from 'node:url';
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ort = mkdtempSync(join(tmpdir(), 'sg-'));
 after(() => rmSync(ort, { recursive: true, force: true }));
-for (const d of ['index.html', 'de.html', 'parents.html', 'eltern.html', 'feed.xml', 'feed-de.xml', 'package.json', 'data', 'js', 'scripts', 'voice-scripts']) cpSync(join(wurzel, d), join(ort, d), { recursive: true });
+for (const d of ['index.html', 'de.html', 'parents.html', 'eltern.html', 'worksheet.html', 'arbeitsblatt.html', 'feed.xml', 'feed-de.xml', 'package.json', 'data', 'js', 'scripts', 'voice-scripts']) cpSync(join(wurzel, d), join(ort, d), { recursive: true });
 const lauf = (skript, ...o) => { const r = spawnSync(process.execPath, [join(ort, 'scripts', skript), ...o], { encoding: 'utf8' }); return { code: r.status, text: r.stdout + r.stderr }; };
 const lies = (f) => readFileSync(join(ort, f), 'utf8');
 
-for (const [skript, dateien] of [['news.mjs', ['feed.xml', 'feed-de.xml']], ['build-pages.mjs', ['parents.html', 'eltern.html']], ['build-de.mjs', ['de.html']]]) {
+for (const [skript, dateien] of [['news.mjs', ['feed.xml', 'feed-de.xml']], ['build-pages.mjs', ['parents.html', 'eltern.html']], ['build-worksheet.mjs', ['worksheet.html', 'arbeitsblatt.html']], ['build-de.mjs', ['de.html']]]) {
   test(`${skript}: --check schlägt bei Veraltetem an, ein Lauf bringt es in Ordnung`, () => {
     for (const f of dateien) writeFileSync(join(ort, f), 'alt');
     const alt = lauf(skript, '--check');
