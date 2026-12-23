@@ -13,7 +13,7 @@
 
 import * as THREE from 'three';
 import { getRide } from './ride.js';
-import { t, fmtInt } from './i18n.js';
+import { t, fmtInt, percent } from './i18n.js';
 import { createSprite } from './sprite.js';
 import { tell, meet, mountBook, cardOpen, closeCard, setNarrationHook, setWords, discovered, label } from './storybook.js';
 import { resultCardBlob } from './resultcard.js';
@@ -279,7 +279,7 @@ export class Game {
             <div class="game-stat"><span class="game-label">${t('CARGO')}</span><span class="game-value" data-g="cargo">0</span></div>
             <button type="button" class="game-btn" data-g="fire">${t('FIRE')}</button>
             <div class="game-fill"><span class="game-label">${t('YOUR BLOCK')}</span>
-                <div class="game-bar"><span class="game-bar-fill" data-g="bar"></span><span class="game-bar-text" data-g="pct">0 %</span></div></div>
+                <div class="game-bar"><span class="game-bar-fill" data-g="bar"></span><span class="game-bar-text" data-g="pct">${percent(0)}</span></div></div>
             <div class="game-stat"><span class="game-label">${t('POINTS')}</span><span class="game-value" data-g="fees">0</span></div>
             <div class="game-stat g-round"><span class="game-label">${t('ROUND')}</span><span class="game-value" data-g="round">0:00</span></div>
             <div class="game-stat g-best"><span class="game-label">${t('BEST')}</span><span class="game-value" data-g="best">${fmtInt(this.best)}<small> sats/min</small></span></div>
@@ -364,6 +364,18 @@ export class Game {
             tell(id, { muted: !!(a && (a.isMuted || a.isSfxMuted)) });
         };
         document.addEventListener('click', this._hud, true);
+        // The same with the keyboard: Tab to a number, Enter or Space opens its card (numbers that are links have both already)
+        document.querySelectorAll('.hud .hud-item').forEach((item) => {
+            if (item.querySelector('a')) return;
+            item.tabIndex = 0;
+            item.setAttribute('role', 'button');
+        });
+        this._hudKey = (e) => {
+            if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches?.('.hud-item')) return;
+            e.preventDefault(); e.stopPropagation();
+            e.target.click();
+        };
+        document.addEventListener('keydown', this._hudKey, true);
     }
 
     // ---- CHILLED: a calm aquarium for small children. Nothing to read, nothing to lose, one thing at a time. ----
@@ -596,16 +608,16 @@ export class Game {
         el.innerHTML = `<div class="res-kicker">${record ? t('NEW RECORD!') : t('ROUND OVER')}</div>
             <div class="res-sub">${hText ? `${t('Real block')} ${hText} ${t('was found.')}` : t('A real block was found.')}</div>
             <div class="res-grid">
-                <div><span>${t('Your block')}</span><b>${pct} %</b><small>${fmtInt(n)} ${t('payments')}</small></div>
+                <div><span>${t('Your block')}</span><b>${percent(pct)}</b><small>${fmtInt(n)} ${t('payments')}</small></div>
                 <div><span>${t('POINTS')}</span><b>${fmtInt(fees)}</b><small>sats ${t('in fees')}</small></div>
                 <div><span>${t('per minute')}</span><b>${fmtInt(fpm)}</b><small>${t('BEST')} ${fmtInt(Math.max(fpm, this.best))}</small></div>
             </div>
             ${duel ? `<div class="res-duel"><div class="duel-row"><span>${t('You')}</span><b>Ø ${num1(duel.mine)} sat/vB</b></div><div class="duel-row"><span>${pool || t('The real miner')}</span><b>Ø ${num1(duel.theirs)} sat/vB</b></div>
-                <div class="duel-verdict">${duel.pct >= 100 ? `${t('You beat the real miner!')} ${duel.pct} %` : `${t('You were')} ${duel.pct} % ${t('as good as the real miner.')}`}</div></div>` : ''}
+                <div class="duel-verdict">${duel.pct >= 100 ? `${t('You beat the real miner!')} ${percent(duel.pct)}` : `${t('You were')} ${percent(duel.pct)} ${t('as good as the real miner.')}`}</div></div>` : ''}
             ${realFees > 0 ? `<p class="res-real">${pool ? `${t('The real miner')} (${pool})` : t('The real miner')} ${t('collected')} ${fmtInt(realFees)} sats ${t('in fees')}.</p>` : ''}
             <p class="res-lesson">${lesson}</p>
             <div class="res-actions"><button type="button" class="res-share">${t('Share')}</button><button type="button" class="res-save">${t('Save image')}</button><span class="res-tap">${t('Tap to keep playing')}</span></div>`;
-        const shareText = `${t('My block at SatoshisGrid')}${hText ? ` (${t('BLOCK')} ${hText})` : ''}: ${pct} % ${t('full')}, ${fmtInt(fees)} sats ${t('in fees')}${duel ? `, ${duel.pct} % ${t('as good as')} ${pool || t('the real miner')}` : ''}. ${t('Can you beat it?')}`;
+        const shareText = `${t('My block at SatoshisGrid')}${hText ? ` (${t('BLOCK')} ${hText})` : ''}: ${percent(pct)} ${t('full')}, ${fmtInt(fees)} sats ${t('in fees')}${duel ? `, ${percent(duel.pct)} ${t('as good as')} ${pool || t('the real miner')}` : ''}. ${t('Can you beat it?')}`;
         // The card that travels with the share: your own numbers as a picture (drawn here, nothing leaves the browser)
         const model = {
             site: 'SATOSHISGRID.COM',
@@ -613,7 +625,7 @@ export class Game {
             record: !!record,
             sub: hText ? `${t('Real block')} ${hText} ${t('was found.')}` : t('A real block was found.'),
             stats: [
-                { label: t('Your block'), value: `${pct} %`, small: `${fmtInt(n)} ${t('payments')}` },
+                { label: t('Your block'), value: `${percent(pct)}`, small: `${fmtInt(n)} ${t('payments')}` },
                 { label: t('POINTS'), value: fmtInt(fees), small: `sats ${t('in fees')}` },
                 { label: t('per minute'), value: fmtInt(fpm), small: `${t('BEST')} ${fmtInt(Math.max(fpm, this.best))}` }
             ],
@@ -621,7 +633,7 @@ export class Game {
                 mineLabel: t('You'), mineValue: `Ø ${num1(duel.mine)} sat/vB`,
                 theirLabel: pool || t('The real miner'), theirValue: `Ø ${num1(duel.theirs)} sat/vB`,
                 mineRatio: duel.theirs > 0 ? duel.mine / duel.theirs : 1,
-                verdict: duel.pct >= 100 ? `${t('You beat the real miner!')} ${duel.pct} %` : `${t('You were')} ${duel.pct} % ${t('as good as the real miner.')}`
+                verdict: duel.pct >= 100 ? `${t('You beat the real miner!')} ${percent(duel.pct)}` : `${t('You were')} ${percent(duel.pct)} ${t('as good as the real miner.')}`
             } : null,
             footer: `${t('Can you beat it?')}  satoshisgrid.com`
         };
@@ -990,7 +1002,7 @@ export class Game {
             this._d = fees;
             const pct = Math.min(100, Math.round((this.block?.vb || 0) / GAME_BLOCK_VB * 100));
             this.$('bar').style.width = pct + '%';
-            this.$('pct').textContent = pct + ' %';
+            this.$('pct').textContent = percent(pct);
             this.$('fees').innerHTML = `${fmtInt(fees)}<small> sats</small>`;
         }
     }
@@ -999,6 +1011,7 @@ export class Game {
         this.pilot.dispose();
         if (this.lc.bike) this.lc.bike.visible = true;   // never leave the manta hidden mid-blink
         if (this._hud) document.removeEventListener('click', this._hud, true);
+        if (this._hudKey) document.removeEventListener('keydown', this._hudKey, true);
         if (this._key) window.removeEventListener('keydown', this._key);
         if (this._pd) window.removeEventListener('pointerdown', this._pd);
         if (this._pu) window.removeEventListener('pointerup', this._pu);

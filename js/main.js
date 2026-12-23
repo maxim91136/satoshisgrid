@@ -107,6 +107,7 @@ class SatoshisGrid {
 
             splash.classList.add('hidden');
             await this.init();
+            if (this.isDestroyed) return;                          // no sea on this device: the card says what to do
 
             // Start audio now (user click enables AudioContext)
             await this.audioManager.init(this.selectedRide);
@@ -123,33 +124,12 @@ class SatoshisGrid {
         });
 
         // Allow keyboard entry
-        document.addEventListener('keydown', async (e) => {
+        document.addEventListener('keydown', (e) => {
             // Typing in a field (TXID, radio URL) must not enter the grid
             const tag = e.target && e.target.tagName;
             if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON' || tag === 'SUMMARY') return;
             if (e.code === 'Enter' || e.code === 'Space') {
-                if (!this.isInitialized) {
-                    const musicEnabled = document.getElementById('music-enabled')?.checked ?? true;
-                    const sfxEnabled = document.getElementById('sfx-enabled')?.checked ?? true;
-                    const radioEnabled = this.isRadioEnabled();
-
-                    sessionStorage.setItem('satoshisgrid_entered', 'true');
-                    sessionStorage.setItem('satoshisgrid_music', musicEnabled ? 'on' : 'off');
-                    sessionStorage.setItem('satoshisgrid_sfx', sfxEnabled ? 'on' : 'off');
-
-                    splash.classList.add('hidden');
-                    await this.init();
-                    await this.audioManager.init(this.selectedRide);
-
-                    if (radioEnabled) {
-                        this.audioManager.setMusicEnabled(false);
-                        this.audioManager.setRadioAudio(this.radioAudio);
-                        this.startRadioStream();
-                    } else {
-                        this.audioManager.setMusicEnabled(musicEnabled);
-                    }
-                    this.audioManager.setSfxEnabled(sfxEnabled);
-                }
+                if (!this.isInitialized) enterBtn.click();
             }
         });
     }
@@ -166,9 +146,12 @@ class SatoshisGrid {
 
         // Station tiles in the menu (the start page is skipped)
         this.setupRadioStream();
+        // Aquarium mode survives a reload, and its way out works here too
+        initAquarium();
 
         // Start grid immediately
         await this.init();
+        if (this.isDestroyed) return;
 
         // Init audio on first interaction (browser requirement - no user gesture yet)
         const startAudioOnce = async () => {
@@ -327,7 +310,26 @@ class SatoshisGrid {
 
         } catch (error) {
             console.error('❌ Initialization failed:', error);
+            this.noSea();
         }
+    }
+
+    // The sea cannot be drawn here (no WebGL: very old device, graphics switched off): say so instead of a black screen
+    noSea() {
+        try { this.destroy(); } catch (e) { this.isDestroyed = true; /* half-built parts */ }
+        try { sessionStorage.removeItem('satoshisgrid_entered'); } catch (e) { /* storage blocked */ }
+        document.getElementById('hud')?.classList.add('hidden');
+        const el = document.createElement('div');
+        el.className = 'wild-gate no-sea';
+        el.innerHTML = `<div class="wild-gate-box" role="alertdialog" aria-labelledby="no-sea-title" aria-describedby="no-sea-text">
+            <p class="wild-gate-title" id="no-sea-title">${t('The sea cannot open here')}</p>
+            <p class="no-sea-text" id="no-sea-text">${t('This device or browser cannot draw the 3D sea (WebGL is missing or switched off). It works in a current browser on almost every phone, tablet and computer.')}</p>
+            <button type="button" class="no-sea-again">${t('Try again')}</button>
+            <a class="wild-gate-back" href="${document.documentElement.lang === 'de' ? '/eltern' : '/parents'}">${t('Read what the sea shows')}</a></div>`;
+        document.body.appendChild(el);
+        const again = el.querySelector('.no-sea-again');
+        again.addEventListener('click', () => location.reload());
+        again.focus({ preventScroll: true });
     }
 
     animate() {
@@ -435,12 +437,15 @@ function wildGate(onPass) {
     const { text: q, right, opts } = wildTask();
     const el = document.createElement('div');
     el.className = 'wild-gate';
-    el.innerHTML = `<div class="wild-gate-box"><p class="wild-gate-title">${t('WILD is for older children and grown-ups')}</p><p class="wild-gate-q">${q} = ?</p><div class="wild-gate-opts">${opts.map((o) => `<button type="button" data-v="${o}">${o}</button>`).join('')}</div><button type="button" class="wild-gate-back">${t('Back')}</button></div>`;
+    el.innerHTML = `<div class="wild-gate-box" role="dialog" aria-modal="true" aria-labelledby="wild-gate-title"><p class="wild-gate-title" id="wild-gate-title">${t('WILD is for older children and grown-ups')}</p><p class="wild-gate-q">${q} = ?</p><div class="wild-gate-opts">${opts.map((o) => `<button type="button" data-v="${o}">${o}</button>`).join('')}</div><button type="button" class="wild-gate-back">${t('Back')}</button></div>`;
     document.body.appendChild(el);
+    const from = document.activeElement;
+    el.querySelector('[data-v]').focus({ preventScroll: true });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Escape') el.querySelector('.wild-gate-back').click(); });
     el.addEventListener('click', (e) => {
         const v = e.target.closest('[data-v]')?.dataset.v;
         if (v !== undefined && Number(v) === right) onPass();
-        if (v !== undefined || e.target === el || e.target.closest('.wild-gate-back')) el.remove();
+        if (v !== undefined || e.target === el || e.target.closest('.wild-gate-back')) { el.remove(); from?.focus?.({ preventScroll: true }); }
     });
 }
 
@@ -476,10 +481,3 @@ fetch('/VERSION')
         }
     })
     .catch(() => {});
-
-// "Change ride": vorher als onclick im HTML, jetzt hier (Content-Security-Policy erlaubt keine Inline-Handler)
-document.getElementById('change-ride')?.addEventListener('click', (e) => {
-    e.preventDefault();
-    sessionStorage.removeItem('satoshisgrid_entered');
-    location.reload();
-});

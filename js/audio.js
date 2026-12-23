@@ -303,13 +303,6 @@ export class AudioManager {
         }
     }
 
-    // Toggle radio playback
-    toggleRadio() {
-        if (!this.radioAudio) return;
-
-        radio.setPaused(!radio.paused);
-    }
-
     // Tron-Style Ambient Drone - Deep cinematic synth pad
     startDrone() {
         if (!this.audioContext) return;
@@ -593,51 +586,6 @@ export class AudioManager {
         }
     }
 
-    // Transaction pass sound - digital whoosh with stereo movement
-    playTransactionSound() {
-        if (!this.audioContext || this.isMuted || this.isSfxMuted) return;
-
-        const now = this.audioContext.currentTime;
-
-        // Stereo panner for movement (left to right)
-        const panner = this.audioContext.createStereoPanner();
-        panner.pan.setValueAtTime(-0.5, now);
-        panner.pan.linearRampToValueAtTime(0.5, now + 0.12);
-        panner.connect(this.sfxGain);
-
-        // High-pitched digital sweep
-        const osc = this.audioContext.createOscillator();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(3000, now);
-        osc.frequency.exponentialRampToValueAtTime(800, now + 0.08);
-
-        // Second oscillator for thickness
-        const osc2 = this.audioContext.createOscillator();
-        osc2.type = 'sine';
-        osc2.frequency.setValueAtTime(2500, now);
-        osc2.frequency.exponentialRampToValueAtTime(600, now + 0.1);
-
-        const gain = this.audioContext.createGain();
-        gain.gain.setValueAtTime(0.08, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-
-        // High-pass for clarity
-        const filter = this.audioContext.createBiquadFilter();
-        filter.type = 'highpass';
-        filter.frequency.value = 800;
-        filter.Q.value = 1;
-
-        osc.connect(filter);
-        osc2.connect(filter);
-        filter.connect(gain);
-        gain.connect(panner);
-
-        osc.start(now);
-        osc2.start(now);
-        osc.stop(now + 0.15);
-        osc2.stop(now + 0.15);
-    }
-
     // The storyteller speaks: all music steps back (soundtrack, radio, Ocean World) and returns a moment after he has finished
     duckMusic(on) {
         clearTimeout(this._duckT); clearInterval(this._duckI);
@@ -691,13 +639,6 @@ export class AudioManager {
         const scale = [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568];
         const f = scale[Math.min(scale.length - 1, Math.floor(streak / 3))];
         this._tone('sine', f, f * 1.01, 0.16, 0.05);
-    }
-
-    // EMP wave: a deep swell with a sparkle on top
-    playEmpSound() {
-        this._tone('sine', 70, 260, 0.9, 0.16);
-        this._tone('triangle', 300, 1800, 0.7, 0.05, 0.05);
-        [1047, 1319, 1568, 2093].forEach((f, i) => this._tone('sine', f, f, 0.25, 0.035, 0.25 + i * 0.07));
     }
 
     // CHILLED: one soft bell note (jellyfish chimes, fish friends); i picks the note of a gentle scale
@@ -877,45 +818,6 @@ export class AudioManager {
         noise.start(now);
 
         console.log('🔶 BLOCK MINED! Sound played.');
-    }
-
-    // Screen shake sound (subtle rumble)
-    playShakeSound() {
-        if (!this.audioContext || this.isMuted || this.isSfxMuted) return;
-
-        const now = this.audioContext.currentTime;
-
-        // Low rumble
-        const osc = this.audioContext.createOscillator();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(30, now);
-        osc.frequency.exponentialRampToValueAtTime(20, now + 0.5);
-
-        const gain = this.audioContext.createGain();
-        gain.gain.setValueAtTime(0.2, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
-
-        const filter = this.audioContext.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.value = 100;
-
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(this.sfxGain);
-
-        osc.start(now);
-        osc.stop(now + 0.6);
-    }
-
-    // Set master volume (0 to 1)
-    setVolume(volume) {
-        if (this.masterGain) {
-            this.masterGain.gain.setTargetAtTime(
-                Math.max(0, Math.min(1, volume)),
-                this.audioContext.currentTime,
-                0.1
-            );
-        }
     }
 
     // Cleanup

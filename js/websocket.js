@@ -149,10 +149,11 @@ export class WebSocketManager {
             }
 
             if (data.blocks) {
-                // Initial blocks data - only use if higher than what we have
+                // The last few blocks, oldest first: the newest one counts, and only if higher than what we have
                 if (data.blocks.length > 0) {
-                    setLastBlock(data.blocks[0].timestamp);
-                    const wsHeight = data.blocks[0].height;
+                    const newest = data.blocks.reduce((a, b) => (b.height > a.height ? b : a));
+                    setLastBlock(newest.timestamp);
+                    const wsHeight = newest.height;
                     if (!this.lastBlockHeight || wsHeight > this.lastBlockHeight) {
                         this.lastBlockHeight = wsHeight;
                         this.hud.updateBlockHeight(this.lastBlockHeight);
@@ -319,12 +320,13 @@ export class WebSocketManager {
         const paint = () => {
             const de = document.documentElement.lang === 'de';
             const min = staleMinutes(this.lastLiveAt);
-            const age = !this.lastLiveAt ? (de ? 'Noch keine echten Daten.' : 'No real data yet.')
+            const age = !this.lastLiveAt && this.lastBlockHeight ? (de ? 'Die Blocknummer ist echt, neue Zahlungen fehlen.' : 'The block number is real, new payments are missing.')
+                : !this.lastLiveAt ? (de ? 'Noch keine echten Daten.' : 'No real data yet.')
                 : min < 1 ? (de ? 'Die Zahlen zeigen den letzten echten Stand.' : 'The numbers show the last real values.')
                 : (de ? `Die Zahlen zeigen den letzten echten Stand von vor ${min} Min.` : `The numbers show the last real values, from ${min} min ago.`);
             bar.textContent = de
-                ? `Keine Verbindung zu den Bitcoin-Daten (mempool.space, mempool.emzy.de). ${age} Neuer Versuch läuft …`
-                : `No connection to the Bitcoin data (mempool.space, mempool.emzy.de). ${age} Trying again …`;
+                ? `Keine Live-Verbindung zu den Bitcoin-Daten (mempool.space, mempool.emzy.de). ${age} Neuer Versuch läuft …`
+                : `No live connection to the Bitcoin data (mempool.space, mempool.emzy.de). ${age} Trying again …`;
         };
         paint();
         this.offlineTimer = setInterval(paint, 30000);

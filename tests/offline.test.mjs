@@ -46,7 +46,7 @@ test('Ersatzmodus: keine erfundenen Werte, Hinweis sichtbar, Neuverbindung geht 
         assert.ok(attrs.has('data-offline'), 'HUD ist nicht als offline markiert');
         const bar = nodes.get('offline-bar');
         assert.ok(bar, 'kein Hinweis auf der Seite');
-        assert.match(bar.textContent, /Keine Verbindung zu den Bitcoin-Daten/);
+        assert.match(bar.textContent, /Keine Live-Verbindung zu den Bitcoin-Daten/);
         assert.ok(sockets >= 13, `nur ${sockets} Verbindungsversuche, Neuverbindung bricht ab`);
         assert.ok(sockets < 20, `${sockets} Versuche in 10 Minuten, die Pause wächst nicht`);
         assert.equal(m.demoMode, undefined);

@@ -2,6 +2,17 @@
 
 All notable changes to SatoshisGrid will be documented in this file.
 
+## [2.51.0] - 2026-12-23 - Karten stimmen, Bedienung aufgeräumt, die ganze Seite wird getestet
+
+- **Karten:** Sechs Zahlen- und Zahlungs-Karten sagten etwas Falsches oder Schiefes (mittlerer Fisch, Block-Nummer, letzter Block, Schwierigkeit, Hashrate, Lightning). Die Sätze sind aus Text und Aufnahme gemeinsam entfernt, auf Deutsch und Englisch; neue Sätze wurden nicht eingesprochen. Wo eine Zahl hilft, steht sie als geschriebener Hinweis darunter.
+- **Nachgeprüft:** Alle Karten gegen Quellen gelesen. Der Pottwal ist nicht der beste Taucher (das ist der Cuvier-Schnabelwal), und „Heuler“ heißen nur Robbenbabys, die ihre Mutter verloren haben: beide Sätze sind aus Text und Aufnahme raus. Riesenkalmar, Block-Nummer und letzter Block haben einen genaueren Hinweis, Krabbe und Koralle eine richtige Größe.
+- **Anzeige:** Das Halving zählt in Blöcken wie auf der Karte. Zahlen, Daten und Prozente folgen der Sprache der Seite. Auf dem Handy sind die Beschriftungen größer, und Mempool-Schild, Zitat und Zahlen überdecken sich nicht mehr. Der Dreh-Hinweis wartet, bis nichts anderes offen ist, und macht Platz, sobald sich eine Karte öffnet.
+- **Bedienung:** Esc schließt Karte und Tierbuch, die Zahlen sind mit der Tastatur erreichbar, der Fokus geht in Fenster hinein und wieder zurück, Knöpfe haben übersetzte Vorlesenamen.
+- **Behoben:** Ohne WebGL blieb das Bild nach dem Eintauchen einfach schwarz; jetzt erklärt eine Karte, was los ist, und führt zur Eltern-Seite. Der Aquarium-Modus ging beim Neuladen verloren. Das Teilen-Bild verdeckte den Manta mit der unteren Leiste und war auf Deutsch halb englisch.
+- **Behoben:** Kurz nach dem Eintauchen zeigte das Meer den ältesten der acht letzten Blöcke statt des neuesten (Nummer und „letzter Block“), bis die zweite Abfrage es richtigstellte. mempool.space schickt die Liste mit dem ältesten zuerst.
+- **Aufgeräumt:** Rund 270 Zeilen Code, die nichts mehr aufrief, sind weg.
+- **Tests:** Die ganze Seite läuft jetzt in Node mit nachgestelltem Browser, echter Three.js und gestellter Uhr (Start, RUHIG, WILD, Zahlung verfolgen, Ausfall der Verbindung, ohne WebGL, Bauskripte).
+
 ## [2.50.0] - 2026-12-18 - Die kleine Truhe unten auf der Startseite ist entfernt
 
 - Die gemalte Truhe mit der Aufschrift „for FMP“, das Zahlenschloss und der Brief dahinter sind von der Startseite verschwunden (so wie schon in der App). Mit ihnen gingen die zwei Truhen-Bilder, das Skript der Truhe und die Texte dafür.

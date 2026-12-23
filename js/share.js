@@ -3,6 +3,8 @@
  * Captures a branded 1200x630 image from the WebGL canvas and overlays key HUD metrics.
  */
 
+import { getLang } from './i18n.js';
+
 function getCssVar(name, fallback) {
     const value = getComputedStyle(document.documentElement).getPropertyValue(name);
     const trimmed = (value || '').trim();
@@ -190,7 +192,7 @@ export class ShareManager {
         const mempoolSize = getTextById('mempool-size', '---');
         const btcPrice = getTextById('btc-price', '---');
 
-        const base = `SATOSHIS GRID — Block ${blockHeight} • ${feeRate} • ${mempoolSize} • ${btcPrice}`;
+        const base = `SatoshisGrid.com · Block ${blockHeight} • ${feeRate} • ${mempoolSize} • ${btcPrice}`;
 
         // Include URL if meaningful
         const href = (typeof location !== 'undefined' && location.href) ? location.href : '';
@@ -224,7 +226,8 @@ export class ShareManager {
         const drawW = srcW * scale;
         const drawH = srcH * scale;
         const dx = (width - drawW) / 2;
-        const dy = (height - drawH) / 2;
+        // The manta swims a little below the middle of the screen: it belongs above the info bar, on upright phones too
+        const dy = Math.min(0, Math.max(height - drawH, height * 0.6 - drawH * 0.585));
 
         ctx.drawImage(srcCanvas, dx, dy, drawW, drawH);
 
@@ -281,12 +284,12 @@ export class ShareManager {
         ctx.fillStyle = white;
         ctx.font = '600 20px JetBrains Mono, Consolas, monospace';
         ctx.fillText(`Mempool: ${mempoolSize}`, leftX + 360, baseY);
-        ctx.fillText(`Fee: ${feeRate}`, leftX + 360, baseY + 36);
+        ctx.fillText(`${getLang() === 'de' ? 'Gebühr' : 'Fee'}: ${feeRate}`, leftX + 360, baseY + 36);
 
         // Small signature
         ctx.fillStyle = dim;
         ctx.font = '500 14px JetBrains Mono, Consolas, monospace';
-        const sig = 'satoshisgrid';
+        const sig = 'satoshisgrid.com';
         const sw = ctx.measureText(sig).width;
         ctx.fillText(sig, width - sw - 28, height - 20);
     }

@@ -6,8 +6,9 @@
 
 import {
     sanitizeLog, logVisit, logBlock, logWhale, logTracked, logGame, newAchievements, unlockedAchievements,
-    streakDays, ACHIEVEMENTS, SATS_PER_BTC
+    streakDays, dateText, ACHIEVEMENTS, SATS_PER_BTC
 } from './logic.js';
+import { getLang, num } from './i18n.js';
 
 const STORAGE_KEY = 'satoshisgrid_logbook_v1';
 
@@ -83,10 +84,10 @@ export class Logbook {
         const rows = [
             ['BLOCKS SEEN LIVE', String(l.blocks)],
             ['WHALES / MEGA / MEGALODON', `${l.whales[0]} / ${l.whales[1]} / ${l.whales[2]}`],
-            ['BIGGEST WHALE', l.biggest ? `${(l.biggest.sats / SATS_PER_BTC).toFixed(2)} BTC` : '—'],
+            ['BIGGEST WHALE', l.biggest ? `${num((l.biggest.sats / SATS_PER_BTC).toFixed(2))} BTC` : '—'],
             ['PAYMENTS FOLLOWED', String(l.trackedConfirmed)],
             ['DAYS VISITED / STREAK', `${l.days.length} / ${streakDays(l.days)}`],
-            ['FIRST VISIT (UTC)', l.firstSeen || '—']
+            ['FIRST VISIT', l.firstSeen ? dateText(l.firstSeen, getLang()) : '—']
         ];
         const frag = document.createDocumentFragment();
         rows.forEach(([label, value]) => {
