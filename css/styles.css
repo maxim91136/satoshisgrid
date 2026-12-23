@@ -1490,10 +1490,6 @@ html, body {
         left: calc(50% + 74px);
     }
 
-    .floating-quote {
-        font-size: 14px !important;
-        max-width: 85% !important;
-    }
 }
 
 /* Mobile */
@@ -1504,12 +1500,12 @@ html, body {
     }
 
     .hud-label {
-        font-size: 7px;
+        font-size: 9px;
         letter-spacing: 0.5px;
     }
 
     .hud-value {
-        font-size: 11px;
+        font-size: 13px;
     }
 
     .hud-top-left {
@@ -1717,18 +1713,13 @@ html, body {
     }
 
 
-    .floating-quote {
-        font-size: 12px !important;
-        max-width: 90% !important;
-        top: 12% !important;
-    }
 
     .whale-alert {
         font-size: 12px !important;
     }
 
     .hud-value-small {
-        font-size: 10px;
+        font-size: 12px;
     }
 
 }
@@ -2058,8 +2049,8 @@ html, body {
 .log-value { font-size: 13px; color: var(--pure-white); text-align: right; font-variant-numeric: tabular-nums; }
 .log-heading { margin: 16px 0 8px; font-size: 11px; letter-spacing: 2px; color: #ffd700; }
 .log-achievements { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.log-ach { border: 1px solid rgba(255, 255, 255, 0.1); padding: 8px; opacity: 0.55; }
-.log-ach.unlocked { border-color: #ffd70088; opacity: 1; box-shadow: 0 0 10px rgba(255, 215, 0, 0.15); }
+.log-ach { border: 1px solid rgba(255, 255, 255, 0.1); padding: 8px; }
+.log-ach.unlocked { border-color: #ffd70088; box-shadow: 0 0 10px rgba(255, 215, 0, 0.15); }
 .log-ach-name { display: block; font-size: 11px; color: var(--pure-white); margin-bottom: 3px; }
 .log-ach-desc { display: block; font-size: 9px; color: var(--text-dim); line-height: 1.4; }
 .log-note { font-size: 10px; color: var(--text-dim); margin-top: 14px; }
@@ -2822,7 +2813,7 @@ body.story-open .grow-pill { opacity: 0; pointer-events: none; }
     color: #fff; font: 700 11px 'JetBrains Mono', monospace; letter-spacing: 1.5px; text-transform: uppercase; }
 @media (max-width: 480px) {
     .game-hud .book-btn .book-count { display: none; }
-    .grow-pill { bottom: 74px; font-size: 10px; }
+    .grow-pill { bottom: 84px; font-size: 10px; }
     body.wild-game .grow-pill { bottom: 132px; }
 }
 .game-value { white-space: nowrap; }
@@ -2928,3 +2919,18 @@ html[data-ride="calm"] .station-note { display: block; }
 .store-badges img { display: block; height: 40px; width: auto; }
 html[lang="de"] .store-neu [lang="en"], html:not([lang="de"]) .store-neu [lang="de"] { display: none; }
 html.sg-app .store-neu { display: none; }
+
+/* ---- Top centre: how full the waiting room is, below it a quote now and then (built in js/hud.js) ---- */
+.congestion-display { position: fixed; top: max(16px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 50; padding: 6px 16px; border-radius: 999px;
+    background: rgba(2, 18, 24, 0.55); backdrop-filter: blur(4px); text-shadow: 0 1px 6px rgba(2, 18, 24, 0.9); font: 500 11px 'JetBrains Mono', monospace;
+    letter-spacing: 3px; text-align: center; text-transform: uppercase; white-space: nowrap; opacity: 0.9; transition: color 1s ease, opacity 1s ease; }
+.floating-quote { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 50; width: min(61.8vw, 760px); text-align: center; text-wrap: balance; pointer-events: none; opacity: 0; transition: opacity 2s ease-in-out; }
+@media (max-width: 640px) {
+    /* Phones: the numbers fill both top corners, so the pill sits below them; with all numbers open it takes the free row on the right */
+    .congestion-display { top: 152px; letter-spacing: 1.5px; padding: 6px 14px; }
+    html[data-ride="calm"].hud-full .congestion-display { left: auto; right: 6px; transform: none; padding: 6px 10px; letter-spacing: 1px; }
+}
+/* Achievements still to earn: quiet, but readable */
+.log-ach:not(.unlocked) .log-ach-name { color: #b9d3d6; }
+.log-ach:not(.unlocked) .log-ach-desc { color: #8fb0b2; }
+.hud .hud-item:focus-visible, .story-card button:focus-visible, .book-panel button:focus-visible { outline: 2px solid #f7a93a; outline-offset: 3px; border-radius: 6px; }

@@ -253,10 +253,10 @@ export class HUD {
             if (status.halved) {
                 this.elements.halvingCountdown.textContent = 'HALVED!';
             } else {
-                // In time, not only in blocks: short on phones, with the month on big screens; the blocks in the tooltip
+                // In blocks, because the card says so and children can watch the number fall; the month on big screens
                 const tx = halvingText(status.blocksRemaining, getLang());
                 this.dual(this.elements.halvingCountdown, tx.s, tx.l);
-                this.elements.halvingCountdown.title = `${fmtInt(status.blocksRemaining)} ${getLang() === 'de' ? 'Blöcke' : 'blocks'}`;
+                this.elements.halvingCountdown.title = tx.l;
             }
             // Color code based on proximity
             this.elements.halvingCountdown.style.color = status.color;
@@ -280,7 +280,7 @@ export class HUD {
     updateHashRate(hashrate) {
         if (this.elements.hashRate && hashrate) {
             // Convert to EH/s
-            this.elements.hashRate.textContent = `${num(hashRateEhps(hashrate))} EH/s`;
+            this.elements.hashRate.textContent = `${fmtInt(hashRateEhps(hashrate))} EH/s`;
         }
     }
 
@@ -429,18 +429,6 @@ export class HUD {
         // Create quote container
         this.quoteContainer = document.createElement('div');
         this.quoteContainer.className = 'floating-quote';
-        this.quoteContainer.style.cssText = `
-            position: fixed;
-            top: 8%;
-            left: 50%;
-            transform: translateX(-50%);
-            text-align: center;
-            pointer-events: none;
-            z-index: 50;
-            max-width: 70%;
-            opacity: 0;
-            transition: opacity 2s ease-in-out;
-        `;
 
         this.quoteText = document.createElement('div');
         this.quoteText.style.cssText = `
@@ -513,8 +501,8 @@ export class HUD {
             clearTimeout(this._quoteFadeTimeout);
         }
         this._quoteFadeTimeout = setTimeout(() => {
-            this.quoteText.textContent = `"${quoteText}"`;
-            this.quoteAuthor.textContent = `— ${quoteAuthor}`;
+            this.quoteText.textContent = de ? `„${quoteText}“` : `“${quoteText}”`;
+            this.quoteAuthor.textContent = quoteAuthor;
 
             // Fade in (unless a big moment is on stage right now)
             if (Date.now() >= this._quoteHoldUntil) this.quoteContainer.style.opacity = '1';
@@ -549,26 +537,6 @@ export class HUD {
     initCongestionDisplay() {
         this.congestionContainer = document.createElement('div');
         this.congestionContainer.className = 'congestion-display';
-        this.congestionContainer.style.cssText = `
-            position: fixed;
-            top: 17%;
-            left: 50%;
-            transform: translateX(-50%);
-            text-align: center;
-            pointer-events: none;
-            z-index: 50;
-            opacity: 0.9;
-            padding: 5px 14px;
-            border-radius: 999px;
-            background: rgba(2, 18, 24, 0.55);
-            backdrop-filter: blur(4px);
-            text-shadow: 0 1px 6px rgba(2, 18, 24, 0.9);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            transition: color 1s ease, opacity 1s ease;
-        `;
         document.body.appendChild(this.congestionContainer);
         this.lastCongestionLevel = -1;
     }

@@ -6,7 +6,11 @@ const KEY = 'satoshisgrid_turnhint';
 const upright = matchMedia('(pointer: coarse) and (orientation: portrait) and (max-width: 600px)');
 const splash = document.getElementById('splash');
 
+// Never on top of something the visitor is reading: the how-to, a card, the animal book or an open panel
+const BUSY = '.game-howto, .story-card, .wild-gate, .book-panel:not(.hidden), .feature-panel:not(.hidden), .side-menu:not(.hidden)';
+
 function show() {
+    if (document.querySelector(BUSY)) { setTimeout(show, 2500); return; }
     try { if (sessionStorage.getItem(KEY)) return; sessionStorage.setItem(KEY, '1'); } catch { /* private mode: show anyway */ }
     if (!upright.matches) return;
     const de = document.documentElement.lang === 'de';

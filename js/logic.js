@@ -412,7 +412,7 @@ export const ACHIEVEMENTS = [
     { id: 'game-full', label: 'Full Block', desc: 'WILD: fill a whole block', test: (l) => (l.fullBlocks || 0) >= 1 },
     { id: 'game-1000', label: 'Thousand Payments', desc: 'WILD: deliver 1,000 payments into blocks', test: (l) => (l.delivered || 0) >= 1000 },
     { id: 'game-dodge', label: 'Megalodon Dodged', desc: 'WILD: let a megalodon pass without touching it', test: (l) => (l.dodged || 0) >= 1 },
-    { id: 'book-full', label: 'Animal Book Complete', desc: 'find every entry in the animal book', test: (l) => (l.book || 0) >= 1 }
+    { id: 'book-full', label: 'Animal Book Complete', desc: 'Find every entry in the animal book', test: (l) => (l.book || 0) >= 1 }
 ];
 
 // ---------- Which animal is which payment ----------
@@ -541,12 +541,20 @@ export function spanText(ms, lang = 'en') {
     return de ? { s: `≈${h} Std.`, l: `≈ ${h} Std.` } : { s: `≈${h} h`, l: `≈ ${h} h` };
 }
 
-/** Next halving in time: short '≈16 Mon.', long '≈ 16 Monate · Apr. 2028' (10 minutes per block). */
+/** A date for people: '28. Dez. 2026' / '28 Dec 2026' (UTC). Takes ms or 'YYYY-MM-DD'. */
+export function dateText(day, lang = 'en') {
+    const d = new Date(day), mon = MONTHS[lang === 'de' ? 'de' : 'en'][d.getUTCMonth()];
+    if (!mon) return '—';
+    return `${d.getUTCDate()}${lang === 'de' ? '.' : ''} ${mon} ${d.getUTCFullYear()}`;
+}
+
+/** Next halving in blocks, as its card tells it: short '70.564 Blöcke', long '70.564 Blöcke · Apr. 2028' (10 minutes per block). */
 export function halvingText(blocksRemaining, lang = 'en', now = Date.now()) {
     const ms = blocksRemaining * MINUTES_PER_BLOCK * 60000;
-    const span = spanText(ms, lang), d = new Date(now + ms), mon = MONTHS[lang === 'de' ? 'de' : 'en'][d.getUTCMonth()];
+    const blocks = `${int(blocksRemaining, lang)} ${lang === 'de' ? (blocksRemaining === 1 ? 'Block' : 'Blöcke') : (blocksRemaining === 1 ? 'block' : 'blocks')}`;
+    const d = new Date(now + ms), mon = MONTHS[lang === 'de' ? 'de' : 'en'][d.getUTCMonth()];
     const when = ms / 86400000 >= 60 ? `${mon} ${d.getUTCFullYear()}` : lang === 'de' ? `${d.getUTCDate()}. ${mon}` : `${mon} ${d.getUTCDate()}`;
-    return { s: span.s, l: `${span.l} · ${when}` };
+    return { s: blocks, l: `${blocks} · ${when}` };
 }
 
 /** Next difficulty change: short '−6,0 % · 3 T.', long '−6,0 % in ≈ 3 Tagen'. */

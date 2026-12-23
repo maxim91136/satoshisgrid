@@ -4,7 +4,7 @@
  * Works on top of the static splash; without JavaScript the splash still explains the site.
  */
 
-import { weekDots, parseTxInput, whaleWatch, buildEvents, formatCountdown, sanitizeLog, streakDays, unlockedAchievements, ACHIEVEMENTS } from './logic.js';
+import { weekDots, parseTxInput, whaleWatch, buildEvents, dateText, formatCountdown, sanitizeLog, streakDays, unlockedAchievements, ACHIEVEMENTS } from './logic.js';
 import { getTipHeight, getDifficulty, getLastBlockTime } from './mempool-api.js';
 import { setLastBlock } from './blockclock.js';
 import { TRACK_SESSION_KEY } from './tracker.js';
@@ -41,7 +41,7 @@ function renderEvents(events) {
         name.textContent = ev.label;
         const when = document.createElement('span');
         when.className = 'home-event-when';
-        const date = new Date(ev.date).toISOString().slice(0, 10);
+        const date = dateText(ev.date, getLang());
         when.textContent = `${formatCountdown(ev.date - now)} · ${ev.blocks.toLocaleString('en-US')} blocks · ~${date}`;
         li.append(name, when);
         frag.appendChild(li);

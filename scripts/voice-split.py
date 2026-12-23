@@ -45,7 +45,7 @@ for k, i in enumerate(ids):
                     '-ac', '1', '-ar', '24000', '-b:a', '64k', out], check=True)
     pcm = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', out, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], capture_output=True).stdout
     s2, _ = model.transcribe(np.frombuffer(pcm, dtype=np.float32), language=lang)
-    got = norm(' '.join(s.text for s in s2)); want = norm(ent[i]['story'] + ' ' + ('Wusstest du schon' if lang == 'de' else 'Did you know') + ' ' + ent[i]['wow'])
+    got = norm(' '.join(s.text for s in s2)); want = norm(' '.join([ent[i]['story'], 'Wusstest du schon' if lang == 'de' else 'Did you know', ent[i]['wow']] if ent[i]['wow'] else [ent[i]['story']]))
     r = difflib.SequenceMatcher(None, want, got).ratio(); ok &= r > 0.75
     print('%-12s %5.1fs  text match %.2f %s' % (i, len(pcm) / 4 / 16000, r, '' if r > 0.75 else '<-- CHECK: ' + got[:80]))
 print('BLOCK OK' if ok else 'BLOCK NEEDS A LOOK')

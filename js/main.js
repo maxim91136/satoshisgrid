@@ -435,12 +435,15 @@ function wildGate(onPass) {
     const { text: q, right, opts } = wildTask();
     const el = document.createElement('div');
     el.className = 'wild-gate';
-    el.innerHTML = `<div class="wild-gate-box"><p class="wild-gate-title">${t('WILD is for older children and grown-ups')}</p><p class="wild-gate-q">${q} = ?</p><div class="wild-gate-opts">${opts.map((o) => `<button type="button" data-v="${o}">${o}</button>`).join('')}</div><button type="button" class="wild-gate-back">${t('Back')}</button></div>`;
+    el.innerHTML = `<div class="wild-gate-box" role="dialog" aria-modal="true" aria-labelledby="wild-gate-title"><p class="wild-gate-title" id="wild-gate-title">${t('WILD is for older children and grown-ups')}</p><p class="wild-gate-q">${q} = ?</p><div class="wild-gate-opts">${opts.map((o) => `<button type="button" data-v="${o}">${o}</button>`).join('')}</div><button type="button" class="wild-gate-back">${t('Back')}</button></div>`;
     document.body.appendChild(el);
+    const from = document.activeElement;
+    el.querySelector('[data-v]').focus({ preventScroll: true });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Escape') el.querySelector('.wild-gate-back').click(); });
     el.addEventListener('click', (e) => {
         const v = e.target.closest('[data-v]')?.dataset.v;
         if (v !== undefined && Number(v) === right) onPass();
-        if (v !== undefined || e.target === el || e.target.closest('.wild-gate-back')) el.remove();
+        if (v !== undefined || e.target === el || e.target.closest('.wild-gate-back')) { el.remove(); from?.focus?.({ preventScroll: true }); }
     });
 }
 

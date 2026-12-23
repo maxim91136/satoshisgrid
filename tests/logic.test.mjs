@@ -401,9 +401,9 @@ import { spanText, halvingText, difficultyText, paymentCostText, bigUsdText } fr
 
 test('HUD in Klartext: Halving in Zeit, kurz und lang', () => {
     const now = Date.UTC(2026, 11, 9);
-    assert.deepEqual(halvingText(70564, 'de', now), { s: '≈16 Mon.', l: '≈ 16 Monate · Apr. 2028' });
-    assert.deepEqual(halvingText(70564, 'en', now), { s: '≈16 mo', l: '≈ 16 months · Apr 2028' });
-    assert.equal(halvingText(900, 'de', now).l, '≈ 6 Tage · 15. Dez.');
+    assert.deepEqual(halvingText(70564, 'de', now), { s: '70.564 Blöcke', l: '70.564 Blöcke · Apr. 2028' });
+    assert.deepEqual(halvingText(70564, 'en', now), { s: '70,564 blocks', l: '70,564 blocks · Apr 2028' });
+    assert.equal(halvingText(900, 'de', now).l, '900 Blöcke · 15. Dez.');
     assert.equal(spanText(3600000 * 5, 'en').s, '≈5 h');
 });
 

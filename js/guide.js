@@ -28,8 +28,8 @@ const CARDS = [
     },
     {
         img: 'img/guide/halving.webp',
-        en: ['What is the halving?', 'Every 210,000 blocks, roughly every four years, the new Bitcoin per block are cut in half. That is why there will never be more than 21 million. In the grid the block splits in two with a golden seam. The start page counts down to the next one.'],
-        de: ['Was ist das Halving?', 'Alle 210.000 Blöcke, etwa alle vier Jahre, halbiert sich die Menge neuer Bitcoin pro Block. Deshalb wird es nie mehr als 21 Millionen geben. Im Grid teilt sich dann der Block mit einer goldenen Naht. Die Startseite zählt bis zum nächsten herunter.']
+        en: ['What is the halving?', 'Every 210,000 blocks, roughly every four years, the new Bitcoin per block are cut in half. That is why there will never be more than 21 million. In the grid the block splits in two with a golden seam. In the grid, one of the numbers at the top left counts down to the next one.'],
+        de: ['Was ist das Halving?', 'Alle 210.000 Blöcke, etwa alle vier Jahre, halbiert sich die Menge neuer Bitcoin pro Block. Deshalb wird es nie mehr als 21 Millionen geben. Im Grid teilt sich dann der Block mit einer goldenen Naht. Im Grid zählt oben links eine der Zahlen bis zum nächsten herunter.']
     }
 ];
 

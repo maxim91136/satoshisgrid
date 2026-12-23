@@ -96,7 +96,7 @@ const DE = {
     'Share moment · P': 'Moment teilen · P', 'Share moment (P)': 'Moment teilen (P)',
     'Fullscreen · F': 'Vollbild · F', 'Fullscreen (F)': 'Vollbild (F)',
     // Menu
-    'Menu': 'Menü', 'Close menu': 'Menü schließen', 'Close': 'Schließen',
+    'Menu': 'Menü', 'Close menu': 'Menü schließen', 'Close': 'Schließen', 'Read aloud': 'Vorlesen',
     'New here? The guide': 'Neu hier? Die Anleitung', 'Change ride': 'Modus wechseln', 'Source on GitHub': 'Quellcode auf GitHub',
     'What you see': 'Was du siehst', 'Keys': 'Tasten',
     "This is the Bitcoin ocean. Bitcoin is money that lives on the internet. The fish, sharks, whales and other sea animals that swim through the grid are real payments that someone is sending right now. A few residents, like the seahorses and clownfish, simply live here, and not every payment becomes an animal. Small payments are little fish, bigger ones are dolphins, turtles, sharks, and the biggest are whales. The jellyfish show how many payments are waiting. The glowing cube is a treasure chest: about every ten minutes it is full, gets locked forever, and the next one begins.":
@@ -119,7 +119,7 @@ const DE = {
     'YOUR LOGBOOK': 'DEIN LOGBUCH',
     'BLOCKS SEEN LIVE': 'LIVE GESEHENE BLÖCKE', 'WHALES / MEGA / MEGALODON': 'WALE / MEGA / MEGALODON',
     'BIGGEST WHALE': 'GRÖSSTER WAL', 'PAYMENTS FOLLOWED': 'VERFOLGTE ZAHLUNGEN',
-    'DAYS VISITED / STREAK': 'BESUCHSTAGE / SERIE', 'FIRST VISIT (UTC)': 'ERSTER BESUCH (UTC)',
+    'DAYS VISITED / STREAK': 'BESUCHSTAGE / SERIE', 'FIRST VISIT': 'ERSTER BESUCH',
     'Saved only in this browser. Nothing is sent anywhere.': 'Nur in diesem Browser gespeichert. Nichts wird übertragen.',
     'Watch the grid: blocks and whales you see live are written down here. Saved only in this browser.':
         'Schau ins Grid: Blöcke und Wale, die du live siehst, landen hier. Nur in diesem Browser gespeichert.',
@@ -154,7 +154,7 @@ const DE = {
     'Full Block': 'Voller Block', 'WILD: fill a whole block': 'WILD: einen ganzen Block füllen',
     'Thousand Payments': 'Tausend Zahlungen', 'WILD: deliver 1,000 payments into blocks': 'WILD: 1.000 Zahlungen in Blöcke bringen',
     'Megalodon Dodged': 'Megalodon ausgewichen', 'WILD: let a megalodon pass without touching it': 'WILD: einen Megalodon vorbeiziehen lassen, ohne ihn zu berühren',
-    'Animal Book Complete': 'Tierbuch komplett', 'find every entry in the animal book': 'jeden Eintrag im Tierbuch finden',
+    'Animal Book Complete': 'Tierbuch komplett', 'Find every entry in the animal book': 'Jeden Eintrag im Tierbuch finden',
     'Eat fish, fast ones pay more. Space shoots them into your block. Dodge everything big.': 'Friss Fische, schnelle zahlen mehr. Die Leertaste schießt sie in deinen Block. Weiche allem Großen aus.',
     'FEES': 'GEBÜHREN', 'PER MIN.': 'PRO MIN.',
     "YOUR MANTA GREW": "DEIN MANTA IST GEWACHSEN",
@@ -261,6 +261,9 @@ export function num(text) {
 }
 /** A number in the page language, never in the browser's own locale (that mixed formats on one screen). */
 export function fmtInt(n) { return num(Number(n).toLocaleString('en-US')); }
+
+/** A share in the page language: 45 % in German, 45% in English. */
+export function percent(n) { return lang === 'de' ? `${n} %` : `${n}%`; }
 
 const ATTRS = ['placeholder', 'aria-label', 'title', 'data-label', 'alt'];
 const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'symbol']);

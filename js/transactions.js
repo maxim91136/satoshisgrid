@@ -8,7 +8,7 @@ import { THRESHOLDS, txType, txSpeed, yPositionForType, whaleTier } from './logi
 import { createWhale } from './whale.js';
 import { createFish } from './fish.js';
 import { rideSpeed, getRide } from './ride.js';
-import { fmtInt } from './i18n.js';
+import { fmtInt, getLang } from './i18n.js';
 import { getJson } from './mempool-api.js';
 import { isLow } from './quality.js';
 
@@ -357,7 +357,7 @@ export class TransactionManager {
 
         // Timestamp
         const time = data.timestamp
-            ? new Date(data.timestamp * 1000).toLocaleTimeString()
+            ? new Date(data.timestamp * 1000).toLocaleTimeString(getLang() === 'de' ? 'de-DE' : 'en-GB')
             : '---';
         document.getElementById('block-time').textContent = time;
 
