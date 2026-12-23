@@ -15,6 +15,7 @@ import * as THREE from 'three';
 import { getRide } from './ride.js';
 import { t, fmtInt, percent } from './i18n.js';
 import { createSprite } from './sprite.js';
+import { quizSection } from './quiz.js';
 import { gardenSection, keepCoral, tellCoral } from './garden.js';
 import { tell, meet, mountBook, cardOpen, closeCard, setNarrationHook, setWords, discovered, label } from './storybook.js';
 import { resultCardBlob } from './resultcard.js';
@@ -272,7 +273,7 @@ export class Game {
         toast.className = 'game-toast';
         document.body.appendChild(toast);
         this.toastEl = toast;
-        if (!this.wild) { this.book = mountBook({ title: t('Animal book'), hint: t('Tap a picture to open its card. Shadows are still to find.'), sections: [gardenSection] }); return; }
+        if (!this.wild) { this.book = mountBook({ title: t('Animal book'), hint: t('Tap a picture to open its card. Shadows are still to find.'), sections: [quizSection({ onStar: () => this.growth?.feed(1), onSound: (right) => this.audio()?.playNote(right ? 5 : 1) }), gardenSection] }); return; }
 
         const el = document.createElement('div');
         el.className = 'game-hud';

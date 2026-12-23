@@ -7,7 +7,7 @@ const upright = matchMedia('(pointer: coarse) and (orientation: portrait) and (m
 const splash = document.getElementById('splash');
 
 // Never on top of something the visitor is reading: the how-to, a card, the animal book or an open panel
-const BUSY = '.game-howto, .story-card, .wild-gate, .book-panel:not(.hidden), .feature-panel:not(.hidden), .side-menu:not(.hidden)';
+const BUSY = '.quiz, .game-howto, .story-card, .wild-gate, .book-panel:not(.hidden), .feature-panel:not(.hidden), .side-menu:not(.hidden)';
 
 function show() {
     if (document.querySelector(BUSY)) { setTimeout(show, 2500); return; }

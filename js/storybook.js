@@ -158,6 +158,8 @@ const lang = () => (getLang() === 'de' ? 'de' : 'en');
 export function entry(id) { return ENTRIES[id]?.[lang()] || null; }
 export function label(id) { return entry(id)?.name || ''; }
 export function discovered(id) { return found.has(id); }
+/** The painted picture of an entry, or '' */
+export function picture(id) { return ENTRIES[id]?.img ? `assets/${ENTRIES[id].img}.webp` : ''; }
 
 function mark(id) {
     if (found.has(id) || !ENTRIES[id]) return;
@@ -180,6 +182,9 @@ function speak(id, muted) {
     player.play().catch(() => { if (player === mine) { player = null; onNarration(false); } });
     return true;
 }
+
+/** Only the voice, without a card (the riddles, js/quiz.js) */
+export function readAloud(id) { return speak(id, false); }
 
 /** Met in passing: remember it and return its name (for a small caption). */
 export function meet(id) { mark(id); return label(id); }
@@ -290,7 +295,7 @@ const CHAPTERS = [
     ['Bitcoin', 'Bitcoin', (id) => id === 'block' || id.startsWith('hud-')]
 ];
 
-/** sections: more chapters below, each ({ onOpen }) => { el, remove } (the coral garden, js/garden.js) */
+/** sections: more chapters below, each ({ onOpen, onFound }) => { el, remove } (js/quiz.js, js/garden.js) */
 export function mountBook({ title, hint, sections = [] }) {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -302,8 +307,8 @@ export function mountBook({ title, hint, sections = [] }) {
     panel.innerHTML = `<div class="book-head"><span class="book-title">${title}</span><button type="button" class="book-close" aria-label="${t('Close')}">×</button></div><div class="book-chapters"></div><p class="book-hint">${hint}</p>`;
     document.body.append(btn, panel);
     const grid = panel.querySelector('.book-chapters');
-    const more = sections.map((make) => make({ onOpen: () => panel.classList.add('hidden') }));
-    more.forEach((m) => grid.before(m.el));
+    const more = sections.map((make) => make({ onOpen: () => panel.classList.add('hidden'), onFound: (fn) => listeners.add(fn) }));
+    grid.before(...more.map((m) => m.el));
     const render = () => {
         const tile = (id) => {
             const e = ENTRIES[id], on = found.has(id);
