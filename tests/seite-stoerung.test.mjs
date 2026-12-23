@@ -24,7 +24,7 @@ test('Beim Neuladen geht es ohne Startseite weiter, das Aquarium bleibt an', asy
 
 test('Ohne Verbindung: Hinweis und keine erfundene Zahl', async () => {
   await s.lauf(60000, 200);
-  assert.match(s.text('#offline-bar'), /^No connection to the Bitcoin data .*No real data yet/);
+  assert.match(s.text('#offline-bar'), /^No live connection to the Bitcoin data .*No real data yet/);
   assert.doesNotMatch(s.text('#block-height'), /\d/);
   assert.ok(Leitung.alle.some((l) => l.url.includes('emzy')), 'die zweite Quelle wird versucht');
   assert.ok(Leitung.alle.length >= 3);

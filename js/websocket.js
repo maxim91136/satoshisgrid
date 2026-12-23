@@ -320,12 +320,13 @@ export class WebSocketManager {
         const paint = () => {
             const de = document.documentElement.lang === 'de';
             const min = staleMinutes(this.lastLiveAt);
-            const age = !this.lastLiveAt ? (de ? 'Noch keine echten Daten.' : 'No real data yet.')
+            const age = !this.lastLiveAt && this.lastBlockHeight ? (de ? 'Die Blocknummer ist echt, neue Zahlungen fehlen.' : 'The block number is real, new payments are missing.')
+                : !this.lastLiveAt ? (de ? 'Noch keine echten Daten.' : 'No real data yet.')
                 : min < 1 ? (de ? 'Die Zahlen zeigen den letzten echten Stand.' : 'The numbers show the last real values.')
                 : (de ? `Die Zahlen zeigen den letzten echten Stand von vor ${min} Min.` : `The numbers show the last real values, from ${min} min ago.`);
             bar.textContent = de
-                ? `Keine Verbindung zu den Bitcoin-Daten (mempool.space, mempool.emzy.de). ${age} Neuer Versuch läuft …`
-                : `No connection to the Bitcoin data (mempool.space, mempool.emzy.de). ${age} Trying again …`;
+                ? `Keine Live-Verbindung zu den Bitcoin-Daten (mempool.space, mempool.emzy.de). ${age} Neuer Versuch läuft …`
+                : `No live connection to the Bitcoin data (mempool.space, mempool.emzy.de). ${age} Trying again …`;
         };
         paint();
         this.offlineTimer = setInterval(paint, 30000);
