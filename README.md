@@ -23,7 +23,7 @@ It is made for everyone: for children who just want to play and meet sea animals
 - Tap an animal and its card opens: a picture, how big it is, what it eats, where it lives, and a little story. A storyteller reads it aloud.
 - Every animal you meet goes into your animal book. The ones you have not found yet are shadows.
 - The animal book has riddles: once four animals are found, five riddles per round, a shadow or a question with three pictures to choose from. A wrong guess costs nothing, every star feeds the manta.
-- On the sea floor stands a coral reef: one coral for each of the last eight real blocks, and a new one grows when a block is found. Shape and colour come from the block's hash alone, so the same block always gives the same coral. Tap one and it joins the coral garden in your book, where it can be saved as a picture.
+- On the sea floor stands a coral reef: one coral for each of the last eight real blocks, and a new one grows when a block is found. Shape and colour come from the block's hash alone, so the same block always gives the same coral. Tap one to see its block and save it as a picture. Every coral that grows while you are in the sea joins the coral garden in your book.
 - The manta starts as a baby. Swim into fish and it eats them: a happy note that climbs with every fish in a row, and a little light carries the payment to the block. With every fish the manta grows, from baby manta to legendary manta (six stages, kept in this browser only).
 - Jellyfish light up and ring like bells. A whale sings.
 - The HUD shows four numbers here (block, last block, price, mempool); "+ more numbers" brings the rest, and the choice is remembered.
