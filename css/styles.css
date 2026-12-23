@@ -2588,8 +2588,6 @@ h1, h2, h3, .intro-lead, .guide-text h2, .feature-panel-title, .home-events-titl
 .book-item.on { cursor: pointer; color: #eaffff; border-color: rgba(46, 242, 255, 0.4); }
 .book-item.on img { filter: none; opacity: 1; }
 .book-item.on:active { transform: scale(0.96); }
-.book-cube { font-size: 40px; line-height: 64px; color: rgba(247, 147, 26, 0.35); }
-.book-item.on .book-cube { color: #f7931a; text-shadow: 0 0 18px rgba(247, 147, 26, 0.8); }
 /* Riddles (js/quiz.js) */
 .quiz-door button { display: block; width: 100%; padding: 12px 16px; border-radius: 14px; text-align: left; cursor: pointer; border: 1px solid rgba(247, 147, 26, 0.55); background: rgba(247, 147, 26, 0.12); color: #ffe2b0; font: 400 14px/1.4 'Inter', system-ui, sans-serif; }
 .quiz-door b { display: block; font-size: 16px; color: #ffbf6b; }
@@ -2648,7 +2646,6 @@ h1, h2, h3, .intro-lead, .guide-text h2, .feature-panel-title, .home-events-titl
 @keyframes story-in { from { opacity: 0; transform: translate(-50%, 16px); } }
 .story-pic { flex: 0 0 34%; display: flex; align-items: center; justify-content: center; }
 .story-pic img { max-width: 100%; max-height: 200px; object-fit: contain; filter: drop-shadow(0 0 18px rgba(46, 242, 255, 0.35)); }
-.story-pic .book-cube { font-size: 90px; line-height: 1; color: #f7931a; text-shadow: 0 0 30px rgba(247, 147, 26, 0.8); }
 .story-body h2 { margin: 0 0 8px; padding-right: 96px; font: 800 24px 'Inter', system-ui, sans-serif; color: #2ef2ff; letter-spacing: 0.3px; }
 .story-facts { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 10px; }
 .story-fact { padding: 4px 10px; border-radius: 10px; background: rgba(46, 242, 255, 0.08); border: 1px solid rgba(46, 242, 255, 0.18); font: 400 12px 'Inter', system-ui, sans-serif; color: #dffcff; }
@@ -2658,15 +2655,13 @@ h1, h2, h3, .intro-lead, .guide-text h2, .feature-panel-title, .home-events-titl
 .story-wow { margin: 0; padding: 8px 12px; border-radius: 12px; background: rgba(247, 147, 26, 0.1); border: 1px solid rgba(247, 147, 26, 0.3); font: 400 14px/1.45 'Inter', system-ui, sans-serif; color: #ffe9c7; }
 .story-wow span { font-weight: 700; color: #f7931a; }
 .story-close { position: absolute; right: 10px; top: 10px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(46, 242, 255, 0.35); background: rgba(2, 18, 24, 0.6); color: #dffcff; font-size: 22px; cursor: pointer; }
-@media (max-width: 640px) { .story-card { flex-direction: column; bottom: 76px; max-height: 70vh; } .story-pic img { max-height: 120px; } .story-text { font-size: 15px; } }
+@media (max-width: 640px) { .story-card { flex-direction: column; bottom: 76px; max-height: 70vh; } .story-pic img { max-width: 58%; max-height: 120px; } .story-text { font-size: 15px; } }
 .story-play { position: absolute; right: 60px; top: 10px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(247, 147, 26, 0.6); background: rgba(247, 147, 26, 0.18); color: #ffe2b0; font-size: 14px; cursor: pointer; }
 
 .book-item img[src*='kelp-'], .book-item img[src*='coral'] { filter: grayscale(1) brightness(0.5); opacity: 0.4; }
 .book-item.on img[src*='kelp-'], .book-item.on img[src*='coral'] { filter: none; opacity: 1; }
 .hud .hud-item { pointer-events: auto; cursor: help; }
 .congestion-display { pointer-events: auto !important; cursor: help; }
-.story-pic .book-cube { font-family: 'JetBrains Mono', monospace; }
-.book-item .book-cube { font: 700 26px/64px 'JetBrains Mono', monospace; }
 
 /* DIVE IN: the entrance and the glow run as one list, so hovering never restarts the entrance
    (before, hover switched the animation off and leaving the button replayed the fade-in from below) */

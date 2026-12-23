@@ -1,5 +1,6 @@
 // Rätsel aus dem Tierbuch: eine Runde zusammenstellen, falsch raten, richtig raten, Sterne füttern den Manta.
 import { test } from 'node:test';
+import { existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { seite, Klang } from './helper/umgebung.mjs';
 
@@ -9,6 +10,12 @@ await s.tauche();
 const { RIDDLES, makeRound, NEEDED } = await import('../js/quiz.js');
 const { ENTRIES } = await import('../js/storybook.js');
 const alle = (q) => s.doc.querySelectorAll(q);
+
+test('Tierbuch: Jeder Eintrag hat ein eigenes Bild, auch die Zahlen-Karten', () => {
+  const bilder = Object.values(ENTRIES).map((e) => e.img);
+  for (const b of bilder) assert.ok(existsSync(new URL(`../assets/${b}.webp`, import.meta.url)), b);
+  assert.equal(bilder.filter((b) => b.startsWith('card-')).length, 11);
+});
 
 test('Jedes Rätsel gehört zu einer Karte mit Bild und „Wusstest du schon?“, in beiden Sprachen', () => {
   for (const [id, [de, en]] of Object.entries(RIDDLES)) {
