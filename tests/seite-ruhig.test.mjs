@@ -242,6 +242,41 @@ test('Bild verloren und wieder da: Meer hält an und läuft weiter; Fenster änd
   await s.lauf(300);
 });
 
+test('Riff: acht Korallen aus den letzten Blöcken, eine neue wächst und kommt in den Garten', async () => {
+  const riff = app.ocean.reef;
+  assert.ok(riff.items.length > 0 && riff.items.length < 8, 'bisher nur die live gesehenen Blöcke');
+  s.letzte();
+  assert.equal(riff.items.length, 8);
+  s.letzte(3);
+  assert.equal(riff.items.length, 8, 'kein Block steht doppelt da');
+  s.block(HOEHE + 40);
+  await s.lauf(200);
+  assert.equal(riff.items.length, 8);
+  assert.equal(riff.items[0].block.height, HOEHE + 40);
+  assert.ok(riff.items[0].grown < 0.2);
+  await s.lauf(9000);
+  assert.equal(riff.items[0].grown, 1);
+  assert.equal(JSON.parse(localStorage.getItem('satoshisgrid_corals'))[0].height, HOEHE + 40);
+  await s.lauf(130000, 100);
+  assert.ok(riff.items.every((it) => it.mesh.position.z <= 45), 'sie ziehen im Kreis');
+});
+
+test('Korallenkarte: Fingerabdruck, Bild sichern, auch aus dem Garten im Tierbuch', async () => {
+  const [name, ort] = app.ocean.reef.places()[0];
+  assert.ok(ort.y > 0);
+  app.game.say(name, true);
+  assert.match(s.text('.story-card h2'), /^Koralle von Block 979\.\d{3}$/);
+  assert.match(s.text('.coral-hash'), /^0{20}[0-9a-f]{44}$/);
+  assert.ok(!s.$('.story-play'), 'ohne Aufnahme kein Vorlese-Knopf');
+  s.klick('.coral-save'); await s.lauf(4100);
+  assert.equal(s.text('.coral-save'), 'Gesichert!');
+  s.taste('Escape');
+  s.klick('.book-btn');
+  s.klick('.garden [data-coral="0"]');
+  assert.equal(s.text('.story-card h2'), 'Koralle von Block 979.163');
+  s.klick('.story-close');
+});
+
 test('Verlassen räumt auf: keine Verbindung, kein Zeitgeber der Daten', async () => {
   window.dispatchEvent(new Event('pagehide', { persisted: true }));
   assert.equal(app.isDestroyed, false);

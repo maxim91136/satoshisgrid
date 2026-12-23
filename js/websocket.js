@@ -153,6 +153,7 @@ export class WebSocketManager {
                 if (data.blocks.length > 0) {
                     const newest = data.blocks.reduce((a, b) => (b.height > a.height ? b : a));
                     setLastBlock(newest.timestamp);
+                    this.reef?.setBlocks(data.blocks);
                     const wsHeight = newest.height;
                     if (!this.lastBlockHeight || wsHeight > this.lastBlockHeight) {
                         this.lastBlockHeight = wsHeight;

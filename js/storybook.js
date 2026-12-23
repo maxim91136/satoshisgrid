@@ -219,34 +219,47 @@ export function tell(id, { muted = false, paid = null } = {}) {
     const e = entry(id);
     if (!e) return;
     mark(id);
-    card?.remove();
     const img = ENTRIES[id].img;
-    card = document.createElement('div');
-    card.className = 'story-card';
-    card.setAttribute('role', 'dialog');
-    card.setAttribute('aria-label', e.name);
-    const row = (k) => (e[k] ? `<div class="story-fact"><span>${labels[k]}</span><b>${e[k]}</b></div>` : '');
-    card.innerHTML = `
-        <button type="button" class="story-close" aria-label="${t('Close')}">×</button>
-        <button type="button" class="story-play" aria-label="${t('Read aloud')}">▶</button>
-        <div class="story-pic">${img ? `<img src="assets/${img}.webp" alt="">` : `<span class="book-cube">${id.startsWith('hud-') ? '?' : '₿'}</span>`}</div>
-        <div class="story-body">
-            <h2>${e.name}</h2>
-            ${e.size || e.food || e.home ? `<div class="story-facts">${row('size')}${row('food')}${row('home')}</div>` : ''}
-            <p class="story-text">${e.story}</p>
-            ${e.wow ? `<p class="story-wow"><span>${labels.wow}</span> ${e.wow}</p>` : ''}
-            ${payNote(id, paid) ? `<p class="story-pay">${payNote(id, paid)}</p>` : ''}
-        </div>`;
-    document.body.appendChild(card);
-    document.body.classList.add('story-open');
-    takeFocus(card.querySelector('.story-close'));
-    card.querySelector('.story-close').addEventListener('click', closeCard);
+    showCard({
+        name: e.name, voice: true,
+        pic: img ? `<img src="assets/${img}.webp" alt="">` : `<span class="book-cube">${id.startsWith('hud-') ? '?' : '₿'}</span>`,
+        facts: ['size', 'food', 'home'].map((k) => [labels[k], e[k]]),
+        story: e.story, wow: e.wow, pay: payNote(id, paid)
+    });
     // The round button reads the card again (or stops the reading)
     const playBtn = card.querySelector('.story-play');
     const sync = () => { playBtn.textContent = player && !player.paused ? '❚❚' : '▶'; };
     const start = () => { if (speak(id, false)) { player.addEventListener('ended', sync); player.addEventListener('pause', sync); player.addEventListener('playing', sync); } sync(); };
     playBtn.addEventListener('click', () => { if (player && !player.paused) { hush(); sync(); } else start(); });
     if (!muted) start();
+}
+
+/** One card on top of the sea. facts: [label, value], empty values are left out; extra: markup below the texts. */
+export function showCard({ name, pic, facts = [], story, wow = '', pay = '', extra = '', voice = false }) {
+    hush();
+    card?.remove();
+    const shown = facts.filter(([, v]) => v);
+    card = document.createElement('div');
+    card.className = 'story-card';
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-label', name);
+    card.innerHTML = `
+        <button type="button" class="story-close" aria-label="${t('Close')}">×</button>
+        ${voice ? `<button type="button" class="story-play" aria-label="${t('Read aloud')}">▶</button>` : ''}
+        <div class="story-pic">${pic}</div>
+        <div class="story-body">
+            <h2>${name}</h2>
+            ${shown.length ? `<div class="story-facts">${shown.map(([k, v]) => `<div class="story-fact"><span>${k}</span><b>${v}</b></div>`).join('')}</div>` : ''}
+            <p class="story-text">${story}</p>
+            ${wow ? `<p class="story-wow"><span>${labels.wow}</span> ${wow}</p>` : ''}
+            ${pay ? `<p class="story-pay">${pay}</p>` : ''}
+            ${extra}
+        </div>`;
+    document.body.appendChild(card);
+    document.body.classList.add('story-open');
+    takeFocus(card.querySelector('.story-close'));
+    card.querySelector('.story-close').addEventListener('click', closeCard);
+    return card;
 }
 
 export function closeCard() { hush(); if (!card) return; card.remove(); card = null; document.body.classList.remove('story-open'); giveFocusBack(); }
@@ -269,7 +282,16 @@ export function setWords(words) { labels = words; }
 const RARE = new Set(['humpback', 'sperm', 'megalodon']);
 let bookDone = false;
 
-export function mountBook({ title, hint }) {
+// The book in chapters: animals, plants and places, and what the numbers mean
+const PLACES = new Set(['ribs', 'monolith', 'kelp-giant', 'kelp-bladder', 'kelp-feather', 'satoshi']);
+const CHAPTERS = [
+    ['Animals', 'Tiere', (id) => !PLACES.has(id) && id !== 'block' && !id.startsWith('hud-')],
+    ['Plants and places', 'Pflanzen und Orte', (id) => PLACES.has(id)],
+    ['Bitcoin', 'Bitcoin', (id) => id === 'block' || id.startsWith('hud-')]
+];
+
+/** sections: more chapters below, each ({ onOpen }) => { el, remove } (the coral garden, js/garden.js) */
+export function mountBook({ title, hint, sections = [] }) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'book-btn';
@@ -277,17 +299,23 @@ export function mountBook({ title, hint }) {
     btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.3 9.5 4.3 12 6c2.500-1.700 5.500-1.700 8-.500V18c-2.500-1.200-5.500-1.200-8 .500-2.500-1.700-5.500-1.700-8-.500V5.500z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6v12.500" stroke="currentColor" stroke-width="1.600"/></svg><span class="book-count"></span>';
     const panel = document.createElement('div');
     panel.className = 'book-panel hidden';
-    panel.innerHTML = `<div class="book-head"><span class="book-title">${title}</span><button type="button" class="book-close" aria-label="${t('Close')}">×</button></div><div class="book-grid"></div><p class="book-hint">${hint}</p>`;
+    panel.innerHTML = `<div class="book-head"><span class="book-title">${title}</span><button type="button" class="book-close" aria-label="${t('Close')}">×</button></div><div class="book-chapters"></div><p class="book-hint">${hint}</p>`;
     document.body.append(btn, panel);
-    const grid = panel.querySelector('.book-grid');
+    const grid = panel.querySelector('.book-chapters');
+    const more = sections.map((make) => make({ onOpen: () => panel.classList.add('hidden') }));
+    more.forEach((m) => grid.before(m.el));
     const render = () => {
-        grid.innerHTML = Object.keys(ENTRIES).map((id) => {
+        const tile = (id) => {
             const e = ENTRIES[id], on = found.has(id);
             if (e.secret && !on) return '';                       // a surprise stays a surprise
             const pic = e.img ? `<img src="assets/${e.img}.webp" alt="" loading="lazy">` : `<span class="book-cube">${id.startsWith('hud-') ? '123' : '₿'}</span>`;
             // The big whales only come with huge real payments: say so, or a child waits without knowing why
             const rare = !on && RARE.has(id) ? `<small>${document.documentElement.lang === 'de' ? 'kommt nur bei riesigen Zahlungen' : 'only comes with huge payments'}</small>` : '';
             return `<button type="button" class="book-item${on ? ' on' : ''}" data-id="${id}">${pic}<span>${on ? label(id) : '?'}</span>${rare}</button>`;
+        };
+        grid.innerHTML = CHAPTERS.map(([en, de, belongs]) => {
+            const ids = Object.keys(ENTRIES).filter(belongs), all = ids.filter((id) => !ENTRIES[id].secret);
+            return `<section class="book-section"><h3>${lang() === 'de' ? de : en} <span>${all.filter((id) => found.has(id)).length}/${all.length}</span></h3><div class="book-grid">${ids.map(tile).join('')}</div></section>`;
         }).join('');
         const open = Object.keys(ENTRIES).filter((id) => !ENTRIES[id].secret);
         const have = open.filter((id) => found.has(id)).length;
@@ -316,5 +344,5 @@ export function mountBook({ title, hint }) {
         const item = ev.target.closest('.book-item.on');
         if (item) { panel.classList.add('hidden'); tell(item.dataset.id); }
     });
-    return { remove() { document.removeEventListener('keydown', onKey); btn.remove(); panel.remove(); closeCard(); } };
+    return { remove() { document.removeEventListener('keydown', onKey); more.forEach((m) => m.remove()); btn.remove(); panel.remove(); closeCard(); } };
 }

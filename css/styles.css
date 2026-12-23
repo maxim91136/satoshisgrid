@@ -2590,6 +2590,20 @@ h1, h2, h3, .intro-lead, .guide-text h2, .feature-panel-title, .home-events-titl
 .book-item.on:active { transform: scale(0.96); }
 .book-cube { font-size: 40px; line-height: 64px; color: rgba(247, 147, 26, 0.35); }
 .book-item.on .book-cube { color: #f7931a; text-shadow: 0 0 18px rgba(247, 147, 26, 0.8); }
+/* Chapters of the book; the coral garden (js/garden.js) */
+.book-section + .book-section, .book-section + .book-chapters { margin-top: 18px; }
+/* one row, newest coral first, the others behind a swipe */
+.garden-row { display: flex; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; scrollbar-color: rgba(46, 242, 255, 0.4) transparent; }
+.garden-row .book-item { flex: 0 0 118px; }
+.book-section h3 { margin: 0 2px 8px; font: 700 12px 'JetBrains Mono', monospace; letter-spacing: 1.5px; text-transform: uppercase; color: #bff8ff; }
+.book-section h3 span { margin-left: 6px; font-weight: 500; color: rgba(191, 248, 255, 0.65); }
+.book-item canvas { width: 96px; height: 68px; }
+.garden-empty { margin: 0; padding: 14px 16px; border-radius: 14px; border: 1px dashed rgba(46, 242, 255, 0.3); font: 400 14px/1.5 'Inter', system-ui, sans-serif; color: #cfeff4; }
+.coral-pic { width: 230px; height: 230px; max-width: 100%; }
+.coral-hash { margin: 10px 0 0; font: 500 12px/1.5 'JetBrains Mono', monospace; color: #ffbf6b; overflow-wrap: anywhere; max-width: 32ch; }
+.coral-hash i { font-style: normal; color: #6fa9b2; }
+.coral-save { margin-top: 12px; height: 40px; padding: 0 18px; border-radius: 20px; border: 1px solid rgba(247, 147, 26, 0.6); background: rgba(247, 147, 26, 0.18); color: #ffe2b0; font: 600 14px 'Inter', system-ui, sans-serif; cursor: pointer; }
+@media (max-width: 640px) { .coral-pic { width: 150px; height: 150px; } }
 .book-hint { margin: 10px 2px 0; font: 400 12px 'Inter', system-ui, sans-serif; color: rgba(191, 248, 255, 0.6); }
 .wild-gate { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; background: rgba(1, 10, 14, 0.72); backdrop-filter: blur(6px); }
 .wild-gate-box { width: min(360px, 90vw); padding: 22px; border-radius: 20px; text-align: center; background: rgba(2, 18, 24, 0.95); border: 1px solid rgba(247, 147, 26, 0.4); }

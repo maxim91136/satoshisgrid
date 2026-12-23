@@ -31,6 +31,7 @@ export function setLang(next) {
 
 // Exact texts (English -> German)
 const DE = {
+    'A new coral is growing': 'Eine neue Koralle wächst',
     // Start page
     'The Bitcoin learning game': 'Das Bitcoin-Lernspiel', 'Show controls': 'Knöpfe zeigen',
     'Understand Bitcoin without prior knowledge, live from the network.': 'Bitcoin verstehen ohne Vorwissen, live aus dem Netzwerk.',
