@@ -220,11 +220,13 @@ export class Dokument extends Knoten {
 const ZEICHEN = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: '\u00a0', middot: '·', hellip: '…' };
 export function html(doc, quelle, ziel) {
   const stapel = [ziel];
-  quelle = quelle.replace(/<!--[\s\S]*?-->|<!DOCTYPE[^>]*>|<(script|style|noscript)\b[\s\S]*?<\/\1>/gi, '');
-  const re = /<\/([\w-]+)\s*>|<([\w-]+)((?:\s+[\w:-]+(?:=(?:"[^"]*"|'[^']*'|[^\s>]+))?)*)\s*(\/?)>|([^<]+)/g;
+  // Die erste Gruppe überspringt, was keine Knoten ergibt: Kommentare, Doctype, Skripte, Stile
+  const re = /(<!--[\s\S]*?-->|<!DOCTYPE[^>]*>|<(?:script|style|noscript)\b[\s\S]*?<\/(?:script|style|noscript)\s*>)|<\/([\w-]+)\s*>|<([\w-]+)((?:\s+[\w:-]+(?:=(?:"[^"]*"|'[^']*'|[^\s>]+))?)*)\s*(\/?)>|([^<]+)/g;
   const leer = new Set(['img', 'input', 'br', 'meta', 'link', 'hr', 'source', 'path', 'circle', 'line', 'rect', 'use', 'ellipse']);
   let m;
   while ((m = re.exec(quelle))) {
+    if (m[1]) continue;
+    m.splice(1, 1);
     const oben = stapel[stapel.length - 1];
     if (m[1]) { stapel.pop(); continue; }
     if (m[5]) { if (m[5].trim()) oben.append(m[5].replace(/&(amp|lt|gt|quot|nbsp|middot|hellip);/g, (_, n) => ZEICHEN[n])); continue; }

@@ -149,7 +149,7 @@ function netz(aufrufe, antworten) {
   return async (ziel) => {
     const u = String(ziel?.url ?? ziel); aufrufe.push(u);
     for (const [teil, a] of Object.entries(antworten)) if (u.includes(teil)) { const v = typeof a === 'function' ? a(u) : a; if (v instanceof Error) throw v; return v?.status ? antwort(v.koerper, v.status) : antwort(v); }
-    if (!/^https?:/.test(u) || u.startsWith('https://satoshisgrid.com')) {
+    if (!/^https?:/.test(u) || new URL(u).origin === 'https://satoshisgrid.com') {
       try { const t = readFileSync(join(WURZEL, new URL(u, 'https://satoshisgrid.com/').pathname), 'utf8'); return { ...antwort(t), json: async () => JSON.parse(t) }; } catch { return antwort('', 404); }
     }
     if (u.endsWith('/blocks/tip/height')) return antwort(HOEHE);
