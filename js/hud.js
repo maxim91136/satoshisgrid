@@ -121,7 +121,8 @@ export class HUD {
         // Change ride button - returns to splash screen
         const changeRideBtn = document.getElementById('change-ride');
         if (changeRideBtn) {
-            changeRideBtn.addEventListener('click', () => {
+            changeRideBtn.addEventListener('click', (e) => {
+                e.preventDefault();
                 sessionStorage.removeItem('satoshisgrid_entered');
                 window.location.reload();
             });
@@ -660,14 +661,6 @@ export class HUD {
         }, 2000);
     }
 
-    // Show whale alert (3-tier system)
-    // tier: 0 = whale, 1 = mega whale, 2 = leviathan
-    showWhaleAlert(btcAmount, tier = 0) {
-        const formatted = btcAmount.toFixed(2);
-        const labels = ['WHALE', 'MEGA WHALE', 'MEGALODON'];
-        const types = ['whale', 'megawhale', 'leviathan'];
-        this.showNotification(`${labels[tier] || labels[0]}: ${formatted} BTC`, types[tier] || types[0]);
-    }
 }
 
 // Add notification animation to document (guard to avoid duplicates)

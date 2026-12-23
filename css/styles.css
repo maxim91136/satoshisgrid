@@ -2934,3 +2934,7 @@ html.sg-app .store-neu { display: none; }
 .log-ach:not(.unlocked) .log-ach-name { color: #b9d3d6; }
 .log-ach:not(.unlocked) .log-ach-desc { color: #8fb0b2; }
 .hud .hud-item:focus-visible, .story-card button:focus-visible, .book-panel button:focus-visible { outline: 2px solid #f7a93a; outline-offset: 3px; border-radius: 6px; }
+
+/* ---- No WebGL: a card instead of a black screen (js/main.js) ---- */
+.no-sea-text { margin: 0 0 18px; font: 400 15px/1.5 'Inter', system-ui, sans-serif; color: #dff6f8; }
+.no-sea-again { display: block; margin: 0 auto 14px; padding: 12px 24px; border-radius: 999px; border: 1px solid rgba(247, 147, 26, 0.7); background: rgba(247, 147, 26, 0.18); color: #ffe2b0; font: 600 15px 'Inter', system-ui, sans-serif; cursor: pointer; }

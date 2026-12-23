@@ -279,7 +279,7 @@ export class Game {
             <div class="game-stat"><span class="game-label">${t('CARGO')}</span><span class="game-value" data-g="cargo">0</span></div>
             <button type="button" class="game-btn" data-g="fire">${t('FIRE')}</button>
             <div class="game-fill"><span class="game-label">${t('YOUR BLOCK')}</span>
-                <div class="game-bar"><span class="game-bar-fill" data-g="bar"></span><span class="game-bar-text" data-g="pct">0 %</span></div></div>
+                <div class="game-bar"><span class="game-bar-fill" data-g="bar"></span><span class="game-bar-text" data-g="pct">${percent(0)}</span></div></div>
             <div class="game-stat"><span class="game-label">${t('POINTS')}</span><span class="game-value" data-g="fees">0</span></div>
             <div class="game-stat g-round"><span class="game-label">${t('ROUND')}</span><span class="game-value" data-g="round">0:00</span></div>
             <div class="game-stat g-best"><span class="game-label">${t('BEST')}</span><span class="game-value" data-g="best">${fmtInt(this.best)}<small> sats/min</small></span></div>

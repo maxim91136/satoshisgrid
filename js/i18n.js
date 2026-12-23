@@ -97,6 +97,8 @@ const DE = {
     'Fullscreen · F': 'Vollbild · F', 'Fullscreen (F)': 'Vollbild (F)',
     // Menu
     'Menu': 'Menü', 'SATOSHIS GRID, open menu': 'SATOSHIS GRID, Menü öffnen', 'Close menu': 'Menü schließen', 'Close': 'Schließen', 'Read aloud': 'Vorlesen',
+    'The sea cannot open here': 'Das Meer kann hier nicht aufgehen', 'Try again': 'Nochmal versuchen', 'Read what the sea shows': 'Lesen, was das Meer zeigt',
+    'This device or browser cannot draw the 3D sea (WebGL is missing or switched off). It works in a current browser on almost every phone, tablet and computer.': 'Dieses Gerät oder dieser Browser kann das 3D-Meer nicht zeichnen (WebGL fehlt oder ist ausgeschaltet). In einem aktuellen Browser klappt es auf fast jedem Handy, Tablet und Computer.',
     'New here? The guide': 'Neu hier? Die Anleitung', 'Change ride': 'Modus wechseln', 'Source on GitHub': 'Quellcode auf GitHub',
     'What you see': 'Was du siehst', 'Keys': 'Tasten',
     "This is the Bitcoin ocean. Bitcoin is money that lives on the internet. The fish, sharks, whales and other sea animals that swim through the grid are real payments that someone is sending right now. A few residents, like the seahorses and clownfish, simply live here, and not every payment becomes an animal. Small payments are little fish, bigger ones are dolphins, turtles, sharks, and the biggest are whales. The jellyfish show how many payments are waiting. The glowing cube is a treasure chest: about every ten minutes it is full, gets locked forever, and the next one begins.":

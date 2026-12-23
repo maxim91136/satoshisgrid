@@ -14,10 +14,6 @@ export class Effects {
         // Flash overlay element
         this.flashOverlay = document.getElementById('flash-overlay');
 
-        // Reusable darken overlay (prevent DOM accumulation)
-        this.darkenOverlay = null;
-        this.darkenTimeout = null;
-
         // Screen shake state
         this.isShaking = false;
         this.shakeIntensity = 0;
@@ -113,42 +109,6 @@ export class Effects {
         };
 
         this.bloomRafId = requestAnimationFrame(animate);
-    }
-
-    // Darken screen briefly (reuses single overlay to prevent DOM accumulation)
-    darkenScreen(intensity, duration) {
-        // Clear any pending timeout
-        if (this.darkenTimeout) {
-            clearTimeout(this.darkenTimeout);
-        }
-
-        // Create overlay once, reuse it
-        if (!this.darkenOverlay) {
-            this.darkenOverlay = document.createElement('div');
-            this.darkenOverlay.style.cssText = `
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: black;
-                opacity: 0;
-                pointer-events: none;
-                z-index: 50;
-            `;
-            document.body.appendChild(this.darkenOverlay);
-        }
-
-        // Update transition duration and fade in
-        this.darkenOverlay.style.transition = `opacity ${duration}s ease`;
-        requestAnimationFrame(() => {
-            this.darkenOverlay.style.opacity = intensity;
-        });
-
-        // Fade out
-        this.darkenTimeout = setTimeout(() => {
-            this.darkenOverlay.style.opacity = 0;
-        }, duration * 500);
     }
 
     // Show whale indicator (reuses single element)
@@ -330,10 +290,6 @@ export class Effects {
             clearTimeout(this.flashTimeout);
             this.flashTimeout = null;
         }
-        if (this.darkenTimeout) {
-            clearTimeout(this.darkenTimeout);
-            this.darkenTimeout = null;
-        }
         if (this.whaleTimeout) {
             clearTimeout(this.whaleTimeout);
             this.whaleTimeout = null;
@@ -349,10 +305,6 @@ export class Effects {
 
         document.body.classList.remove('shake');
 
-        if (this.darkenOverlay && this.darkenOverlay.parentNode) {
-            this.darkenOverlay.parentNode.removeChild(this.darkenOverlay);
-        }
-        this.darkenOverlay = null;
 
         if (this.whaleIndicator && this.whaleIndicator.parentNode) {
             this.whaleIndicator.parentNode.removeChild(this.whaleIndicator);

@@ -105,6 +105,8 @@ npm run coverage  # unit tests with line coverage
 ```
 
 - `tests/logic.test.mjs` - unit tests for the pure logic in `js/logic.js` (fees, block data, formatting, tracking, events, logbook, Bitcoin rhythm).
+- `tests/seite-*.test.mjs` - the whole page in Node: start page, a CALM visit, a WILD round, following a payment, lost connection, no WebGL. The browser is replaced by `tests/helper/` (DOM, clock, WebGL, sound, network); Three.js is the real one, so animals swim and hits are calculated.
+- `tests/skripte.test.mjs` - the build scripts on a copy of the repository.
 - `tests/smoke.mjs` - checks that the CSP hashes in `_headers` match the inline scripts, that all local files exist and that no external scripts or stylesheets are loaded.
 - The GitHub workflow `.github/workflows/tests.yml` runs both on every push.
 

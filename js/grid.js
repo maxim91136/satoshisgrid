@@ -81,10 +81,6 @@ export class Grid {
         this.floorMaterial.uniforms.uScroll.value = (this.floorMaterial.uniforms.uScroll.value - delta * 2.5 * rideSpeed()) % 1000;
     }
 
-    setScrollSpeed(speed) {
-        // No-op for static grid
-    }
-
     dispose() {
         if (this.gridGroup) {
             this.sceneManager.remove(this.gridGroup);

@@ -81,21 +81,3 @@ export async function getDifficulty() {
     const { http, body } = await request('/v1/difficulty-adjustment');
     return http === 200 && body && typeof body === 'object' ? body : null;
 }
-
-/** Empfohlene Gebühren (fastestFee, ...) oder null. */
-export async function getFees() {
-    const { http, body } = await request('/v1/fees/recommended');
-    return http === 200 && body && typeof body === 'object' ? body : null;
-}
-
-/** Anzahl Transaktionen im Mempool oder null. */
-export async function getMempoolCount() {
-    const { http, body } = await request('/mempool');
-    return http === 200 && body && Number.isInteger(body.count) ? body.count : null;
-}
-
-/** BTC-Preis in USD oder null. */
-export async function getPriceUsd() {
-    const { http, body } = await request('/v1/prices');
-    return http === 200 && body && Number.isFinite(body.USD) ? body.USD : null;
-}

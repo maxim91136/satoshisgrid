@@ -12,16 +12,14 @@ import { specialBlock } from './logic.js';
 const BITCOIN_ORANGE = 0xf7931a;
 const ROAD_CYAN = 0x00ffff;
 
-// SHARED GEOMETRIES for monuments and particles (prevents memory leak!)
-const SHARED_MONUMENT_GEOMETRIES = {
+// SHARED GEOMETRIES for the blocks and particles (prevents memory leak!)
+const SHARED_BLOCK_GEOMETRIES = {
     block: new THREE.BoxGeometry(4, 4, 4),
     half: new THREE.BoxGeometry(2, 4, 4),
     seam: new THREE.PlaneGeometry(4.2, 4.2),
     particle: new THREE.SphereGeometry(0.2, 6, 6)
 };
-// EdgesGeometry for monument outline (computed once)
-const SHARED_MONUMENT_EDGES = new THREE.EdgesGeometry(SHARED_MONUMENT_GEOMETRIES.block);
-const SHARED_HALF_EDGES = new THREE.EdgesGeometry(SHARED_MONUMENT_GEOMETRIES.half);
+const SHARED_HALF_EDGES = new THREE.EdgesGeometry(SHARED_BLOCK_GEOMETRIES.half);
 
 // Circuit texture for the block cube (drawn once on a canvas, like the key art's glowing circuit block)
 let CIRCUIT_TEXTURE = null;
@@ -75,8 +73,6 @@ export class LightCycle {
         this.transactionCount = 0;
         this.cubeGroup = new THREE.Group();
         this.particles = [];
-        this.monuments = [];
-        this.maxMonuments = 10;
         this.bike = null;
         this.trail = null;
 
@@ -98,7 +94,7 @@ export class LightCycle {
         this._modelForwardFixQuat = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI);
 
         // Use shared geometry for particles
-        this.particleGeometry = SHARED_MONUMENT_GEOMETRIES.particle;
+        this.particleGeometry = SHARED_BLOCK_GEOMETRIES.particle;
         this.maxParticles = 15; // Strict limit for stability
 
         // Pushing block (temporary, after block found)
@@ -193,68 +189,6 @@ export class LightCycle {
         this.trailHeight = trailHeight;
     }
 
-    createVerticalGlow(length, height) {
-        // Vertikale Lichtwand - dünn, aber sichtbar
-        const glowGeo = new THREE.PlaneGeometry(0.5, height);
-
-        const glowMat = new THREE.ShaderMaterial({
-            uniforms: {
-                color: { value: new THREE.Color(BITCOIN_ORANGE) },
-                time: { value: 0 }
-            },
-            vertexShader: `
-                varying vec2 vUv;
-                varying float vZ;
-                void main() {
-                    vUv = uv;
-                    vZ = position.z;
-                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-                }
-            `,
-            fragmentShader: `
-                uniform vec3 color;
-                uniform float time;
-                varying vec2 vUv;
-
-                void main() {
-                    // Vertikal: heller in der Mitte
-                    float vertical = 1.0 - pow(abs(vUv.y - 0.5) * 2.0, 1.5);
-                    float pulse = 0.8 + 0.2 * sin(time * 3.0);
-                    float alpha = vertical * pulse * 0.6;
-
-                    vec3 finalColor = mix(color, vec3(1.0, 0.8, 0.4), vertical * 0.3);
-                    gl_FragColor = vec4(finalColor, alpha);
-                }
-            `,
-            transparent: true,
-            side: THREE.DoubleSide,
-            depthWrite: false,
-            blending: THREE.AdditiveBlending
-        });
-
-        // Erstelle mehrere vertikale Glow-Panels entlang der Trail-Länge
-        this.verticalGlows = [];
-        const panelCount = 8;
-        const spacing = length / panelCount;
-
-        for (let i = 0; i < panelCount; i++) {
-            const glow = new THREE.Mesh(glowGeo, glowMat.clone());
-            glow.position.set(
-                this.vehiclePosition.x,
-                height / 2,
-                this.vehiclePosition.z + 4 + i * spacing
-            );
-            // Leichte Fade basierend auf Entfernung
-            const fadeAmount = 1 - (i / panelCount) * 0.8;
-            glow.material.uniforms.color.value = new THREE.Color(BITCOIN_ORANGE).multiplyScalar(fadeAmount);
-
-            this.cubeGroup.add(glow);
-            this.verticalGlows.push(glow);
-        }
-
-        this.glowMaterial = glowMat;
-    }
-
     addTransaction(txData) {
         this.transactionCount++;
         this.fillLevel = Math.min(this.fillLevel + 0.01, 1);
@@ -303,7 +237,7 @@ export class LightCycle {
         group.add(tess);
         const halves = [-1, 1].map((side) => {
             const h = new THREE.Group();
-            h.add(new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.half, coreMat));
+            h.add(new THREE.Mesh(SHARED_BLOCK_GEOMETRIES.half, coreMat));
             h.add(new THREE.LineSegments(SHARED_HALF_EDGES, edgeMat));
             h.position.x = side;
             heart.add(h);
@@ -312,7 +246,7 @@ export class LightCycle {
         const shellMat = new THREE.MeshBasicMaterial({
             color: BITCOIN_ORANGE, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false
         });
-        const shell = new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.block, shellMat);
+        const shell = new THREE.Mesh(SHARED_BLOCK_GEOMETRIES.block, shellMat);
         shell.scale.setScalar(1.25);
         heart.add(shell);
         // Golden seam of light, only visible when the block splits
@@ -320,7 +254,7 @@ export class LightCycle {
             color: new THREE.Color(0xffd27a).multiplyScalar(2), transparent: true, opacity: 0,
             blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false
         });
-        const seam = new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.seam, seamMat);
+        const seam = new THREE.Mesh(SHARED_BLOCK_GEOMETRIES.seam, seamMat);
         seam.rotation.y = Math.PI / 2;
         heart.add(seam);
         group.userData.core = coreMat;
@@ -375,69 +309,6 @@ export class LightCycle {
         }
 
         console.log('📦 Block disappeared after 60s');
-    }
-
-    createMonument(blockData) {
-        const group = new THREE.Group();
-
-        // Use SHARED geometry (prevents memory leak!)
-        const material = new THREE.MeshBasicMaterial({
-            color: BITCOIN_ORANGE,
-            transparent: true,
-            opacity: 0.85
-        });
-        const block = new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.block, material);
-        group.add(block);
-
-        // Use SHARED edges geometry
-        const outline = new THREE.LineSegments(SHARED_MONUMENT_EDGES, new THREE.LineBasicMaterial({ color: 0xffffff }));
-        group.add(outline);
-
-        group.position.set(this.vehiclePosition.x, 2, this.vehiclePosition.z);
-        this.sceneManager.add(group);
-        this.monuments.push(group);
-        this.animateMonumentFall(group);
-
-        while (this.monuments.length > this.maxMonuments) {
-            const oldest = this.monuments.shift();
-            oldest.userData.disposed = true; // Cancel any running animation
-            this.sceneManager.remove(oldest);
-            // DON'T dispose geometries - they are shared!
-            // Only dispose materials
-            oldest.traverse((child) => {
-                if (child.material) {
-                    if (Array.isArray(child.material)) {
-                        child.material.forEach(m => m.dispose());
-                    } else {
-                        child.material.dispose();
-                    }
-                }
-            });
-        }
-    }
-
-    animateMonumentFall(monument) {
-        const startY = monument.position.y;
-        const startZ = monument.position.z;
-        const duration = 0.5;
-        let elapsed = 0;
-
-        // Lift up first, then fall
-        monument.position.y = 15;
-
-        const animate = () => {
-            // Stop animation if monument was disposed
-            if (monument.userData.disposed) return;
-
-            elapsed += 0.016;
-            const t = Math.min(elapsed / duration, 1);
-            const eased = 1 - Math.pow(1 - t, 3);
-            monument.position.y = 15 - (15 - 2) * eased;
-            monument.position.z = startZ + (t * 30);  // Move backward from current position
-            if (t < 1) requestAnimationFrame(animate);
-            else this.sceneManager.shake(0.3);
-        };
-        requestAnimationFrame(animate);
     }
 
     reset() {
@@ -589,16 +460,6 @@ export class LightCycle {
             this.trailMaterial.uniforms.time.value = time;
         }
 
-        // Vertical Glow Animation + follow bike X
-        if (this.verticalGlows && this.bike) {
-            this.verticalGlows.forEach((glow, i) => {
-                if (glow.material.uniforms) {
-                    glow.material.uniforms.time.value = time + i * 0.5;
-                }
-                glow.position.x = this.trailXAt(time, glow.position.z - this.vehiclePosition.z);
-            });
-        }
-
         this.updateFormingBlock(delta);
         this.updatePushingBlock(delta);
 
@@ -663,7 +524,7 @@ export class LightCycle {
     createFormingBlock() {
         const group = new THREE.Group();
         this.formingCore = new THREE.MeshBasicMaterial({ map: circuitTexture(), color: new THREE.Color(0.4, 0.4, 0.4), transparent: true, opacity: 0.9, fog: false });
-        const fHeart = new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.block, this.formingCore);
+        const fHeart = new THREE.Mesh(SHARED_BLOCK_GEOMETRIES.block, this.formingCore);
         fHeart.scale.setScalar(0.5);
         group.add(fHeart);
         this.formingTess = createTesseract({ size: 1.55 });
@@ -671,7 +532,7 @@ export class LightCycle {
         this.formingShell = new THREE.MeshBasicMaterial({
             color: BITCOIN_ORANGE, transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
         });
-        const shell = new THREE.Mesh(SHARED_MONUMENT_GEOMETRIES.block, this.formingShell);
+        const shell = new THREE.Mesh(SHARED_BLOCK_GEOMETRIES.block, this.formingShell);
         shell.scale.setScalar(0.65);
         group.add(shell);
         group.position.set(0, 16, -230);
@@ -744,7 +605,7 @@ export class LightCycle {
     }
 
     getStats() {
-        return { fillLevel: this.fillLevel, transactionCount: this.transactionCount, monumentCount: this.monuments.length };
+        return { fillLevel: this.fillLevel, transactionCount: this.transactionCount };
     }
 
     dispose() {
@@ -773,18 +634,6 @@ export class LightCycle {
             }
         });
         this.particles = [];
-
-        // Dispose vertical glows (materials are cloned; geometry is shared)
-        if (this.verticalGlows) {
-            this.verticalGlows.forEach((glow) => {
-                try { this.cubeGroup.remove(glow); } catch (_) { /* ignore */ }
-                if (glow.material) {
-                    try { glow.material.dispose(); } catch (_) { /* ignore */ }
-                }
-            });
-            this.verticalGlows = null;
-        }
-        this.glowMaterial = null;
 
         // Dispose trail (geometry/material are owned)
         if (this.trail) {
@@ -826,24 +675,6 @@ export class LightCycle {
             }
             this.bike = null;
         }
-
-        // Remove monuments (materials only; geometries are shared)
-        this.monuments.forEach((mon) => {
-            mon.userData.disposed = true;
-            try { this.sceneManager.remove(mon); } catch (_) { /* ignore */ }
-            mon.traverse((child) => {
-                if (child.material) {
-                    if (Array.isArray(child.material)) {
-                        child.material.forEach((m) => {
-                            try { m.dispose(); } catch (_) { /* ignore */ }
-                        });
-                    } else {
-                        try { child.material.dispose(); } catch (_) { /* ignore */ }
-                    }
-                }
-            });
-        });
-        this.monuments = [];
 
         // Remove from scene
         if (this.cubeGroup) {
