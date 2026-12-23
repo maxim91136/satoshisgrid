@@ -3,6 +3,8 @@
 The texts the storyteller reads, as they were given to the speech generator (Gemini text to speech, same storyteller voice for every card). `<long pause>` marks the gap between two cards; the recording is cut into one file per card at those gaps (`assets/voice/<id>-<lang>.mp3`, mono, 24 kHz, 64 kb/s). The texts of all cards live in `js/storybook.js`.
 
 - 8 to 10: the number cards. 11: Satoshi's message. 12 to 14: re-recordings after the fact check and the copy edit.
+- 21: cards read anew after the fact check in December 2026, plus the coral of a block (`reef`, text in `js/garden.js`). German: `hud-last`, `megalodon`, `seal`, `reef`; English: `hud-last`, `megalodon`, `humpback`, `coral`, `reef`.
+- 22: the riddles (`js/quiz.js`): `q-shadow`, `q-right`, then one question per animal (`q-<id>`) in the order of `RIDDLES`. 21 and 22 were cut at the long pauses and checked word by word with a speech recogniser, without `voice-split.py`.
 - 15 to 20: 27 animal and plant cards with new openings (the copy desk approved them in letter #238), so that not every card starts with "Das ist …" / "This is …". Which cards are in which script: `groups.json`. The approved texts: `openings-2026-12.json`.
 
 ## How the recordings are made

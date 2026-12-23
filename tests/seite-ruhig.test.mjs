@@ -297,7 +297,7 @@ test('Korallenkarte: Fingerabdruck, Bild sichern, auch aus dem Garten im Tierbuc
   app.game.say(name, true);
   assert.match(s.text('.story-card h2'), /^Koralle von Block [\d.]+$/);
   assert.match(s.text('.coral-hash'), /^0{20}[0-9a-f]{44}$/);
-  assert.ok(!s.$('.story-play'), 'ohne Aufnahme kein Vorlese-Knopf');
+  assert.ok(s.$('.story-play')); assert.match(Klang.alle.at(-1).src, /voice\/reef-de\.mp3$/);
   s.klick('.coral-save'); await s.lauf(4100);
   assert.equal(s.text('.coral-save'), 'Gesichert!');
   const geteilt = [];                                     // mit Teilen-Menü (Handy, App): dorthin statt in die Downloads

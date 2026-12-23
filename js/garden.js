@@ -6,7 +6,7 @@
 
 import { growCoral, drawCoral, isHash } from './coral.js';
 import { getLang, fmtInt } from './i18n.js';
-import { showCard } from './storybook.js';
+import { showCard, readCard } from './storybook.js';
 
 const KEY = 'satoshisgrid_corals', MAX = 48;
 const de = () => getLang() === 'de';
@@ -37,7 +37,7 @@ const FORM = { fan: ['Fächer', 'fan'], antler: ['Geweih', 'antlers'], bush: ['B
 const title = (b) => `${de() ? 'Koralle von Block' : 'Coral of block'} ${fmtInt(b.height)}`;
 
 /** The card: what this coral is, the fingerprint it grew from, and a picture to keep. */
-export function tellCoral(block) {
+export function tellCoral(block, { muted = false } = {}) {
     const coral = growCoral(block?.id, block?.tx_count);
     if (!coral) return;
     const zeros = block.id.match(/^0*/)[0], when = block.timestamp
@@ -52,11 +52,12 @@ export function tellCoral(block) {
         ? 'Der Block ist echt, die Koralle ist ausgedacht. Zum selben Block wächst überall auf der Welt dieselbe Koralle.'
         : 'The block is real, the coral is made up. The same block grows the same coral everywhere in the world.';
     const card = showCard({
-        name: title(block), pic: '<canvas class="coral-pic" aria-hidden="true"></canvas>',
+        name: title(block), voice: true, pic: '<canvas class="coral-pic" aria-hidden="true"></canvas>',
         facts: [[de() ? 'Zahlungen' : 'Payments', block.tx_count ? fmtInt(block.tx_count) : ''], [de() ? 'Gefunden' : 'Found', when], [de() ? 'Form' : 'Form', FORM[coral.form][de() ? 0 : 1]]],
         story: text, wow, pay,
         extra: `<p class="coral-hash" aria-label="Hash"><i>${zeros}</i>${block.id.slice(zeros.length)}</p><button type="button" class="coral-save">${de() ? 'Bild sichern' : 'Save picture'}</button>`
     });
+    readCard('reef', muted);
     paint(card.querySelector('.coral-pic'), block, 230, 230);
     card.querySelector('.coral-save').addEventListener('click', (e) => savePicture(block, e.currentTarget));
 }

@@ -1,8 +1,9 @@
 /**
  * SATOSHIS GRID - Riddles from the animal book
- * Five little riddles about what the visitor has already met: whose shadow is this, or who is it that ...?
+ * Five little riddles about what the visitor has already met: who is casting this shadow, or who is it that ...?
  * Answers are pictures, so children who cannot read yet can match shadow and picture. A wrong answer costs nothing, there is
  * no clock and no losing: guess again. Every riddle solved at the first try is a star, and every star feeds the manta.
+ * The storyteller asks every riddle aloud, unless sounds are off (assets/voice/q-<id>-<lang>.mp3).
  * All riddles come from the cards (js/storybook.js). Nothing is stored except the manta's food.
  */
 
@@ -34,8 +35,6 @@ export const RIDDLES = {
     'anglerfish': ['Wer hat seine eigene Lampe dabei?', 'Who carries its own lamp?'],
     'starfish':   ['Wer hat an der Spitze von jedem Arm ein kleines Auge?', 'Who has a little eye at the tip of each arm?']
 };
-// A card without "Did you know?" (German only) says this after a right answer
-const WOW_DE = { seal: 'Ein Robbenbaby, das seine Mama verloren hat und laut nach ihr ruft, nennt man Heuler.' };
 export const NEEDED = 4, ROUND = 5, CHOICES = 3;
 
 const shuffle = (list, rnd) => {
@@ -62,8 +61,8 @@ const met = () => Object.keys(RIDDLES).filter(discovered);
 
 let open = null;
 
-/** onStar(): a riddle was solved at the first try; onSound(right) */
-export function startQuiz({ onStar = () => {}, onSound = () => {} } = {}) {
+/** onStar(): a riddle was solved at the first try; onSound(right); muted(): the storyteller stays silent until asked */
+export function startQuiz({ onStar = () => {}, onSound = () => {}, muted = () => false } = {}) {
     let round = makeRound(met());
     if (!round.length || open) return;
     let at = 0, stars = 0, asked = 0;
@@ -81,13 +80,16 @@ export function startQuiz({ onStar = () => {}, onSound = () => {} } = {}) {
     const row = (n) => `<span class="quiz-stars" role="img" aria-label="${n} ${say('von', 'of')} ${round.length} ${say('Sternen', 'stars')}">${round.map((_, i) => `<i class="${i < n ? 'on' : ''}">★</i>`).join('')}</span>`;
 
     const ask = () => {
-        const { id, shadow, choices } = round[at];
+        const { id, shadow, choices } = round[at], voice = shadow ? 'q-shadow' : `q-${id}`;
         let tries = 0;
         box.innerHTML = `${head(`${say('Rätsel', 'Riddle')} ${at + 1}/${round.length}`)}
-            <h2>${shadow ? say('Wer wirft diesen Schatten?', 'Whose shadow is this?') : RIDDLES[id][de() ? 0 : 1]}</h2>
+            <button type="button" class="story-play" aria-label="${t('Read aloud')}">▶</button>
+            <h2>${shadow ? say('Wer wirft diesen Schatten?', 'Who is casting this shadow?') : RIDDLES[id][de() ? 0 : 1]}</h2>
             <div class="quiz-pic${shadow ? ' shadow' : ''}">${shadow ? `<img src="${picture(id)}" alt="${say('ein Schatten', 'a shadow')}">` : '<span aria-hidden="true">?</span>'}</div>
             <div class="quiz-choices">${choices.map((c) => `<button type="button" class="quiz-choice" data-id="${c}"><img src="${picture(c)}" alt=""><b>${soft(entry(c).name)}</b></button>`).join('')}</div>
             <p class="quiz-say" role="status"></p>`;
+        box.querySelector('.story-play').addEventListener('click', () => readAloud(voice));
+        if (!muted()) readAloud(voice);
         const said = box.querySelector('.quiz-say');
         box.querySelectorAll('.quiz-choice').forEach((b) => b.addEventListener('click', () => {
             if (box.classList.contains('solved')) return;
@@ -98,11 +100,13 @@ export function startQuiz({ onStar = () => {}, onSound = () => {} } = {}) {
             }
             if (!tries) { stars++; onStar(); }
             onSound(true);
+            if (muted()) hush(); else readAloud('q-right');
+            box.querySelector('.story-play').remove();
             box.classList.add('solved'); b.classList.add('right');
             box.querySelector('.quiz-pic').className = 'quiz-pic';
             box.querySelector('.quiz-pic').innerHTML = `<img src="${picture(id)}" alt="">`;
             const last = at === round.length - 1;
-            said.innerHTML = `<strong>${say('Richtig!', 'Right!')}</strong> ${entry(id).wow || WOW_DE[id] || ''}`;
+            said.innerHTML = `<strong>${say('Richtig!', 'Right!')}</strong> ${entry(id).wow || ''}`;
             const go = document.createElement('div');
             go.className = 'quiz-go';
             go.innerHTML = `<button type="button" class="quiz-read">▶ ${say('Vorlesen', 'Read aloud')}</button><button type="button" class="quiz-next">${last ? say('Sterne zählen', 'Count the stars') : say('Weiter', 'Next')}</button>`;
